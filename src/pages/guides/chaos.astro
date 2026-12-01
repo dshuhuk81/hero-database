@@ -8,13 +8,13 @@ import "../../styles/guide-v2.css";
 
 // Compact guide layout (first use). Skill texts: Global client, config pull 2026-11-26 (Khaos, game id 5012).
 // Play advice: our own test fights (fights/reports/chaos_*.md), written as guidance, not as fight statistics.
-// chaos.json still holds another hero's skills, so the skill texts live here until the hero data is fixed.
+// Skill texts are kept here as written for the guide; chaos.json holds the same client texts.
 const R2_BASE = "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev";
-// R2 file names do not follow the client slot order; mapped by icon art (client Skill01-04, 06).
+// R2 icons follow the skill order in chaos.json (client Skill01-04, relic = Skill06).
 const icon = {
-  ruin: `${R2_BASE}/skills/chaos_skill_2.webp`,
-  descent: `${R2_BASE}/skills/chaos_skill_3.webp`,
-  banish: `${R2_BASE}/skills/chaos_skill_1.webp`,
+  ruin: `${R2_BASE}/skills/chaos_skill_1.webp`,
+  descent: `${R2_BASE}/skills/chaos_skill_2.webp`,
+  banish: `${R2_BASE}/skills/chaos_skill_3.webp`,
   rift: `${R2_BASE}/skills/chaos_skill_4.webp`,
   relic: `${R2_BASE}/skills/chaos_relic.webp`,
 };

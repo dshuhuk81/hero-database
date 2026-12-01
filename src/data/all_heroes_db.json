@@ -197,7 +197,7 @@
     "imgY": "-30%",
     "cardImgY": "0%",
     "release": true,
-    "newHero": true,
+    "newHero": false,
     "faction": "Diamonds",
     "role": "Nimble",
     "class": "Assassin",
@@ -2423,8 +2423,8 @@
     "heroID": 5012,
     "name": "Chaos",
     "image": "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev/heroes/chaos.webp",
-    "release": false,
-    "newHero": false,
+    "release": true,
+    "newHero": true,
     "faction": "Starglint",
     "role": "Arcane",
     "class": "Mage",
@@ -2466,57 +2466,57 @@
     "skills": [
       {
         "id": "skill_1",
-        "name": "Aten's Radiance",
-        "description": "Amun-Ra releases solar energy and rises into air, gaining Super Armor. He fires a solar blade to strike the nearest enemy and nearby targets, dealing DMG equal to 100% of ATK. When cast, it does not drain Energy but consumes 200 Energy per sec.",
+        "name": "Universal Ruin",
+        "description": "Khaos summons a \"Singularity\" in the center of the battlefield, dealing 600% ATK as DMG to enemies within the AoE every 5 seconds. If a \"Singularity\" already exists when cast, its AoE expands and immediately deals DMG once. The \"Singularity\" can expand up to 3 times. Subsequent casts will no longer expand the AoE, but will instead increase the \"Singularity\" DMG by 200% ATK (up to 10 times).",
         "upgrades": {
-          "level2": "Solar blades heal Amun-Ra for 100% of the DMG dealt.",
-          "level3": "Increases the DMG of solar blades to 140% ATK.",
-          "level4": "Reduces the attack interval of solar blades to 0.7s."
+          "level2": "Deals 650% ATK as DMG to enemies within the AoE every 5 seconds.",
+          "level3": "When the AoE reaches its maximum, subsequent casts will no longer expand the AoE, but will instead increase the \"Singularity\" DMG by 300% ATK.",
+          "level4": "Deals 700% ATK as DMG to enemies within the AoE every 5 seconds."
         },
-        "damageType": "Magical",
+        "damageType": "",
         "isUltimate": true
       },
       {
         "id": "skill_2",
-        "name": "Blinding Sun-Disk",
-        "description": "Amun-Ra creates a Solar Aura near himself for 6s, dealing DMG equal to 100% of ATK per sec to enemies inside and reducing their ATK by 20%.",
+        "name": "Dimensional Descent",
+        "description": "At the start of battle, restores 200 Energy to the nearest allied front-row unit and teleports them to the center of the enemy battlefield. Upon landing, deals 500% ATK as DMG to surrounding enemies.",
         "upgrades": {
-          "level2": "Enemies inside Solar Aura have their ATK reduced by 30%.",
-          "level3": "Increases DMG per instance to 125% ATK.",
-          "level4": "Extends the duration of Solar Aura to 8s."
+          "level2": "Upon landing, deals 550% ATK as DMG to surrounding enemies.",
+          "level3": "Upon landing, deals 600% ATK as DMG to surrounding enemies.",
+          "level4": "Upon landing, deals 650% ATK as DMG to surrounding enemies."
         },
-        "damageType": "Magical"
+        "damageType": ""
       },
       {
         "id": "skill_3",
-        "name": "Glare of Ra",
-        "description": "Amun-Ra gains 100% Dodge Rate for 8s at combat start.",
+        "name": "Void Banishment",
+        "description": "Passive: When an enemy Deity unit's HP drops to 10%, Khaos disrupts the space around them. If the target is still alive after 2 sec, they are banished. This can only be triggered once per battle. If the target dies during the duration, the banishment count is not consumed. (Banish: Banished units are directly removed from the battlefield, cannot trigger Fall or kill reactions, and cannot be revived.)",
         "upgrades": {
-          "level2": "Re-enters this state each time he casts the Ultimate.",
-          "level3": "Dodging an attack restores 50 Energy to Amun-Ra for the duration. This can only trigger once per sec.",
-          "level4": "Additionally gains 50% Effect RES for the duration. (Unlocks at Lv.261)"
+          "level2": "Banishment threshold increases to 14% of HP.",
+          "level3": "Banishment threshold increases to 18% of HP.",
+          "level4": "Banishment threshold increases to 22% of HP."
         },
         "damageType": ""
       },
       {
         "id": "skill_4",
-        "name": "The Dawn on Benben",
-        "description": "Increases all allies' M-RES and Armor by 50% for 15s at combat start. Amun-Ra gains Energy Regen boost, increasing his Energy Regen by 50%, until any ally falls.",
+        "name": "Return from the Void",
+        "description": "Passive: When Khaos takes Lethal DMG, she enters The Rift for 5 seconds and can no longer be attacked. While in The Rift, Khaos Restores HP equal to 200% ATK per second. Upon returning from The Rift, she deals 300% ATK as DMG and applies a knockback effect to surrounding enemies.",
         "upgrades": {
-          "level2": "When the Energy Regen boost expires, all allies instantly restore 200 Energy.",
-          "level3": "Increases his M-RES & Armor to 75%.",
-          "level4": "Increases his Energy Regen to 80%. (Unlocks at Lv.281)"
+          "level2": "Restores HP equal to 250% of ATK per sec while Khaos is in the Rift.",
+          "level3": "When returning from the Rift, Khaos deals DMG equal to 400% of ATK and Knocks back surrounding units.",
+          "level4": "Restores HP equal to 300% of ATK per sec while Khaos is in the Rift."
         },
         "damageType": ""
       }
     ],
     "relic": {
-      "name": "Sun-Blinded",
-      "description": "Blinding Sun-Disk remains permanently when cast, and its range moderately expands during Aten's Radiance. Enemies within range of Blinding Sun-Disk for 4s are stunned for 1s.",
+      "name": "Eve of Creation",
+      "description": "[Void Banishment] no longer has a usage limit, with a trigger interval of 50 sec.",
       "upgrades": {
-        "level2": "Enemies within range of Blinding Sun-Disk for 4s are stunned for 1.5s. (Unlock at Relic Lv.10)",
-        "level3": "Enemies within range of Blinding Sun-Disk for 4s are stunned for 2s. (Unlock at Relic Lv.20)",
-        "level4": "The enhanced Blinding Sun-Disk creates a black hole during Aten's Radiance, slowly pulling all enemies on the battlefield toward Amun-Ra. (Unlock at Relic Lv.30)"
+        "level2": "When an enemy Deity is banished, triggers the effect of [Universal Ruin] once. (Unlock at Relic Lv.10)",
+        "level3": "[Void Banishment] no longer has a usage limit, and the trigger interval is reduced to 25 sec. (Unlock at Relic Lv.20)",
+        "level4": "At the start of the battle, immediately triggers the effect of [Universal Ruin] once. (Unlock at Relic Lv.30)"
       }
     },
     "synergies": [],
