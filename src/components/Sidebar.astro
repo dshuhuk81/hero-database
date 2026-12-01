@@ -2,14 +2,12 @@
 // Navigation is derived from the single source of truth in src/data/nav.ts.
 // Do NOT define nav items here - add/edit/remove them in that file and both
 // this sidebar and the index.astro teaser grid update automatically.
-import { navEntries, entriesByGroup, navGroupLabels, defaultMaintenanceTooltip, type NavEntry, type NavGroup } from "../data/nav";
+import { navEntries, entriesByGroup, navGroupLabels, navGroupIcons, navGroupHubs, defaultMaintenanceTooltip, type NavEntry, type NavGroup } from "../data/nav";
 import { pickLang } from "../i18n/helpers";
 import { getLocaleFromPathname, localizePath, stripLocaleFromPathname } from "../i18n/config";
 import { navLabel, t } from "../i18n/ui";
 import { supportLinks } from "../data/support";
 
-// Entries reachable from another hub page (e.g. /guides game-mode section) are
-// hidden from the sidebar entirely via `sidebar: false`.
 const sidebarEntries = navEntries.filter(i => i.sidebar !== false);
 
 // Mobile bottom bar: entries flagged `mobile` (max 4) + "More".
@@ -28,8 +26,26 @@ const isActive = (href: string) => {
   return target !== "/" && currentPath.startsWith(target + "/");
 };
 
-const railGroups = entriesByGroup(sidebarEntries);
+// Desktop rail: pinned + home entries are direct links at the top, every other
+// labelled group becomes one trigger with a flyout panel, meta sits at the bottom.
+const DIRECT_GROUPS = ["home", "meta"];
+const pinnedEntries = sidebarEntries.filter(i => i.pinned || i.group === "home");
+const metaEntries = sidebarEntries.filter(i => i.group === "meta" && !i.pinned);
+const flyoutGroups = entriesByGroup(sidebarEntries.filter(i => !i.pinned && !DIRECT_GROUPS.includes(i.group)));
 const overflowGroups = entriesByGroup(mobileOverflowItems);
+type RailSection = { kind: "links"; entries: NavEntry[] } | { kind: "groups" };
+const railSections: RailSection[] = [
+  { kind: "links", entries: pinnedEntries },
+  { kind: "groups" },
+  { kind: "links", entries: metaEntries },
+];
+
+// Only the most specific match lights up inside a flyout (/guides vs /guides/goldeneye).
+const flyoutActiveHref = (() => {
+  const matches = sidebarEntries.filter(i => isActive(i.href)).map(i => normalize(i.href));
+  return matches.sort((a, b) => b.length - a.length)[0];
+})();
+const isCurrent = (item: NavEntry) => normalize(item.href) === flyoutActiveHref;
 
 function getIcon(item: NavEntry) {
   return item.icon;
@@ -51,51 +67,120 @@ function getLabel(item: NavEntry) {
   return navLabel(item.href, item.label, locale);
 }
 
+function getDescription(item: NavEntry) {
+  return item.description ? pickLang(item.description, locale) : undefined;
+}
+
 const supportHomeHref = localizePath("/support", locale);
 
 function groupLabel(group: string) {
   const label = navGroupLabels[group as NavGroup];
   return label ? pickLang(label, locale) : undefined;
 }
+
+function groupHub(group: string) {
+  const hub = navGroupHubs[group as NavGroup];
+  return hub ? { href: localizePath(hub.href, locale), label: pickLang(hub.label, locale) } : undefined;
+}
 ---
 
 <!-- Desktop Rail -->
-<aside class="rail">
-  <nav class="rail-nav">
-    {railGroups.map((bucket, index) => (
+<aside class="rail" id="siteRail">
+  <nav class="rail-nav" aria-label={t(locale, "common", "mainNav")}>
+    {railSections.map((section) => section.kind === "groups" ? (
       <>
-        {index > 0 && <div class="rail-divider" />}
-        <div class="rail-group" role="group" aria-label={groupLabel(bucket.group)}>
-          {bucket.entries.map((item) => {
-            const disabled = isMaintenance(item);
-            const label = getLabel(item);
-            const tooltip = disabled ? getTooltip(item) : label;
-            const itemClass = `rail-item ${isActive(item.href) && !disabled ? "active" : ""} ${disabled ? "nav-disabled" : ""}`;
-            const itemContent = (
-              <>
+        <div class="rail-divider" />
+        {flyoutGroups.map((bucket) => {
+          const label = groupLabel(bucket.group) ?? bucket.group;
+          const groupActive = bucket.entries.some((item) => isCurrent(item));
+          const hub = groupHub(bucket.group);
+          const panelId = `rail-flyout-${bucket.group}`;
+          return (
+            <div class="rail-flyout-wrap" data-flyout-wrap>
+              <button
+                type="button"
+                class={`rail-item rail-trigger ${groupActive ? "active" : ""}`}
+                aria-expanded="false"
+                aria-controls={panelId}
+                data-flyout-trigger
+              >
                 <div class="rail-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={getIcon(item)} />
-                  {isActive(item.href) && !disabled && <span class="active-pill" />}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={navGroupIcons[bucket.group as NavGroup] ?? bucket.entries[0].icon} />
+                  {groupActive && <span class="active-pill" />}
                 </div>
                 <span class="rail-label">{label}</span>
-              </>
-            );
-
-            return disabled ? (
-              <span class={itemClass} data-tooltip={tooltip} title={tooltip} aria-disabled="true" role="link">
-                {itemContent}
-              </span>
-            ) : (
-              <a href={getHref(item)} class={itemClass} data-tooltip={tooltip}>
-                {itemContent}
-              </a>
-            );
-          })}
-        </div>
+                <svg class="rail-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <div class="rail-flyout" id={panelId} role="region" aria-label={label} data-flyout-panel>
+                <div class="rail-flyout-panel">
+                  <p class="rail-flyout-title">{label}</p>
+                  <ul class="rail-flyout-list">
+                    {bucket.entries.map((item) => {
+                      const disabled = isMaintenance(item);
+                      const description = disabled ? getTooltip(item) : getDescription(item);
+                      const current = isCurrent(item) && !disabled;
+                      const content = (
+                        <>
+                          <span class="flyout-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={getIcon(item)} />
+                          </span>
+                          <span class="flyout-text">
+                            <span class="flyout-label">{getLabel(item)}</span>
+                            {description && <span class="flyout-desc">{description}</span>}
+                          </span>
+                        </>
+                      );
+                      return (
+                        <li>
+                          {disabled ? (
+                            <span class="flyout-item nav-disabled" aria-disabled="true" role="link">{content}</span>
+                          ) : (
+                            <a href={getHref(item)} class={`flyout-item ${current ? "active" : ""}`} aria-current={current ? "page" : undefined}>{content}</a>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {hub && (
+                    <a href={hub.href} class="rail-flyout-hub">
+                      <span>{hub.label}</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+        {metaEntries.length > 0 && <div class="rail-divider" />}
       </>
-    ))}
+    ) : section.entries.map((item) => {
+      const disabled = isMaintenance(item);
+      const label = getLabel(item);
+      const tooltip = disabled ? getTooltip(item) : label;
+      const active = isActive(item.href) && !disabled;
+      const itemClass = `rail-item ${active ? "active" : ""} ${disabled ? "nav-disabled" : ""}`;
+      const itemContent = (
+        <>
+          <div class="rail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={getIcon(item)} />
+            {active && <span class="active-pill" />}
+          </div>
+          <span class="rail-label">{label}</span>
+        </>
+      );
+
+      return disabled ? (
+        <span class={itemClass} data-tooltip={tooltip} title={tooltip} aria-disabled="true" role="link">
+          {itemContent}
+        </span>
+      ) : (
+        <a href={getHref(item)} class={itemClass} data-tooltip={tooltip} aria-current={active ? "page" : undefined}>
+          {itemContent}
+        </a>
+      );
+    }))}
   </nav>
-  
 
   <div class="rail-support-wrap">
     <div class="rail-divider" />
@@ -226,6 +311,86 @@ function groupLabel(group: string) {
 </div>
 
 <script>
+  // Desktop rail group flyouts. Mouse users open them by hovering (with a short
+  // intent delay), touch and keyboard users by clicking the group button.
+  const rail = document.getElementById('siteRail');
+  if (rail) {
+    const wraps = Array.from(rail.querySelectorAll<HTMLElement>('[data-flyout-wrap]'));
+    let openWrap: HTMLElement | null = null;
+    let openTimer: number | undefined;
+    let closeTimer: number | undefined;
+
+    const triggerOf = (wrap: HTMLElement) => wrap.querySelector<HTMLButtonElement>('[data-flyout-trigger]')!;
+    const panelOf = (wrap: HTMLElement) => wrap.querySelector<HTMLElement>('[data-flyout-panel]')!;
+
+    const clearTimers = () => {
+      window.clearTimeout(openTimer);
+      window.clearTimeout(closeTimer);
+    };
+
+    const close = () => {
+      if (!openWrap) return;
+      openWrap.classList.remove('open');
+      triggerOf(openWrap).setAttribute('aria-expanded', 'false');
+      panelOf(openWrap).style.removeProperty('--flyout-shift');
+      openWrap = null;
+      rail.classList.remove('has-flyout');
+    };
+
+    const open = (wrap: HTMLElement) => {
+      clearTimers();
+      if (openWrap === wrap) return;
+      close();
+      openWrap = wrap;
+      wrap.classList.add('open');
+      triggerOf(wrap).setAttribute('aria-expanded', 'true');
+      rail.classList.add('has-flyout');
+      // Keep the panel inside the viewport: shift it up when it would overflow the bottom.
+      const panel = panelOf(wrap);
+      const rect = panel.getBoundingClientRect();
+      const overflow = rect.bottom - (window.innerHeight - 12);
+      if (overflow > 0) panel.style.setProperty('--flyout-shift', `${-Math.min(overflow, rect.top - 12)}px`);
+    };
+
+    wraps.forEach((wrap) => {
+      const trigger = triggerOf(wrap);
+      wrap.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        clearTimers();
+        openTimer = window.setTimeout(() => open(wrap), openWrap ? 0 : 90);
+      });
+      wrap.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        window.clearTimeout(openTimer);
+      });
+      trigger.addEventListener('click', () => {
+        if (openWrap === wrap) close();
+        else open(wrap);
+      });
+      wrap.addEventListener('focusout', (e) => {
+        const next = e.relatedTarget as Node | null;
+        if (openWrap === wrap && (!next || !wrap.contains(next))) close();
+      });
+    });
+
+    rail.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      window.clearTimeout(openTimer);
+      closeTimer = window.setTimeout(close, 220);
+    });
+    rail.addEventListener('pointerenter', () => window.clearTimeout(closeTimer));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !openWrap) return;
+      const trigger = triggerOf(openWrap);
+      close();
+      trigger.focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (openWrap && !openWrap.contains(e.target as Node)) close();
+    });
+  }
+
   // Mobile "More" sheet
   const moreBtn = document.getElementById('mobileMoreBtn');
   const moreBackdrop = document.getElementById('moreSheetBackdrop');
@@ -372,12 +537,14 @@ function groupLabel(group: string) {
     padding: 16px 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow: hidden;
+    /* Visible so the group flyouts can extend past the rail; items clip their own labels. */
+    overflow: visible;
     transition: width var(--duration-normal) var(--ease-out);
   }
 
   .rail:hover,
-  .rail:focus-within {
+  .rail:focus-within,
+  .rail.has-flyout {
     width: 224px;
     box-shadow: 18px 0 36px rgba(0, 0, 0, 0.28);
   }
@@ -441,7 +608,8 @@ function groupLabel(group: string) {
   }
 
   .rail:hover .rail-label,
-  .rail:focus-within .rail-label {
+  .rail:focus-within .rail-label,
+  .rail.has-flyout .rail-label {
     opacity: 1;
     transform: translateX(0);
     transition-delay: 60ms;
@@ -475,6 +643,207 @@ function groupLabel(group: string) {
     border-radius: 8px;
     background: rgba(250, 204, 21, 0.1);
     z-index: -1;
+  }
+
+  /* ─── Group trigger + flyout ─── */
+  .rail-flyout-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .rail-trigger {
+    border: none;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .rail-trigger .rail-label {
+    flex: 1;
+  }
+
+  .rail-chevron {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease;
+  }
+
+  .rail:hover .rail-chevron,
+  .rail:focus-within .rail-chevron,
+  .rail.has-flyout .rail-chevron {
+    opacity: 0.6;
+  }
+
+  .rail-flyout-wrap.open .rail-trigger {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-primary);
+  }
+
+  .rail-flyout-wrap.open .rail-trigger.active {
+    color: var(--accent-gold);
+  }
+
+  .rail-flyout-wrap.open .rail-chevron {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+
+  /* The flyout starts flush with the rail edge; its left padding is the visual gap,
+     so the pointer never crosses dead space between trigger and panel. */
+  .rail-flyout {
+    position: absolute;
+    top: -10px;
+    left: 100%;
+    padding-left: 8px;
+    transform: translateY(var(--flyout-shift, 0px));
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-fast) ease, visibility 0s linear var(--duration-fast);
+  }
+
+  .rail-flyout-wrap.open .rail-flyout {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity var(--duration-fast) ease;
+  }
+
+  .rail-flyout-panel {
+    width: 340px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding: 10px;
+    background: rgba(12, 11, 18, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .rail-flyout-title {
+    margin: 4px 8px 8px;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .rail-flyout-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .flyout-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: background 0.12s ease;
+  }
+
+  .flyout-item:hover,
+  .flyout-item:focus-visible {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .flyout-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+    transition: color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .flyout-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .flyout-item:hover .flyout-icon {
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .flyout-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .flyout-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .flyout-desc {
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .flyout-item.active .flyout-label {
+    color: var(--accent-gold);
+  }
+
+  .flyout-item.active .flyout-icon {
+    color: var(--accent-gold);
+    border-color: var(--accent-gold-line);
+    background: var(--accent-gold-dim);
+  }
+
+  .flyout-item.nav-disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .rail-flyout-hub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 10px 8px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    color: var(--accent-gold);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0.8;
+  }
+
+  .rail-flyout-hub:hover {
+    opacity: 1;
+  }
+
+  .rail-flyout-hub svg {
+    width: 14px;
+    height: 14px;
   }
 
   /* ─── Section dividers ─── */
@@ -637,6 +1006,9 @@ function groupLabel(group: string) {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px 16px 0 0;
     padding: 12px 16px 32px;
+    max-height: 82vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transform: translateY(100%);
     transition: transform 0.25s ease;
   }
@@ -812,7 +1184,9 @@ function groupLabel(group: string) {
 
   @media (prefers-reduced-motion: reduce) {
     .rail,
-    .rail-label {
+    .rail-label,
+    .rail-chevron,
+    .rail-flyout {
       transition: none;
     }
   }

@@ -22,6 +22,7 @@ const translations: TranslationTree = {
     front: { en: "Front", de: "Vorne", es: "Frente", ru: "Передний ряд", zh: "前排" },
     back: { en: "Back", de: "Hinten", es: "Atrás", ru: "Задний ряд", zh: "后排" },
     more: { en: "More", de: "Mehr", es: "Más", ru: "Ещё", zh: "更多" },
+    mainNav: { en: "Main navigation", de: "Hauptnavigation", es: "Navegación principal", ru: "Основная навигация", zh: "主导航" },
     support: { en: "Support", de: "Unterstützen", es: "Apoyar", ru: "Поддержать", zh: "支持" },
     dismiss: { en: "Dismiss", de: "Schließen", es: "Cerrar", ru: "Закрыть", zh: "关闭" },
     compositions: { en: "Compositions", de: "Kombinationen", es: "Composiciones", ru: "Составы", zh: "阵容" },

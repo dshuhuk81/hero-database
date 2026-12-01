@@ -10,7 +10,10 @@
 //    relative order within each bucket. The teaser grid shows every entry with
 //    `teaser: true` in this array's order.
 //  - `label` is the only label. The teaser shows it as the card headline; the
-//    sidebar uses it for the desktop tooltip and the mobile/more-sheet text.
+//    sidebar uses it for the rail, the group flyouts and the mobile/more-sheet.
+//  - Sidebar: `pinned` entries are direct rail links; every other entry lives in
+//    its group's flyout panel (icon + label + description). `home` and `meta`
+//    entries are always direct links.
 //  - `badge` is rendered ONLY on the index teaser, never on the sidebar.
 //  - `icon` is the inner SVG markup (24x24 viewBox, stroke-based, Lucide-style).
 
@@ -22,7 +25,7 @@ export type NavGroup = "home" | "heroes" | "whatson" | "tools" | "learn" | "meta
 /** Section headings. `home` and `meta` are unlabelled. */
 export const navGroupLabels: Record<NavGroup, LocalizedString | undefined> = {
   home: undefined,
-  heroes: { en: "Heroes", de: "Helden", es: "Héroes", ru: "Герои", zh: "英雄" },
+  heroes: { en: "Heroes & Gear", de: "Helden & Ausrüstung", es: "Héroes y equipo", ru: "Герои и снаряжение", zh: "英雄与装备" },
   whatson: { en: "What's on", de: "Aktuelles", es: "Novedades", ru: "Актуальное", zh: "当前动态" },
   tools: { en: "Tools", de: "Werkzeuge", es: "Herramientas", ru: "Инструменты", zh: "工具" },
   learn: { en: "Guides & Tips", de: "Guides & Tipps", es: "Guías y consejos", ru: "Гайды и советы", zh: "攻略与技巧" },
@@ -30,6 +33,20 @@ export const navGroupLabels: Record<NavGroup, LocalizedString | undefined> = {
 };
 
 export { entriesByGroup, navGroupOrder };
+
+/** Sidebar trigger icon per labelled group (inner SVG markup, 24x24, stroke-based). */
+export const navGroupIcons: Partial<Record<NavGroup, string>> = {
+  heroes: `<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>`,
+  whatson: `<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="15.5" r="2"/>`,
+  tools: `<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>`,
+  learn: `<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V18h6v-1.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>`,
+};
+
+/** Optional "see everything" link at the bottom of a sidebar flyout. */
+export const navGroupHubs: Partial<Record<NavGroup, { href: string; label: LocalizedString }>> = {
+  heroes: { href: "/heroes", label: { en: "All heroes", de: "Alle Helden", es: "Todos los héroes", ru: "Все герои", zh: "全部英雄" } },
+  learn: { href: "/guides", label: { en: "All guides", de: "Alle Guides", es: "Todas las guías", ru: "Все гайды", zh: "全部攻略" } },
+};
 
 export interface NavEntry {
   /** Display label. Teaser headline + sidebar tooltip/mobile text. */
@@ -43,7 +60,9 @@ export interface NavEntry {
   teaser?: boolean;
   /** Pin this entry to the mobile bottom bar (max 4). Others go to the More sheet. */
   mobile?: boolean;
-  /** Show this entry in the sidebar rail / mobile bar / more-sheet. Defaults to true. Set false for entries only reachable via another hub page (e.g. /guides game-mode section). */
+  /** Show this entry as a direct top-level link in the sidebar rail instead of inside its group flyout. */
+  pinned?: boolean;
+  /** Show this entry in the sidebar rail / mobile bar / more-sheet. Defaults to true. Set false for entries only reachable via another hub page. */
   sidebar?: boolean;
   /** Teaser card sub-text. Only used when `teaser` is true. */
   description?: LocalizedString;
@@ -59,6 +78,7 @@ export const navEntries: NavEntry[] = [
   {
     label: "Home",
     href: "/",
+    pinned: true,
     group: "home",
     mobile: true,
     icon: `<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>`,
@@ -67,7 +87,6 @@ export const navEntries: NavEntry[] = [
     label: "Boss Encounters",
     href: "/bosses",
     group: "learn",
-    sidebar: false,
     description: {
       en: "Boss counters & recommended team comps",
       de: "Boss-Gegner und empfohlene Teamzusammenstellungen",
@@ -81,7 +100,6 @@ export const navEntries: NavEntry[] = [
     label: "Goldeneye Event",
     href: "/guides/goldeneye",
     group: "learn",
-    sidebar: false,
     teaser: true,
     description: {
       en: "Artifact crafting, arena rooms, building upgrades and the best event strategy",
@@ -97,7 +115,6 @@ export const navEntries: NavEntry[] = [
     label: "Divine Throne",
     href: "/guides/divine-throne",
     group: "learn",
-    sidebar: false,
     teaser: true,
     description: {
       en: "New Divine Throne system - unlocks, Ether upgrades and first-wave heroes",
@@ -113,7 +130,6 @@ export const navEntries: NavEntry[] = [
     label: "Infinite Labyrinth",
     href: "/guides/infinite-labyrinth",
     group: "learn",
-    sidebar: false,
     teaser: true,
     description: {
       en: "Chapters, Temporal Relics, teams, rewards and merge-board strategy",
@@ -129,7 +145,6 @@ export const navEntries: NavEntry[] = [
     label: "Timed Challenge",
     href: "/guides/timed-challenge",
     group: "learn",
-    sidebar: false,
     teaser: true,
     description: {
       en: "Campaign stages & event team guides",
@@ -143,6 +158,7 @@ export const navEntries: NavEntry[] = [
   {
     label: "Guides",
     href: "/guides",
+    pinned: true,
     group: "learn",
     mobile: true,
     teaser: true,
@@ -159,6 +175,7 @@ export const navEntries: NavEntry[] = [
   {
     label: "Hero List",
     href: "/heroes",
+    pinned: true,
     group: "heroes",
     mobile: true,
     teaser: true,
@@ -190,6 +207,7 @@ export const navEntries: NavEntry[] = [
   {
     label: "Tier List",
     href: "/tierlist",
+    pinned: true,
     group: "heroes",
     teaser: true,
     description: {
@@ -205,7 +223,6 @@ export const navEntries: NavEntry[] = [
     label: "Divine Throne Tier List",
     href: "/divine-throne-tierlist",
     group: "heroes",
-    sidebar: false,
     teaser: true,
     description: {
       en: "Which heroes gain the most from Divine Throne at level 10-20 and 30",
@@ -252,7 +269,6 @@ export const navEntries: NavEntry[] = [
     href: "/hero-evolution",
     group: "heroes",
     teaser: true,
-    sidebar: false,
     description: {
       en: "Every ascension step from a base copy to the highest evolution",
       de: "Alle Aufstiegsschritte von der Basiskopie bis zur höchsten Evolution",
