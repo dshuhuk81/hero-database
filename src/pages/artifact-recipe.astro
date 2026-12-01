@@ -1,0 +1,322 @@
+---
+export const prerender = true;
+
+import Base from "../layouts/Base.astro";
+import SupportStrip from "../components/SupportStrip.astro";
+import PageHero from "../components/PageHero.astro";
+import data from "../data/artifact-recipe.json";
+import "../styles/artifact-recipe.css";
+
+const slots = Object.keys(data.POOLS);
+const stats = data.STAT as Record<string, { n: string }>;
+const qualities = [13, 12, 10, 8];
+---
+
+<Base
+  title="Artifact Recipe Calculator | Motto Immortal"
+  description="Find the fewest spare artifacts that guarantee your four target effects in one artifact refine, checked against the game's own probability formula."
+>
+  <PageHero
+    id="artifact-recipe"
+    tag="Tools"
+    headline="Artifact Recipe Calculator"
+    subtitle="Pick the effects you want. Get the smallest stack of spare artifacts that makes every one of them certain."
+  />
+
+  <main class="page-wrapper page-content ar-page">
+    <section class="ar-intro" aria-labelledby="ar-intro-title">
+      <div>
+        <span class="section-label">Guaranteed refine</span>
+        <h2 id="ar-intro-title">Turn a refine roll into a sure thing</h2>
+        <p>Every spare artifact you feed shifts the effect weights. Feed the right mix and every effect you
+          did not ask for drops out of the pool, so the refine has nothing left to roll but your targets.
+          New to refining? Start with the <a href="/artifacts">Artifact Refinement Guide</a>.</p>
+      </div>
+    </section>
+
+    <form class="ar-workspace" id="ar-form">
+      <section class="ar-panel" aria-labelledby="ar-setup-title">
+        <div class="ar-heading"><span class="ar-step">01</span><div><span class="section-label">Your artifact</span><h2 id="ar-setup-title">Choose the result</h2></div></div>
+
+        <fieldset class="ar-field">
+          <legend>Equipped position</legend>
+          <div class="ar-seg">
+            {slots.map(s => (
+              <label><input type="radio" name="slot" value={s} checked={s === "1"} /><span>Slot {s}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="ar-field">
+          <legend>Visible Awakened Effects</legend>
+          <div class="ar-seg">
+            {[1, 2, 3, 4].map(n => (
+              <label><input type="radio" name="effects" value={n} checked={n === 4} /><span>{n}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="ar-field">
+          <legend>Target effects <span class="ar-count" id="ar-count">0 of 4</span></legend>
+          <p class="ar-hint">Tap an effect to make it a target. Tap the lock on a target that is already on your
+            artifact and Fate-locked; it stays and frees nothing up.</p>
+          {slots.map(s => (
+            <div class="ar-effects" data-slot={s} hidden={s !== "1"}>
+              {data.POOLS[s as keyof typeof data.POOLS].map(id => (
+                <div class="ar-effect" data-id={id} data-state="off">
+                  <button type="button" class="ar-effect-pick" aria-pressed="false">{stats[String(id)].n}</button>
+                  <button type="button" class="ar-effect-lock" aria-pressed="false" aria-label={`Fate-lock ${stats[String(id)].n}`} hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                  </button>
+                </div>
+              ))}
+            </div>
+          ))}
+        </fieldset>
+
+        <fieldset class="ar-field">
+          <legend>Spare artifact quality</legend>
+          <div class="ar-seg">
+            {qualities.map(q => (
+              <label><input type="radio" name="quality" value={q} checked={q === 13} /><span>q{q}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="ar-actions">
+          <button type="submit" class="ar-solve" id="ar-solve">Find recipe</button>
+          <button type="button" class="ar-clear" id="ar-clear">Clear</button>
+        </div>
+        <p class="ar-status" id="ar-status" role="status" aria-live="polite">Pick up to four target effects.</p>
+      </section>
+
+      <section class="ar-panel ar-result" aria-labelledby="ar-result-title">
+        <div class="ar-heading"><span class="ar-step">02</span><div><span class="section-label">What to feed</span><h2 id="ar-result-title">Recipe</h2></div></div>
+
+        <div class="ar-empty" id="ar-empty">
+          <p>Your recipe appears here: which spare artifacts to load, how many of each, and the chance every
+            effect ends up with.</p>
+        </div>
+
+        <div id="ar-out" hidden>
+          <div class="ar-total">
+            <div><span>Spare artifacts</span><strong id="ar-total">0</strong></div>
+            <p id="ar-total-note"></p>
+          </div>
+          <ul class="ar-cards" id="ar-cards"></ul>
+          <div class="ar-table-wrap">
+            <table class="ar-table">
+              <caption>Effect weights after loading the recipe</caption>
+              <thead><tr><th scope="col">Effect</th><th scope="col" class="num">Weight</th><th scope="col" class="num">Chance</th><th scope="col">Result</th></tr></thead>
+              <tbody id="ar-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <section class="ar-explainer" aria-labelledby="ar-explainer-title">
+      <div><span class="section-label">How the guarantee works</span><h2 id="ar-explainer-title">Starve everything else</h2></div>
+      <div class="ar-facts">
+        <p><strong>Every effect starts at 1,000</strong><span>A quality 13 spare artifact adds 200 to two effects and 100 to two more, takes 200 from two, and takes 40 from every other effect. Lower qualities move less.</span></p>
+        <p><strong>Zero means gone</strong><span>An effect at weight 0, or with less than a 1&nbsp;% share, is removed before the roll. When only your targets survive, the refine has to give you all of them.</span></p>
+        <p><strong>Checked, not assumed</strong><span>"Targets above 0, everything else at 0" is not quite enough: a target left with a tiny weight can fall under the 1&nbsp;% floor too. Every recipe here is run through the game's own probability formula before it is shown.</span></p>
+        <p><strong>Smallest, not cheapest</strong><span>Recipes minimise the number of spare artifacts. A recipe marked as the proven minimum cannot be beaten under the zero rule; the calculator then tries to shave off more using the full formula.</span></p>
+      </div>
+      <p class="ar-credit">Idea from the community recipe calculator by Lao Bai (server 111) on
+        <a href="https://www.taptap.cn/tools/35776" rel="noopener" target="_blank">TapTap</a>.
+        Weights on this page come from this site's own client data.</p>
+    </section>
+    <SupportStrip />
+  </main>
+
+  <script is:inline type="application/json" id="ar-data" set:html={JSON.stringify({ STAT: data.STAT, FAM: data.FAM.map(f => ({ k: f.k, t: f.t, s: f.s })) })}></script>
+</Base>
+
+<script>
+  import RecipeWorker from "../utils/artifactRecipe.worker.js?worker";
+
+  type Fam = { k: string; t: string; s: number };
+  type Row = { id: number; weight: number; prob: number; target: boolean; locked: boolean };
+  type Result = {
+    total: number | null; exhausted?: boolean; proven?: boolean;
+    strictTotal?: number | null; strictProven?: boolean;
+    items?: { key: string; count: number }[]; rows?: Row[];
+  } | null;
+
+  const DATA = JSON.parse(document.getElementById("ar-data")!.textContent || "{}") as {
+    STAT: Record<string, { n: string }>; FAM: Fam[];
+  };
+  const famByKey = new Map(DATA.FAM.map(f => [f.k, f]));
+  const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = byId<HTMLFormElement>("ar-form");
+  const status = byId("ar-status");
+  const solveBtn = byId<HTMLButtonElement>("ar-solve");
+  const out = byId("ar-out");
+  const empty = byId("ar-empty");
+  const countEl = byId("ar-count");
+
+  /* effect id -> "target" | "locked"; order is kept for display only */
+  const picked = new Map<number, "target" | "locked">();
+  let worker: Worker | null = null;
+  let requestId = 0;
+
+  const value = (name: string) =>
+    (form.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement).value;
+  const slot = () => value("slot");
+  const effects = () => Number(value("effects"));
+
+  function syncEffects() {
+    const max = effects();
+    for (const group of form.querySelectorAll<HTMLElement>(".ar-effects")) {
+      group.hidden = group.dataset.slot !== slot();
+    }
+    const active = form.querySelector<HTMLElement>(`.ar-effects[data-slot="${slot()}"]`)!;
+    for (const el of active.querySelectorAll<HTMLElement>(".ar-effect")) {
+      const id = Number(el.dataset.id);
+      const st = picked.get(id) ?? "off";
+      el.dataset.state = st;
+      const pick = el.querySelector<HTMLButtonElement>(".ar-effect-pick")!;
+      const lock = el.querySelector<HTMLButtonElement>(".ar-effect-lock")!;
+      pick.setAttribute("aria-pressed", String(st !== "off"));
+      pick.disabled = st === "off" && picked.size >= max;
+      lock.hidden = st === "off";
+      lock.setAttribute("aria-pressed", String(st === "locked"));
+    }
+    const locked = [...picked.values()].filter(v => v === "locked").length;
+    countEl.textContent = `${picked.size} of ${max}` + (locked ? `, ${locked} locked` : "");
+  }
+
+  function resetResult(message: string) {
+    worker?.terminate();
+    worker = null;
+    solveBtn.disabled = false;
+    out.hidden = true;
+    empty.hidden = false;
+    status.textContent = message;
+  }
+
+  form.addEventListener("click", event => {
+    const btn = (event.target as HTMLElement).closest("button");
+    const el = btn?.closest<HTMLElement>(".ar-effect");
+    if (!btn || !el) return;
+    const id = Number(el.dataset.id);
+    if (btn.classList.contains("ar-effect-pick")) {
+      if (picked.has(id)) picked.delete(id);
+      else if (picked.size < effects()) picked.set(id, "target");
+    } else {
+      picked.set(id, picked.get(id) === "locked" ? "target" : "locked");
+    }
+    syncEffects();
+    resetResult(picked.size ? `${picked.size} selected.` : "Pick up to four target effects.");
+  });
+
+  form.addEventListener("change", event => {
+    const name = (event.target as HTMLInputElement).name;
+    if (name === "slot") picked.clear();
+    if (name === "effects") {
+      const max = effects();
+      for (const id of [...picked.keys()].slice(max)) picked.delete(id);
+    }
+    syncEffects();
+    resetResult(picked.size ? `${picked.size} selected.` : "Pick up to four target effects.");
+  });
+
+  byId("ar-clear").addEventListener("click", () => {
+    picked.clear();
+    syncEffects();
+    resetResult("Pick up to four target effects.");
+  });
+
+  const pct = (p: number) => (p >= 1 - 1e-12 ? "100%" : p <= 0 ? "0%" : (p * 100).toFixed(1) + "%");
+
+  function render(result: Result) {
+    solveBtn.disabled = false;
+    if (!result || result.total == null || !result.items || !result.rows) {
+      out.hidden = true;
+      empty.hidden = false;
+      status.textContent = result && result.exhausted
+        ? "No recipe of 90 spare artifacts or fewer found. Not even driving every other effect to 0 can work for this combination. Refine for some of the targets first, Fate-lock them, then come back with the rest."
+        : "No recipe found within 90 spare artifacts. Refine for some of the targets first, Fate-lock them, then come back with the rest.";
+      return;
+    }
+    byId("ar-total").textContent = String(result.total);
+    let note = "Load all of them into one refine, together with one Refining Stone.";
+    if (result.strictTotal != null && result.strictProven) {
+      note += result.total < result.strictTotal
+        ? ` That beats the proven minimum of ${result.strictTotal} for driving every other effect to 0.`
+        : " No smaller recipe can drive every other effect to 0.";
+    }
+    byId("ar-total-note").textContent = note;
+
+    const cards = byId("ar-cards");
+    cards.replaceChildren();
+    for (const item of result.items) {
+      const f = famByKey.get(item.key)!;
+      const li = document.createElement("li");
+      li.className = "ar-card";
+      const img = new Image(30, 76);
+      img.src = `/artifacts/artifact-${f.k}.png`;
+      img.alt = "";
+      img.loading = "lazy";
+      const label = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = f.t;
+      const sub = document.createElement("span");
+      sub.textContent = `from slot ${f.s}`;
+      label.append(name, sub);
+      const count = document.createElement("b");
+      count.className = "ar-card-count";
+      count.textContent = `x ${item.count}`;
+      li.append(img, label, count);
+      cards.append(li);
+    }
+
+    const body = byId<HTMLTableSectionElement>("ar-rows");
+    body.replaceChildren();
+    const order = (r: Row) => (r.locked ? 0 : r.target ? 1 : 2);
+    for (const r of [...result.rows].sort((a, b) => order(a) - order(b) || b.prob - a.prob || b.weight - a.weight)) {
+      const tr = body.insertRow();
+      tr.className = r.locked ? "is-locked" : r.target ? "is-target" : r.prob > 0 ? "is-risk" : "is-gone";
+      const res = r.locked ? "Locked" : r.target ? "Target" : r.prob > 0 ? "Can still roll" : "Removed";
+      const cells = [DATA.STAT[String(r.id)].n, r.locked ? "-" : String(Math.round(r.weight)), pct(r.prob), res];
+      cells.forEach((text, i) => {
+        const td = tr.insertCell();
+        td.textContent = text;
+        if (i === 1 || i === 2) td.className = "num";
+      });
+    }
+    empty.hidden = true;
+    out.hidden = false;
+    status.textContent = `Recipe found: ${result.total} spare artifacts.`;
+    /* single-column layout: the result sits below the form, so bring it into view */
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelector(".ar-result")?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    }
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const targets = [...picked].filter(([, v]) => v === "target").map(([id]) => id);
+    const locked = [...picked].filter(([, v]) => v === "locked").map(([id]) => id);
+    if (!targets.length) {
+      status.textContent = locked.length ? "Every pick is locked. Leave at least one effect unlocked as a target." : "Pick at least one target effect.";
+      return;
+    }
+    resetResult("Searching for the smallest recipe...");
+    solveBtn.disabled = true;
+    const id = ++requestId;
+    worker = new RecipeWorker();
+    worker.onmessage = ({ data: msg }) => {
+      if (msg.id !== requestId) return;
+      worker?.terminate();
+      worker = null;
+      render(msg.result);
+    };
+    worker.onerror = () => resetResult("The search was interrupted. Try again.");
+    worker.postMessage({ id, slot: slot(), targets, locked, quality: Number(value("quality")), effects: effects() });
+  });
+
+  syncEffects();
+</script>

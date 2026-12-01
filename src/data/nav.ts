@@ -292,6 +292,20 @@ export const navEntries: NavEntry[] = [
     icon: `<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><path d="M15 14l2 2 3-4"/>`,
   },
   {
+    label: "Artifact Recipe Calculator",
+    href: "/artifact-recipe",
+    group: "tools",
+    teaser: true,
+    description: {
+      en: "Find the fewest spare artifacts that guarantee your refine targets",
+      de: "Finde die wenigsten Ersatz-Artefakte, die deine Umschmiede-Ziele garantieren",
+      es: "Encuentra el mínimo de artefactos de repuesto que garantiza tus efectos objetivo al refinar",
+      ru: "Найдите минимум запасных артефактов, гарантирующий нужные эффекты при перековке",
+      zh: "计算保证洗练目标词条所需的最少神器材料",
+    },
+    icon: `<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>`,
+  },
+  {
     label: "Virtue List",
     href: "/virtues",
     group: "heroes",

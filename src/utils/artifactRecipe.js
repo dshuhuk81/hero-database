@@ -61,16 +61,21 @@ export function familyVector(data, f, quality, pool) {
     f.p2.includes(id) ? p2 : f.p1.includes(id) ? p1 : f.m2.includes(id) ? m2 : other);
 }
 
-/* ─────────────────────────── small LP / ILP solver ───────────────────────────
- * minimize c·x  s.t. rows (a·x <= | >= b), x >= 0.  Dense two-phase simplex with
+/* --------------------------- small LP / ILP solver ---------------------------
+ * minimize c.x  s.t. rows (a.x <= | >= b), x >= 0.  Dense two-phase simplex with
  * Bland's rule; the problems here have about 12 variables and 30 rows. */
 const EPS = 1e-9;
 
 export function lpMin(c, rows) {
   const n = c.length;
-  const norm = rows.map(r => (r.b < 0
-    ? { a: r.a.map(v => -v), op: r.op === "<=" ? ">=" : r.op === ">=" ? "<=" : "=", b: -r.b }
-    : r));
+  const norm = rows.map(r0 => {
+    /* scale each row to unit size so mixed magnitudes stay well conditioned */
+    const k = Math.max(...r0.a.map(Math.abs)) || 1;
+    const r = { a: r0.a.map(v => v / k), op: r0.op, b: r0.b / k };
+    return r.b < 0
+      ? { a: r.a.map(v => -v), op: r.op === "<=" ? ">=" : r.op === ">=" ? "<=" : "=", b: -r.b }
+      : r;
+  });
   const m = norm.length;
   const nSlack = norm.filter(r => r.op !== "=").length;
   const nArt = norm.filter(r => r.op !== "<=").length;
@@ -147,25 +152,33 @@ export function lpMin(c, rows) {
   return { x, obj: c.reduce((acc, v, j) => acc + v * x[j], 0) };
 }
 
-/* Smallest integer x (sum of x minimized) satisfying rows, 0 <= x <= hi. */
-export function ilpMinSum(rows, n, hi, budget, deadline = Infinity) {
-  let best = null;
+/* Smallest integer x (sum of x minimized) satisfying rows, 0 <= x <= hi.
+   `incumbent` (an integer solution already known) tightens the search.
+   Upper bounds start as Infinity (not in the LP); the shared cap `hi` is added
+   as a row only for a variable whose LP value actually exceeds it. */
+export function ilpMinSum(rows, n, hi, budget, deadline = Infinity, incumbent = null) {
+  let best = incumbent ? { x: incumbent.slice(), total: incumbent.reduce((a, b) => a + b, 0) } : null;
   const ones = new Array(n).fill(1);
-  const boundRows = (lo, up) => {
-    const out = [];
-    for (let j = 0; j < n; j++) {
-      const a = new Array(n).fill(0); a[j] = 1;
-      out.push({ a, op: "<=", b: up[j] });
-      if (lo[j] > 0) out.push({ a: a.slice(), op: ">=", b: lo[j] });
-    }
-    return out;
-  };
+  const unit = j => { const a = new Array(n).fill(0); a[j] = 1; return a; };
   const cap = () => (best ? best.total - 1 : budget);
   let timedOut = false;
-  const visit = (lo, up) => {
-    if (Date.now() > deadline) { timedOut = true; return; }
-    const lp = lpMin(ones, [...rows, ...boundRows(lo, up), { a: ones, op: "<=", b: cap() }]);
+  const visit = (lo, up, depth = 0) => {
+    if (Date.now() > deadline || depth > 400) { timedOut = true; return; }
+    const extra = [{ a: ones, op: "<=", b: cap() }];
+    for (let j = 0; j < n; j++) {
+      if (up[j] !== Infinity) extra.push({ a: unit(j), op: "<=", b: up[j] });
+      if (lo[j] > 0) extra.push({ a: unit(j), op: ">=", b: lo[j] });
+    }
+    const lp = lpMin(ones, [...rows, ...extra]);
     if (!lp || Math.ceil(lp.obj - 1e-6) > cap()) return;
+    /* numerical guard: a solution outside its own bounds is not trusted */
+    if (lp.x.some((v, j) => v < lo[j] - 1e-6 || v > up[j] + 1e-6)) { timedOut = true; return; }
+    const over = lp.x.findIndex((v, j) => up[j] === Infinity && v > hi + 1e-6);
+    if (over >= 0) {
+      const up2 = up.slice(); up2[over] = hi;
+      visit(lo, up2, depth + 1);
+      return;
+    }
     const frac = lp.x.findIndex(v => Math.abs(v - Math.round(v)) > 1e-6);
     if (frac < 0) {
       const x = lp.x.map(v => Math.round(v));
@@ -175,12 +188,12 @@ export function ilpMinSum(rows, n, hi, budget, deadline = Infinity) {
     const v = lp.x[frac];
     /* round-up branch first: it tends to reach integer recipes quickly */
     const lo2 = lo.slice(); lo2[frac] = Math.ceil(v);
-    if (lo2[frac] <= up[frac]) visit(lo2, up);
-    const up2 = up.slice(); up2[frac] = Math.floor(v);
-    if (up2[frac] >= lo[frac]) visit(lo, up2);
+    if (lo2[frac] <= Math.min(up[frac], hi)) visit(lo2, up, depth + 1);
+    const up2 = up.slice(); up2[frac] = Math.min(Math.floor(v), hi);
+    if (up2[frac] >= lo[frac]) visit(lo, up2, depth + 1);
   };
-  visit(new Array(n).fill(0), new Array(n).fill(hi));
-  return best ? { ...best, proven: !timedOut } : null;
+  visit(new Array(n).fill(0), new Array(n).fill(Infinity));
+  return best ? { ...best, proven: !timedOut } : (timedOut ? { timedOut: true } : null);
 }
 
 function mulberry32(seed) {
@@ -201,26 +214,30 @@ function mulberry32(seed) {
  * already on the artifact and Fate-locked (they leave the pool).
  * `strict` uses the community rule (targets > 0, every other effect <= 0);
  * otherwise success is calcPool returning 100 % for every target.
- * Returns null when no recipe within the budget exists (strict) or was found.
- * `proven` is true when the total is known to be the smallest possible.
+ * Returns null for invalid input, and { total: null, exhausted } when no recipe
+ * was found (`exhausted` = proven that none exists under the strict rule).
+ * `proven` is true when the total is known to be the smallest possible;
+ * `strictTotal` / `strictProven` describe the strict-rule minimum.
+ * Results are deterministic unless `timeLimitMs` cuts the search short.
  */
 export function solveRecipe(data, opts) {
   const {
     slot, targets, locked = [], quality = 13, effects = 4,
     budget = 90, maxPer = 45, strict = false, seed = 1,
-    restarts = 60, steps = 1200, timeLimitMs = 4000,
+    restarts = 40, steps = 1200, timeLimitMs = 2500,
   } = opts;
   const fullPool = data.POOLS[slot];
   const open = effects - locked.length;
-  if (!fullPool || !targets.length || targets.length > open) return null;
+  if (!fullPool || !data.QS[quality] || !targets.length || targets.length > open) return null;
   if (targets.some(t => !fullPool.includes(t) || locked.includes(t))) return null;
   if (locked.some(t => !fullPool.includes(t))) return null;
 
+  const started = Date.now();
   const fams = offeredFamilies(data, slot);
   const vecs = fams.map(f => familyVector(data, f, quality, fullPool));
   const isTarget = fullPool.map(id => targets.includes(id));
   const isLocked = fullPool.map(id => locked.includes(id));
-  const sum = c => c.reduce((a, b) => a + b, 0);
+  const sum = c => c.reduce((x, y) => x + y, 0);
   const weightsOf = counts => fullPool.map((_, j) =>
     counts.reduce((w, c, i) => w + c * vecs[i][j], BASE_W));
   const probsOf = counts => {
@@ -230,38 +247,41 @@ export function solveRecipe(data, opts) {
     return calcPool(fullPool, deltas, locked, open);
   };
 
-  /* 1. strict rule as an integer program: proven minimum */
-  const rows = [];
-  fullPool.forEach((_, j) => {
-    if (isLocked[j]) return;
-    const a = vecs.map(v => v[j]);
-    if (isTarget[j]) rows.push({ a, op: ">=", b: 1 - BASE_W });
-    else rows.push({ a, op: "<=", b: -BASE_W });
-  });
-  const deadline = Date.now() + timeLimitMs;
-  const ilp = ilpMinSum(rows, fams.length, maxPer, budget, deadline);
-  let best = ilp ? { counts: ilp.x, total: ilp.total, proven: ilp.proven } : null;
+  /* 0 = rule satisfied; smaller = closer */
+  const strictScore = c => {
+    let s = 0;
+    const w = weightsOf(c);
+    let tSum = 0;
+    w.forEach((v, j) => {
+      if (isLocked[j]) return;
+      s += isTarget[j] ? Math.max(0, 1 - v) : Math.max(0, v);
+      if (isTarget[j]) tSum += v;
+    });
+    /* same 1 % floor condition as the integer program below */
+    w.forEach((v, j) => {
+      if (isTarget[j]) s += Math.max(0, 1 + tSum - 100 * open * v);
+    });
+    return s / BASE_W;
+  };
+  const exactScore = c => {
+    const p = probsOf(c);
+    let s = 0;
+    targets.forEach(t => { s += 1 - Math.min(1, p.get(t) ?? 0); });
+    if (s < 1e-12) return 0;
+    let rest = 0;
+    weightsOf(c).forEach((v, j) => { if (!isTarget[j] && !isLocked[j]) rest += Math.max(0, v); });
+    return s + rest / (BASE_W * 1000);
+  };
 
-  if (!strict) {
-    /* 2. exact rule: anything that pins every target in calcPool */
+  /* seeded local search + shrink; returns the smallest valid recipe it saw */
+  const rnd = mulberry32(seed);
+  const pick = n => Math.floor(rnd() * n);
+  function localSearch(scoreFn, start, until) {
     const memo = new Map();
     const ok = c => {
       const k = c.join(",");
-      if (!memo.has(k)) {
-        const p = probsOf(c);
-        memo.set(k, targets.every(t => (p.get(t) ?? 0) >= 1 - 1e-12));
-      }
+      if (!memo.has(k)) memo.set(k, scoreFn(c) === 0);
       return memo.get(k);
-    };
-    const score = c => {
-      const p = probsOf(c);
-      let s = 0;
-      targets.forEach(t => { s += 1 - Math.min(1, p.get(t) ?? 0); });
-      if (s < 1e-12) return 0;
-      const w = weightsOf(c);
-      let rest = 0;
-      w.forEach((v, j) => { if (!isTarget[j] && !isLocked[j]) rest += Math.max(0, v); });
-      return s + rest / (BASE_W * 1000);
     };
     const shrink = c => {
       for (let improved = true; improved;) {
@@ -282,48 +302,81 @@ export function solveRecipe(data, opts) {
       }
       return c;
     };
-
-    if (best) {
-      const c = shrink(best.counts.slice());
-      const t = sum(c);
-      /* the strict minimum is only a proven minimum for the exact rule if
-         nothing smaller pins the targets; we cannot prove that in general */
-      best = { counts: c, total: t, proven: false };
-    }
-    const rnd = mulberry32(seed);
-    const pick = n => Math.floor(rnd() * n);
+    let best = start && ok(start) ? shrink(start.slice()) : null;
     const moves = [-3, -1, -1, 1, 1, 3];
-    for (let r = 0; r < restarts && Date.now() < deadline + timeLimitMs; r++) {
-      const cap = best ? best.total - 1 : budget;
+    for (let r = 0; r < restarts && Date.now() < until; r++) {
+      const cap = best ? sum(best) - 1 : budget;
       if (cap <= 0) break;
-      let cur = best && r % 2 === 0 ? best.counts.slice() : fams.map(() => pick(6));
+      let cur = best && r % 2 === 0 ? best.slice() : fams.map(() => pick(6));
       while (sum(cur) > cap) {
         const nz = cur.map((v, i) => (v ? i : -1)).filter(i => i >= 0);
         cur[nz[pick(nz.length)]]--;
       }
-      let cv = score(cur);
+      let cv = scoreFn(cur);
       for (let it = 0; it < steps && cv > 0; it++) {
         const i = pick(cur.length);
         const nc = cur.slice();
         nc[i] = Math.max(0, Math.min(maxPer, nc[i] + moves[pick(moves.length)]));
         if (nc[i] === cur[i] || sum(nc) > cap) continue;
-        const nv = score(nc);
+        const nv = scoreFn(nc);
         if (nv <= cv || rnd() < 0.02) { cur = nc; cv = nv; }
       }
       if (cv > 0) continue;
       shrink(cur);
-      if (!best || sum(cur) < best.total) best = { counts: cur.slice(), total: sum(cur), proven: false };
+      if (!best || sum(cur) < sum(best)) best = cur.slice();
     }
+    return best;
   }
-  if (!best) return null;
 
-  const weights = weightsOf(best.counts);
-  const probs = probsOf(best.counts);
+  /* 1. strict rule: local search for a bound, then the integer program */
+  const rows = [];
+  fullPool.forEach((_, j) => {
+    if (isLocked[j]) return;
+    const a = vecs.map(v => v[j]);
+    rows.push(isTarget[j] ? { a, op: ">=", b: 1 - BASE_W } : { a, op: "<=", b: -BASE_W });
+  });
+  /* "targets > 0" alone is not enough: with every other effect at 0, a target
+     still drops out under the 1 % floor unless 100 * open * w_t >= sum of the
+     target weights (the margin of 1 keeps float division on the safe side).
+     Pinning a target only raises the others' share, so this check suffices. */
+  const tIdx = fullPool.map((_, j) => j).filter(j => isTarget[j]);
+  const k = tIdx.length;
+  tIdx.forEach(t => {
+    const a = vecs.map(v => 100 * open * v[t] - tIdx.reduce((acc, s) => acc + v[s], 0));
+    rows.push({ a, op: ">=", b: 1 + BASE_W * k - 100 * open * BASE_W });
+  });
+  const quick = localSearch(strictScore, null, started + timeLimitMs * 0.2);
+  const ilp = ilpMinSum(rows, fams.length, maxPer, budget, started + timeLimitMs * 0.7, quick);
+  let counts = ilp && ilp.x ? ilp.x : null;
+  let proven = !!(ilp && ilp.x && ilp.proven);
+  /* "no recipe" is only certain when the integer program finished */
+  const exhausted = ilp === null;
+  const strictTotal = counts ? sum(counts) : null;
+  const strictProven = proven;
+
+  /* 2. exact rule: start from the strict recipe and look for anything smaller */
+  if (!strict) {
+    const found = localSearch(exactScore, counts, started + timeLimitMs);
+    if (found && (!counts || sum(found) <= sum(counts))) {
+      if (!counts || sum(found) < sum(counts)) proven = false;
+      counts = found;
+    }
+    /* a strict minimum says nothing about smaller recipes under the exact rule */
+    proven = false;
+  }
+  /* `exhausted`: proven that no recipe within the budget can drive every other
+     effect to 0. The exact search may in principle still find one, so callers
+     should not read this as "impossible" in exact mode. */
+  if (!counts) return { total: null, exhausted };
+
+  const weights = weightsOf(counts);
+  const probs = probsOf(counts);
   return {
-    total: best.total,
-    proven: best.proven,
-    strictTotal: ilp ? ilp.total : null,
-    items: fams.map((f, i) => ({ family: f, count: best.counts[i] }))
+    total: sum(counts),
+    proven,
+    strictTotal,
+    strictProven,
+    items: fams.map((f, i) => ({ family: f, count: counts[i] }))
       .filter(x => x.count > 0).sort((a, b) => b.count - a.count),
     rows: fullPool.map((id, j) => ({
       id,
