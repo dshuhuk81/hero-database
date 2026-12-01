@@ -3,6 +3,7 @@
 import { globalEvents } from "./eventsGlobal";
 import { summonSchedule, resolveScheduleEntry, type PullQuality } from "./summonSchedule";
 import { siteIdForGameId } from "./heroReleases";
+import heroReleaseData from "./generated/hero_releases.json";
 import allHeroes from "./all_heroes_db.json";
 import { heroes as ratedHeroes } from "./heroes/withRatings";
 
@@ -44,12 +45,31 @@ function heroFields(siteId: string, rerun = false) {
   };
 }
 
+// Gods (game ids 5xxx) get no card push banner; they are released through a featured event instead.
+// Sea War carries the hero id, Golden Eye does not and is matched to the god whose Global release is its start day.
+const GOD_RELEASE_SERIES = new Set(["seawar", "active_gem_creation"]);
+const isGod = (gameId: number) => gameId >= 5000 && gameId < 6000;
+
+function releaseHeroGameId(event: { series: string; start: string; heroGameId?: number }): number | undefined {
+  if (event.heroGameId !== undefined) return event.heroGameId;
+  const gods = heroReleaseData.heroes.filter((hero) => isGod(hero.gameId) && hero.globalRelease === event.start);
+  return gods.length === 1 ? gods[0].gameId : undefined;
+}
+
+function isBannerEvent(event: { category: string; series: string }): boolean {
+  return event.category === "banners" || GOD_RELEASE_SERIES.has(event.series);
+}
+
 export function buildBanners(today = new Date().toISOString().slice(0, 10)): BannerEntry[] {
   const banners: BannerEntry[] = [];
   const bannedHeroes = new Set<string>();
 
-  for (const event of globalEvents.filter((e) => e.category === "banners")) {
-    const siteId = event.heroGameId === undefined ? undefined : siteIdForGameId(event.heroGameId);
+  for (const event of globalEvents.filter(isBannerEvent)) {
+    const gameId = releaseHeroGameId(event);
+    // A god release event without a matching god is not a banner.
+    if (gameId === undefined && event.category !== "banners") continue;
+    if (gameId !== undefined && event.category !== "banners" && !isGod(gameId)) continue;
+    const siteId = gameId === undefined ? undefined : siteIdForGameId(gameId);
     // Only a first banner makes a hero "announced"; reruns repeat heroes that already came.
     if (siteId && event.series !== "rerun_card_push") bannedHeroes.add(siteId);
     banners.push({

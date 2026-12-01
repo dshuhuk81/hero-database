@@ -20,6 +20,13 @@ export interface GuideEntry {
 /** Newest guide first - drives display order on /guides. */
 export const guides: GuideEntry[] = [
   {
+    heroId: "chaos",
+    href: "/guides/chaos",
+    title: "Chaos",
+    updated: "2026-12-01",
+    localOnly: true,
+  },
+  {
     heroId: "ananke",
     href: "/guides/ananke",
     title: "Ananke",

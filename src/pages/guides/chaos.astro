@@ -1,0 +1,244 @@
+---
+export const prerender = true;
+import Base from "../../layouts/Base.astro";
+import SupportStrip from "../../components/SupportStrip.astro";
+import GuideSectionNav from "../../components/guides/GuideSectionNav.astro";
+import chaos from "../../data/heroes/chaos.json";
+import "../../styles/guide-v2.css";
+
+// Compact guide layout (first use). Skill texts: Global client, config pull 2026-11-26 (Khaos, game id 5012).
+// Play advice: our own test fights (fights/reports/chaos_*.md), written as guidance, not as fight statistics.
+// chaos.json still holds another hero's skills, so the skill texts live here until the hero data is fixed.
+const R2_BASE = "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev";
+// R2 file names do not follow the client slot order; mapped by icon art (client Skill01-04, 06).
+const icon = {
+  ruin: `${R2_BASE}/skills/chaos_skill_2.webp`,
+  descent: `${R2_BASE}/skills/chaos_skill_3.webp`,
+  banish: `${R2_BASE}/skills/chaos_skill_1.webp`,
+  rift: `${R2_BASE}/skills/chaos_skill_4.webp`,
+  relic: `${R2_BASE}/skills/chaos_relic.webp`,
+};
+
+const kit = [
+  {
+    when: "Battle start",
+    name: "Dimensional Descent",
+    icon: icon.descent,
+    does: "Her nearest front-row ally gets 200 Energy and is teleported into the middle of the enemy team, hitting everyone around the landing spot.",
+    why: "Whoever stands closest to her in the front row gets thrown in. Choose that hero on purpose.",
+  },
+  {
+    when: "Full Energy",
+    name: "Universal Ruin",
+    icon: icon.ruin,
+    does: "A Singularity opens in the center of the battlefield and hits all enemies inside every 5 seconds. Each new cast makes it bigger, then stronger.",
+    why: "Her main damage needs a full Energy bar first and grows with every cast. She gets better the longer the fight lasts.",
+  },
+  {
+    when: "Enemy Deity at 22% HP",
+    name: "Void Banishment",
+    icon: icon.banish,
+    does: "Space around the target is disrupted. If it is still alive 2 seconds later, it is removed from the battle: no revive, no on-death effect.",
+    why: "Your team does the work of bringing a Deity low. Chaos makes sure it stays gone.",
+  },
+  {
+    when: "She takes a lethal hit",
+    name: "Return from the Void",
+    icon: icon.rift,
+    does: "Instead of falling, she slips into the Rift for 5 seconds, cannot be attacked and heals every second. She returns with a blast that knocks enemies back.",
+    why: "Plan for one save per fight. Once the Rift is used, she is as fragile as any mage.",
+  },
+];
+
+const play = {
+  yes: [
+    { title: "Pick the hero she teleports", text: "Put a durable front-liner next to her. They land among the enemies with 200 Energy, so make it someone who wants to be there." },
+    { title: "Stack ATK", text: "All her damage, the Rift healing and the return blast scale with ATK." },
+    { title: "Add Energy where you can", text: "Every full bar is another Singularity, so faster Energy means more of her damage." },
+    { title: "Keep her covered after the Rift", text: "Shields, taunts or healing matter most once her one escape is spent." },
+  ],
+  no: [
+    { title: "Do not expect early burst", text: "The opening teleport is her only skill at the start. The Singularity arrives mid-fight." },
+    { title: "Do not leave a fragile hero in her front row", text: "A squishy hero at her side gets dropped into the enemy center at once." },
+    { title: "Do not rely on her to finish", text: "Banishment only fires after your team has pushed a Deity to low HP." },
+  ],
+};
+
+const fit = {
+  yes: [
+    { title: "Long fights", text: "Bosses and hard stages give the Singularity time to grow." },
+    { title: "Enemies that cheat death", text: "Deities that revive or survive a lethal hit are her natural target." },
+    { title: "Teams with a dive front-liner", text: "Heroes who do well in the enemy center get an early start from her teleport." },
+  ],
+  no: [
+    { title: "Quick clears", text: "Short fights end before her first full Energy bar." },
+    { title: "Teams that need an instant opener", text: "If the fight is decided in the first seconds, a burst hero does more." },
+  ],
+};
+
+const relicSteps = [
+  { lvl: "Lv1", title: "Banishment repeats", text: "No longer once per battle: it can trigger again every 50 s." },
+  { lvl: "Lv2", title: "Banish = free Singularity", text: "Each banished Deity triggers Universal Ruin once.", unlock: "Relic Lv.10" },
+  { lvl: "Lv3", title: "Every 25 s", text: "Banishment interval drops to 25 s.", unlock: "Relic Lv.20" },
+  { lvl: "Lv4", title: "Singularity from the start", text: "Universal Ruin triggers once right at battle start, so her slow start is gone.", unlock: "Relic Lv.30", peak: true },
+];
+
+const skills = [
+  {
+    id: "ruin", name: "Universal Ruin", badge: "Energy skill", ult: true, icon: icon.ruin,
+    takeaway: "Her damage engine. The first casts widen the zone (up to 3 times), later casts add damage (up to 10 times). Enemies standing in the center take all of it.",
+    text: "Khaos summons a \"Singularity\" in the center of the battlefield, dealing 600% ATK as DMG to enemies within the AoE every 5 seconds. If a \"Singularity\" already exists when cast, its AoE expands and immediately deals DMG once. The \"Singularity\" can expand up to 3 times. Subsequent casts will no longer expand the AoE, but will instead increase the \"Singularity\" DMG by 200% ATK (up to 10 times).",
+    upgrades: ["Deals 650% ATK as DMG every 5 seconds.", "At maximum AoE, each further cast adds 300% ATK to the Singularity.", "Deals 700% ATK as DMG every 5 seconds."],
+  },
+  {
+    id: "descent", name: "Dimensional Descent", badge: "Battle start", icon: icon.descent,
+    takeaway: "Fires once. The front-row ally closest to her is the one who gets the Energy and the teleport.",
+    text: "At the start of battle, restores 200 Energy to the nearest allied front-row unit and teleports them to the center of the enemy battlefield. Upon landing, deals 500% ATK as DMG to surrounding enemies.",
+    upgrades: ["Landing DMG 550% ATK.", "Landing DMG 600% ATK.", "Landing DMG 650% ATK."],
+  },
+  {
+    id: "banish", name: "Void Banishment", badge: "Passive", icon: icon.banish,
+    takeaway: "Counters revives and death-immunity. The threshold rises with each level, so higher levels catch targets earlier.",
+    text: "When an enemy Deity unit's HP drops to 10%, Khaos disrupts the space around them. If the target is still alive after 2 sec, they are banished. This can only be triggered once per battle. If the target dies during the duration, the banishment count is not consumed. (Banished units are directly removed from the battlefield, cannot trigger Fall or kill reactions, and cannot be revived.)",
+    upgrades: ["Threshold 14% HP.", "Threshold 18% HP.", "Threshold 22% HP."],
+  },
+  {
+    id: "rift", name: "Return from the Void", badge: "Passive", icon: icon.rift,
+    takeaway: "Her survival tool: 5 seconds untouchable with healing, then a knockback blast. Treat it as one save per fight.",
+    text: "When Khaos takes Lethal DMG, she enters The Rift for 5 seconds and can no longer be attacked. While in The Rift, Khaos restores HP equal to 200% ATK per second. Upon returning from The Rift, she deals 300% ATK as DMG and applies a knockback effect to surrounding enemies.",
+    upgrades: ["Heals 250% ATK per second in the Rift.", "Return blast deals 400% ATK.", "Heals 300% ATK per second in the Rift."],
+  },
+];
+
+const relicText = "Lv1: [Void Banishment] no longer has a usage limit, with a trigger interval of 50 sec. Lv2 (Relic Lv.10): When an enemy Deity is banished, triggers the effect of [Universal Ruin] once. Lv3 (Relic Lv.20): the trigger interval is reduced to 25 sec. Lv4 (Relic Lv.30): At the start of the battle, immediately triggers the effect of [Universal Ruin] once.";
+---
+
+<Base title="Chaos Guide - Singularity, Banishment & Relic | Motto Immortal" description="Chaos (Khaos) guide: how her Singularity, teleport, Deity banishment and Rift work, how to play her, when to bring her and what her relic changes.">
+  <div class="guide-banner guide-banner--starglint">
+    <div class="guide-banner-bg" style={`background-image: url('${chaos.image}'); --guide-banner-y: 14%;`}></div>
+    <div class="guide-banner-overlay"></div>
+    <a class="guide-back" href="/guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg><span>Guides</span></a>
+    <p class="guide-meta-label">Motto Immortal &middot; Hero Guide</p>
+    <div class="guide-banner-content">
+      <h1 class="guide-hero-name">Chaos</h1>
+      <p class="guide-hero-subtitle">God of Space &middot; Zone Damage &middot; Deity Banisher</p>
+      <div class="guide-badge-row">
+        <span class="guide-badge"><img class="guide-badge-icon" src={`${R2_BASE}/icons/factions/starglint.webp`} alt="" />Starglint</span>
+        <span class="guide-badge"><img class="guide-badge-icon" src={`${R2_BASE}/icons/classes/mage.webp`} alt="" />Mage</span>
+        <span class="guide-badge guide-badge--legendary">Legendary</span>
+        <a class="guide-badge gx-badge-link" href="/heroes/chaos">Hero Database &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-body guide-body--heket guide-body--starglint">
+    <GuideSectionNav />
+
+    <section class="guide-section guide-section--detail-heading" data-nav-label="Overview">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">Her Kit at a Glance</h2><div class="lt-flourish lt-flourish-center"></div>
+      <p class="gx-lead">Chaos <strong>opens the fight</strong> by throwing an ally into the enemy team, <strong>grinds enemies down</strong> with a growing zone in the middle of the field and <strong>removes low-HP Deities</strong> for good.</p>
+      <ol class="gx-kit">
+        {kit.map((k) => (
+          <li class="gx-kit-tile">
+            <img class="gx-kit-icon" src={k.icon} alt="" width="64" height="64" loading="lazy" />
+            <div class="gx-kit-body">
+              <span class="gx-kit-when">{k.when}</span>
+              <h3 class="gx-kit-name">{k.name}</h3>
+              <p class="gx-kit-does">{k.does}</p>
+            </div>
+            <p class="gx-kit-why">{k.why}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="guide-section guide-section--detail-heading" data-nav-label="Play">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">How to Play Her</h2><div class="lt-flourish lt-flourish-center"></div>
+      <div class="gx-pair">
+        <div class="gx-pair-col">
+          <h3 class="gx-pair-title">Do</h3>
+          <ul class="gx-pair-list">{play.yes.map((p) => <li><span><strong>{p.title}</strong>{p.text}</span></li>)}</ul>
+        </div>
+        <div class="gx-pair-col gx-pair-col--no">
+          <h3 class="gx-pair-title">Avoid</h3>
+          <ul class="gx-pair-list">{play.no.map((p) => <li><span><strong>{p.title}</strong>{p.text}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--detail-heading" data-nav-label="When">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">When to Bring Her</h2><div class="lt-flourish lt-flourish-center"></div>
+      <div class="gx-pair">
+        <div class="gx-pair-col">
+          <h3 class="gx-pair-title">Bring her for</h3>
+          <ul class="gx-pair-list">{fit.yes.map((p) => <li><span><strong>{p.title}</strong>{p.text}</span></li>)}</ul>
+        </div>
+        <div class="gx-pair-col gx-pair-col--no">
+          <h3 class="gx-pair-title">Look elsewhere for</h3>
+          <ul class="gx-pair-list">{fit.no.map((p) => <li><span><strong>{p.title}</strong>{p.text}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--detail-heading" data-nav-label="Relic">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">Relic: Eve of Creation</h2><div class="lt-flourish lt-flourish-center"></div>
+      <p class="gx-question">The relic turns Banishment from a one-time trick into a repeating engine.</p>
+      <ol class="gx-steps">
+        {relicSteps.map((s) => (
+          <li class={`gx-step${s.peak ? " gx-step--peak" : ""}`}>
+            <span class="gx-step-lvl">{s.lvl}</span>
+            <div class="gx-step-body"><strong>{s.title}</strong><span>{s.text}{s.unlock && ` (${s.unlock})`}</span></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="guide-section guide-section--detail-heading" data-nav-label="Skills">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">Skills</h2><div class="lt-flourish lt-flourish-center"></div>
+      <div class="guide-skill-explorer" data-guide-skill-explorer>
+        <div class="guide-skill-detail">
+          {skills.map((skill, index) => <article class={`guide-skill-panel${index === 0 ? " is-active" : ""}`} data-guide-skill={skill.id}>
+            <header class="guide-skill-panel-head"><div><h3>{skill.name}</h3><span class={`guide-skill-badge${skill.ult ? " guide-skill-badge--ult" : ""}`}>{skill.badge}</span></div><img src={skill.icon} alt="" width="72" height="72" loading="lazy" /></header>
+            <p class="guide-skill-panel-takeaway guide-skill-panel-takeaway--lead"><strong>In practice</strong>{skill.takeaway}</p>
+            <details class="guide-skill-fulltext">
+              <summary>Full skill text and upgrades</summary>
+              <p class="guide-skill-panel-text">{skill.text}</p>
+              <div class="guide-skill-panel-upgrades"><span class="guide-skill-panel-label">Upgrades</span>{skill.upgrades.map((u, i) => <div><span>Lv {i + 2}</span><p>{u}</p></div>)}</div>
+            </details>
+          </article>)}
+          <article class="guide-skill-panel" data-guide-skill="relic">
+            <header class="guide-skill-panel-head"><div><h3>Eve of Creation</h3><div class="guide-relic-badges"><span class="guide-skill-badge guide-skill-badge--relic">Relic</span></div></div><img src={icon.relic} alt="" width="72" height="72" loading="lazy" /></header>
+            <p class="guide-skill-panel-takeaway guide-skill-panel-takeaway--lead"><strong>In practice</strong>Makes Banishment repeat and ties it to the Singularity. Lv4 also fixes her slow start.</p>
+            <details class="guide-skill-fulltext">
+              <summary>Full relic text</summary>
+              <p class="guide-skill-panel-text">{relicText}</p>
+            </details>
+          </article>
+        </div>
+        <ol class="guide-skill-selector">
+          {skills.map((skill, index) => <li><button class={index === 0 ? "is-active" : ""} type="button" data-guide-skill-button={skill.id} aria-pressed={index === 0 ? "true" : "false"}><img src={skill.icon} alt="" width="44" height="44" loading="lazy" /><span><strong>{skill.name}</strong><span class="sr-only">, </span><small>{skill.badge}</small></span></button></li>)}
+          <li><button type="button" data-guide-skill-button="relic" aria-pressed="false"><img src={icon.relic} alt="" width="44" height="44" loading="lazy" /><span><strong>Eve of Creation</strong><span class="sr-only">, </span><small>Relic</small></span></button></li>
+        </ol>
+      </div>
+
+      <p class="gx-fact-note">Skill texts from the Global client, where she is called Khaos. Play advice comes from our own test fights and can change with level gap, investment and team.</p>
+      <div class="gx-links">
+        <a class="gx-link" href="/heroes/chaos">Stats and details &rarr; Hero Database</a>
+        <a class="gx-link" href="/guides">All guides &rarr;</a>
+      </div>
+    </section>
+  </div>
+  <SupportStrip />
+  <p class="guide-page-footer">Guides &amp; More: motto-immortal-db.com</p>
+  <script>
+    for (const explorer of document.querySelectorAll("[data-guide-skill-explorer]")) {
+      const buttons = Array.from(explorer.querySelectorAll("[data-guide-skill-button]"));
+      const panels = Array.from(explorer.querySelectorAll("[data-guide-skill]"));
+      for (const button of buttons) button.addEventListener("click", () => {
+        const id = button.getAttribute("data-guide-skill-button");
+        for (const other of buttons) { const active = other === button; other.classList.toggle("is-active", active); other.setAttribute("aria-pressed", String(active)); }
+        for (const panel of panels) panel.classList.toggle("is-active", panel.getAttribute("data-guide-skill") === id);
+      });
+    }
+  </script>
+</Base>
