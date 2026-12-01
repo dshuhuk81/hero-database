@@ -24,7 +24,7 @@ export const guides: GuideEntry[] = [
     href: "/guides/chaos",
     title: "Chaos",
     updated: "2026-12-01",
-    localOnly: true,
+    localOnly: false,
   },
   {
     heroId: "ananke",
