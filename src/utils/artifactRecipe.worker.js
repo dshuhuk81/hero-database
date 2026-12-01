@@ -1,5 +1,5 @@
 import data from "../data/artifact-recipe.json";
-import { solveRecipe } from "./artifactRecipe.js";
+import { solveRecipe, suggestLocks } from "./artifactRecipe.js";
 
 self.onmessage = ({ data: request }) => {
   const { id, ...opts } = request;
@@ -8,5 +8,9 @@ self.onmessage = ({ data: request }) => {
   if (result && result.items) {
     result.items = result.items.map(x => ({ key: x.family.k, count: x.count }));
   }
-  self.postMessage({ id, result });
+  /* no recipe: offer effects the player could Fate-lock instead */
+  const suggestions = result && result.total == null && opts.targets.length > 1
+    ? suggestLocks(data, opts)
+    : [];
+  self.postMessage({ id, result, suggestions });
 };

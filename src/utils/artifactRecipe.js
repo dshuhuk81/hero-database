@@ -387,3 +387,40 @@ export function solveRecipe(data, opts) {
     })),
   };
 }
+
+/*
+ * When no recipe exists for the chosen targets, find which of them could be
+ * Fate-locked instead (assuming the player already has them on the artifact)
+ * so the rest can be forced. Fewer locks first, then fewer spare artifacts.
+ * Totals come from the quick strict rule, so they are upper bounds: the full
+ * search run after picking a suggestion can only match or beat them.
+ */
+export function suggestLocks(data, opts, { limit = 3, timeLimitMs = 500 } = {}) {
+  const { targets = [], locked = [] } = opts;
+  const out = [];
+  const subsets = size => {
+    const res = [];
+    const walk = (start, acc) => {
+      if (acc.length === size) { res.push(acc.slice()); return; }
+      for (let i = start; i < targets.length; i++) { acc.push(targets[i]); walk(i + 1, acc); acc.pop(); }
+    };
+    walk(0, []);
+    return res;
+  };
+  for (let size = 1; size < targets.length && out.length < limit; size++) {
+    const found = [];
+    for (const lock of subsets(size)) {
+      const r = solveRecipe(data, {
+        ...opts,
+        targets: targets.filter(t => !lock.includes(t)),
+        locked: [...locked, ...lock],
+        strict: true,
+        timeLimitMs,
+      });
+      if (r && r.total != null) found.push({ lock, total: r.total });
+    }
+    found.sort((a, b) => a.total - b.total);
+    out.push(...found);
+  }
+  return out.slice(0, limit);
+}

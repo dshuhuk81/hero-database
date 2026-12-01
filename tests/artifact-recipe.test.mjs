@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
-  calcPool, lpMin, ilpMinSum, offeredFamilies, familyVector, solveRecipe, BASE_W,
+  calcPool, lpMin, ilpMinSum, offeredFamilies, familyVector, solveRecipe, suggestLocks, BASE_W,
 } from "../src/utils/artifactRecipe.js";
 
 const data = JSON.parse(fs.readFileSync(new URL("../src/data/artifact-recipe.json", import.meta.url), "utf8"));
@@ -126,4 +126,18 @@ test("invalid input returns null", () => {
   assert.equal(solveRecipe(data, { slot: "9", targets: [905] }), null);
   const pool = data.POOLS["1"];
   assert.equal(solveRecipe(data, { slot: "1", locked: [pool[0]], targets: pool.slice(1, 5) }), null);
+});
+
+test("suggestLocks: impossible four-target goal gets working lock options", () => {
+  const targets = [1901, 905, 906, 919]; /* ATK %, Hit Bonus, CRIT Rate, CRIT DMG Bonus on slot 1 */
+  const none = solveRecipe(data, { slot: "1", targets });
+  assert.equal(none.total, null);
+  const sugs = suggestLocks(data, { slot: "1", targets });
+  assert.ok(sugs.length > 0);
+  for (let i = 1; i < sugs.length; i++) assert.ok(sugs[i - 1].lock.length <= sugs[i].lock.length);
+  for (const s of sugs) {
+    const rest = targets.filter(t => !s.lock.includes(t));
+    const r = solveRecipe(data, { slot: "1", targets: rest, locked: s.lock });
+    assert.ok(r.total != null && r.total <= s.total, "full search matches or beats the suggestion");
+  }
 });

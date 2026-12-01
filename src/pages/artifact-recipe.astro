@@ -58,8 +58,9 @@ const qualities = [13, 12, 10, 8];
 
         <fieldset class="ar-field">
           <legend>Target effects <span class="ar-count" id="ar-count">0 of 4</span></legend>
-          <p class="ar-hint">Tap an effect to make it a target. Tap the lock on a target that is already on your
-            artifact and Fate-locked; it stays and frees nothing up.</p>
+          <p class="ar-hint">Tap an effect to make it a target. <b>Already have one of them on your artifact?</b>
+            Tap <b>Lock</b> next to it: it is Fate-locked and kept, and only the other targets are refined.
+            Locking is often the only way to get all four.</p>
           {slots.map(s => (
             <div class="ar-effects" data-slot={s} hidden={s !== "1"}>
               {data.POOLS[s as keyof typeof data.POOLS].map(id => (
@@ -67,6 +68,7 @@ const qualities = [13, 12, 10, 8];
                   <button type="button" class="ar-effect-pick" aria-pressed="false">{stats[String(id)].n}</button>
                   <button type="button" class="ar-effect-lock" aria-pressed="false" aria-label={`Fate-lock ${stats[String(id)].n}`} hidden>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    <span class="ar-lock-text">Lock</span>
                   </button>
                 </div>
               ))}
@@ -98,6 +100,14 @@ const qualities = [13, 12, 10, 8];
             effect ends up with.</p>
         </div>
 
+        <div class="ar-suggest" id="ar-suggest" hidden>
+          <p class="ar-suggest-lead"><b>No recipe can force all of these at once.</b> If some of them are already on
+            your artifact, lock them and refine only the rest:</p>
+          <ul class="ar-suggest-list" id="ar-suggest-list"></ul>
+          <p class="ar-suggest-note">Don't have them yet? Refine for the locked effects first, Fate-lock what you
+            get, then come back for the rest.</p>
+        </div>
+
         <div id="ar-out" hidden>
           <div class="ar-total">
             <div><span>Spare artifacts</span><strong id="ar-total">0</strong></div>
@@ -115,8 +125,7 @@ const qualities = [13, 12, 10, 8];
       </section>
     </form>
 
-    <p class="ar-credit">Idea from the community recipe calculator by Lao Bai (server 111) on
-      <a href="https://www.taptap.cn/tools/35776" rel="noopener" target="_blank">TapTap</a>.</p>
+    <p class="ar-credit">Idea from the community recipe calculator by Lao Bai (server 111) on <a href="https://www.taptap.cn/tools/35776" rel="noopener" target="_blank">TapTap</a>.</p>
     <SupportStrip />
   </main>
 
@@ -145,6 +154,9 @@ const qualities = [13, 12, 10, 8];
   const out = byId("ar-out");
   const empty = byId("ar-empty");
   const countEl = byId("ar-count");
+  const suggestBox = byId("ar-suggest");
+  const suggestList = byId("ar-suggest-list");
+  type Suggestion = { lock: number[]; total: number };
 
   /* effect id -> "target" | "locked"; order is kept for display only */
   const picked = new Map<number, "target" | "locked">();
@@ -172,6 +184,7 @@ const qualities = [13, 12, 10, 8];
       pick.disabled = st === "off" && picked.size >= max;
       lock.hidden = st === "off";
       lock.setAttribute("aria-pressed", String(st === "locked"));
+      lock.querySelector(".ar-lock-text")!.textContent = st === "locked" ? "Locked" : "Lock";
     }
     const locked = [...picked.values()].filter(v => v === "locked").length;
     countEl.textContent = `${picked.size} of ${max}` + (locked ? `, ${locked} locked` : "");
@@ -183,6 +196,7 @@ const qualities = [13, 12, 10, 8];
     solveBtn.disabled = false;
     out.hidden = true;
     empty.hidden = false;
+    suggestBox.hidden = true;
     status.textContent = message;
   }
 
@@ -220,11 +234,56 @@ const qualities = [13, 12, 10, 8];
 
   const pct = (p: number) => (p >= 1 - 1e-12 ? "100%" : p <= 0 ? "0%" : (p * 100).toFixed(1) + "%");
 
-  function render(result: Result) {
+  const names = (ids: number[]) => {
+    const n = ids.map(i => DATA.STAT[String(i)].n);
+    return n.length < 3 ? n.join(" and ") : n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
+  };
+
+  function renderSuggestions(list: Suggestion[]) {
+    suggestList.replaceChildren();
+    for (const sug of list) {
+      const rest = [...picked].filter(([id, v]) => v === "target" && !sug.lock.includes(id)).map(([id]) => id);
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ar-suggest-btn";
+      const what = document.createElement("span");
+      const b = document.createElement("b");
+      b.textContent = "Lock " + names(sug.lock);
+      what.append(b, document.createTextNode(", force " + names(rest)));
+      const cost = document.createElement("strong");
+      cost.textContent = "up to " + sug.total + " artifacts";
+      btn.append(what, cost);
+      btn.addEventListener("click", () => {
+        for (const id of sug.lock) picked.set(id, "locked");
+        syncEffects();
+        form.requestSubmit();
+      });
+      li.append(btn);
+      suggestList.append(li);
+    }
+    suggestBox.hidden = list.length === 0;
+    empty.hidden = list.length > 0;
+    if (list.length) showResultPanel();
+  }
+
+  /* single-column layout: the result sits below the form, so bring it into view */
+  function showResultPanel() {
+    if (!window.matchMedia("(max-width: 900px)").matches) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelector(".ar-result")?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  }
+
+  function render(result: Result, suggestions: Suggestion[] = []) {
     solveBtn.disabled = false;
     if (!result || result.total == null || !result.items || !result.rows) {
       out.hidden = true;
       empty.hidden = false;
+      renderSuggestions(suggestions);
+      if (suggestions.length) {
+        status.textContent = "No recipe for all of these at once. Pick one of the lock options under Recipe.";
+        return;
+      }
       status.textContent = result && result.exhausted
         ? "No recipe of 90 spare artifacts or fewer found. Not even driving every other effect to 0 can work for this combination. Refine for some of the targets first, Fate-lock them, then come back with the rest."
         : "No recipe found within 90 spare artifacts. Refine for some of the targets first, Fate-lock them, then come back with the rest.";
@@ -279,11 +338,7 @@ const qualities = [13, 12, 10, 8];
     empty.hidden = true;
     out.hidden = false;
     status.textContent = `Recipe found: ${result.total} spare artifacts.`;
-    /* single-column layout: the result sits below the form, so bring it into view */
-    if (window.matchMedia("(max-width: 900px)").matches) {
-      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.querySelector(".ar-result")?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-    }
+    showResultPanel();
   }
 
   form.addEventListener("submit", event => {
@@ -302,7 +357,7 @@ const qualities = [13, 12, 10, 8];
       if (msg.id !== requestId) return;
       worker?.terminate();
       worker = null;
-      render(msg.result);
+      render(msg.result, msg.suggestions);
     };
     worker.onerror = () => resetResult("The search was interrupted. Try again.");
     worker.postMessage({ id, slot: slot(), targets, locked, quality: Number(value("quality")), effects: effects() });
