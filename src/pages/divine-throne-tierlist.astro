@@ -1,0 +1,605 @@
+---
+export const prerender = true;
+
+import HeroCard from "../components/HeroCard.astro";
+import PageHero from "../components/PageHero.astro";
+import Base from "../layouts/Base.astro";
+import SupportStrip from "../components/SupportStrip.astro";
+import { heroes } from "../data/heroes/withRatings";
+import throneTierlist from "../data/ratings/divine-throne-tierlist.json";
+
+type Hero = (typeof heroes)[number];
+
+const heroById = new Map(heroes.map(hero => [hero.id, hero]));
+const isVisible = (hero: Hero) => import.meta.env.DEV || hero.release !== false;
+
+function resolveHeroes(ids: string[]): Hero[] {
+  return ids
+    .map(id => {
+      const hero = heroById.get(id);
+      if (!hero) throw new Error(`divine-throne-tierlist.json: unknown hero id "${id}"`);
+      return hero;
+    })
+    .filter(isVisible);
+}
+
+const tierOrder = ["S", "A", "B", "C", "D"] as const;
+
+const tierClasses = [
+  { value: "carry", label: "Carry" },
+  { value: "utility", label: "Utility" },
+  { value: "supports", label: "Support" },
+  { value: "tanks", label: "Tank" },
+  { value: "other", label: "Other" },
+];
+
+const stages = throneTierlist.stages.map(stage => ({
+  ...stage,
+  tierGroups: tierOrder.map(tier => ({
+    tier,
+    heroes: resolveHeroes((stage.tiers as Record<string, string[]>)[tier] ?? []),
+  })),
+}));
+
+const notReleased = resolveHeroes(throneTierlist.notReleased);
+
+const rankedIds = [...new Set(stages.flatMap(stage => stage.tierGroups.flatMap(group => group.heroes.map(hero => hero.id))))];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Motto Immortal Divine Throne Tier List",
+  numberOfItems: rankedIds.length,
+  itemListElement: rankedIds.map((id, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: heroById.get(id)?.name,
+    url: new URL(`/heroes/${id}/`, Astro.site).href,
+  })),
+};
+---
+
+<Base
+  title="Divine Throne Tier List | Motto Immortal Database"
+  description="Which Motto Immortal heroes profit most from Divine Throne upgrades, ranked for Throne Level 10-20 and Throne Level 30."
+  jsonLd={jsonLd}
+>
+  <PageHero
+    id="divine-throne-tierlist"
+    tag="Divine Throne Rankings"
+    headline="Divine Throne tier list"
+    subtitle="Which heroes gain the most from their Divine Throne upgrades"
+  />
+
+  <div class="page-wrapper heros-page-wrapper page-content">
+    <div class="resultcontent">
+
+      <div class="tl-accordions">
+        <details class="tl-accordion">
+          <summary>
+            <span>About this ranking</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="tl-accordion-body">
+            <p>
+              This list rates how much a hero gains from their Divine Throne, not the hero's overall strength.
+              Switch between Throne Level 10-20 and Throne Level 30 to see how the value shifts as the throne grows.
+              Heroes whose Divine Throne is not out yet are listed at the bottom.
+            </p>
+            <h3>Our ratings explained</h3>
+            <ul>
+              <li><strong>S</strong> - top priority, the throne changes how the hero plays,</li>
+              <li><strong>A</strong> - strong upgrade worth investing in,</li>
+              <li><strong>B</strong> - solid upgrade with some limits,</li>
+              <li><strong>C</strong> - modest gain, invest after the higher tiers,</li>
+              <li><strong>D</strong> - low priority.</li>
+            </ul>
+            <p>
+              New to the system? Read the <a href="/guides/divine-throne">Divine Throne guide</a> for unlocks and Ether costs.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <nav class="tl-tabs" aria-label="Divine Throne level">
+        <div class="tl-tabs-inner" role="tablist">
+          {stages.map((stage, i) => (
+            <button
+              type="button"
+              role="tab"
+              class={`tl-tab${i === 0 ? " is-active" : ""}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              aria-controls={`dt-stage-${stage.key}`}
+              data-stage={stage.key}
+            >
+              {stage.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {stages.map((stage, i) => (
+        <div class="dt-stage" id={`dt-stage-${stage.key}`} role="tabpanel" data-stage-panel={stage.key} hidden={i !== 0}>
+          <div class="sort-bar">
+            <div>
+              <p class="ranking-kicker">Divine Throne Ranking</p>
+              <p class="ranking-relic-range">{stage.range}</p>
+            </div>
+          </div>
+
+          <div class="tier-list">
+            <div class="tier-class-headings" aria-hidden="true">
+              <span></span>
+              {tierClasses.map(tierClass => (
+                <span class={`tier-class-heading tier-class-${tierClass.value}`}>{tierClass.label}</span>
+              ))}
+            </div>
+
+            {stage.tierGroups.filter(group => group.heroes.length > 0).map(group => (
+              <section class="tier-row">
+                <header class="tier-label" data-tier={group.tier}>
+                  <span class="tier-name">{group.tier}</span>
+                </header>
+                <div class="tier-class-columns">
+                  {tierClasses.map(tierClass => {
+                    const classHeroes = group.heroes.filter(hero => (hero.tierClass || "other").toLowerCase() === tierClass.value);
+                    return (
+                      <section class={`tier-class-column tier-class-${tierClass.value}${classHeroes.length === 0 ? " is-empty" : ""}`}>
+                        <h3 class="tier-class-title">{tierClass.label}</h3>
+                        <div class="tier-class-heroes">
+                          {classHeroes.map(hero => (
+                            <div class={`hero-wrapper rarity-${hero.rarity.toLowerCase()}`}>
+                              <HeroCard hero={hero} showRating={false} showNewBadge={false} showFactionIcon={true} />
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      {notReleased.length > 0 && (
+        <section class="dt-unreleased" aria-labelledby="dt-unreleased-title">
+          <h2 class="dt-unreleased-title" id="dt-unreleased-title">Divine Throne not released yet</h2>
+          <div class="dt-unreleased-heroes">
+            {notReleased.map(hero => (
+              <div class={`hero-wrapper rarity-${hero.rarity.toLowerCase()}`}>
+                <HeroCard hero={hero} showRating={false} showNewBadge={false} showFactionIcon={true} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+    <SupportStrip />
+  </div>
+</Base>
+
+<style>
+  .resultcontent {
+    width: 100%;
+  }
+
+  .tl-accordions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .tl-accordion {
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  }
+
+  .tl-accordion summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
+    cursor: pointer;
+    color: var(--text-bright);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    list-style: none;
+  }
+
+  .tl-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tl-accordion summary:hover {
+    color: var(--accent-gold);
+  }
+
+  .tl-accordion summary:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: -2px;
+    border-radius: var(--radius-xl);
+  }
+
+  .tl-accordion summary svg {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--duration-fast);
+  }
+
+  .tl-accordion[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  .tl-accordion-body {
+    padding: 0 var(--space-6) var(--space-6);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .tl-accordion-body p {
+    margin: 0 0 var(--space-3);
+  }
+
+  .tl-accordion-body a {
+    color: var(--accent-gold);
+  }
+
+  .tl-accordion-body h3 {
+    margin: var(--space-4) 0 var(--space-2);
+    color: var(--text-bright);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .tl-accordion-body ul {
+    margin: 0 0 var(--space-3);
+    padding-left: var(--space-5);
+  }
+
+  .tl-accordion-body li + li {
+    margin-top: var(--space-1);
+  }
+
+  .tl-accordion-body strong {
+    color: var(--text-bright);
+    font-weight: var(--weight-semibold);
+  }
+
+  .tl-tabs {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    margin-top: var(--space-6);
+    background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+    border-bottom: 1px solid var(--border-subtle);
+    backdrop-filter: blur(20px);
+  }
+
+  .tl-tabs-inner {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 12px;
+  }
+
+  .tl-tabs-inner::-webkit-scrollbar { display: none; }
+
+  .tl-tab {
+    flex: 0 0 auto;
+    padding: 16px 20px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font-base);
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .tl-tab:hover { color: var(--text-bright); }
+
+  .tl-tab:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: -2px;
+  }
+
+  .tl-tab.is-active {
+    color: var(--accent-gold);
+    border-bottom-color: var(--accent-gold);
+  }
+
+  .dt-stage[hidden] {
+    display: none;
+  }
+
+  .sort-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: var(--space-8) 0 var(--space-6);
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .ranking-kicker {
+    margin: 0;
+    color: var(--text-bright);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+  }
+
+  .ranking-relic-range {
+    margin: var(--space-1) 0 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .tier-class-headings {
+    display: grid;
+    grid-template-columns: 64px repeat(5, minmax(0, 1fr));
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    background: var(--bg-surface);
+  }
+
+  .tier-class-heading {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3);
+    border-left: 1px solid var(--border-subtle);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wide);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .tier-class-carry { --tier-class-color: #ff4d5f; }
+  .tier-class-utility { --tier-class-color: #c66af4; }
+  .tier-class-supports { --tier-class-color: #7be49b; }
+  .tier-class-tanks { --tier-class-color: #ffc21c; }
+  .tier-class-other { --tier-class-color: var(--text-secondary); }
+
+  .tier-class-heading,
+  .tier-class-title {
+    color: var(--tier-class-color);
+  }
+
+  .tier-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    min-height: 154px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+  }
+
+  .tier-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--input-bg);
+  }
+
+  .tier-class-columns {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-width: 0;
+  }
+
+  .tier-class-column {
+    min-width: 0;
+    padding: var(--space-3);
+    border-left: 1px solid var(--border-subtle);
+    background: color-mix(in srgb, var(--bg-surface) 86%, transparent);
+  }
+
+  .tier-class-column:nth-child(even) {
+    background: color-mix(in srgb, var(--input-bg) 78%, transparent);
+  }
+
+  .tier-class-title {
+    display: none;
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .tier-label[data-tier="S"] { background: linear-gradient(145deg, var(--tier-s-from), var(--tier-s-to)); }
+  .tier-label[data-tier="A"] { background: linear-gradient(145deg, var(--tier-a-from), var(--tier-a-to)); }
+  .tier-label[data-tier="B"] { background: linear-gradient(145deg, var(--tier-b-from), var(--tier-b-to)); }
+  .tier-label[data-tier="C"] { background: linear-gradient(145deg, var(--tier-c-from), var(--tier-c-to)); }
+  .tier-label[data-tier="D"] { background: linear-gradient(145deg, var(--tier-d-from), var(--tier-d-to)); }
+
+  .tier-name {
+    color: white;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .tier-class-heroes,
+  .dt-unreleased-heroes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(91px, 110px));
+    justify-content: start;
+    gap: var(--space-2);
+  }
+
+  .hero-wrapper {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    min-width: 0;
+  }
+
+  .hero-wrapper :global(.hero-card) {
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    clip-path: inset(0 round var(--radius-md));
+  }
+
+  .hero-wrapper :global(.name-overlay) {
+    height: 28px;
+    padding-inline: 4px;
+  }
+
+  .hero-wrapper :global(.hero-name) {
+    overflow: hidden;
+    font-size: 0.68rem;
+    font-weight: var(--weight-semibold);
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dt-unreleased {
+    margin-top: var(--space-8);
+    padding: var(--space-5) var(--space-6);
+    border: 1px dashed var(--border-subtle);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--bg-surface) 70%, transparent);
+  }
+
+  .dt-unreleased-title {
+    margin: 0 0 var(--space-4);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .dt-unreleased .hero-wrapper {
+    opacity: 0.72;
+    transition: opacity var(--duration-fast);
+  }
+
+  .dt-unreleased .hero-wrapper:hover,
+  .dt-unreleased .hero-wrapper:focus-within {
+    opacity: 1;
+  }
+
+  @media (max-width: 1100px) {
+    .tier-class-headings { display: none; }
+    .tier-row { display: block; }
+    .tier-label {
+      min-height: 76px;
+      border-right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tier-class-columns { display: block; }
+    .tier-class-column {
+      padding: var(--space-4);
+      border-top: 1px solid var(--border-subtle);
+      border-left: 0;
+    }
+    .tier-class-column:first-child { border-top: 0; }
+    .tier-class-column.is-empty { display: none; }
+    .tier-class-title {
+      display: block;
+      margin-bottom: var(--space-3);
+      text-align: center;
+    }
+    .tier-class-heroes,
+    .dt-unreleased-heroes {
+      grid-template-columns: repeat(auto-fill, minmax(96px, 115px));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .tl-accordion summary {
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .tl-accordion-body {
+      padding: 0 var(--space-4) var(--space-4);
+    }
+
+    .tl-tab {
+      padding: 13px 14px 11px;
+      font-size: 13px;
+    }
+
+    .tier-name { font-size: 1.65rem; }
+    .tier-class-column { padding: var(--space-3); }
+    .dt-unreleased { padding: var(--space-4); }
+    .tier-class-heroes,
+    .dt-unreleased-heroes {
+      grid-template-columns: repeat(auto-fill, minmax(86px, 106px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tl-accordion summary svg,
+    .dt-unreleased .hero-wrapper { transition: none; }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".tl-tab[data-stage]"));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-stage-panel]"));
+    const validStages = tabs.map(tab => tab.dataset.stage || "");
+
+    function selectStage(stage: string, updateUrl = true) {
+      tabs.forEach(tab => {
+        const active = tab.dataset.stage === stage;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach(panel => {
+        panel.hidden = panel.dataset.stagePanel !== stage;
+      });
+      if (!updateUrl) return;
+      const url = new URL(window.location.href);
+      stage === validStages[0] ? url.searchParams.delete("level") : url.searchParams.set("level", stage);
+      window.history.replaceState({}, "", url);
+    }
+
+    tabs.forEach(tab => tab.addEventListener("click", () => selectStage(tab.dataset.stage || validStages[0])));
+
+    const requested = new URL(window.location.href).searchParams.get("level") || "";
+    if (validStages.includes(requested)) selectStage(requested, false);
+  });
+</script>

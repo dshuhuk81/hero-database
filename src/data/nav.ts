@@ -198,6 +198,22 @@ export const navEntries: NavEntry[] = [
     icon: `<path d="M4 18h4"/><path d="M4 12h9"/><path d="M4 6h14"/><path d="m16 15 3 3 3-3"/><path d="M19 10v8"/>`,
   },
   {
+    label: "Divine Throne Tier List",
+    href: "/divine-throne-tierlist",
+    group: "heroes",
+    sidebar: false,
+    teaser: true,
+    description: {
+      en: "Which heroes gain the most from Divine Throne at level 10-20 and 30",
+      de: "Welche Helden am meisten vom Divine Throne profitieren, Stufe 10-20 und 30",
+      es: "Qué héroes ganan más con el Divine Throne en nivel 10-20 y 30",
+      ru: "Какие герои получают больше всего от Divine Throne на уровнях 10-20 и 30",
+      zh: "哪些英雄在神王宝座 10-20 级和 30 级收益最大",
+    },
+    badge: { text: { en: "New", de: "Neu", es: "Nuevo", ru: "Новое", zh: "新" }, color: "var(--accent-new)", until: "2026-12-21" },
+    icon: `<path d="M8.5 5.5c1.2-1.5 5.8-1.5 7 0"/><path d="M8 9.5c0-1.4 1-2.5 2.3-2.5h3.4C15 7 16 8.1 16 9.5V16H8z"/><path d="M7 17v4M17 17v4M7 19h10"/><path d="M4 7h2M18 7h2"/>`,
+  },
+  {
     label: "Relic Investment",
     href: "/relic-investment",
     group: "heroes",
