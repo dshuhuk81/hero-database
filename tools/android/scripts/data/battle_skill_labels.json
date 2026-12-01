@@ -41,5 +41,16 @@
       "6": "Relic"
     },
     "evidence": "fights 2026-11-13 (Tower 331-351, 724/725, Odyssey 5109-5122, alliance boss, friend battle): slot 2 is cast at ~0.3 s (Weaving) and dashes later; slot 1 (ultimate) starts only after full Energy at ~10-18 s; slot 3 is the area hit; slot 4 applies the Disappear/untargetable effects (20144101/20144102). Names are the current Global client names (EN_US 2026-11-12); the site slot order is skill_3 = Unseen Destiny, skill_4 = Threads of Fate."
+  },
+  "5012": {
+    "hero": "chaos",
+    "slots": {
+      "1": "Universal Ruin",
+      "2": "Dimensional Descent",
+      "3": "Return from the Void",
+      "4": "Void Banishment",
+      "5": "Basic attack"
+    },
+    "evidence": "session 2026-12-01, 18 fights with Chaos: slot 2 (501224) casts at ~0.1 s in every fight; slot 1 (501214) starts at full Energy (~13-21 s); slot 3 (Return from the Void, 50123x) applies Disappear/Invincible 50123101/50123102 (5 s) to Chaos; slot 4 (Void Banishment, 50124x) applies Imprison 50124101 to enemies. Slot digit = third-from-last id digit, which is the reverse of the hero_detail skill-key order for these two; slot 5 is the basic attack. Names from Global EN_US client, config pull 2026-11-26."
   }
 }
