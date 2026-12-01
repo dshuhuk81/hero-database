@@ -82,6 +82,7 @@ export const navEntries: NavEntry[] = [
     href: "/guides/goldeneye",
     group: "learn",
     sidebar: false,
+    teaser: true,
     description: {
       en: "Artifact crafting, arena rooms, building upgrades and the best event strategy",
       de: "Artefakt-Crafting, Arena-Räume, Gebäude-Upgrades und die beste Event-Strategie",
@@ -97,6 +98,7 @@ export const navEntries: NavEntry[] = [
     href: "/guides/divine-throne",
     group: "learn",
     sidebar: false,
+    teaser: true,
     description: {
       en: "New Divine Throne system - unlocks, Ether upgrades and first-wave heroes",
       de: "Neues Divine-Throne-System - Freischaltung, Ether-Upgrades und erste Heldenwelle",
@@ -112,6 +114,7 @@ export const navEntries: NavEntry[] = [
     href: "/guides/infinite-labyrinth",
     group: "learn",
     sidebar: false,
+    teaser: true,
     description: {
       en: "Chapters, Temporal Relics, teams, rewards and merge-board strategy",
       de: "Kapitel, Temporal Relics, Teams, Belohnungen und Merge-Board-Strategie",
@@ -127,6 +130,7 @@ export const navEntries: NavEntry[] = [
     href: "/guides/timed-challenge",
     group: "learn",
     sidebar: false,
+    teaser: true,
     description: {
       en: "Campaign stages & event team guides",
       de: "Kampagnenstufen und Event-Teamguides",

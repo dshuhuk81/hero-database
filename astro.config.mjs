@@ -10,7 +10,9 @@ export default defineConfig({
 
   output: 'static',
 
-  integrations: [sitemap()],
+  integrations: [sitemap({
+    filter: (page) => !['/artifact-refinement', '/artifact-refinement/'].includes(new URL(page).pathname),
+  })],
 
   vite: {
     server: {

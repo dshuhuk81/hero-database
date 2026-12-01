@@ -1,0 +1,137 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import data from "../data/artifactRefinement.json";
+
+const names: Record<number, string> = data.names;
+---
+<Base noindex title="Artifact Refinement | Motto Immortal" description="Find a material recipe for four artifact attributes.">
+  <PageHero id="artifact-refinement" tag="Tools" headline="Artifact Refinement" subtitle="Choose a slot and four target attributes to find a material recipe." />
+  <main class="page-wrapper page-content refinement">
+    <form id="refine-form">
+      <fieldset><legend>Artifact slot</legend>
+        {Object.keys(data.pools).map(slot => <label class="choice"><input type="radio" name="slot" value={slot} checked={slot === "1"} /> Slot {slot}</label>)}
+      </fieldset>
+      {Object.entries(data.pools).map(([slot, pool]) =>
+        <fieldset data-slot={slot} hidden={slot !== "1"} disabled={slot !== "1"}>
+          <legend>Target attributes</legend>
+          <div class="attributes">{pool.map(id =>
+            <label class="choice"><input type="checkbox" name="attribute" value={id} /> {names[id]}</label>
+          )}</div>
+        </fieldset>
+      )}
+      <fieldset><legend>Locked attributes</legend>
+        {[0, 1, 2, 3].map(n => <label class="choice"><input type="radio" name="locks" value={n} checked={n === 1} /> {n}</label>)}
+        <p id="locked">Locks apply to the first selected attributes in the displayed order.</p>
+      </fieldset>
+      <div class="actions"><button type="submit">Find recipe</button><button type="button" id="clear">Clear</button></div>
+      <p role="status" id="refine-status">Select 4 attributes.</p>
+    </form>
+    <section id="recipe" hidden>
+      <h2>Material recipe</h2><ul id="materials"></ul>
+      <table><caption>Attribute weights</caption><thead><tr><th>Attribute</th><th>Weight</th><th>Outcome</th></tr></thead><tbody></tbody></table>
+    </section>
+    <p class="source">Community data from 老白, Motto Immortal server 111. For learning and community use only. Sale prohibited. <a href="https://www.taptap.cn/tools/35776">Original TapTap calculator</a></p>
+  </main>
+</Base>
+
+<script>
+  import Solver from "../utils/refinement.worker?worker";
+  const form = document.querySelector<HTMLFormElement>("#refine-form")!;
+  const recipe = document.querySelector<HTMLElement>("#recipe")!;
+  const status = document.querySelector<HTMLElement>("#refine-status")!;
+  const lockInfo = document.querySelector<HTMLElement>("#locked")!;
+  const button = form.querySelector("button")!;
+  const groups = form.querySelectorAll<HTMLFieldSetElement>("[data-slot]");
+  const labels = new Map(Array.from(form.querySelectorAll<HTMLInputElement>("[name=attribute]"),
+    input => [Number(input.value), input.parentElement!.textContent!.trim()]));
+  let worker: Worker | undefined;
+
+  function selection() {
+    const fields = new FormData(form);
+    return {slot: String(fields.get("slot")), locks: Number(fields.get("locks")),
+      selected: fields.getAll("attribute").map(Number)};
+  }
+  function refresh(clear: boolean) {
+    worker?.terminate();
+    button.disabled = false;
+    recipe.hidden = true;
+    const slot = selection().slot;
+    for (const group of groups) {
+      group.hidden = group.disabled = group.dataset.slot !== slot;
+      if (clear) for (const input of group.querySelectorAll("input")) input.checked = false;
+    }
+    const {selected, locks} = selection();
+    for (const input of form.querySelectorAll<HTMLInputElement>("[name=attribute]"))
+      input.disabled = selected.length === 4 && !input.checked;
+    const locked = selected.slice(0, locks).map(id => labels.get(id));
+    lockInfo.textContent = locked.length ? "Locked in list order: " + locked.join(", ") :
+      "Locks apply to the first selected attributes in the displayed order.";
+    status.textContent = selected.length + " of 4 attributes selected.";
+  }
+  form.addEventListener("change", event => refresh((event.target as HTMLInputElement).name === "slot"));
+  form.querySelector("#clear")!.addEventListener("click", () => refresh(true));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const settings = selection();
+    if (settings.selected.length !== 4) {
+      status.textContent = "Select exactly 4 attributes to find a recipe.";
+      return;
+    }
+    refresh(false);
+    button.disabled = true;
+    status.textContent = "Searching for a recipe…";
+    worker = new Solver();
+    worker.onerror = () => {
+      refresh(false);
+      status.textContent = "The search was interrupted. Try again.";
+    };
+    worker.onmessage = ({data}) => {
+      worker?.terminate();
+      button.disabled = false;
+      if (!data) {
+        status.textContent = "No recipe found in this search. Try again or change the lock count.";
+        return;
+      }
+      const list = recipe.querySelector("ul")!;
+      const body = recipe.querySelector("tbody")!;
+      list.replaceChildren();
+      body.replaceChildren();
+      for (const item of data.items) {
+        const li = document.createElement("li");
+        const img = new Image(42, 54);
+        img.alt = "";
+        img.src = "/refinement/" + item.id + ".png";
+        li.append(img, item.name + " × " + item.count);
+        list.append(li);
+      }
+      for (const row of data.rows) {
+        const tr = body.insertRow();
+        for (const value of [labels.get(row.id), row.weight, row.target ? "Target" : "Excluded"])
+          tr.insertCell().textContent = String(value);
+      }
+      recipe.hidden = false;
+      status.textContent = "Recipe found. Total materials: " + data.total + ".";
+    };
+    worker.postMessage(settings);
+  });
+</script>
+<style>
+  .refinement { max-width: 62rem; }
+  form, #recipe { background:var(--surface, #181c24); color:var(--text, #f3f4f6); border-radius:12px; padding:clamp(1rem,3vw,2rem); margin-bottom:1rem; }
+  fieldset { border:0; margin:0 0 1.25rem; padding:0; }
+  legend, caption { font-weight:700; margin-bottom:.5rem; }
+  .choice { display:inline-flex; align-items:center; gap:.4rem; padding:.45rem .7rem; cursor:pointer; }
+  .attributes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+  .choice:has(:checked) { background:#34445c; color:white; border-radius:6px; }
+  .actions, ul { display:flex; flex-wrap:wrap; gap:.6rem; }
+  button { cursor:pointer; padding:.65rem 1rem; border:0; border-radius:6px; font:inherit; font-weight:650; }
+  button[type=submit] { background:#aad4ff; color:#152538; }
+  p { margin:.75rem 0 0; }
+  ul { padding:0; list-style:none; margin:1rem 0 1.5rem; }
+  #materials :global(li) { display:flex; align-items:center; gap:.35rem; padding:.4rem .8rem; border:1px solid #677387; border-radius:8px; }
+  caption, th { text-align:left; }
+  table { width:100%; border-collapse:collapse; }
+  th, tbody :global(td) { padding:.45rem; border-bottom:1px solid #677387; }
+  .source { font-size:.875rem; }
+</style>
