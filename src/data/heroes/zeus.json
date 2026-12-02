@@ -213,5 +213,11 @@
         "ENEMY_CROWD_CONTROL"
       ]
     }
-  ]
+  ],
+  "artifactEffects": {
+    "1": ["M-DMG Bonus", "CRIT Rate", "CRIT DMG Bonus", "Hit Bonus"],
+    "2": ["CRIT RES", "Dodge Rate"],
+    "3": ["Ultimate Power", "Dodge Rate", "CRIT RES", "ATK %"],
+    "4": ["CRIT Rate", "CRIT DMG Bonus", "M-DMG Bonus", "Hit Bonus"]
+  }
 }

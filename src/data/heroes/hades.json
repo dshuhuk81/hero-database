@@ -179,5 +179,11 @@
       ]
     }
   ],
-  "cardImgY": "0%"
+  "cardImgY": "0%",
+  "artifactEffects": {
+    "1": ["Hit Bonus", "CRIT Rate", "P-DMG Bonus", "CRIT DMG Bonus"],
+    "2": ["CRIT RES", "Healing Effectiveness", "Dodge Rate"],
+    "3": ["Ultimate Power", "Dodge Rate", "CRIT RES", "ATK %"],
+    "4": ["CRIT Rate", "CRIT DMG Bonus", "P-DMG Bonus", "Hit Bonus"]
+  }
 }

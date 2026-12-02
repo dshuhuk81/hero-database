@@ -4826,7 +4826,32 @@
         ]
       }
     ],
-    "cardImgY": "0%"
+    "cardImgY": "0%",
+    "artifactEffects": {
+      "1": [
+        "Hit Bonus",
+        "CRIT Rate",
+        "P-DMG Bonus",
+        "CRIT DMG Bonus"
+      ],
+      "2": [
+        "CRIT RES",
+        "Healing Effectiveness",
+        "Dodge Rate"
+      ],
+      "3": [
+        "Ultimate Power",
+        "Dodge Rate",
+        "CRIT RES",
+        "ATK %"
+      ],
+      "4": [
+        "CRIT Rate",
+        "CRIT DMG Bonus",
+        "P-DMG Bonus",
+        "Hit Bonus"
+      ]
+    }
   },
   "hebo": {
     "id": "hebo",
@@ -9544,7 +9569,31 @@
           "ENEMY_CROWD_CONTROL"
         ]
       }
-    ]
+    ],
+    "artifactEffects": {
+      "1": [
+        "Hit Bonus",
+        "CRIT Rate",
+        "ATK %",
+        "CRIT DMG Bonus"
+      ],
+      "2": [
+        "CRIT RES",
+        "Dodge Rate"
+      ],
+      "3": [
+        "Ultimate Power",
+        "Dodge Rate",
+        "CRIT RES",
+        "ATK %"
+      ],
+      "4": [
+        "CRIT Rate",
+        "CRIT DMG Bonus",
+        "M-DMG Bonus",
+        "Hit Bonus"
+      ]
+    }
   },
   "nephtys": {
     "id": "nephtys",
@@ -15895,6 +15944,30 @@
           "ENEMY_CROWD_CONTROL"
         ]
       }
-    ]
+    ],
+    "artifactEffects": {
+      "1": [
+        "M-DMG Bonus",
+        "CRIT Rate",
+        "CRIT DMG Bonus",
+        "Hit Bonus"
+      ],
+      "2": [
+        "CRIT RES",
+        "Dodge Rate"
+      ],
+      "3": [
+        "Ultimate Power",
+        "Dodge Rate",
+        "CRIT RES",
+        "ATK %"
+      ],
+      "4": [
+        "CRIT Rate",
+        "CRIT DMG Bonus",
+        "M-DMG Bonus",
+        "Hit Bonus"
+      ]
+    }
   }
 }
