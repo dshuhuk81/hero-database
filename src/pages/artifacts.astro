@@ -127,9 +127,9 @@ import Base from "../layouts/Base.astro";
           <ul class="target-effects"><li>Ultimate Power</li><li>Dodge Rate</li><li>CRIT RES</li><li>ATK %</li></ul>
           <div class="material-picks">
             <span>Main fodder, q13</span>
-            <figure><img src="/artifacts/artifact-31.png" alt="Arcane artifact from position 1" /><figcaption>Arcane · 1 &times;21</figcaption></figure>
             <figure><img src="/artifacts/artifact-14.png" alt="Hefty artifact from position 4" /><figcaption>Hefty · 4 &times;2</figcaption></figure>
             <figure><img src="/artifacts/artifact-21.png" alt="Nimble artifact from position 1" /><figcaption>Nimble · 1 &times;2</figcaption></figure>
+            <figure><img src="/artifacts/artifact-31.png" alt="Arcane artifact from position 1" /><figcaption>Arcane · 1 &times;21</figcaption></figure>
           </div>
         </article>
         <article class="loadout-card">
@@ -751,7 +751,8 @@ function renderPan(host, attrIds, weights, probs, opts = {}){
 (function famTable(){
   const tbody = document.querySelector("#famTable tbody");
   const names = ids => ids.map(i => D.STAT[i].n).join(", ");
-  D.FAM.forEach(f => {
+  /* game order: Hefty 1-4, Nimble 1-4, Arcane 1-4 */
+  [...D.FAM].sort((a, b) => a.k.localeCompare(b.k)).forEach(f => {
     const tr = document.createElement("tr");
     tr.innerHTML =
       '<td><span class="art"><img class="ico" src="' + ICON[f.k] + '" alt="">' +
@@ -790,7 +791,8 @@ function renderPan(host, attrIds, weights, probs, opts = {}){
   /* fodder families that the game would actually offer for this slot */
   const offeredFams = () => {
     const p = new Set(pool());
-    return D.FAM.filter(f => [...f.p2, ...f.p1].some(id => p.has(id)));
+    return D.FAM.filter(f => [...f.p2, ...f.p1].some(id => p.has(id)))
+      .sort((a, b) => a.k.localeCompare(b.k));
   };
 
   /* smallest stone count per target that pins every goal at 100 % */

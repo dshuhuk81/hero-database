@@ -377,7 +377,8 @@ export function solveRecipe(data, opts) {
     strictTotal,
     strictProven,
     items: fams.map((f, i) => ({ family: f, count: counts[i] }))
-      .filter(x => x.count > 0).sort((a, b) => b.count - a.count),
+      /* game order: Hefty 1-4, Nimble 1-4, Arcane 1-4 (family key 11..34) */
+      .filter(x => x.count > 0).sort((a, b) => a.family.k.localeCompare(b.family.k)),
     rows: fullPool.map((id, j) => ({
       id,
       weight: Math.max(0, weights[j]),
