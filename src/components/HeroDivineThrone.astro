@@ -13,35 +13,53 @@ type DivineThroneEntry = {
   cnName: string;
   seatName: LocalizedText;
   subtitle: LocalizedText;
-  throneAssetId: string;
+  throneAssetId: string | null;
   milestones: DivineThroneMilestone[];
+};
+/** Set for thrones that are open on the CN server but not on Global yet. */
+type CnPreview = {
+  cnOpenDate: string | null;
 };
 
 interface Props {
   entry: DivineThroneEntry;
   heroName: string;
   locale: Locale;
+  cnPreview?: CnPreview | null;
 }
 
-const { entry, heroName, locale } = Astro.props as Props;
+const { entry, heroName, locale, cnPreview = null } = Astro.props as Props;
 const seatName = pickLang(entry.seatName, locale);
 const subtitle = pickLang(entry.subtitle, locale);
 const R2_BASE = "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev";
-const throneAssetSrc = `${R2_BASE}/features/divine-throne/thrones/${entry.throneAssetId}.png`;
+const throneAssetSrc = entry.throneAssetId ? `${R2_BASE}/features/divine-throne/thrones/${entry.throneAssetId}.png` : null;
+const cnOpenDate = cnPreview?.cnOpenDate
+  ? new Date(`${cnPreview.cnOpenDate}T00:00:00Z`).toLocaleDateString(locale === "zh" ? "zh-CN" : locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+  : null;
 const guideLabel = t(locale, "hero", "divineThroneGuide");
 ---
 
-<div class="hero-throne-card">
-  <div class="hero-throne-art" aria-hidden="true">
-    <img src={throneAssetSrc} alt="" loading="lazy" decoding="async" />
-  </div>
+<div class:list={["hero-throne-card", { "hero-throne-card--no-art": !throneAssetSrc }]}>
+  {throneAssetSrc && (
+    <div class="hero-throne-art" aria-hidden="true">
+      <img src={throneAssetSrc} alt="" loading="lazy" decoding="async" />
+    </div>
+  )}
 
   <div class="hero-throne-content">
     <div class="hero-throne-header">
       <div class="hero-throne-title-block">
-        <div class="hero-throne-eyebrow">{t(locale, "hero", "divineThroneAvailable")}</div>
+        {cnPreview ? (
+          <div class="hero-throne-eyebrow hero-throne-eyebrow--cn">
+            <span class="hero-throne-chip">{t(locale, "hero", "divineThroneCnOnly")}</span>
+            <span>{t(locale, "hero", "divineThroneCnPreview")}</span>
+          </div>
+        ) : (
+          <div class="hero-throne-eyebrow">{t(locale, "hero", "divineThroneAvailable")}</div>
+        )}
         <h3>{seatName || t(locale, "hero", "divineThrone")}</h3>
         {subtitle && <p>{subtitle}</p>}
+        {cnOpenDate && <p class="hero-throne-cn-date">{t(locale, "hero", "divineThroneCnSince")} {cnOpenDate}</p>}
       </div>
       <a class="hero-throne-guide-link" href="/guides/divine-throne" aria-label={`${guideLabel}: ${heroName}`}>
         <span>{guideLabel}</span>
@@ -62,6 +80,7 @@ const guideLabel = t(locale, "hero", "divineThroneGuide");
         </div>
       ))}
     </div>
+    {cnPreview && <p class="hero-throne-note">{t(locale, "hero", "divineThroneTranslated")}</p>}
   </div>
 </div>
 
@@ -138,6 +157,42 @@ const guideLabel = t(locale, "hero", "divineThroneGuide");
     font-weight: var(--weight-black);
     letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
+  }
+
+  .hero-throne-card--no-art {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-throne-eyebrow--cn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-muted);
+  }
+
+  .hero-throne-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px var(--space-2);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 55%, transparent);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--accent-gold) 14%, transparent);
+    color: var(--accent-gold);
+  }
+
+  .hero-throne-title-block .hero-throne-cn-date {
+    margin-top: var(--space-1);
+    font-size: 0.8rem;
+  }
+
+  .hero-throne-note {
+    position: relative;
+    margin: 0;
+    padding: 0 var(--space-6) var(--space-6);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
   }
 
   .hero-throne-title-block h3 {

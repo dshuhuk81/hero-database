@@ -10,6 +10,7 @@ import { localizeHeroData } from "../../data/heroes/localize";
 import { getLocaleFromPathname, localizePath, type Locale } from "../../i18n/config";
 import invest from "../../data/ratings/invest.json";
 import divineThroneData from "../../data/divine-throne.json";
+import throneCnPreviews from "../../data/divinethrone/throne-previews.json";
 import allVirtues from "../../data/virtues.json";
 import artifactData from "../../data/artifact-recipe.json";
 import { resolveArtifactEffects } from "../../utils/artifactEffects.js";
@@ -45,8 +46,21 @@ if (!hero) {
 
 const rating = (hero.ratings as any) ?? {};
 const heroInvest = (invest as any)[hero.id] ?? null;
-const divineThroneEntry =
+const globalThroneEntry =
   (divineThroneData as any).heroes.find((entry: any) => entry.heroId === hero.id) ?? null;
+// Thrones that are open on the CN server but not on Global yet: shown with a "CN only" chip.
+const cnThrone = globalThroneEntry
+  ? null
+  : ((throneCnPreviews as any).heroes.find((entry: any) => entry.heroId === hero.id && !entry.globalOpen) ?? null);
+const divineThroneEntry = globalThroneEntry ?? (cnThrone && {
+  heroId: cnThrone.heroId,
+  cnName: "",
+  seatName: cnThrone.seatName,
+  subtitle: cnThrone.subtitle,
+  throneAssetId: cnThrone.throneAssetId,
+  milestones: cnThrone.milestones.map((m: any) => ({ level: m.level, text: { zh: m.zh, en: m.en, de: m.de } })),
+});
+const divineThroneCnPreview = cnThrone ? { cnOpenDate: cnThrone.cnOpenDate } : null;
 
 // ---------------------------------------------------------------- stat ranking
 // The reference page shows "#9/40" next to each stat. We can do the same for
@@ -413,7 +427,7 @@ const tabs = [
           <section class="lt-section" id="sec-divine-throne">
             <h2 class="lt-h2 lt-h2-center">Divine Throne</h2>
             <div class="lt-flourish lt-flourish-center"></div>
-            <HeroDivineThrone entry={divineThroneEntry} heroName={hero.name} locale={locale} />
+            <HeroDivineThrone entry={divineThroneEntry} heroName={hero.name} locale={locale} cnPreview={divineThroneCnPreview} />
           </section>
         )}
 

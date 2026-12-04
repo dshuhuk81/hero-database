@@ -116,6 +116,10 @@ const translations: TranslationTree = {
     divineThroneMilestones: { en: "Exclusive milestones", de: "Exklusive Meilensteine", es: "Hitos exclusivos", ru: "Эксклюзивные этапы", zh: "专属节点" },
     divineThroneOriginalName: { en: "Original name", de: "Originalname", es: "Nombre original", ru: "Оригинальное имя", zh: "原名" },
     divineThroneGuide: { en: "Full guide", de: "Guide öffnen", es: "Guía completa", ru: "Полный гайд", zh: "完整攻略" },
+    divineThroneCnOnly: { en: "CN only", de: "Nur CN", es: "Solo CN", ru: "Только CN", zh: "仅国服" },
+    divineThroneCnPreview: { en: "Live on the CN server, not yet on Global", de: "Auf dem CN-Server live, auf Global noch nicht", es: "Activo en el servidor CN, aún no en Global", ru: "Доступен на сервере CN, на Global пока нет", zh: "国服已开放，国际服尚未开放" },
+    divineThroneCnSince: { en: "CN since", de: "CN seit", es: "CN desde", ru: "CN с", zh: "国服开放于" },
+    divineThroneTranslated: { en: "Translated from the Chinese client text, wording may change on Global.", de: "Aus dem chinesischen Client übersetzt, der Wortlaut kann auf Global abweichen.", es: "Traducido del texto del cliente chino; la redacción puede cambiar en Global.", ru: "Переведено из китайского клиента, на Global формулировки могут отличаться.", zh: "译自国服客户端文本，国际服措辞可能不同。" },
     levelShort: { en: "Lv", de: "Lv", es: "Nv", ru: "Ур", zh: "级" },
   },
   home: {
