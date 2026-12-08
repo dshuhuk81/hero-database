@@ -155,13 +155,17 @@ const share = (n: number) => Math.round((100 * n) / total);
               <ul class="pbp-effects">
                 {hero.effects.map((e) => <li class="pbp-effect">{e}</li>)}
               </ul>
-              <div class="pbp-card-virtues">
+              <ul class="pbp-card-virtues">
                 {hero.virtues.map((v) => (
-                  v.image
-                    ? <img src={v.image} alt={`${v.name} x${v.pieces}`} title={`${v.name} x${v.pieces}`} width="32" height="46" loading="lazy" decoding="async" />
-                    : <span class="pbp-vtext" title={`${v.name} x${v.pieces}`}>{v.name}</span>
+                  <li class="pbp-virtue">
+                    {v.image
+                      ? <img src={v.image} alt="" width="32" height="46" loading="lazy" decoding="async" />
+                      : <span class="pbp-virtue-noimg" aria-hidden="true"></span>}
+                    <span class="pbp-virtue-name">{v.name}</span>
+                    <span class="pbp-virtue-pieces">x{v.pieces}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </article>
         ))}
