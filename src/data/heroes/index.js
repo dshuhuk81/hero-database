@@ -80,9 +80,6 @@ function adaptHero(raw) {
     synergyLinks: raw.synergyLinks ?? null,
     synergyPartners: raw.synergyPartners ?? [],
     virtues: raw.virtues ?? [],
-    virtueSets: raw.virtueSets ?? [],
-    // Recommended artifact effects per slot (see src/utils/artifactEffects.js)
-    artifactEffects: raw.artifactEffects ?? null,
     strengths: raw.strengths ?? [],
     weaknesses: raw.weaknesses ?? [],
     imgY: raw.imgY ?? null,

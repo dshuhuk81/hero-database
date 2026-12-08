@@ -364,5 +364,23 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
     worker.postMessage({ id, slot: slot(), targets, locked, quality: Number(value("quality")), effects: effects() });
   });
 
+  /* Deep link from a hero page: ?slot=2&effects=907,904,... preselects the target effects. */
+  function applyDeepLink(): string | null {
+    const params = new URLSearchParams(location.search);
+    const slotInput = form.querySelector<HTMLInputElement>(`input[name="slot"][value="${params.get("slot")}"]`);
+    if (!slotInput) return null;
+    const pool = new Set(
+      [...form.querySelectorAll<HTMLElement>(`.ar-effects[data-slot="${slotInput.value}"] .ar-effect`)].map(el => Number(el.dataset.id)),
+    );
+    const ids = [...new Set((params.get("effects") ?? "").split(",").map(Number))].filter(id => pool.has(id)).slice(0, 4);
+    if (!ids.length) return null;
+    slotInput.checked = true;
+    form.querySelector<HTMLInputElement>(`input[name="effects"][value="${ids.length}"]`)!.checked = true;
+    for (const id of ids) picked.set(id, "target");
+    return `Slot ${slotInput.value}: ${ids.length} target ${ids.length === 1 ? "effect" : "effects"} preselected from the hero page. Tap Find recipe.`;
+  }
+
+  const deepLinkNote = applyDeepLink();
   syncEffects();
+  if (deepLinkNote) status.textContent = deepLinkNote;
 </script>

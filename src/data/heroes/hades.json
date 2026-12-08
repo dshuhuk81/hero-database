@@ -114,20 +114,6 @@
     "depthRating": "",
     "commonlyMisunderstood": false
   },
-  "virtueSets": [
-    {
-      "label": "Gnosis (4) + Clarity (2)",
-      "comment": "",
-      "virtues": [
-        "gnosis_1",
-        "gnosis_2",
-        "gnosis_3",
-        "gnosis_4",
-        "clarity_1",
-        "clarity_2"
-      ]
-    }
-  ],
   "synergyPartners": [
     {
       "heroId": "dionysus",
@@ -179,11 +165,5 @@
       ]
     }
   ],
-  "cardImgY": "0%",
-  "artifactEffects": {
-    "1": ["Hit Bonus", "CRIT Rate", "P-DMG Bonus", "CRIT DMG Bonus"],
-    "2": ["CRIT RES", "Healing Effectiveness", "Dodge Rate"],
-    "3": ["Ultimate Power", "Dodge Rate", "CRIT RES", "ATK %"],
-    "4": ["CRIT Rate", "CRIT DMG Bonus", "P-DMG Bonus", "Hit Bonus"]
-  }
+  "cardImgY": "0%"
 }

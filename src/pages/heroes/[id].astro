@@ -12,8 +12,7 @@ import invest from "../../data/ratings/invest.json";
 import divineThroneData from "../../data/divine-throne.json";
 import throneCnPreviews from "../../data/divinethrone/throne-previews.json";
 import allVirtues from "../../data/virtues.json";
-import artifactData from "../../data/artifact-recipe.json";
-import { resolveArtifactEffects } from "../../utils/artifactEffects.js";
+import playerBuilds from "../../data/generated/player-builds.json";
 import db from "../../data/all_heroes_db.json";
 import { HERO_RATING_FIELDS } from "../../data/ratings/heroRatingFields.js";
 
@@ -187,15 +186,25 @@ const partners = (hero.synergyPartners ?? []).map((p: any) => ({
   image: `${R2}/heroes/thumbs/${p.heroId}-96.webp`,
 }));
 
-const virtueSets = (hero.virtueSets ?? []).map((set: any) => ({
-  ...set,
-  virtues: (set.virtues ?? [])
-    .map((virtueId: string) => (allVirtues as any[]).find((virtue) => virtue.id === virtueId))
-    .filter(Boolean),
+// What the strongest players actually run (aggregated, see tools/android/scripts/export_player_builds.py).
+const playerBuild = ((playerBuilds as Record<string, any>)[hero.id] ?? null) as null | {
+  artifacts: Record<string, { id: number; name: string; pct: number }[]>;
+  virtues: { name: string; pieces: number; pct: number; icon: { name: string; rarity: string } | null }[];
+};
+const playerArtifactSlots = playerBuild
+  ? ["1", "2", "3", "4"]
+      .map((slot) => {
+        const effects = playerBuild.artifacts[slot] ?? [];
+        const planner = `${localizePath("/artifact-recipe", locale)}?slot=${slot}&effects=${effects.map((e) => e.id).join(",")}`;
+        return { slot, effects, planner };
+      })
+      .filter((entry) => entry.effects.length > 0)
+  : [];
+const playerVirtues = (playerBuild?.virtues ?? []).map((v) => ({
+  ...v,
+  image: v.icon ? virtueAssetUrl(v.icon.name, v.icon.rarity) : "",
+  rarity: v.icon?.rarity ?? "gold",
 }));
-
-// Recommended artifact effects per slot; throws at build time on a typo.
-const artifactSlots = resolveArtifactEffects(artifactData, (hero as any).artifactEffects, hero.id);
 
 // Hero guide pages live in src/pages/guides/<hero-id>.astro; link only where one exists.
 const guideIds = new Set(
@@ -208,8 +217,8 @@ const tabs = [
   { id: "sec-stats", label: "Stats" },
   { id: "sec-skills", label: "Skills" },
   ...(divineThroneEntry ? [{ id: "sec-divine-throne", label: "Divine Throne" }] : []),
-  ...(virtueSets.length ? [{ id: "sec-virtues", label: "Virtues" }] : []),
-  ...(artifactSlots.length ? [{ id: "sec-artifacts", label: "Artifacts" }] : []),
+  ...(playerVirtues.length ? [{ id: "sec-virtues", label: "Virtues" }] : []),
+  ...(playerArtifactSlots.length ? [{ id: "sec-artifacts", label: "Artifacts" }] : []),
   ...(partners.length ? [{ id: "sec-synergy", label: "Synergy" }] : []),
   ...(heroInvest ? [{ id: "sec-invest", label: "Investment" }] : []),
 ];
@@ -432,67 +441,54 @@ const tabs = [
         )}
 
         <!-- =========================================================== VIRTUES -->
-        {virtueSets.length > 0 && (
+        {playerVirtues.length > 0 && (
           <section class="lt-section" id="sec-virtues">
-            <h2 class="lt-h2 lt-h2-center">Recommended Virtues</h2>
+            <h2 class="lt-h2 lt-h2-center">Virtues</h2>
             <div class="lt-flourish lt-flourish-center"></div>
             <div class="lt-virtues">
-              {virtueSets.map((set: any) => (
-                <div class="lt-panel lt-virtue">
-                  <h3 class="lt-virtue-label">{set.label}</h3>
+              <div class="lt-panel lt-virtue">
                   <div class="lt-virtue-pieces">
-                    {(set.virtues ?? []).map((virtue: any) => (
-                      <div class={`lt-virtue-card virtue-rarity-${virtue.rarity ?? "blue"}`}>
-                        <img
-                          class="lt-virtue-image"
-                          src={virtueAssetUrl(virtue.name, virtue.rarity)}
-                          alt={`${virtue.name} virtue`}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span class="lt-virtue-name">{virtue.name}</span>
+                    {playerVirtues.map((v) => (
+                      <div class={`lt-virtue-card virtue-rarity-${v.rarity}`}>
+                        {v.image ? (
+                          <img class="lt-virtue-image" src={v.image} alt="" loading="lazy" decoding="async" />
+                        ) : (
+                          <span class="lt-virtue-image lt-virtue-noimg" aria-hidden="true"></span>
+                        )}
+                        <span class="lt-virtue-name">{v.name} x{v.pieces}</span>
+                        <span class="lt-virtue-pct">{v.pct}%</span>
                       </div>
                     ))}
                   </div>
-                  {set.comment && <p class="lt-body">{set.comment}</p>}
-                </div>
-              ))}
+              </div>
             </div>
           </section>
         )}
 
         <!-- ========================================================= ARTIFACTS -->
-        {artifactSlots.length > 0 && (
+        {playerArtifactSlots.length > 0 && (
           <section class="lt-section" id="sec-artifacts">
-            <h2 class="lt-h2 lt-h2-center">Example Artifact Effects</h2>
+            <h2 class="lt-h2 lt-h2-center">Artifacts</h2>
             <div class="lt-flourish lt-flourish-center"></div>
             <div class="lt-artifacts">
-              {artifactSlots.map((slot) => (
-                <div class="lt-panel lt-artifact-slot">
-                  <div class="lt-artifact-head">
-                    <h3 class="lt-artifact-title"><span>Slot</span> {slot.slot}</h3>
-                    <div class="lt-artifact-tier" aria-label={`Awakened Tier ${slot.effects.length} of 4`}>
-                      <span class="lt-artifact-tier-label">Tier {slot.effects.length}</span>
-                      <span class="lt-artifact-stars" aria-hidden="true">
-                        {[1, 2, 3, 4].map((n) => (
-                          <svg viewBox="0 0 24 24" class={n <= slot.effects.length ? "is-on" : ""}><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+                  {playerArtifactSlots.map((slot) => (
+                    <div class="lt-panel lt-artifact-slot">
+                      <div class="lt-artifact-head">
+                        <h3 class="lt-artifact-title"><span>Slot</span> {slot.slot}</h3>
+                        <a class="lt-artifact-plan" href={slot.planner} aria-label={`Open Slot ${slot.slot} in the Artifact Planner`} title="Open in Artifact Planner">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h8"/></svg>
+                        </a>
+                      </div>
+                      <ul class="lt-artifact-effects">
+                        {slot.effects.map((effect) => (
+                          <li>
+                            <span>{effect.name}</span>
+                            <span class="lt-artifact-pct">{effect.pct}%</span>
+                          </li>
                         ))}
-                      </span>
+                      </ul>
                     </div>
-                  </div>
-                  <ul class="lt-artifact-effects">
-                    {slot.effects.map((effect) => (
-                      <li>{effect.name}</li>
-                    ))}
-                    {Array.from({ length: slot.unused }).map((_, i) => (
-                      <li class="is-unused">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                        <span class="sr-only">Tier {slot.effects.length + i + 1} effect not used</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+                  ))}
             </div>
             <p class="lt-body lt-artifact-note"><a href={localizePath("/artifact-recipe", locale)}>Artifact Recipe Calculator</a></p>
           </section>
@@ -1155,6 +1151,38 @@ const tabs = [
         stroke-linecap: round;
         stroke-linejoin: round;
       }
+      .lt-artifact-plan {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin: -8px -8px -8px 0;
+        border: 1px solid var(--accent-gold-line);
+        border-radius: var(--radius-md);
+        background: var(--accent-gold-dim);
+        color: var(--accent-gold-light);
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+      .lt-artifact-plan:hover, .lt-artifact-plan:focus-visible {
+        border-color: var(--accent-gold);
+        background: var(--accent-gold-line);
+      }
+      .lt-artifact-plan svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .lt-artifact-pct {
+        margin-left: auto;
+        color: var(--accent-gold-light);
+        font-size: var(--text-sm);
+        font-variant-numeric: tabular-nums;
+      }
       .lt-artifact-note { margin-top: var(--space-5); text-align: center; }
       .lt-artifact-note a { color: var(--accent-gold); }
 
@@ -1204,6 +1232,16 @@ const tabs = [
         text-align: center;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+      .lt-virtue-pct {
+        color: var(--text-muted);
+        font-size: var(--text-xs);
+        font-variant-numeric: tabular-nums;
+      }
+      .lt-virtue-noimg {
+        display: block;
+        border: 1px dashed var(--border-subtle);
+        border-radius: var(--radius-md);
       }
       .lt-virtue-card.virtue-rarity-blue { border-color: var(--rarity-rare-border); }
       .lt-virtue-card.virtue-rarity-purple { border-color: var(--rarity-epic-border); }

@@ -62,6 +62,19 @@ Offline regression tests (run from the data directory with the existing dependen
 .venv-arm/bin/python -m unittest discover -s scripts -p 'test_hero_release_md.py'
 ```
 
+## Friends' mercenary heroes (artifacts, effects, virtues) from RAM
+`export_mercenaries.py` reads the borrowable heroes of all friends out of the running Global client.
+Needs the rootable AVD (Google APIs image, logged in), the client on the Mercenary screen (Deity List).
+The data is only in memory while a hero's popup was opened, so each hero is tapped once; the script is read-only
+and never presses "Request". Output goes to `out/mercenaries/` (outside the repo).
+```bash
+tools/android/run.sh export_mercenaries.py scan --hero-list   # full hero list (ids, evo, owners), slow host read
+tools/android/run.sh export_mercenaries.py tap 148,1465 343,1465 ...   # tap cells, scan after each, close popup
+tools/android/run.sh export_mercenaries.py coverage           # which hero ids are still missing
+tools/android/run.sh export_mercenaries.py build              # names from the client config -> mercenaries_all.json/.md
+```
+Cell grid, scrolling and caveats (virtues = `collection_grid`, assumed) are in the script's docstring.
+
 ## Refresh events and release dates (one command)
 With both clients running in the emulator (open Global once and visit the lobby):
 ```bash

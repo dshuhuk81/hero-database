@@ -146,18 +146,6 @@
       "description": "Diana armor debuff plus Zeus Judgment creates disproportionate burst."
     }
   ],
-  "virtueSets": [
-    {
-      "label": "Wildness (2) + Desire (2)",
-      "comment": "",
-      "virtues": [
-        "wildness_1",
-        "wildness_2",
-        "desire_1",
-        "desire_2"
-      ]
-    }
-  ],
   "synergyPartners": [
     {
       "heroId": "nezha",
@@ -213,11 +201,5 @@
         "ENEMY_CROWD_CONTROL"
       ]
     }
-  ],
-  "artifactEffects": {
-    "1": ["M-DMG Bonus", "CRIT Rate", "CRIT DMG Bonus", "Hit Bonus"],
-    "2": ["CRIT RES", "Dodge Rate"],
-    "3": ["Ultimate Power", "Dodge Rate", "CRIT RES", "ATK %"],
-    "4": ["CRIT Rate", "CRIT DMG Bonus", "M-DMG Bonus", "Hit Bonus"]
-  }
+  ]
 }

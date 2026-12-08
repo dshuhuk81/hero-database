@@ -115,28 +115,6 @@
     "depthRating": "low",
     "commonlyMisunderstood": false
   },
-  "virtueSets": [
-    {
-      "label": "Desire",
-      "comment": "",
-      "virtues": [
-        "desire_1",
-        "desire_2",
-        "desire_3",
-        "desire_4"
-      ]
-    },
-    {
-      "label": "Wildness",
-      "comment": "",
-      "virtues": [
-        "wildness_1",
-        "wildness_2",
-        "wildness_3",
-        "wildness_4"
-      ]
-    }
-  ],
   "synergyPartners": [
     {
       "heroId": "nezha",
@@ -188,11 +166,5 @@
         "ENEMY_CROWD_CONTROL"
       ]
     }
-  ],
-  "artifactEffects": {
-    "1": ["Hit Bonus", "CRIT Rate", "ATK %", "CRIT DMG Bonus"],
-    "2": ["CRIT RES", "Dodge Rate"],
-    "3": ["Ultimate Power", "Dodge Rate", "CRIT RES", "ATK %"],
-    "4": ["CRIT Rate", "CRIT DMG Bonus", "M-DMG Bonus", "Hit Bonus"]
-  }
+  ]
 }
