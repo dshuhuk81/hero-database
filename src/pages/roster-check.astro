@@ -179,6 +179,7 @@ const heroList = (heroes as any[])
       }
     }
     await Promise.all(Array.from({ length: 6 }, worker));
+    if (!imgs.size) throw new Error("hero library could not be loaded");
     for (const [id, img] of imgs) {
       canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -674,7 +675,7 @@ const heroList = (heroes as any[])
     const files = [...(el.files.files ?? [])];
     el.files.value = "";
     if (!files.length) return;
-    try { await processFiles(files); } catch { setStatus("Something went wrong while reading the screenshots."); }
+    try { await processFiles(files); } catch (err) { console.error(err); setStatus(`Something went wrong while reading the screenshots (${err instanceof Error ? err.message : "unknown error"}).`); }
   });
 
   el.confirmHigh.addEventListener("click", () => {
