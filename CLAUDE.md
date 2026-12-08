@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run check` — `astro check` (strict TS).
 - **Never run `npm run build` on your own initiative** (the user builds and reports failures). `npm run build` goes through `scripts/build-with-supported-node.mjs`.
 - After editing `src/data/heroes/*.json`: `npm run after:hero-edit`. After editing `src/data/tags.json`: `npm run after:tags`. After a boss import: `npm run after:boss-import`. Then stage the regenerated `src/data/all_heroes_db.json`, or `.githooks/pre-commit` rejects the commit.
-- Validation: `npm run validate:all` (bosses, tags, tag/virtue/comp rules), or individually `validate:tags`, `validate:tag-rules`, `validate:virtue-rules`, `validate:comp-rules`, `validate:ratings`.
+- Validation: `npm run validate:all` (bosses, tags, tag/virtue rules), or individually `validate:tags`, `validate:tag-rules`, `validate:virtue-rules`, `validate:ratings`.
 - Tests (node:test, no Jest/Vitest): `npm run test:ratings`. Single file/test: `node --test tests/rating-system.test.mjs` or add `--test-name-pattern="<name>"`. Rule tests live in `scripts/test-*-rules.mjs` and run via the `validate:*-rules` scripts. Python: `python -m unittest tests.test_combat_analysis` (repo root on `PYTHONPATH`).
 - Assets: `npm run upload-assets[:changed|:force]` pushes to R2; `sync:r2-heroes-down` + `build:hero-variants` regenerate hero image variants (`prepare-hero-variants` does both). R2 credentials come from `.env.r2`.
 
@@ -18,7 +18,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Hero data pipeline.** `src/data/heroes/<id>.json` is the source of truth. `scripts/merge-heroes-db.js` merges them (keyed by `id`) into the generated `src/data/all_heroes_db.json`; never hand-edit that file. `src/pages/heroes/[id].astro` builds one static page per hero from this data. `game_id_mapping.json` maps project hero ids to internal game ids for the `data-mine/` extractions.
 
-**Rule-driven derived data.** Synergy tags (`tags.json` is the single source of truth for tag categories, with `tagRules.json`), virtues (`virtues.json` + `virtueRules.json`) and team comps (`compRules.json`) are declarative rule files. Helpers in `src/utils/` (`heroTags.js`, `synergyTags.js`) compute from them at build time, and the `scripts/test-*` validators enforce consistency. The `suggest:*` scripts propose tags/virtues/comps from the rules. Changing a rule file usually means re-running its validator.
+**Rule-driven derived data.** Synergy tags (`tags.json` is the single source of truth for tag categories, with `tagRules.json`), and virtues (`virtues.json` + `virtueRules.json`) are declarative rule files. Helpers in `src/utils/` (`heroTags.js`, `synergyTags.js`) compute from them at build time, and the `scripts/test-*` validators enforce consistency. The `suggest:*` scripts propose tags/virtues from the rules. Changing a rule file usually means re-running its validator.
 
 **Ratings.** `src/data/ratings/` (`ratingSystem.js`, `heroRatingFields.js`, `hero-ratings.json`, `invest.json`, see its `README.md`) plus `src/utils/ratingScale.ts` drive tier lists and scores. `import-ratings` / `import-investment` populate them; `tests/rating-system.test.mjs` covers the logic.
 

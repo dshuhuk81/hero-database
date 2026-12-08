@@ -26,7 +26,7 @@ Several root-level markdown files are design docs and working memory, not code: 
 - `src/pages/` — Astro routes. Top level holds the main site pages (`heroes`, `tierlist`, `bosses`, `virtues`, `artifacts`, `events`, `summon-calculator`, `status`...). `src/pages/[locale]/` holds localized variants. `src/pages/heroes/[id].astro` generates one static page per hero from the JSON data.
 - `src/components/` — Astro components, grouped by area: page-level components in `pages/`, reusable UI primitives in `ui/`, plus shared layout pieces (`Sidebar.astro`, `Footer.astro`, `filter.astro`).
 - `src/layouts/` — `Base.astro` and `GameLayout.astro`.
-- `src/data/` — the content core. `heroes/*.json` (one file per hero, ~90 heroes — this is the source of truth for hero data), `all_heroes_db.json` (generated merge of all hero files), `tags.json` + `tagRules.json`, `virtues.json` + `virtueRules.json`, `compRules.json`, `ratings/` (rating system code + data), `bosses.json`, `guides.ts`, `nav.ts`, `eventsGlobal.ts`, `game_id_mapping.json` (maps project hero ids to internal game data ids).
+- `src/data/` — the content core. `heroes/*.json` (one file per hero, ~90 heroes — this is the source of truth for hero data), `all_heroes_db.json` (generated merge of all hero files), `tags.json` + `tagRules.json`, `virtues.json` + `virtueRules.json`, `ratings/` (rating system code + data), `bosses.json`, `guides.ts`, `nav.ts`, `eventsGlobal.ts`, `game_id_mapping.json` (maps project hero ids to internal game data ids).
 - `src/game/media/`, `src/game/moodboards/` hold art direction assets.
 - `src/i18n/`, `src/utils/` (`heroTags.js`, `synergyTags.js`, `ratingScale.ts`), `src/styles/`.
 - `public/` — static assets served as-is (`heroes/`, `skills/`, banners, ...).

@@ -117,62 +117,6 @@
       "commonlyMisunderstood": false
     },
     "synergyLinks": [],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_SHIELD",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "ananke": {
@@ -416,55 +360,6 @@
       "commonlyMisunderstood": false
     },
     "synergyLinks": [],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "apollo": {
@@ -599,58 +494,7 @@
       "ENEMY_CROWD_CONTROL"
     ],
     "baseAttackRate": 0.546,
-    "bossUltimatesPer90s": 4,
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ]
+    "bossUltimatesPer90s": 4
   },
   "ares": {
     "id": "ares",
@@ -771,62 +615,7 @@
       "summary": "5-second invincibility window is his only value. Easily countered. CN: 5-second lifespan. Do not invest.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      }
-    ]
+    }
   },
   "aries": {
     "id": "aries",
@@ -917,53 +706,7 @@
       "PLAYSTYLE_AREA_DAMAGE"
     ],
     "baseAttackRate": 0.639,
-    "bossUltimatesPer90s": 4,
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    "bossUltimatesPer90s": 4
   },
   "artemis": {
     "id": "artemis",
@@ -1080,59 +823,7 @@
       "summary": "As enemy instakills your team; as ally does nothing. No investment value.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_SHIELD",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ]
+    }
   },
   "athena": {
     "id": "athena",
@@ -1265,62 +956,6 @@
         "heroId": "heracles",
         "type": "core",
         "description": "ATK speed buff amplifies Hercules judgment window on same principle as Zeus."
-      }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
       }
     ],
     "cardImgY": "0%"
@@ -1561,58 +1196,6 @@
         ]
       }
     ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_SHIELD",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "caishen": {
@@ -1732,58 +1315,6 @@
       "depthRating": "mid",
       "commonlyMisunderstood": false
     },
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "cancer": {
@@ -1914,55 +1445,6 @@
         "type": "conditional",
         "description": "Super armor helps Meng Po frontline survive long enough for revive proc."
       }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "mengpo",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
     ]
   },
   "canopicjar": {
@@ -2027,52 +1509,6 @@
     ],
     "synergies": [
       "ENEMY_CROWD_CONTROL"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ]
   },
   "capricorn": {
@@ -2179,53 +1615,7 @@
       "depthRating": "low",
       "commonlyMisunderstood": false
     },
-    "synergyLinks": [],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    "synergyLinks": []
   },
   "chaos": {
     "id": "chaos",
@@ -2333,7 +1723,6 @@
     "bossUltimatesPer90s": 5,
     "coreMechanic": {},
     "synergyLinks": [],
-    "synergyPartners": [],
     "cardImgY": "0%"
   },
   "charon": {
@@ -2605,58 +1994,6 @@
         ]
       }
     ],
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "cthulhu": {
@@ -2823,58 +2160,7 @@
       "summary": "Times you out as enemy; useless as ally. No investment value.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ]
+    }
   },
   "diana": {
     "id": "diana",
@@ -2994,56 +2280,7 @@
       "summary": "Energy battery with high ATK speed buff. Crescent Mark is the second strongest controllable armor debuff in game. Due to armor scaling, this debuff is disproportionately powerful.",
       "depthRating": "high",
       "commonlyMisunderstood": true
-    },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ]
+    }
   },
   "dionysus": {
     "id": "dionysus",
@@ -3169,54 +2406,6 @@
         "heroId": "zeus",
         "type": "core",
         "description": "Damage boost plus energy cycling is the endgame meta support stack for Zeus."
-      }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "mengpo",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_ENERGY_RESTORE"
-        ]
       }
     ]
   },
@@ -3358,52 +2547,6 @@
           "mengpo"
         ]
       }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ]
   },
   "fengyi": {
@@ -3520,56 +2663,7 @@
       "summary": "Early-game race carry only. No late-game use. If lucky, use for early PvP placement then swap out.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ]
+    }
   },
   "freya": {
     "id": "freya",
@@ -3687,58 +2781,6 @@
       "depthRating": "low",
       "commonlyMisunderstood": false
     },
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "gaiya": {
@@ -3856,7 +2898,6 @@
     "strengths": [],
     "weaknesses": [],
     "detailComps": [],
-    "synergyPartners": [],
     "cardImgY": "0%"
   },
   "geb": {
@@ -3977,59 +3018,7 @@
       "summary": "Huge rock times you out as enemy. No value as ally. Do not invest.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ]
+    }
   },
   "gemini": {
     "id": "gemini",
@@ -4128,57 +3117,6 @@
     },
     "strengths": [],
     "weaknesses": [],
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "guanyin": {
@@ -4398,57 +3336,6 @@
       "depthRating": "",
       "commonlyMisunderstood": false
     },
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_SHIELD",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "hebo": {
@@ -4561,57 +3448,7 @@
       "summary": "",
       "depthRating": "",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "poseidon",
-        "via": [
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ATK_DOWN",
-          "ENEMY_ATK_SPD_DOWN"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "ENEMY_ATK_DOWN",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "yuelao",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "ENEMY_ATK_DOWN",
-          "ENEMY_ATK_SPD_DOWN",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "caishen",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL"
-        ]
-      }
-    ]
+    }
   },
   "hecate": {
     "id": "hecate",
@@ -4758,55 +3595,6 @@
         "description": "Full Spade meta trio -- Yuelao buffs both Hecate and Skadi."
       }
     ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "heket": {
@@ -4919,58 +3707,7 @@
       "summary": "",
       "depthRating": "",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ]
+    }
   },
   "hela": {
     "id": "hela",
@@ -5089,59 +3826,7 @@
       "summary": "Carry potential requires high investment alongside Poseidon, Khepri, Iris. Skadi performs the same role with less investment.",
       "depthRating": "mid",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ]
+    }
   },
   "hephaestus": {
     "id": "hephaestus",
@@ -5286,58 +3971,6 @@
           "heracles",
           "diana",
           "set"
-        ]
-      }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
         ]
       }
     ],
@@ -5495,58 +4128,6 @@
           "dionysus"
         ]
       }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
     ]
   },
   "heracles": {
@@ -5677,52 +4258,6 @@
       "depthRating": "mid",
       "commonlyMisunderstood": false
     },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ],
     "imgY": "-10%",
     "cardImgY": "0%"
   },
@@ -5858,53 +4393,7 @@
       "summary": "Meatshield tank that exploits line-hold mechanics. With high-investment allies her unbreakable line enables damage exploitation on specific stages. Stat dampening limits PvE ceiling.",
       "depthRating": "mid",
       "commonlyMisunderstood": true
-    },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    }
   },
   "horus": {
     "id": "horus",
@@ -6024,56 +4513,7 @@
       "summary": "Enemy Horus executes your team; your Horus jumps and dies. Do not invest.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ]
+    }
   },
   "idunn": {
     "id": "idunn",
@@ -6215,59 +4655,6 @@
         "description": "Cancer adds frontline energy, healing, shields, and control protection, helping Idunn cast more reliably while layering protection on the Golden Apple carrier."
       }
     ],
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "mengpo",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      }
-    ],
     "imgY": "-42%",
     "cardImgY": "0%"
   },
@@ -6393,57 +4780,6 @@
         "type": "core",
         "description": "Pairs with Poseidon to amplify grouped AoE DPS output."
       }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
     ]
   },
   "isis": {
@@ -6559,53 +4895,7 @@
       "summary": "Max HP% damage plus armor penetration and crit buffs during ultimate. Second-best single-target bossing unit after Zeus. Free 7-day login unit, easily replaced.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    }
   },
   "jinchan": {
     "id": "jinchan",
@@ -6667,57 +4957,6 @@
     ],
     "synergies": [
       "TEAM_HEAL"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
     ],
     "imgY": "-100%",
     "cardImgY": "0%"
@@ -6853,52 +5092,6 @@
         "type": "conditional",
         "description": "Yanluo r10 timing syncs with Jingwei jump kick for +20% ATK burst window."
       }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ]
   },
   "joanneofarc": {
@@ -7005,7 +5198,6 @@
     "bossUltimatesPer90s": 0,
     "coreMechanic": {},
     "detailComps": [],
-    "synergyPartners": [],
     "cardImgY": "0%"
   },
   "jormungandr": {
@@ -7120,52 +5312,6 @@
     ],
     "baseAttackRate": 1.592,
     "bossUltimatesPer90s": 4,
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "khepri": {
@@ -7303,58 +5449,6 @@
         "type": "core",
         "description": "Push-and-group unit; pairs with Poseidon for positioning setups."
       }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
     ]
   },
   "kraken": {
@@ -7420,52 +5514,6 @@
     "synergies": [
       "ENEMY_CROWD_CONTROL",
       "PLAYSTYLE_AREA_DAMAGE"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ]
   },
   "leo": {
@@ -7559,53 +5607,7 @@
       "ENEMY_ATTRIBUTE_REDUCTION"
     ],
     "baseAttackRate": 0.919,
-    "bossUltimatesPer90s": 3,
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    "bossUltimatesPer90s": 3
   },
   "libra": {
     "id": "libra",
@@ -7696,53 +5698,7 @@
       "ENEMY_ATK_DOWN"
     ],
     "baseAttackRate": 0.874,
-    "bossUltimatesPer90s": 4,
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    "bossUltimatesPer90s": 4
   },
   "mazu": {
     "id": "mazu",
@@ -7989,52 +5945,6 @@
       "depthRating": "low",
       "commonlyMisunderstood": false
     },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "mengpo": {
@@ -8178,62 +6088,6 @@
         ]
       }
     ],
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "meret": {
@@ -8370,62 +6224,6 @@
       "Full-team AoE burst can exceed the combined Note-bearer HP pool, bypassing the damage-sharing protection",
       "If enemies target Meret directly and ignore Note-bearers, the Note system collapses",
       "Athena is the only substitute but does not replicate Meret's buff and tempo contribution"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
     ]
   },
   "momus": {
@@ -8548,61 +6346,6 @@
       "depthRating": "mid",
       "commonlyMisunderstood": false
     },
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      }
-    ],
     "imgY": "25%",
     "cardImgY": "0%"
   },
@@ -8722,59 +6465,7 @@
       "summary": "Early carry PvP burst window; falls off hard as DPS in late game. Damage too random and slow for consistent performance. CN: Nyx's inferior.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_SHIELD",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ]
+    }
   },
   "nephtys": {
     "id": "nephtys",
@@ -8921,51 +6612,6 @@
         "description": "S+ fit: team buff, CC, and Armor reduction support the kill chain she needs to become durable."
       }
     ],
-    "synergyPartners": [
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "hera",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "nezha": {
@@ -9102,54 +6748,7 @@
       "summary": "Strongest PvE DPS carry. Clears most Odyssey teams at Divine with 4 level-1 supports. PvE-optimized boss-agnostic kit. Awakened gear slots 1/3/4 shared with Zeus.",
       "depthRating": "mid",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ]
+    }
   },
   "nidhogg": {
     "id": "nidhogg",
@@ -9276,7 +6875,6 @@
       "commonlyMisunderstood": true
     },
     "synergyLinks": [],
-    "synergyPartners": [],
     "description": "A transformation-based physical Archer. Human form is the preparation phase; once Energy is full he turns into the Dark Dragon, a fast AoE carry with armor shred, burn, Dragon's Wrath amplification and a large share of True DMG. His output depends almost entirely on reaching Dark Dragon Form and keeping it alive.",
     "strengths": [
       "Huge damage ceiling in Dark Dragon Form - +150% ATK SPD, 150% ATK fan-shaped basic attacks and burn up to 80% ATK per sec at Lv4; in suitable fights he can account for 87-97% of team damage",
@@ -9442,52 +7040,6 @@
       "Single-target focus on Ultimate active — mark re-application hits only the nearest enemy",
       "No direct healing outside of the revive HP restore — vulnerable to sustained burst before marks expire",
       "Utility-focused — needs supporting DPS; does not function as a standalone damage carry"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ],
     "imgY": "5%",
     "cardImgY": "0%"
@@ -9749,59 +7301,7 @@
       "depthRating": "mid",
       "commonlyMisunderstood": false
     },
-    "synergyLinks": [],
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ]
+    "synergyLinks": []
   },
   "nymphia": {
     "id": "nymphia",
@@ -9863,52 +7363,6 @@
     ],
     "synergies": [
       "PLAYSTYLE_AREA_DAMAGE"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ],
     "imgY": "-100%",
     "cardImgY": "0%"
@@ -10032,59 +7486,7 @@
       "depthRating": "mid",
       "commonlyMisunderstood": false
     },
-    "synergyLinks": [],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_SHIELD",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ]
+    "synergyLinks": []
   },
   "pan": {
     "id": "pan",
@@ -10197,59 +7599,7 @@
       "ENEMY_VULNERABILITY"
     ],
     "baseAttackRate": 0.543,
-    "bossUltimatesPer90s": 5,
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ]
+    "bossUltimatesPer90s": 5
   },
   "pandora": {
     "id": "pandora",
@@ -10420,53 +7770,7 @@
       "depthRating": "low",
       "commonlyMisunderstood": false
     },
-    "synergyLinks": [],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    "synergyLinks": []
   },
   "pisces": {
     "id": "pisces",
@@ -10563,53 +7867,7 @@
       "commonlyMisunderstood": false
     },
     "strengths": [],
-    "weaknesses": [],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    "weaknesses": []
   },
   "poseidon": {
     "id": "poseidon",
@@ -10749,55 +8007,6 @@
         "type": "conditional",
         "description": "Hela carry enabled by Poseidon grouping alongside Khepri and Iris."
       }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
     ]
   },
   "prometheus": {
@@ -10919,57 +8128,6 @@
       "commonlyMisunderstood": false
     },
     "synergyLinks": [],
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "ratatoskr": {
@@ -11041,52 +8199,6 @@
     },
     "strengths": [],
     "weaknesses": [],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ],
     "imgY": "-100%",
     "cardImgY": "0%"
   },
@@ -11178,53 +8290,7 @@
       "PLAYSTYLE_AREA_DAMAGE"
     ],
     "baseAttackRate": 0.788,
-    "bossUltimatesPer90s": 5,
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    "bossUltimatesPer90s": 5
   },
   "scorpio": {
     "id": "scorpio",
@@ -11313,53 +8379,7 @@
       "PLAYSTYLE_AREA_DAMAGE"
     ],
     "baseAttackRate": 0.479,
-    "bossUltimatesPer90s": 6,
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    "bossUltimatesPer90s": 6
   },
   "sekhmet": {
     "id": "sekhmet",
@@ -11480,53 +8500,7 @@
       "summary": "Push for enemy grouping only. Single use case: group enemies for AoE follow-up. No other investment value.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    }
   },
   "serket": {
     "id": "serket",
@@ -11643,52 +8617,6 @@
       "SELF_HEAL",
       "SELF_SUSTAIN",
       "SELF_DAMAGE_REDUCTION"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ]
   },
   "set": {
@@ -11825,51 +8753,6 @@
         "heroId": "heracles",
         "type": "core",
         "description": "ATK% buff and lifesteal amplify Heracles burst windows."
-      }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      },
-      {
-        "heroId": "hera",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL"
-        ]
       }
     ]
   },
@@ -12018,55 +8901,6 @@
       "Needs setup time — first few seconds of a fight are her weakest point",
       "Tornado pathing is positioning-dependent; scattered enemies reduce hit frequency",
       "Single-target encounters (bosses) severely limit Realm of Frost proc rate"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
     ]
   },
   "sunwukong": {
@@ -12231,53 +9065,7 @@
       "summary": "Garbage multipliers and kit. Both CN and Excel agree completely: do not invest.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
-    ]
+    }
   },
   "tailao": {
     "id": "tailao",
@@ -12338,52 +9126,6 @@
     ],
     "synergies": [
       "SELF_HEAL"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ],
     "imgY": "-100%",
     "cardImgY": "0%"
@@ -12480,58 +9222,7 @@
       "SELF_SUSTAIN"
     ],
     "baseAttackRate": 0.86,
-    "bossUltimatesPer90s": 4,
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ]
+    "bossUltimatesPer90s": 4
   },
   "tefnut": {
     "id": "tefnut",
@@ -12654,57 +9345,6 @@
       "depthRating": "high",
       "commonlyMisunderstood": false
     },
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "mengpo",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "treant": {
@@ -12768,52 +9408,6 @@
     "synergies": [
       "PLAYSTYLE_AREA_DAMAGE",
       "SELF_SHIELD"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ],
     "imgY": "-100%",
     "cardImgY": "0%"
@@ -12932,59 +9526,7 @@
       "summary": "Late-game back row protection with shields, knockback, and stun. CN: unique ally protection mechanic. Tech use only becomes relevant months into the future.",
       "depthRating": "low",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ]
+    }
   },
   "ushabti": {
     "id": "ushabti",
@@ -13046,52 +9588,6 @@
     ],
     "synergies": [
       "ENEMY_ATTRIBUTE_REDUCTION"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ],
     "imgY": "-100%",
     "cardImgY": "0%"
@@ -13209,7 +9705,6 @@
     "strengths": [],
     "weaknesses": [],
     "detailComps": [],
-    "synergyPartners": [],
     "imgY": "-60%",
     "cardImgY": "0%"
   },
@@ -13296,52 +9791,6 @@
     "synergies": [
       "TEAM_SHIELD",
       "ENEMY_CROWD_CONTROL"
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "cronus",
-        "via": [
-          "TEAM_CDR",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_BUFF"
-        ]
-      }
     ],
     "imgY": "0%",
     "cardImgY": "0%"
@@ -13473,57 +9922,6 @@
       "One-shot before her death passive fires entirely neutralizes Calamity-Ridden",
       "CC immunity compositions fully negate the Jinx system"
     ],
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      }
-    ],
     "cardImgY": "0%"
   },
   "xuannv": {
@@ -13631,54 +10029,6 @@
         "level4": "[Play as Black]: extra damage becomes 300% ATK + 10% of the target's max HP (capped at 800% ATK). [Play as White]: the first 3 attacks deal 400% ATK + 60% of the target's lost HP (capped at 1000% ATK)."
       }
     },
-    "synergyPartners": [
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      },
-      {
-        "heroId": "diana",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      }
-    ],
     "synergies": [
       "PLAYSTYLE_BASIC_ATTACK_SCALER",
       "TEAM_ATK_SPD_UP",
@@ -13832,56 +10182,7 @@
       "summary": "Pull and group tool with energy removal. r10 syncs with Nezha for burst windows. r20 counters energy-cycling enemies.",
       "depthRating": "high",
       "commonlyMisunderstood": false
-    },
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "iris",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
-      }
-    ]
+    }
   },
   "yaoji": {
     "id": "yaoji",
@@ -13998,55 +10299,6 @@
     "strengths": [],
     "weaknesses": [],
     "detailComps": [],
-    "synergyPartners": [
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "tefnut",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_DAMAGE_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "mengpo",
-        "via": [
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_HEAL",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      }
-    ],
     "imgY": "-30%",
     "cardImgY": "0%"
   },
@@ -14205,63 +10457,7 @@
       "TEAM_HEAL"
     ],
     "baseAttackRate": 0.504,
-    "bossUltimatesPer90s": 4,
-    "synergyPartners": [
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_CC_IMMUNITY",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "cancer",
-        "via": [
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_DEBUFF_CLEANSE",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD",
-          "TEAM_CC_IMMUNITY"
-        ]
-      },
-      {
-        "heroId": "meret",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "TEAM_SHIELD"
-        ]
-      },
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_HEAL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      }
-    ]
+    "bossUltimatesPer90s": 4
   },
   "zaojun": {
     "id": "zaojun",
@@ -14523,62 +10719,6 @@
         "heroId": "diana",
         "type": "conditional",
         "description": "Diana armor debuff plus Zeus Judgment creates disproportionate burst."
-      }
-    ],
-    "synergyPartners": [
-      {
-        "heroId": "nezha",
-        "via": [
-          "TEAM_BUFF",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_VULNERABILITY",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "hephaestus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "ENEMY_CROWD_CONTROL",
-          "ENEMY_ARMOR_REDUCTION"
-        ]
-      },
-      {
-        "heroId": "dionysus",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_CDR",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_ENERGY_RESTORE",
-          "TEAM_SHIELD",
-          "ENEMY_VULNERABILITY"
-        ]
-      },
-      {
-        "heroId": "athena",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_DAMAGE_REDUCTION",
-          "TEAM_SHIELD",
-          "ENEMY_CROWD_CONTROL",
-          "TEAM_ENERGY_RESTORE"
-        ]
-      },
-      {
-        "heroId": "set",
-        "via": [
-          "TEAM_ATK_SPD_UP",
-          "TEAM_BUFF",
-          "TEAM_SHIELD",
-          "ENEMY_ARMOR_REDUCTION",
-          "ENEMY_CROWD_CONTROL"
-        ]
       }
     ]
   }

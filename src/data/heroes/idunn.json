@@ -138,59 +138,6 @@
       "description": "Cancer adds frontline energy, healing, shields, and control protection, helping Idunn cast more reliably while layering protection on the Golden Apple carrier."
     }
   ],
-  "synergyPartners": [
-    {
-      "heroId": "dionysus",
-      "via": [
-        "TEAM_CC_IMMUNITY",
-        "TEAM_DAMAGE_REDUCTION",
-        "TEAM_DEBUFF_CLEANSE",
-        "TEAM_ENERGY_RESTORE",
-        "TEAM_HEAL",
-        "TEAM_SHIELD",
-        "ENEMY_VULNERABILITY"
-      ]
-    },
-    {
-      "heroId": "cancer",
-      "via": [
-        "TEAM_DAMAGE_REDUCTION",
-        "TEAM_DEBUFF_CLEANSE",
-        "TEAM_ENERGY_RESTORE",
-        "TEAM_HEAL",
-        "TEAM_SHIELD",
-        "TEAM_CC_IMMUNITY"
-      ]
-    },
-    {
-      "heroId": "hephaestus",
-      "via": [
-        "TEAM_BUFF",
-        "TEAM_DAMAGE_REDUCTION",
-        "TEAM_ENERGY_RESTORE",
-        "TEAM_HEAL",
-        "ENEMY_ARMOR_REDUCTION"
-      ]
-    },
-    {
-      "heroId": "mengpo",
-      "via": [
-        "TEAM_BUFF",
-        "TEAM_DEBUFF_CLEANSE",
-        "TEAM_HEAL",
-        "TEAM_ENERGY_RESTORE"
-      ]
-    },
-    {
-      "heroId": "meret",
-      "via": [
-        "TEAM_BUFF",
-        "TEAM_DAMAGE_REDUCTION",
-        "TEAM_HEAL",
-        "TEAM_SHIELD"
-      ]
-    }
-  ],
   "imgY": "-42%",
   "cardImgY": "0%"
 }

@@ -103,54 +103,6 @@
       "level4": "[Play as Black]: extra damage becomes 300% ATK + 10% of the target's max HP (capped at 800% ATK). [Play as White]: the first 3 attacks deal 400% ATK + 60% of the target's lost HP (capped at 1000% ATK)."
     }
   },
-  "synergyPartners": [
-    {
-      "heroId": "hephaestus",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "TEAM_ENERGY_RESTORE",
-        "ENEMY_CROWD_CONTROL",
-        "ENEMY_ARMOR_REDUCTION"
-      ]
-    },
-    {
-      "heroId": "dionysus",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_CDR",
-        "TEAM_ENERGY_RESTORE",
-        "ENEMY_VULNERABILITY"
-      ]
-    },
-    {
-      "heroId": "iris",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "ENEMY_CROWD_CONTROL",
-        "ENEMY_VULNERABILITY"
-      ]
-    },
-    {
-      "heroId": "set",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "ENEMY_ARMOR_REDUCTION",
-        "ENEMY_CROWD_CONTROL"
-      ]
-    },
-    {
-      "heroId": "diana",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "TEAM_ENERGY_RESTORE",
-        "ENEMY_ARMOR_REDUCTION"
-      ]
-    }
-  ],
   "synergies": [
     "PLAYSTYLE_BASIC_ATTACK_SCALER",
     "TEAM_ATK_SPD_UP",

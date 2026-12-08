@@ -132,52 +132,5 @@
     "summary": "Strongest PvE DPS carry. Clears most Odyssey teams at Divine with 4 level-1 supports. PvE-optimized boss-agnostic kit. Awakened gear slots 1/3/4 shared with Zeus.",
     "depthRating": "mid",
     "commonlyMisunderstood": false
-  },
-  "synergyPartners": [
-    {
-      "heroId": "hephaestus",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "TEAM_ENERGY_RESTORE",
-        "ENEMY_CROWD_CONTROL",
-        "ENEMY_ARMOR_REDUCTION"
-      ]
-    },
-    {
-      "heroId": "dionysus",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_CDR",
-        "TEAM_ENERGY_RESTORE",
-        "ENEMY_VULNERABILITY"
-      ]
-    },
-    {
-      "heroId": "iris",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "ENEMY_CROWD_CONTROL",
-        "ENEMY_VULNERABILITY"
-      ]
-    },
-    {
-      "heroId": "set",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "ENEMY_ARMOR_REDUCTION",
-        "ENEMY_CROWD_CONTROL"
-      ]
-    },
-    {
-      "heroId": "athena",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "ENEMY_CROWD_CONTROL"
-      ]
-    }
-  ]
+  }
 }

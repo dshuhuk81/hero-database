@@ -116,54 +116,5 @@
     "summary": "Enemy Horus executes your team; your Horus jumps and dies. Do not invest.",
     "depthRating": "low",
     "commonlyMisunderstood": false
-  },
-  "synergyPartners": [
-    {
-      "heroId": "nezha",
-      "via": [
-        "TEAM_BUFF",
-        "ENEMY_CROWD_CONTROL",
-        "ENEMY_ARMOR_REDUCTION",
-        "ENEMY_VULNERABILITY",
-        "TEAM_ENERGY_RESTORE"
-      ]
-    },
-    {
-      "heroId": "hephaestus",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "TEAM_ENERGY_RESTORE",
-        "ENEMY_CROWD_CONTROL",
-        "ENEMY_ARMOR_REDUCTION"
-      ]
-    },
-    {
-      "heroId": "dionysus",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_CDR",
-        "TEAM_ENERGY_RESTORE",
-        "ENEMY_VULNERABILITY"
-      ]
-    },
-    {
-      "heroId": "iris",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "ENEMY_CROWD_CONTROL",
-        "ENEMY_VULNERABILITY"
-      ]
-    },
-    {
-      "heroId": "set",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "ENEMY_ARMOR_REDUCTION",
-        "ENEMY_CROWD_CONTROL"
-      ]
-    }
-  ]
+  }
 }

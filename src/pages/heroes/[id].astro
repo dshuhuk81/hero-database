@@ -178,14 +178,6 @@ function virtueAssetUrl(name: string, rarity?: string): string {
 // renders the same chip twice.
 const tagChips = [...new Set(((hero.synergies ?? []) as string[]).map(prettyTag))].slice(0, 6);
 
-const partners = (hero.synergyPartners ?? []).map((p: any) => ({
-  id: p.heroId,
-  name: localizeHeroData(getHeroById(p.heroId) as any, locale)?.name
-    ?? allHeroes.find((h) => h.id === p.heroId)?.name
-    ?? p.heroId,
-  image: `${R2}/heroes/thumbs/${p.heroId}-96.webp`,
-}));
-
 // What the strongest players actually run (aggregated, see tools/android/scripts/export_player_builds.py).
 const playerBuild = ((playerBuilds as Record<string, any>)[hero.id] ?? null) as null | {
   artifacts: Record<string, { id: number; name: string; pct: number }[]>;
@@ -219,7 +211,6 @@ const tabs = [
   ...(divineThroneEntry ? [{ id: "sec-divine-throne", label: "Divine Throne" }] : []),
   ...(playerVirtues.length ? [{ id: "sec-virtues", label: "Virtues" }] : []),
   ...(playerArtifactSlots.length ? [{ id: "sec-artifacts", label: "Artifacts" }] : []),
-  ...(partners.length ? [{ id: "sec-synergy", label: "Synergy" }] : []),
   ...(heroInvest ? [{ id: "sec-invest", label: "Investment" }] : []),
 ];
 ---
@@ -491,22 +482,6 @@ const tabs = [
                   ))}
             </div>
             <p class="lt-body lt-artifact-note"><a href={localizePath("/artifact-recipe", locale)}>Artifact Recipe Calculator</a></p>
-          </section>
-        )}
-
-        <!-- =========================================================== SYNERGY -->
-        {partners.length > 0 && (
-          <section class="lt-section" id="sec-synergy">
-            <h2 class="lt-h2 lt-h2-center">Synergy Partners</h2>
-            <div class="lt-flourish lt-flourish-center"></div>
-            <div class="lt-partners">
-              {partners.map((p: any) => (
-                <div class="lt-partner">
-                  <img src={p.image} alt="" width="56" height="56" loading="lazy" />
-                  <span class="lt-partner-name">{p.name}</span>
-                </div>
-              ))}
-            </div>
           </section>
         )}
 
@@ -1251,42 +1226,6 @@ const tabs = [
       .virtue-rarity-purple .lt-virtue-name { color: #a78bfa; }
       .virtue-rarity-gold .lt-virtue-name { color: #eab308; }
       .virtue-rarity-red .lt-virtue-name { color: #ef4444; }
-
-      .lt-partners {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: var(--space-4);
-      }
-      .lt-partner {
-        display: flex;
-        align-items: center;
-        gap: var(--space-4);
-        min-height: 88px;
-        padding: var(--space-4);
-        background: var(--bg-raised);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-lg);
-        transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
-      }
-      .lt-partner:hover {
-        transform: translateY(-2px);
-        border-color: var(--border-medium);
-      }
-      .lt-partner img {
-        width: 64px;
-        height: 64px;
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--border-medium);
-        flex: 0 0 auto;
-        object-fit: cover;
-      }
-      .lt-partner-name {
-        min-width: 0;
-        font-size: var(--text-lg);
-        font-weight: var(--weight-bold);
-        line-height: var(--leading-snug);
-        color: var(--text-bright);
-      }
 
       .lt-invest-value {
         margin: 0;

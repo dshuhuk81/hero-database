@@ -143,54 +143,5 @@
     "Needs setup time — first few seconds of a fight are her weakest point",
     "Tornado pathing is positioning-dependent; scattered enemies reduce hit frequency",
     "Single-target encounters (bosses) severely limit Realm of Frost proc rate"
-  ],
-  "synergyPartners": [
-    {
-      "heroId": "nezha",
-      "via": [
-        "TEAM_BUFF",
-        "ENEMY_CROWD_CONTROL",
-        "ENEMY_ARMOR_REDUCTION",
-        "ENEMY_VULNERABILITY",
-        "TEAM_ENERGY_RESTORE"
-      ]
-    },
-    {
-      "heroId": "hephaestus",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "TEAM_ENERGY_RESTORE",
-        "ENEMY_CROWD_CONTROL",
-        "ENEMY_ARMOR_REDUCTION"
-      ]
-    },
-    {
-      "heroId": "dionysus",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_CDR",
-        "TEAM_ENERGY_RESTORE",
-        "ENEMY_VULNERABILITY"
-      ]
-    },
-    {
-      "heroId": "iris",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "ENEMY_CROWD_CONTROL",
-        "ENEMY_VULNERABILITY"
-      ]
-    },
-    {
-      "heroId": "set",
-      "via": [
-        "TEAM_ATK_SPD_UP",
-        "TEAM_BUFF",
-        "ENEMY_ARMOR_REDUCTION",
-        "ENEMY_CROWD_CONTROL"
-      ]
-    }
   ]
 }
