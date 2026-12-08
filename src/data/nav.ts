@@ -338,7 +338,7 @@ export const navEntries: NavEntry[] = [
   {
     label: "Artifact Enhancement Tool",
     href: "/artifact-enhancement",
-    group: "heroes",
+    group: "tools",
     teaser: true,
     description: {
       en: "Preview awakened-effect values and enhancement success rates",
