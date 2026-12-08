@@ -3,6 +3,7 @@ export const prerender = true;
 
 import { heroes } from "../data/heroes/withRatings";
 import playerBuilds from "../data/generated/player-builds.json";
+import playerMeta from "../data/generated/player-builds-meta.json";
 import Base from "../layouts/Base.astro";
 import SupportStrip from "../components/SupportStrip.astro";
 import PageHero from "../components/PageHero.astro";
@@ -24,9 +25,12 @@ function virtueImage(icon: { name: string; rarity: string } | null): string {
   return `${R2}/images/virtues/sets/${icon.name.replace(/\s+[IVX]+$/, "").toLowerCase().replace(/[^a-z0-9]/g, "")}_${icon.rarity}.png`;
 }
 
-// Heroes that have player data (and are released, unless in dev).
+// Heroes with usable player data only: fewer than 8 artifact effect entries means too little was read.
+const MIN_EFFECT_ENTRIES = 8;
+const hasData = (id: string) =>
+  Object.values(builds[id].artifacts).reduce((n, slot) => n + slot.length, 0) >= MIN_EFFECT_ENTRIES;
 const list = (heroes as any[])
-  .filter((hero) => builds[hero.id] && (import.meta.env.DEV || hero.release !== false))
+  .filter((hero) => builds[hero.id] && hasData(hero.id) && (import.meta.env.DEV || hero.release !== false))
   .map((hero) => {
     const build = builds[hero.id];
     // Four effects with the highest summed share over all four slots.
@@ -82,7 +86,10 @@ const share = (n: number) => Math.round((100 * n) / total);
 
   <div class="page-wrapper page-content pbp-page">
     <section class="pbp-meta" aria-labelledby="pbp-meta-title">
-      <h2 class="pbp-h2" id="pbp-meta-title">Across all heroes</h2>
+      <div class="pbp-meta-head">
+        <h2 class="pbp-h2" id="pbp-meta-title">Across all heroes</h2>
+        <p class="pbp-basis">Based on {playerMeta.players} players</p>
+      </div>
       <div class="pbp-meta-grid">
         <div class="pbp-panel">
           <h3 class="pbp-h3">Most used Virtues</h3>

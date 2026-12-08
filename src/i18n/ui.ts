@@ -369,6 +369,7 @@ const translations: TranslationTree = {
     "/heroes": { en: "Hero List", de: "Heldenliste", es: "Lista de héroes", ru: "Список героев", zh: "英雄列表" },
     "/tierlist": { en: "Tier List", de: "Tier-Liste", es: "Lista de niveles", ru: "Тир-лист", zh: "英雄梯队" },
     "/hero-stats": { en: "Hero Stats", de: "Heldenattribute", es: "Atributos de héroes", ru: "Характеристики героев", zh: "英雄属性" },
+    "/player-builds": { en: "Player Builds", de: "Spieler-Builds", es: "Builds de jugadores", ru: "Сборки игроков", zh: "玩家配装" },
     "/relic-investment": { en: "Relic Investment", de: "Relikt-Investition", es: "Inversión de reliquia", ru: "Вложения в реликвии", zh: "圣物培养" },
     "/virtues": { en: "Virtue List", de: "Tugendenliste", es: "Lista de virtudes", ru: "Список добродетелей", zh: "美德列表" },
     "/guides": { en: "Guides", de: "Guides", es: "Guías", ru: "Гайды", zh: "攻略" },

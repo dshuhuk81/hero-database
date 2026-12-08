@@ -100,6 +100,11 @@ def main() -> None:
             ] if len(with_virtues) >= args.min_sample else [],
         }
     Path(args.out).write_text(json.dumps(dict(sorted(result.items())), indent=1, ensure_ascii=False) + "\n")
+    # Distinct players whose heroes were read (shown as "Based on N players" on /player-builds).
+    players = {o["uid"] for entry in json.loads(SRC.read_text()) for o in entry["owners"]}
+    meta = Path(args.out).with_name("player-builds-meta.json")
+    meta.write_text(json.dumps({"players": len(players)}, indent=1) + "\n")
+    print(f"{len(players)} distinct players -> {meta}")
     print(f"{len(result)} heroes written to {args.out}; skipped (too few samples or unmapped): {len(skipped)}")
     for name, n in skipped:
         print(f"  skipped {name}: {n}")

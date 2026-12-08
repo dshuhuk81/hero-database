@@ -68,3 +68,6 @@
 .pbp-card-virtues img { width: 32px; height: 46px; object-fit: contain; }
 .pbp-vtext { color: var(--text-muted); font-size: var(--text-xs); }
 .pbp-empty { margin: var(--space-6) 0; color: var(--text-muted); text-align: center; }
+.pbp-meta-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); margin: var(--space-8) 0 var(--space-4); }
+.pbp-meta-head .pbp-h2 { margin: 0; text-align: left; }
+.pbp-basis { margin: 0; color: var(--text-secondary); font-size: var(--text-md); }
