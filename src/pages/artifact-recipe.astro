@@ -9,7 +9,8 @@ import "../styles/artifact-recipe.css";
 
 const slots = Object.keys(data.POOLS);
 const stats = data.STAT as Record<string, { n: string }>;
-const qualities = [13, 12, 10, 8];
+/* rarity names from the client (EquipQualityName) */
+const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exalted"], [8, "Legendary"]];
 ---
 
 <Base
@@ -58,7 +59,7 @@ const qualities = [13, 12, 10, 8];
 
         <fieldset class="ar-field">
           <legend>Target effects <span class="ar-count" id="ar-count">0 of 4</span></legend>
-          <p class="ar-hint">Tap an effect to make it a target. <b>Already have one of them on your artifact?</b>
+          <p class="ar-hint"><b>Already have one of them on your artifact?</b>
             Tap <b>Lock</b> next to it: it is Fate-locked and kept, and only the other targets are refined.
             Locking is often the only way to get all four.</p>
           {slots.map(s => (
@@ -77,10 +78,10 @@ const qualities = [13, 12, 10, 8];
         </fieldset>
 
         <fieldset class="ar-field">
-          <legend>Spare artifact quality</legend>
+          <legend>Spare artifact rarity</legend>
           <div class="ar-seg">
-            {qualities.map(q => (
-              <label><input type="radio" name="quality" value={q} checked={q === 13} /><span>q{q}</span></label>
+            {qualities.map(([q, name]) => (
+              <label><input type="radio" name="quality" value={q} checked={q === 13} /><span>{name}</span></label>
             ))}
           </div>
         </fieldset>

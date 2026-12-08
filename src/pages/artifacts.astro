@@ -106,7 +106,7 @@ import Base from "../layouts/Base.astro";
           <header><span class="slot-badge">01</span><div><span>Equipped position</span><h3>Core damage</h3></div></header>
           <ul class="target-effects"><li>M-DMG Bonus</li><li>CRIT Rate</li><li>CRIT DMG Bonus</li><li>Hit Bonus</li></ul>
           <div class="material-picks">
-            <span>Main fodder, q13</span>
+            <span>Main fodder, Divine</span>
             <figure><img src="/artifacts/artifact-13.png" alt="Hefty artifact from position 3" /><figcaption>Hefty · 3 &times;13</figcaption></figure>
             <figure><img src="/artifacts/artifact-32.png" alt="Arcane artifact from position 2" /><figcaption>Arcane · 2 &times;12</figcaption></figure>
             <figure><img src="/artifacts/artifact-34.png" alt="Arcane artifact from position 4" /><figcaption>Arcane · 4 &times;12</figcaption></figure>
@@ -116,7 +116,7 @@ import Base from "../layouts/Base.astro";
           <header><span class="slot-badge">02</span><div><span>Equipped position</span><h3>Survival</h3></div></header>
           <ul class="target-effects"><li>CRIT RES</li><li>Dodge Rate</li></ul>
           <div class="material-picks">
-            <span>Main fodder, q13</span>
+            <span>Main fodder, Divine</span>
             <figure><img src="/artifacts/artifact-11.png" alt="Hefty artifact from position 1" /><figcaption>Hefty · 1 &times;28</figcaption></figure>
             <figure><img src="/artifacts/artifact-22.png" alt="Nimble artifact from position 2" /><figcaption>Nimble · 2 &times;14</figcaption></figure>
             <figure><img src="/artifacts/artifact-33.png" alt="Arcane artifact from position 3" /><figcaption>Arcane · 3 &times;12</figcaption></figure>
@@ -126,7 +126,7 @@ import Base from "../layouts/Base.astro";
           <header><span class="slot-badge">03</span><div><span>Equipped position</span><h3>Ultimate &amp; survival</h3></div></header>
           <ul class="target-effects"><li>Ultimate Power</li><li>Dodge Rate</li><li>CRIT RES</li><li>ATK %</li></ul>
           <div class="material-picks">
-            <span>Main fodder, q13</span>
+            <span>Main fodder, Divine</span>
             <figure><img src="/artifacts/artifact-14.png" alt="Hefty artifact from position 4" /><figcaption>Hefty · 4 &times;2</figcaption></figure>
             <figure><img src="/artifacts/artifact-21.png" alt="Nimble artifact from position 1" /><figcaption>Nimble · 1 &times;2</figcaption></figure>
             <figure><img src="/artifacts/artifact-31.png" alt="Arcane artifact from position 1" /><figcaption>Arcane · 1 &times;21</figcaption></figure>
@@ -136,7 +136,7 @@ import Base from "../layouts/Base.astro";
           <header><span class="slot-badge">04</span><div><span>Equipped position</span><h3>Crit damage</h3></div></header>
           <ul class="target-effects"><li>CRIT Rate</li><li>CRIT DMG Bonus</li><li>M-DMG Bonus</li><li>Hit Bonus</li></ul>
           <div class="material-picks">
-            <span>Main fodder, q13</span>
+            <span>Main fodder, Divine</span>
             <figure><img src="/artifacts/artifact-13.png" alt="Hefty artifact from position 3" /><figcaption>Hefty · 3 &times;5</figcaption></figure>
             <figure><img src="/artifacts/artifact-24.png" alt="Nimble artifact from position 4" /><figcaption>Nimble · 4 &times;5</figcaption></figure>
             <figure><img src="/artifacts/artifact-31.png" alt="Arcane artifact from position 1" /><figcaption>Arcane · 1 &times;5</figcaption></figure>
@@ -329,8 +329,8 @@ import Base from "../layouts/Base.astro";
             <div class="seg" id="simTier" role="group" aria-label="Visible Awakened Effect count"></div></div>
           <div class="ctl"><label for="simStone">Targeting Stone · match the frame</label>
             <div class="seg" id="simStone" role="group" aria-label="Targeting Stone strength by frame"></div></div>
-          <div class="ctl"><label for="simQual">Fodder quality</label>
-            <div class="seg" id="simQual" role="group" aria-label="Fodder quality"></div></div>
+          <div class="ctl"><label for="simQual">Fodder rarity</label>
+            <div class="seg" id="simQual" role="group" aria-label="Fodder rarity"></div></div>
           <div class="ctl"><label>&nbsp;</label>
             <div class="seg"><button type="button" id="simReset">Clear all</button></div></div>
         </div>
@@ -550,6 +550,9 @@ function calcPool(attrIds, deltas, locked, openSlots){
 }
 
 /* weight deltas from a material load-out */
+/* rarity names from the client (EquipQualityName) */
+const RARITY = { 13: "Divine", 12: "Mythic", 10: "Exalted", 8: "Legendary" };
+
 function buildDeltas(stones, stoneTier, fodder, quality){
   const d = {};
   const add = (id, v) => { d[id] = (d[id] || 0) + v; };
@@ -816,7 +819,7 @@ function renderPan(host, attrIds, weights, probs, opts = {}){
     const stoneFrames = ["△ T1", "◇ T2", "⬠ T3", "★ T4", "✦ T5"];
     segment(el.stone, [1,2,3,4,5].map(t => ({ label: stoneFrames[t - 1], value: t })),
       state.stoneTier, v => { state.stoneTier = v; draw(); });
-    segment(el.qual, [8,10,12,13].map(q => ({ label: "q" + q, value: q })),
+    segment(el.qual, [13,12,10,8].map(q => ({ label: RARITY[q], value: q })),
       state.quality, v => { state.quality = v; draw(); });
 
     el.stoneLabel.textContent = "· T" + state.stoneTier + " (+" +
