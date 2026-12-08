@@ -70,7 +70,6 @@
 .pbp-virtue img { width: 32px; height: 46px; object-fit: contain; }
 .pbp-virtue-noimg { display: block; width: 32px; height: 46px; }
 .pbp-virtue-name { color: var(--text-primary); font-size: var(--text-xs); font-weight: var(--weight-semibold); text-align: center; }
-.pbp-virtue-pieces { color: var(--text-muted); font-size: var(--text-xs); }
 .pbp-empty { margin: var(--space-6) 0; color: var(--text-muted); text-align: center; }
 .pbp-meta-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); margin: var(--space-8) 0 var(--space-4); }
 .pbp-meta-head .pbp-h2 { margin: 0; text-align: left; }

@@ -216,6 +216,7 @@ export const navEntries: NavEntry[] = [
       ru: "Эффекты артефактов и добродетели лучших игроков",
       zh: "顶尖玩家使用的神器效果与美德",
     },
+    badge: { text: { en: "New", de: "Neu", es: "Nuevo", ru: "Новое", zh: "新" }, color: "var(--accent-new)", until: "2026-12-22" },
     icon: `<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
   },
   {
