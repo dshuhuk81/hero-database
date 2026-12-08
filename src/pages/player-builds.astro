@@ -1,0 +1,213 @@
+---
+export const prerender = true;
+
+import { heroes } from "../data/heroes/withRatings";
+import playerBuilds from "../data/generated/player-builds.json";
+import Base from "../layouts/Base.astro";
+import SupportStrip from "../components/SupportStrip.astro";
+import PageHero from "../components/PageHero.astro";
+import HeroFrameCard from "../components/HeroFrameCard.astro";
+import "../styles/player-builds.css";
+
+const R2 = "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev";
+
+type Build = {
+  sample: number;
+  artifacts: Record<string, { id: number; name: string; pct: number }[]>;
+  virtues: { name: string; pieces: number; pct: number; icon: { name: string; rarity: string } | null }[];
+};
+const builds = playerBuilds as Record<string, Build>;
+
+function virtueImage(icon: { name: string; rarity: string } | null): string {
+  if (!icon) return "";
+  // Set-level tablet from the client archive (not a single puzzle piece).
+  return `${R2}/images/virtues/sets/${icon.name.replace(/\s+[IVX]+$/, "").toLowerCase().replace(/[^a-z0-9]/g, "")}_${icon.rarity}.png`;
+}
+
+// Heroes that have player data (and are released, unless in dev).
+const list = (heroes as any[])
+  .filter((hero) => builds[hero.id] && (import.meta.env.DEV || hero.release !== false))
+  .map((hero) => {
+    const build = builds[hero.id];
+    // Four effects with the highest summed share over all four slots.
+    const score = new Map<string, number>();
+    for (const slot of Object.values(build.artifacts)) {
+      for (const effect of slot) score.set(effect.name, (score.get(effect.name) ?? 0) + effect.pct);
+    }
+    const effects = [...score.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([name]) => name);
+    return {
+      id: hero.id as string,
+      name: hero.name as string,
+      cls: (hero.class ?? "") as string,
+      role: (hero.role ?? "") as string,
+      faction: (hero.faction ?? "") as string,
+      effects,
+      virtues: build.virtues.slice(0, 3).map((v) => ({ ...v, image: virtueImage(v.icon) })),
+    };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const classes = [...new Set(list.map((h) => h.cls).filter(Boolean))].sort();
+const roles = [...new Set(list.map((h) => h.role).filter(Boolean))].sort();
+
+// Meta: in how many heroes' lists does an entry appear.
+const virtueCount = new Map<string, { n: number; image: string }>();
+const effectCount: Record<string, Map<string, number>> = { "1": new Map(), "2": new Map(), "3": new Map(), "4": new Map() };
+for (const hero of list) {
+  const build = builds[hero.id];
+  for (const v of build.virtues) {
+    const entry = virtueCount.get(v.name) ?? { n: 0, image: virtueImage(v.icon) };
+    entry.n += 1;
+    virtueCount.set(v.name, entry);
+  }
+  for (const slot of Object.keys(effectCount)) {
+    for (const e of build.artifacts[slot] ?? []) {
+      effectCount[slot].set(e.name, (effectCount[slot].get(e.name) ?? 0) + 1);
+    }
+  }
+}
+const total = list.length;
+const topVirtues = [...virtueCount.entries()].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0])).slice(0, 8);
+const topEffects = Object.fromEntries(
+  Object.entries(effectCount).map(([slot, map]) => [slot, [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5)]),
+);
+const share = (n: number) => Math.round((100 * n) / total);
+---
+
+<Base
+  title="Player Builds | Motto Immortal Database"
+  description="The artifact effects and Virtues the strongest players actually run, for every hero and across the roster."
+>
+  <PageHero id="player-builds" tag="Hero Database" headline="Player Builds" subtitle="Artifact effects and Virtues the strongest players run" />
+
+  <div class="page-wrapper page-content pbp-page">
+    <section class="pbp-meta" aria-labelledby="pbp-meta-title">
+      <h2 class="pbp-h2" id="pbp-meta-title">Across all heroes</h2>
+      <div class="pbp-meta-grid">
+        <div class="pbp-panel">
+          <h3 class="pbp-h3">Most used Virtues</h3>
+          <ul class="pbp-vlist">
+            {topVirtues.map(([name, v]) => (
+              <li class="pbp-vrow">
+                {v.image ? <img src={v.image} alt="" width="36" height="46" loading="lazy" decoding="async" /> : <span class="pbp-noimg" aria-hidden="true"></span>}
+                <span class="pbp-vmain">
+                  <span class="pbp-name">{name}</span>
+                  <progress class="pbp-bar" max="100" value={share(v.n)} aria-label={`${name} ${share(v.n)}%`}></progress>
+                </span>
+                <span class="pbp-val">{share(v.n)}%</span>
+              </li>
+            ))}
+          </ul>
+          <p class="pbp-note">Share of heroes that have it among their top Virtues.</p>
+        </div>
+
+        <div class="pbp-panel">
+          <h3 class="pbp-h3">Top artifact effects</h3>
+          <div class="pbp-tabs" role="tablist" aria-label="Artifact slot">
+            {["1", "2", "3", "4"].map((s) => (
+              <button class={`pbp-tab${s === "1" ? " is-active" : ""}`} type="button" role="tab" data-slot={s} aria-selected={s === "1" ? "true" : "false"}>Slot {s}</button>
+            ))}
+          </div>
+          {["1", "2", "3", "4"].map((s) => (
+            <ul class={`pbp-elist${s === "1" ? "" : " is-hidden"}`} data-panel={s}>
+              {topEffects[s].map(([name, n]) => (
+                <li class="pbp-erow">
+                  <span class="pbp-name">{name}</span>
+                  <span class="pbp-val">{share(n)}%</span>
+                  <progress class="pbp-bar" max="100" value={share(n)} aria-label={`${name} ${share(n)}%`}></progress>
+                </li>
+              ))}
+            </ul>
+          ))}
+          <p class="pbp-note">Share of heroes that have it among their top effects of the slot.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pbp-list" aria-labelledby="pbp-list-title">
+      <h2 class="pbp-h2" id="pbp-list-title">By hero</h2>
+      <div class="pbp-toolbar">
+        <input type="search" id="pbpSearch" class="pbp-search" placeholder="Search hero by name..." aria-label="Search hero by name" autocomplete="off" />
+        <div class="pbp-chips" role="group" aria-label="Filter by class">
+          {classes.map((c) => <button class="pbp-chip" type="button" data-group="class" data-value={c} aria-pressed="false">{c}</button>)}
+        </div>
+        <div class="pbp-chips" role="group" aria-label="Filter by role">
+          {roles.map((r) => <button class="pbp-chip" type="button" data-group="role" data-value={r} aria-pressed="false">{r}</button>)}
+        </div>
+        <p class="pbp-count" id="pbpCount" aria-live="polite">{list.length} heroes</p>
+      </div>
+
+      <div class="pbp-grid" id="pbpGrid">
+        {list.map((hero) => (
+          <article class="pbp-card" data-name={hero.name.toLowerCase()} data-class={hero.cls} data-role={hero.role}>
+            <div class="pbp-frame">
+              <HeroFrameCard hero={{ id: hero.id, name: hero.name, faction: hero.faction.toLowerCase() }} href={`/heroes/${hero.id}`} />
+            </div>
+            <div class="pbp-card-main">
+              <a class="pbp-card-name" href={`/heroes/${hero.id}`}>{hero.name}</a>
+              <ul class="pbp-effects">
+                {hero.effects.map((e) => <li class="pbp-effect">{e}</li>)}
+              </ul>
+              <div class="pbp-card-virtues">
+                {hero.virtues.map((v) => (
+                  v.image
+                    ? <img src={v.image} alt={`${v.name} x${v.pieces}`} title={`${v.name} x${v.pieces}`} width="32" height="46" loading="lazy" decoding="async" />
+                    : <span class="pbp-vtext" title={`${v.name} x${v.pieces}`}>{v.name}</span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="pbp-empty" id="pbpEmpty" hidden>No hero matches.</p>
+    </section>
+  </div>
+
+  <SupportStrip />
+</Base>
+
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>(".pbp-card")];
+  const search = document.getElementById("pbpSearch") as HTMLInputElement;
+  const count = document.getElementById("pbpCount")!;
+  const empty = document.getElementById("pbpEmpty")!;
+  const active: Record<string, Set<string>> = { class: new Set(), role: new Set() };
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const card of cards) {
+      const ok =
+        (!q || card.dataset.name!.includes(q)) &&
+        (!active.class.size || active.class.has(card.dataset.class!)) &&
+        (!active.role.size || active.role.has(card.dataset.role!));
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    count.textContent = `${shown} ${shown === 1 ? "hero" : "heroes"}`;
+    empty.hidden = shown > 0;
+  }
+
+  search.addEventListener("input", apply);
+  document.querySelectorAll<HTMLButtonElement>(".pbp-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const set = active[chip.dataset.group!];
+      const on = !set.has(chip.dataset.value!);
+      if (on) set.add(chip.dataset.value!);
+      else set.delete(chip.dataset.value!);
+      chip.setAttribute("aria-pressed", String(on));
+      apply();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>(".pbp-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll<HTMLButtonElement>(".pbp-tab").forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", String(on));
+      });
+      document.querySelectorAll<HTMLElement>(".pbp-elist").forEach((l) => l.classList.toggle("is-hidden", l.dataset.panel !== tab.dataset.slot));
+    });
+  });
+</script>

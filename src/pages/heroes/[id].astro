@@ -11,18 +11,11 @@ import { getLocaleFromPathname, localizePath, type Locale } from "../../i18n/con
 import invest from "../../data/ratings/invest.json";
 import divineThroneData from "../../data/divine-throne.json";
 import throneCnPreviews from "../../data/divinethrone/throne-previews.json";
-import allVirtues from "../../data/virtues.json";
 import playerBuilds from "../../data/generated/player-builds.json";
 import db from "../../data/all_heroes_db.json";
 import { HERO_RATING_FIELDS } from "../../data/ratings/heroRatingFields.js";
 
 const R2 = "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev";
-const VIRTUE_RARITY_SUFFIX: Record<string, string> = {
-  blue: "_rare",
-  purple: "_epic",
-  gold: "_elite",
-  red: "_legendary",
-};
 
 export function getStaticPaths() {
   return heroes
@@ -168,11 +161,10 @@ function prettyTag(tag: string): string {
 }
 
 function virtueAssetUrl(name: string, rarity?: string): string {
-  const compact = name.replace(/\s+/g, "").replace(/[^a-zA-Z0-9]/g, "");
+  const compact = name.replace(/\s+[IVX]+$/, "").toLowerCase().replace(/[^a-z0-9]/g, "");
   if (!compact) return "";
-  const baseName = compact.charAt(0).toLowerCase() + compact.slice(1);
-  const suffix = VIRTUE_RARITY_SUFFIX[rarity ?? "gold"] ?? VIRTUE_RARITY_SUFFIX.gold;
-  return `${R2}/images/virtues/${baseName}${suffix}.png`;
+  // Set-level tablet from the client archive (not a single puzzle piece).
+  return `${R2}/images/virtues/sets/${compact}_${rarity ?? "gold"}.png`;
 }
 // Dedupe: TEAM_HEAL and SELF_HEAL both flatten to "Heal", so the raw list
 // renders the same chip twice.

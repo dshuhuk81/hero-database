@@ -238,14 +238,6 @@ const heroOptions = (heroes as any[])
     heroSel.appendChild(opt);
   }
 
-  function assignSlot(i: number, setName: string, count: number) {
-    setSels[i].value = setName;
-    syncCount(i);
-    const cnt = cntSels[i];
-    cnt.value = String(count);
-    if (cnt.value !== String(count)) cnt.value = cnt.options[0].value;
-  }
-
   let currentHero: any = null;
 
   // Map a hero's ASCII grid ('#' = unlocked) to the open-cell set, anchored top-left.
