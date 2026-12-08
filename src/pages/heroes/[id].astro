@@ -60,7 +60,7 @@ const divineThroneEntry = globalThroneEntry ?? (cnThrone && {
   throneAssetId: cnThrone.throneAssetId,
   milestones: cnThrone.milestones.map((m: any) => ({ level: m.level, text: { zh: m.zh, en: m.en, de: m.de } })),
 });
-const divineThroneCnPreview = cnThrone ? { cnOpenDate: cnThrone.cnOpenDate } : null;
+const divineThroneCnPreview = cnThrone ? { cnOpenDate: cnThrone.cnOpenDate, globalOpenDate: cnThrone.globalOpenDate ?? null } : null;
 
 // ---------------------------------------------------------------- stat ranking
 // The reference page shows "#9/40" next to each stat. We can do the same for

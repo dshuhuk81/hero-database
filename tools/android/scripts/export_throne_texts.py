@@ -11,7 +11,9 @@ Chinese text is the source; "en" and "de" are filled in by hand/translation and 
 
     tools/android/run.sh export_throne_texts.py --cn out/emu_pull/<date>_plain/x_cn [--global out/emu_pull/<date>_plain/x_global]
 
-With --global, heroes whose throne is already open on Global are flagged with "globalOpen": true.
+With --global, heroes whose throne is already open on Global are flagged with "globalOpen": true. A Global
+throne with a future "time" is not open yet: "globalOpen" stays false and "globalOpenDate" holds the date.
+Thrones that are locked in CN but scheduled on Global are exported too ("cnOpenDate": null).
 """
 
 import argparse
@@ -80,7 +82,9 @@ def main():
     for game_id, row in sorted(detail.items(), key=lambda item: int(item[0]) if item[0].isdigit() else 0):
         if not game_id.isdigit() or int(game_id) > 9999 or game_id in released:
             continue
-        if not row.get("open"):
+        global_row = global_detail.get(game_id, {})
+        # a throne that is still locked in CN is kept when Global already schedules it (open + time)
+        if not row.get("open") and not (global_row.get("open") and global_row.get("time")):
             skipped.append(f"{game_id} {row.get('desc', '')} (locked in CN)")
             continue
         site_id = site_ids.get(game_id)
@@ -97,7 +101,8 @@ def main():
             "heroId": site_id,
             "gameId": int(game_id),
             "cnOpenDate": (row.get("time") or "")[:10] or None,
-            "globalOpen": bool(global_detail.get(game_id, {}).get("open")) if global_detail else None,
+            "globalOpen": bool(global_row.get("open") and not global_row.get("time")) if global_detail else None,
+            "globalOpenDate": (global_row.get("time") or "")[:10] or None,
             "throneAssetId": prev.get("throneAssetId"),
             "seatName": keep_translation({"zh": clean(lang.get(f"tid#THRONE_EQUIPName{game_id}", ""))}, prev.get("seatName")),
             "subtitle": keep_translation({"zh": clean(lang.get(f"tid#Heroclass_{game_id}", ""))}, prev.get("subtitle")),

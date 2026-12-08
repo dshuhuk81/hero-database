@@ -19,6 +19,8 @@ type DivineThroneEntry = {
 /** Set for thrones that are open on the CN server but not on Global yet. */
 type CnPreview = {
   cnOpenDate: string | null;
+  /** Scheduled open date (YYYY-MM-DD), if known. */
+  globalOpenDate?: string | null;
 };
 
 interface Props {
@@ -33,9 +35,12 @@ const seatName = pickLang(entry.seatName, locale);
 const subtitle = pickLang(entry.subtitle, locale);
 const R2_BASE = "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev";
 const throneAssetSrc = entry.throneAssetId ? `${R2_BASE}/features/divine-throne/thrones/${entry.throneAssetId}.png` : null;
-const cnOpenDate = cnPreview?.cnOpenDate
-  ? new Date(`${cnPreview.cnOpenDate}T00:00:00Z`).toLocaleDateString(locale === "zh" ? "zh-CN" : locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
-  : null;
+const formatDate = (iso?: string | null) =>
+  iso
+    ? new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale === "zh" ? "zh-CN" : locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+    : null;
+const cnOpenDate = formatDate(cnPreview?.cnOpenDate);
+const globalOpenDate = formatDate(cnPreview?.globalOpenDate);
 const guideLabel = t(locale, "hero", "divineThroneGuide");
 ---
 
@@ -51,8 +56,8 @@ const guideLabel = t(locale, "hero", "divineThroneGuide");
       <div class="hero-throne-title-block">
         {cnPreview ? (
           <div class="hero-throne-eyebrow hero-throne-eyebrow--cn">
-            <span class="hero-throne-chip">{t(locale, "hero", "divineThroneCnOnly")}</span>
-            <span>{t(locale, "hero", "divineThroneCnPreview")}</span>
+            <span class="hero-throne-chip">{t(locale, "hero", cnOpenDate ? "divineThroneCnOnly" : "divineThroneUpcoming")}</span>
+            <span>{t(locale, "hero", cnOpenDate ? "divineThroneCnPreview" : "divineThroneNotYetCn")}</span>
           </div>
         ) : (
           <div class="hero-throne-eyebrow">{t(locale, "hero", "divineThroneAvailable")}</div>
@@ -60,6 +65,7 @@ const guideLabel = t(locale, "hero", "divineThroneGuide");
         <h3>{seatName || t(locale, "hero", "divineThrone")}</h3>
         {subtitle && <p>{subtitle}</p>}
         {cnOpenDate && <p class="hero-throne-cn-date">{t(locale, "hero", "divineThroneCnSince")} {cnOpenDate}</p>}
+        {globalOpenDate && <p class="hero-throne-cn-date">{t(locale, "hero", "divineThroneGlobalOn")} {globalOpenDate}</p>}
       </div>
       <a class="hero-throne-guide-link" href="/guides/divine-throne" aria-label={`${guideLabel}: ${heroName}`}>
         <span>{guideLabel}</span>
