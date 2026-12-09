@@ -37,7 +37,7 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
 
     <form class="ar-workspace" id="ar-form">
       <section class="ar-panel" aria-labelledby="ar-setup-title">
-        <div class="ar-heading"><span class="ar-step">01</span><div><span class="section-label">Your artifact</span><h2 id="ar-setup-title">Choose the result</h2></div></div>
+        <div class="ar-heading"><div><span class="section-label">Your artifact</span><h2 id="ar-setup-title">Choose the result</h2></div></div>
 
         <fieldset class="ar-field">
           <legend>Equipped position</legend>
@@ -52,9 +52,10 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
           <legend>Visible Awakened Effects</legend>
           <div class="ar-seg">
             {[1, 2, 3, 4].map(n => (
-              <label><input type="radio" name="effects" value={n} checked={n === 4} /><span>{n}</span></label>
+              <label><input type="radio" name="effects" value={n} /><span>{n}</span></label>
             ))}
           </div>
+          <p class="ar-hint">How many effects does your artifact show right now? The recipe depends on it.</p>
         </fieldset>
 
         <fieldset class="ar-field">
@@ -81,7 +82,7 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
           <legend>Spare artifact rarity</legend>
           <div class="ar-seg">
             {qualities.map(([q, name]) => (
-              <label><input type="radio" name="quality" value={q} checked={q === 13} /><span>{name}</span></label>
+              <label><input type="radio" name="quality" value={q} /><span>{name}</span></label>
             ))}
           </div>
         </fieldset>
@@ -92,15 +93,16 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
         </div>
         <p class="ar-status" id="ar-status" role="status" aria-live="polite">Pick up to four target effects.</p>
       </section>
+    </form>
 
-      <section class="ar-panel ar-result" aria-labelledby="ar-result-title">
-        <div class="ar-heading"><span class="ar-step">02</span><div><span class="section-label">What to feed</span><h2 id="ar-result-title">Recipe</h2></div></div>
-
-        <div class="ar-empty" id="ar-empty">
-          <p>Your recipe appears here: which spare artifacts to load, how many of each, and the chance every
-            effect ends up with.</p>
-        </div>
-
+    <dialog class="ar-dialog" id="ar-dialog" aria-labelledby="ar-result-title">
+      <header class="ar-dialog-head">
+        <div><h2 id="ar-result-title">Recipe</h2><p class="ar-dialog-sub" id="ar-total" hidden></p></div>
+        <button type="button" class="ar-dialog-close" id="ar-dialog-close" aria-label="Close recipe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="ar-dialog-body">
         <div class="ar-suggest" id="ar-suggest" hidden>
           <p class="ar-suggest-lead"><b>No recipe can force all of these at once.</b> If some of them are already on
             your artifact, lock them and refine only the rest:</p>
@@ -110,11 +112,7 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
         </div>
 
         <div id="ar-out" hidden>
-          <div class="ar-total">
-            <div><span>Spare artifacts</span><strong id="ar-total">0</strong></div>
-            <p id="ar-total-note"></p>
-          </div>
-          <ul class="ar-cards" id="ar-cards"></ul>
+          <div class="ar-groups" id="ar-cards"></div>
           <div class="ar-table-wrap">
             <table class="ar-table">
               <caption>Effect weights after loading the recipe</caption>
@@ -123,8 +121,8 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
             </table>
           </div>
         </div>
-      </section>
-    </form>
+      </div>
+    </dialog>
 
     <p class="ar-credit">Idea from the community recipe calculator by Lao Bai (server 111) on <a href="https://www.taptap.cn/tools/35776" rel="noopener" target="_blank">TapTap</a>.</p>
     <SupportStrip />
@@ -140,7 +138,6 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
   type Row = { id: number; weight: number; prob: number; target: boolean; locked: boolean };
   type Result = {
     total: number | null; exhausted?: boolean; proven?: boolean;
-    strictTotal?: number | null; strictProven?: boolean;
     items?: { key: string; count: number }[]; rows?: Row[];
   } | null;
 
@@ -153,7 +150,8 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
   const status = byId("ar-status");
   const solveBtn = byId<HTMLButtonElement>("ar-solve");
   const out = byId("ar-out");
-  const empty = byId("ar-empty");
+  const dialog = byId<HTMLDialogElement>("ar-dialog");
+  const totalEl = byId("ar-total");
   const countEl = byId("ar-count");
   const suggestBox = byId("ar-suggest");
   const suggestList = byId("ar-suggest-list");
@@ -167,10 +165,12 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
   const value = (name: string) =>
     (form.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement).value;
   const slot = () => value("slot");
-  const effects = () => Number(value("effects"));
+  /* 0 = not chosen yet */
+  const effects = () => Number(form.querySelector<HTMLInputElement>('input[name="effects"]:checked')?.value ?? 0);
+  const maxPicks = () => effects() || 4;
 
   function syncEffects() {
-    const max = effects();
+    const max = maxPicks();
     for (const group of form.querySelectorAll<HTMLElement>(".ar-effects")) {
       group.hidden = group.dataset.slot !== slot();
     }
@@ -195,8 +195,9 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
     worker?.terminate();
     worker = null;
     solveBtn.disabled = false;
+    if (dialog.open) dialog.close();
+    totalEl.hidden = true;
     out.hidden = true;
-    empty.hidden = false;
     suggestBox.hidden = true;
     status.textContent = message;
   }
@@ -208,7 +209,7 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
     const id = Number(el.dataset.id);
     if (btn.classList.contains("ar-effect-pick")) {
       if (picked.has(id)) picked.delete(id);
-      else if (picked.size < effects()) picked.set(id, "target");
+      else if (picked.size < maxPicks()) picked.set(id, "target");
     } else {
       picked.set(id, picked.get(id) === "locked" ? "target" : "locked");
     }
@@ -220,7 +221,7 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
     const name = (event.target as HTMLInputElement).name;
     if (name === "slot") picked.clear();
     if (name === "effects") {
-      const max = effects();
+      const max = maxPicks();
       for (const id of [...picked.keys()].slice(max)) picked.delete(id);
     }
     syncEffects();
@@ -264,22 +265,24 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
       suggestList.append(li);
     }
     suggestBox.hidden = list.length === 0;
-    empty.hidden = list.length > 0;
     if (list.length) showResultPanel();
   }
 
-  /* single-column layout: the result sits below the form, so bring it into view */
   function showResultPanel() {
-    if (!window.matchMedia("(max-width: 900px)").matches) return;
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.querySelector(".ar-result")?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector(".ar-dialog-body")!.scrollTop = 0;
   }
+
+  byId("ar-dialog-close").addEventListener("click", () => dialog.close());
+  /* a click on the backdrop (the dialog element itself) closes it */
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
 
   function render(result: Result, suggestions: Suggestion[] = []) {
     solveBtn.disabled = false;
     if (!result || result.total == null || !result.items || !result.rows) {
       out.hidden = true;
-      empty.hidden = false;
       renderSuggestions(suggestions);
       if (suggestions.length) {
         status.textContent = "No recipe for all of these at once. Pick one of the lock options under Recipe.";
@@ -290,36 +293,43 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
         : "No recipe found within 90 spare artifacts. Refine for some of the targets first, Fate-lock them, then come back with the rest.";
       return;
     }
-    byId("ar-total").textContent = String(result.total);
-    let note = "Load all of them into one refine, together with one Refining Stone.";
-    if (result.strictTotal != null && result.strictProven) {
-      note += result.total < result.strictTotal
-        ? ` That beats the proven minimum of ${result.strictTotal} for driving every other effect to 0.`
-        : " No smaller recipe can drive every other effect to 0.";
-    }
-    byId("ar-total-note").textContent = note;
 
     const cards = byId("ar-cards");
     cards.replaceChildren();
+    /* group by effect family (Hefty, Nimble, ...), in the order the solver returned them */
+    const groups = new Map<string, { fam: Fam; count: number }[]>();
     for (const item of result.items) {
       const f = famByKey.get(item.key)!;
-      const li = document.createElement("li");
-      li.className = "ar-card";
-      const img = new Image(30, 76);
-      img.src = `/artifacts/artifact-${f.k}.png`;
-      img.alt = "";
-      img.loading = "lazy";
-      const label = document.createElement("div");
-      const name = document.createElement("strong");
-      name.textContent = f.t;
-      const sub = document.createElement("span");
-      sub.textContent = `from slot ${f.s}`;
-      label.append(name, sub);
-      const count = document.createElement("b");
-      count.className = "ar-card-count";
-      count.textContent = `x ${item.count}`;
-      li.append(img, label, count);
-      cards.append(li);
+      if (!groups.has(f.t)) groups.set(f.t, []);
+      groups.get(f.t)!.push({ fam: f, count: item.count });
+    }
+    for (const [title, entries] of groups) {
+      const section = document.createElement("section");
+      section.className = "ar-group";
+      const head = document.createElement("h3");
+      const sum = entries.reduce((n, e) => n + e.count, 0);
+      const total = document.createElement("span");
+      total.textContent = `x ${sum}`;
+      head.append(title, total);
+      const list = document.createElement("ul");
+      list.className = "ar-cards";
+      for (const { fam, count } of entries) {
+        const li = document.createElement("li");
+        li.className = "ar-card";
+        const img = new Image(30, 76);
+        img.src = `/artifacts/artifact-${fam.k}.png`;
+        img.alt = "";
+        img.loading = "lazy";
+        const label = document.createElement("span");
+        label.textContent = `Slot ${fam.s}`;
+        const n = document.createElement("b");
+        n.className = "ar-card-count";
+        n.textContent = `x ${count}`;
+        li.append(img, label, n);
+        list.append(li);
+      }
+      section.append(head, list);
+      cards.append(section);
     }
 
     const body = byId<HTMLTableSectionElement>("ar-rows");
@@ -336,7 +346,8 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
         if (i === 1 || i === 2) td.className = "num";
       });
     }
-    empty.hidden = true;
+    totalEl.textContent = `${result.total} spare artifacts in total`;
+    totalEl.hidden = false;
     out.hidden = false;
     status.textContent = `Recipe found: ${result.total} spare artifacts.`;
     showResultPanel();
@@ -350,6 +361,14 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
       status.textContent = locked.length ? "Every pick is locked. Leave at least one effect unlocked as a target." : "Pick at least one target effect.";
       return;
     }
+    const quality = Number(form.querySelector<HTMLInputElement>('input[name="quality"]:checked')?.value ?? 0);
+    const missing = [!effects() && "how many Visible Awakened Effects your artifact shows", !quality && "the rarity of your spare artifacts"].filter(Boolean);
+    if (missing.length) {
+      status.textContent = "Choose " + missing.join(" and ") + ".";
+      const name = effects() ? "quality" : "effects";
+      form.querySelector(`fieldset:has(input[name=${name}])`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     resetResult("Searching for the smallest recipe...");
     solveBtn.disabled = true;
     const id = ++requestId;
@@ -361,7 +380,7 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
       render(msg.result, msg.suggestions);
     };
     worker.onerror = () => resetResult("The search was interrupted. Try again.");
-    worker.postMessage({ id, slot: slot(), targets, locked, quality: Number(value("quality")), effects: effects() });
+    worker.postMessage({ id, slot: slot(), targets, locked, quality, effects: effects() });
   });
 
   /* Deep link from a hero page: ?slot=2&effects=907,904,... preselects the target effects. */
@@ -375,9 +394,8 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
     const ids = [...new Set((params.get("effects") ?? "").split(",").map(Number))].filter(id => pool.has(id)).slice(0, 4);
     if (!ids.length) return null;
     slotInput.checked = true;
-    form.querySelector<HTMLInputElement>(`input[name="effects"][value="${ids.length}"]`)!.checked = true;
     for (const id of ids) picked.set(id, "target");
-    return `Slot ${slotInput.value}: ${ids.length} target ${ids.length === 1 ? "effect" : "effects"} preselected from the hero page. Tap Find recipe.`;
+    return `Slot ${slotInput.value}: ${ids.length} target ${ids.length === 1 ? "effect" : "effects"} preselected from the hero page. Now choose the effect count and spare rarity, then tap Find recipe.`;
   }
 
   const deepLinkNote = applyDeepLink();
