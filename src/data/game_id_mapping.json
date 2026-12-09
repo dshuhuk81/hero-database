@@ -1355,5 +1355,16 @@
     "status": "ok",
     "notes": "Guanyin / Guan Shi Yin (CN name 观世音), Starglint Support. Next CN hero after Apollo (owner info). Not yet in hero_detail of either client (dump 2026-11-23); 5016 only appears as the reward of Global Sea War 201160005 (2027-03-22 - 2027-04-02). 5xxx ids are all Starglint and follow 5015 Sun Wukong. Internal name unknown.",
     "assets": {}
+  },
+  "sobek": {
+    "game_hero_id": 1016,
+    "all_game_hero_ids": null,
+    "match_confidence": "medium",
+    "match_method": "cn_client_2026-12-08",
+    "status": "ok",
+    "notes": "Sobek (CN name 索贝克, internal SuoBeiKe). CN-client preview only: CN enable_time 2026-12-11, absent from the Global hero_detail config (2026-12-08), no Global date.",
+    "assets": {
+      "internal_name": "SuoBeiKe"
+    }
   }
 }

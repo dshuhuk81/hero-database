@@ -1,0 +1,197 @@
+{
+  "id": "sobek",
+  "gameId": 1016,
+  "source": {
+    "client": "cn",
+    "pull": "20261208"
+  },
+  "cnName": "索贝克",
+  "attrBase": {
+    "901": 87,
+    "902": 1547,
+    "904": 0,
+    "905": 0.04,
+    "906": 0,
+    "907": 0.1,
+    "914": 200,
+    "921": -0.1,
+    "928": 0.04,
+    "941": 25.8,
+    "942": 30.9
+  },
+  "stats": {
+    "atk": 167366,
+    "hp": 2976035,
+    "armor": 49633,
+    "magicRes": 59444,
+    "dodgeRate": 0,
+    "hitBonus": 4.0,
+    "critRate": 0,
+    "critRes": 10.0,
+    "healEff": 4.0
+  },
+  "skills": [
+    {
+      "slot": 1,
+      "kind": "ultimate",
+      "zh": {
+        "name": "鳄神水域",
+        "description": "索贝克展开持续<color=#02ff00>8</color>秒的【鳄神水域】并获得自身<color=#02ff00>60%</color>最大生命值的护盾，展开时对范围内敌人造成<color=#02ff00>250%</color>攻击力伤害，后续每秒对【鳄神水域】中敌人造成<color=#02ff00>80%</color>攻击力伤害，索贝克在【鳄神水域】中受到伤害降低<color=#02ff00>30%</color>"
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "zh": "等级2：索贝克获得自身<color=#02ff00>80%</color>最大生命值的护盾",
+          "en": "Sobek gains a shield equal to 80% of his Max HP."
+        },
+        {
+          "level": 3,
+          "zh": "等级3：【鳄神水域】展开时对范围内敌人造成<color=#02ff00>300%</color>攻击力伤害",
+          "en": "On cast, enemies in range take 300% ATK damage."
+        },
+        {
+          "level": 4,
+          "zh": "等级4：索贝克在【鳄神水域】中受到伤害降低<color=#02ff00>50%</color>",
+          "en": "Sobek takes 50% less damage inside the Crocodile God Waters."
+        }
+      ],
+      "en": {
+        "name": "Crocodile God Waters",
+        "description": "Sobek unleashes the Crocodile God Waters for 8s and gains a shield equal to 60% of his Max HP. On cast, enemies in range take 250% ATK damage, then 80% ATK damage every second. Sobek takes 30% less damage while inside the Crocodile God Waters."
+      }
+    },
+    {
+      "slot": 2,
+      "kind": "skill",
+      "zh": {
+        "name": "鳄甲护主",
+        "description": "被动的，战斗开始时索贝克保护一名友方攻击力最高的单位，将其受到的<color=#02ff00>50%</color>伤害转移给索贝克，保护的单位即将阵亡时，使其无敌<color=#02ff00>1</color>秒\n主动释放时，使保护目标和自身获得<color=#02ff00>30%</color>最大生命值的护盾"
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "zh": "等级2：主动释放时，使保护目标和自身获得<color=#02ff00>50%</color>最大生命值的护盾",
+          "en": "On cast: the protected ally and Sobek gain a shield equal to 50% of Max HP."
+        },
+        {
+          "level": 3,
+          "zh": "等级3：将保护目标受到的<color=#02ff00>70%</color>伤害转移给索贝克",
+          "en": "70% of the damage the protected ally takes is transferred to Sobek."
+        },
+        {
+          "level": 4,
+          "zh": "等级4：保护的目标即将阵亡时，使其无敌<color=#02ff00>2</color>秒",
+          "en": "The protected ally becomes invulnerable for 2s when about to die."
+        }
+      ],
+      "en": {
+        "name": "Crocodile Armor Guardian",
+        "description": "Passive: At the start of battle, Sobek protects the ally with the highest ATK. 50% of the damage that ally takes is transferred to Sobek, and the protected ally becomes invulnerable for 1s when about to die.\nOn cast: the protected ally and Sobek gain a shield equal to 30% of Max HP."
+      }
+    },
+    {
+      "slot": 3,
+      "kind": "passive",
+      "zh": {
+        "name": "沼怒鳞甲",
+        "description": "被动的，索贝克每损失<color=#02ff00>30%</color>最大生命值获得<color=#02ff00>1</color>层【沼怒】，最多叠加<color=#02ff00>5</color>层，每层使自身受到伤害降低<color=#02ff00>4%</color>，造成伤害提升<color=#02ff00>4%</color>"
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "zh": "等级2：索贝克每损失<color=#02ff00>25%</color>最大生命值获得<color=#02ff00>1</color>层【沼怒】",
+          "en": "Sobek gains 1 stack of Swamp Fury for every 25% of Max HP lost."
+        },
+        {
+          "level": 3,
+          "zh": "等级3：【沼怒】最多叠加<color=#02ff00>6</color>层",
+          "en": "Swamp Fury stacks up to 6 times."
+        },
+        {
+          "level": 4,
+          "zh": "等级4：每层【沼怒】使自身受到伤害降低<color=#02ff00>5%</color>，造成伤害提升<color=#02ff00>5%</color>",
+          "en": "Each stack of Swamp Fury reduces damage taken by 5% and increases damage dealt by 5%."
+        }
+      ],
+      "en": {
+        "name": "Swamp Fury Scales",
+        "description": "Passive: Sobek gains 1 stack of Swamp Fury for every 30% of Max HP lost, up to 5 stacks. Each stack reduces damage he takes by 4% and increases damage he deals by 4%."
+      }
+    },
+    {
+      "slot": 4,
+      "kind": "skill",
+      "zh": {
+        "name": "猎食神印",
+        "description": "索贝克对最近敌人造成<color=#02ff00>200%</color>攻击力伤害，并施加【猎食】<color=#02ff00>6</color>秒（猎食：受到的伤害提升<color=#02ff00>20%</color>，攻击力降低<color=#02ff00>20%</color>），友方单位攻击带有【猎食】的敌人时，额外造成索贝克<color=#02ff00>30%</color>攻击力的伤害，索贝克攻击带有【猎食】的敌人时，额外恢复自身<color=#02ff00>5%</color>最大生命值，每名友军该效果<color=#02ff00>0.5</color>秒只能触发一次"
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "zh": "等级2：友方单位攻击带有【猎食】的敌人时，额外造成索贝克<color=#02ff00>50%</color>攻击力的伤害",
+          "en": "When allies attack an enemy with Prey, they deal extra damage equal to 50% of Sobek's ATK."
+        },
+        {
+          "level": 3,
+          "zh": "等级3：猎食：受到的伤害提升<color=#02ff00>30%</color>，攻击力降低<color=#02ff00>30%</color>",
+          "en": "Prey: the target takes 30% more damage and has its ATK reduced by 30%."
+        },
+        {
+          "level": 4,
+          "zh": "等级4：索贝克攻击带有【猎食】的敌人时，额外恢复<color=#02ff00>20</color>点能量",
+          "en": "When Sobek attacks an enemy with Prey, he also restores 20 Energy."
+        }
+      ],
+      "en": {
+        "name": "Hunter's Mark",
+        "description": "Sobek deals 200% ATK damage to the nearest enemy and applies Prey for 6s (Prey: the target takes 20% more damage and has its ATK reduced by 20%). When allies attack an enemy with Prey, they deal extra damage equal to 30% of Sobek's ATK. When Sobek attacks an enemy with Prey, he restores 5% of his Max HP. This effect can trigger once per 0.5s for each ally."
+      }
+    },
+    {
+      "slot": 5,
+      "kind": "basic",
+      "zh": {
+        "name": "索贝克普攻",
+        "description": "普攻"
+      },
+      "upgrades": [],
+      "en": {
+        "name": "Sobek's Basic Attack",
+        "description": "Basic attack."
+      }
+    }
+  ],
+  "enSource": "translated-from-cn",
+  "relic": {
+    "zh": {
+      "name": "鳄神噬痕",
+      "skillName": "鳄神噬痕"
+    },
+    "en": {
+      "name": "Crocodile God's Bite Marks",
+      "skillName": "Crocodile God's Bite Marks"
+    },
+    "levels": [
+      {
+        "level": 1,
+        "zh": "【鳄神水域】每次造成伤害时，被命中的敌人后续受到的伤害提升<color=#02ff00>5%</color>，持续<color=#02ff00>8</color>秒，该效果可叠加",
+        "en": "Each time the Crocodile God Waters deals damage, the enemies hit take 5% more damage for 8s. This effect stacks."
+      },
+      {
+        "level": 2,
+        "zh": "【鳄甲护主】保护的友军造成伤害的<color=#02ff00>20%</color>恢复索贝克的生命值",
+        "en": "When the ally protected by Crocodile Armor Guardian deals damage, Sobek restores HP equal to 20% of that damage."
+      },
+      {
+        "level": 3,
+        "zh": "【鳄神水域】每次造成伤害时，被命中的敌人后续受到的伤害提升<color=#02ff00>10%</color>，持续<color=#02ff00>8</color>秒，该效果可叠加",
+        "en": "Each time the Crocodile God Waters deals damage, the enemies hit take 10% more damage for 8s. This effect stacks."
+      },
+      {
+        "level": 4,
+        "zh": "【沼怒】叠加至满层时，立即为索贝克恢复满能量",
+        "en": "When Swamp Fury reaches its maximum stacks, Sobek's Energy is immediately fully restored."
+      }
+    ]
+  }
+}
