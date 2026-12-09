@@ -25,22 +25,13 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
   />
 
   <main class="page-wrapper page-content ar-page">
-    <section class="ar-intro" aria-labelledby="ar-intro-title">
-      <div>
-        <span class="section-label">Guaranteed refine</span>
-        <h2 id="ar-intro-title">Turn a refine roll into a sure thing</h2>
-        <p>Every spare artifact you feed shifts the effect weights. Feed the right mix and every effect you
-          did not ask for drops out of the pool, so the refine has nothing left to roll but your targets.
-          New to refining? Start with the <a href="/artifacts">Artifact Refinement Guide</a>.</p>
-      </div>
-    </section>
 
     <form class="ar-workspace" id="ar-form">
       <section class="ar-panel" aria-labelledby="ar-setup-title">
         <div class="ar-heading"><div><span class="section-label">Your artifact</span><h2 id="ar-setup-title">Choose the result</h2></div></div>
 
         <fieldset class="ar-field">
-          <legend>Equipped position</legend>
+          <legend>Choose the slot</legend>
           <div class="ar-seg">
             {slots.map(s => (
               <label><input type="radio" name="slot" value={s} checked={s === "1"} /><span>Slot {s}</span></label>
@@ -49,20 +40,18 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
         </fieldset>
 
         <fieldset class="ar-field">
-          <legend>Visible Awakened Effects</legend>
+          <legend>How many Effects are visible?</legend>
           <div class="ar-seg">
             {[1, 2, 3, 4].map(n => (
               <label><input type="radio" name="effects" value={n} /><span>{n}</span></label>
             ))}
           </div>
-          <p class="ar-hint">How many effects does your artifact show right now? The recipe depends on it.</p>
+          
         </fieldset>
 
         <fieldset class="ar-field">
-          <legend>Target effects <span class="ar-count" id="ar-count">0 of 4</span></legend>
-          <p class="ar-hint"><b>Already have one of them on your artifact?</b>
-            Tap <b>Lock</b> next to it: it is Fate-locked and kept, and only the other targets are refined.
-            Locking is often the only way to get all four.</p>
+          <legend>Selected effects:<span class="ar-count" id="ar-count">0 of 4</span></legend>
+          
           {slots.map(s => (
             <div class="ar-effects" data-slot={s} hidden={s !== "1"}>
               {data.POOLS[s as keyof typeof data.POOLS].map(id => (
@@ -76,10 +65,12 @@ const qualities: [number, string][] = [[13, "Divine"], [12, "Mythic"], [10, "Exa
               ))}
             </div>
           ))}
+          <br><p class="ar-hint"><b>Already have one of them on your artifact?</b><br>
+            Tap the lock next to it to get the results.</p>
         </fieldset>
 
         <fieldset class="ar-field">
-          <legend>Spare artifact rarity</legend>
+          <legend>Select artifact rarity</legend>
           <div class="ar-seg">
             {qualities.map(([q, name]) => (
               <label><input type="radio" name="quality" value={q} /><span>{name}</span></label>
