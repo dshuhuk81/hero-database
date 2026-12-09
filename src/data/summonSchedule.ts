@@ -219,4 +219,6 @@ export const summonSchedule: ScheduleEntry[] = [
     pullQuality: "pull",
   },
   { id: "guanyin", displayName: "Guanyin", order: 38 },
+  // CN-client preview only: no Global date, so the banner stays undated.
+  { id: "sobek", displayName: "Sobek", order: 39 },
 ];
