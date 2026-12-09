@@ -379,6 +379,15 @@ const heroList = (heroes as any[])
     return localStorage.getItem(PHASE_KEY) !== null && v >= 0 && v <= 2 ? v : null;
   })();
 
+  /** Highest relic level a hero can reach: unlocked by tier, extended by Divine rank (game client). */
+  function relicCap(tier: string, divine = 0): number {
+    if (tier === "divine") return 30 + 5 * Math.min(4, divine);
+    if (tier === "mythic") return 20;
+    if (tier === "exaltedPlus") return 10;
+    if (tier === "exalted") return 1;
+    return 0;
+  }
+
   /** Rough guess from what the roster contains; the player can overrule it. */
   function guessPhase(): number {
     const entries = Object.values(roster);
@@ -461,11 +470,48 @@ const heroList = (heroes as any[])
     el.adviceBody.innerHTML = "";
 
     const top = ranked.slice(0, 5);
-    el.adviceBody.append(block(
-      "Focus on these five",
-      "The Resonating Altar shares levels with your other Deities, so put your upgrades into these heroes first.",
-      top.map((r) => heroRow(r.id, r.notes)),
-    ));
+    if (phase === 0) {
+      el.adviceBody.append(block(
+        "Your five main heroes",
+        "Early on your progress depends on the level of your five strongest heroes. The Resonating Altar shares their levels with all other Deities, and no hero can be much more than 20 levels away from the top five. Raise the lowest of these five first so the whole account moves up.",
+        top.map((r) => heroRow(r.id, r.notes)),
+      ));
+    } else {
+      // Relic path: carries to R20, then supports to R10, then carries to R30.
+      // Relic level caps by hero tier come from the game client (ex_equip_upgrade).
+      const capOf = (id: string) => relicCap(roster[id].tier, roster[id].divine);
+      const need = (id: string, target: number): string | null => {
+        const have = roster[id].relic ?? 0;
+        if (have >= target) return null;
+        if (capOf(id) < target) return `Relic ${have} - needs a higher tier first (cap ${capOf(id)})`;
+        return `Relic ${have} to ${target}`;
+      };
+      const carries = ranked.filter((r) => carryIds.has(r.id));
+      const supports = ranked.filter((r) => !carryIds.has(r.id) && r.rating && SCORE[r.rating] >= 4).slice(0, 5);
+      const stages: [string, string, typeof ranked, number][] = [
+        ["Step 1: Carries to Relic 20", "Your carries come first.", carries, 20],
+        ["Step 2: Supports to Relic 10", "Your best supports by rating.", supports, 10],
+        ["Step 3: Carries to Relic 30", "Expensive: the Relic 31+ materials are hard to get, so this depends on your budget.", carries, 30],
+      ];
+      let open = 0;
+      for (const [title, text, list, target] of stages) {
+        const rows = list.map((r) => ({ r, n: need(r.id, target) })).filter((x) => x.n);
+        if (!rows.length) continue;
+        open++;
+        el.adviceBody.append(block(title, text, rows.map((x) => heroRow(x.r.id, [x.n!, ...x.r.notes.slice(0, 2)]))));
+      }
+      if (!open) {
+        el.adviceBody.append(block("Relics are on track", "Your carries and supports have reached the usual relic targets. Further relic levels cost a lot, so spend on them only if you want to go further.", []));
+      }
+      const maxed = ranked.filter((r) => (carryIds.has(r.id) || r.rating === "S") && (roster[r.id].relic ?? 0) >= 30 && roster[r.id].tier === "divine");
+      if (maxed.length) {
+        el.adviceBody.append(block(
+          "Already in great shape",
+          "No need to invest more here. Divine 4 changes little. Divine 5 adds virtue slots, and with 10 or more Divine 5 heroes further upgrades unlock that matter mostly in PvP.",
+          maxed.map((r) => heroRow(r.id, r.notes)),
+        ));
+      }
+    }
 
     const solid = ranked.filter((r) => r.rating && SCORE[r.rating] >= 3).length;
     if (solid < 5) {
