@@ -92,6 +92,8 @@ def main() -> None:
         rows = sorted(use.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:6]
         result[site_id] = {
             "sample": len(top),
+            # virtue shares are taken over the top players that have virtues equipped
+            "virtueSample": len(with_virtues),
             "artifacts": artifacts,
             "virtues": [
                 {"name": k, "pieces": collections.Counter(v).most_common(1)[0][0],
