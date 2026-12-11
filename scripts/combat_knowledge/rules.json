@@ -24,6 +24,18 @@
     "venus": [
       "skill_3",
       "damage_threshold_immunity"
+    ],
+    "dionysus": [
+      "skill_2",
+      "targeted_heal"
+    ],
+    "caishen": [
+      "skill_4",
+      "threshold_heal_charges"
+    ],
+    "hephaestus": [
+      "skill_4",
+      "targeted_heal"
     ]
   },
   "templates": {
@@ -139,6 +151,28 @@
         "relic HP trigger",
         "shield absorbed the hit",
         "unrelated immunity"
+      ]
+    },
+    "threshold_heal_charges": {
+      "trigger": "a nearby ally's HP drops below the skill threshold",
+      "conditions": [
+        "owner alive",
+        "ingot count known",
+        "per-Deity cooldown ready",
+        "ally HP before and after the drop"
+      ],
+      "outcome": "an ingot is consumed and the ally is restored by the declared share of max HP",
+      "compare": "ally dropping below the threshold with ingots left versus none left, and within versus after the per-Deity cooldown",
+      "observables": [
+        "ally HP and max HP",
+        "ingot count or consumption",
+        "heal recipient and amount",
+        "cooldown timing"
+      ],
+      "alternatives": [
+        "ordinary heal from another source",
+        "ingot count changed by the level 3 upgrade",
+        "replenish cooldown still running"
       ]
     }
   },
@@ -391,6 +425,61 @@
         "value": {
           "max_hp_percent": 25,
           "scope": "base skill"
+        }
+      }
+    },
+    "dionysus": {
+      "source_digest": "5f23793e7381720c89044a78179ccf8ec1752e14b43bf8a13dea2b4c0b64306e",
+      "properties": {
+        "trigger": "periodic, every 2.5s",
+        "conditions": [
+          "Dionysus no longer performs Normal Attacks"
+        ],
+        "target": "allied unit",
+        "target_selection": "most vulnerable ally (metric unspecified)",
+        "effect": "heal",
+        "scaling": {
+          "atk_percent": 120
+        }
+      }
+    },
+    "caishen": {
+      "source_digest": "e9c2dae0a69d0665a0ac76238f950df1c0f3edc74da52b56c5604c0935ea5a57",
+      "properties": {
+        "trigger": "nearby ally HP drops below 50%",
+        "target": "allied unit",
+        "effect": "consume a Golden Ingot to restore HP",
+        "value": {
+          "max_hp_percent": 25,
+          "start_ingots": 2,
+          "max_ingots": 3
+        },
+        "internal_cooldown": {
+          "seconds": 8,
+          "scope": "each Deity"
+        },
+        "cooldown": {
+          "seconds": 20,
+          "scope": "replenishing all Golden Ingots"
+        },
+        "stack_rules": "replenished to full once all Golden Ingots are used"
+      }
+    },
+    "hephaestus": {
+      "source_digest": "24f13e8617fa8bc35438e589226abef4397027170dc8fa35e2fdf282bc89ba8d",
+      "properties": {
+        "target": "allied unit",
+        "target_selection": "weakest ally (metric unspecified)",
+        "effect": "heal and incoming damage reduction",
+        "scaling": {
+          "atk_percent": 150
+        },
+        "value": {
+          "incoming_damage_reduction_percent": 10,
+          "per_activated_device_percent": 5
+        },
+        "duration": {
+          "seconds": 5
         }
       }
     }

@@ -1,0 +1,353 @@
+{
+  "heroId": "caishen",
+  "guideVersion": 1,
+  "knowledge": {
+    "snapshotVersion": 1,
+    "analysisVersion": 1
+  },
+  "maturity": "mechanical",
+  "overview": {
+    "mechanicTags": [
+      "TEAM_ENERGY_RESTORE",
+      "TEAM_HEAL",
+      "SELF_ENERGY_RESTORE",
+      "SELF_HEAL",
+      "TEAM_BUFF",
+      "SELF_HIT_AVOID",
+      "SELF_SUSTAIN",
+      "SUMMON"
+    ],
+    "statements": [
+      {
+        "id": "caishen.overview.identity",
+        "section": "overview",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "text": "Faction: Hearts. Role: Arcane. Class: Support.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/caishen.json#faction",
+          "src/data/heroes/caishen.json#role",
+          "src/data/heroes/caishen.json#class"
+        ],
+        "hash": "e8799ef6d4d92593"
+      }
+    ]
+  },
+  "mechanics": [
+    {
+      "id": "caishen.skill_1",
+      "title": "Golden Rejuvenation",
+      "statements": [
+        {
+          "id": "caishen.skill_1.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Deals DMG equal to 270% of ATK to a target and restores 200 Energy to himself.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/caishen.json#skills[0].description"
+          ],
+          "hash": "d14dd2e9df5eb9f6"
+        }
+      ]
+    },
+    {
+      "id": "caishen.skill_2",
+      "title": "Rollin' in Riches",
+      "statements": [
+        {
+          "id": "caishen.skill_2.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Caishen restores 100 Energy to allies in a large area around him and then restores 25 Energy per sec to them for the next 10s.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/caishen.json#skills[1].description"
+          ],
+          "hash": "693548e934d41fbb"
+        }
+      ]
+    },
+    {
+      "id": "caishen.skill_3",
+      "title": "Lucky Star Alight",
+      "statements": [
+        {
+          "id": "caishen.skill_3.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Before falling, becomes immune to the DMG and invincible for 2s. It can only trigger once.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/caishen.json#skills[2].description"
+          ],
+          "hash": "5c4d6fdd97b11f37"
+        }
+      ]
+    },
+    {
+      "id": "caishen.skill_4",
+      "title": "Endless Fortune",
+      "statements": [
+        {
+          "id": "caishen.skill_4.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Caishen is surrounded by 2 Golden Ingots upon entering battle. When a nearby ally's HP drops below 50%, an Ingot is consumed to restore 25% max HP to that ally. Using a Golden Ingot has an 8s CD for each Deity. Caishen can have a maximum of 3 Golden Ingots. Once all Golden Ingots are used, they are automatically replenished to full. This effect has a 20s CD.",
+          "claims": [
+            "caishen.skill_4@0093450400ba"
+          ],
+          "dependsOn": [
+            "src/data/heroes/caishen.json#skills[3].description"
+          ],
+          "hash": "750e97bc8d4ef338"
+        }
+      ]
+    }
+  ],
+  "abilityLinks": [],
+  "behavior": [],
+  "dependencies": {
+    "mandatory": [],
+    "enabling": [],
+    "amplifying": [
+      {
+        "id": "caishen.relic.base",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Fortune Leverage",
+        "text": "The first time an ally reaches 700 Energy, grants them 300 Energy.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/caishen.json#relic.description"
+        ],
+        "hash": "6646efb483df0a8f"
+      },
+      {
+        "id": "caishen.relic.level2",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Fortune Leverage, level 2",
+        "text": "The first time an ally reaches 650 Energy, grants them 350 Energy.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/caishen.json#relic.upgrades.level2"
+        ],
+        "hash": "6562f74616b42ff2"
+      },
+      {
+        "id": "caishen.relic.level3",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Fortune Leverage, level 3",
+        "text": "This effect can trigger repeatedly with a 15s CD. (Unlock at Relic Lv.20)",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/caishen.json#relic.upgrades.level3"
+        ],
+        "hash": "734d00e4ce1b5490"
+      },
+      {
+        "id": "caishen.relic.level4",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Fortune Leverage, level 4",
+        "text": "The first time an ally reaches 600 Energy, grants them 400 Energy. (Unlock at Relic Lv.30)",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/caishen.json#relic.upgrades.level4"
+        ],
+        "hash": "7a05905c269a7b73"
+      }
+    ],
+    "limiting": []
+  },
+  "progression": [
+    {
+      "id": "caishen.skill_1.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Golden Rejuvenation, level 2",
+      "text": "Increases ATK bonus to 300%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[0].upgrades.level2"
+      ],
+      "hash": "6fb81d746f1d4a73"
+    },
+    {
+      "id": "caishen.skill_1.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Golden Rejuvenation, level 3",
+      "text": "Restores 300 Energy to himself.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[0].upgrades.level3"
+      ],
+      "hash": "fa7c95fa95095a16"
+    },
+    {
+      "id": "caishen.skill_1.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Golden Rejuvenation, level 4",
+      "text": "Increases ATK bonus to 330%. (Unlocks at Lv.281)",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[0].upgrades.level4"
+      ],
+      "hash": "58aa08c07e0bbbd7"
+    },
+    {
+      "id": "caishen.skill_2.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Rollin' in Riches, level 2",
+      "text": "Increases Energy Regen to 30.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[1].upgrades.level2"
+      ],
+      "hash": "fd43315a045575a2"
+    },
+    {
+      "id": "caishen.skill_2.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Rollin' in Riches, level 3",
+      "text": "Also increases ATK of allies within range by 15% for 5s.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[1].upgrades.level3"
+      ],
+      "hash": "cf59ba2fa4213e64"
+    },
+    {
+      "id": "caishen.skill_2.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Rollin' in Riches, level 4",
+      "text": "Increases Energy Regen to 35.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[1].upgrades.level4"
+      ],
+      "hash": "81160550ade11f30"
+    },
+    {
+      "id": "caishen.skill_3.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Lucky Star Alight, level 2",
+      "text": "Additionally restores HP equal to 200% ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[2].upgrades.level2"
+      ],
+      "hash": "39816777f0ccb0d0"
+    },
+    {
+      "id": "caishen.skill_3.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Lucky Star Alight, level 3",
+      "text": "Additionally restores HP equal to 300% ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[2].upgrades.level3"
+      ],
+      "hash": "4fab249b11b6bff2"
+    },
+    {
+      "id": "caishen.skill_3.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Lucky Star Alight, level 4",
+      "text": "The effect now trigger twice. (Unlocks at Lv.261)",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[2].upgrades.level4"
+      ],
+      "hash": "f1f613f9e3a256e3"
+    },
+    {
+      "id": "caishen.skill_4.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Endless Fortune, level 2",
+      "text": "Increases healing effect to 27%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[3].upgrades.level2"
+      ],
+      "hash": "e589e67713aeb10e"
+    },
+    {
+      "id": "caishen.skill_4.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Endless Fortune, level 3",
+      "text": "Golden Ingots +1 at combat start.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[3].upgrades.level3"
+      ],
+      "hash": "339a4521d384836e"
+    },
+    {
+      "id": "caishen.skill_4.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Endless Fortune, level 4",
+      "text": "Increases healing effect to 30%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[3].upgrades.level4"
+      ],
+      "hash": "bfed794d05f34ba5"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "caishen.threshold_heal_charges.gap",
+      "text": "Not yet tested: threshold heal charges.",
+      "claims": [
+        "caishen.threshold_heal_charges"
+      ]
+    }
+  ],
+  "takeaways": [],
+  "meta": {
+    "generatedAt": "2026-12-11",
+    "sectionHashes": {
+      "overview": "727b7a0c0aeabe0e",
+      "mechanics": "7dfbbc79e84cd728",
+      "behavior": "4f53cda18c2baa0c",
+      "dependencies": "4f3e9e5ae26fbf88",
+      "progression": "d8435c48b6b5af1f",
+      "gaps": "10eafcc20ed28327"
+    }
+  }
+}

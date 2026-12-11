@@ -1,0 +1,360 @@
+{
+  "heroId": "hephaestus",
+  "guideVersion": 1,
+  "knowledge": {
+    "snapshotVersion": 1,
+    "analysisVersion": 1
+  },
+  "maturity": "mechanical",
+  "overview": {
+    "mechanicTags": [
+      "TEAM_ATK_SPD_UP",
+      "TEAM_BUFF",
+      "TEAM_DAMAGE_REDUCTION",
+      "TEAM_ENERGY_RESTORE",
+      "TEAM_HEAL",
+      "ENEMY_ATK_DOWN",
+      "ENEMY_ATK_SPD_DOWN",
+      "ENEMY_DAMAGE_DEALT_DOWN",
+      "ENEMY_CROWD_CONTROL",
+      "ENEMY_ARMOR_REDUCTION",
+      "SUMMON",
+      "PLAYSTYLE_AREA_DAMAGE",
+      "ENEMY_ATTRIBUTE_REDUCTION",
+      "SELF_ENERGY_RESTORE",
+      "SELF_DAMAGE_REDUCTION"
+    ],
+    "statements": [
+      {
+        "id": "hephaestus.overview.identity",
+        "section": "overview",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "text": "Faction: Hearts. Role: Arcane. Class: Support.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/hephaestus.json#faction",
+          "src/data/heroes/hephaestus.json#role",
+          "src/data/heroes/hephaestus.json#class"
+        ],
+        "hash": "c7ad36301f4abd11"
+      }
+    ]
+  },
+  "mechanics": [
+    {
+      "id": "hephaestus.skill_1",
+      "title": "Mech Domain",
+      "statements": [
+        {
+          "id": "hephaestus.skill_1.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Summons 3 inactive mechanical devices at combat start. When cast, activates the furthest device. Allies within its AoE restore 15 Energy and HP equal to 50% ATK per sec. Enemies in the AoE gain -15% ATK and -20% ATK SPD. If all devices are activated, decreases DMG dealt by enemies by 20%, and grants all allies 30% DMG bonus and 50% ATK SPD for 5s. This effect also triggers on Hephaestus's subsequent Ultimates.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/hephaestus.json#skills[0].description"
+          ],
+          "hash": "78d9d1b38d7fb1ec"
+        }
+      ]
+    },
+    {
+      "id": "hephaestus.skill_2",
+      "title": "Artisan's Insight",
+      "statements": [
+        {
+          "id": "hephaestus.skill_2.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Hephaestus fires a beam to restrain the enemy with the highest DPS for 2s (+0.5s for each activated device on the field), reducing the target's Armor and M-RES by 20%.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/hephaestus.json#skills[1].description"
+          ],
+          "hash": "5e4912424a5246c3"
+        }
+      ]
+    },
+    {
+      "id": "hephaestus.skill_3",
+      "title": "Primal Resonance",
+      "statements": [
+        {
+          "id": "hephaestus.skill_3.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Hephaestus's Energy Regen +20% (Passive).",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/hephaestus.json#skills[2].description"
+          ],
+          "hash": "d2a3047ddcba2f43"
+        }
+      ]
+    },
+    {
+      "id": "hephaestus.skill_4",
+      "title": "Molten Aegis",
+      "statements": [
+        {
+          "id": "hephaestus.skill_4.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Heals the weakest ally for HP equal to 150% ATK and reduces their incoming DMG by 10% for 5s. For each activated device on the field, further reduces incoming DMG by 5%.",
+          "claims": [
+            "hephaestus.skill_4@7fee67872b79"
+          ],
+          "dependsOn": [
+            "src/data/heroes/hephaestus.json#skills[3].description"
+          ],
+          "hash": "513f64796363e8d2"
+        }
+      ]
+    }
+  ],
+  "abilityLinks": [],
+  "behavior": [],
+  "dependencies": {
+    "mandatory": [],
+    "enabling": [],
+    "amplifying": [
+      {
+        "id": "hephaestus.relic.base",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Undying Forge",
+        "text": "At combat start, Hephaestus places a forging bench before him. When he moves away, it teleports him back and inflicts Overload, disabling him for 5s. Hephaestus enters the [Dedicated] state near the bench, gaining infinite attack range and 30% DMG RED.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/hephaestus.json#relic.description"
+        ],
+        "hash": "17c4a371aa8494dd"
+      },
+      {
+        "id": "hephaestus.relic.level2",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Undying Forge, level 2",
+        "text": "In the [Dedicated] state, the CD of Artisan's Insight and Molten Aegis -50%.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/hephaestus.json#relic.upgrades.level2"
+        ],
+        "hash": "c29e67fc7d4d9c3b"
+      },
+      {
+        "id": "hephaestus.relic.level3",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Undying Forge, level 3",
+        "text": "In the [Dedicated] state, Hephaestus's max Energy -30%.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/hephaestus.json#relic.upgrades.level3"
+        ],
+        "hash": "cff63d980047f311"
+      },
+      {
+        "id": "hephaestus.relic.level4",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Undying Forge, level 4",
+        "text": "In the [Dedicated] state, Hephaestus takes 60% less DMG.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/hephaestus.json#relic.upgrades.level4"
+        ],
+        "hash": "6c04d5c4fbe4603b"
+      }
+    ],
+    "limiting": []
+  },
+  "progression": [
+    {
+      "id": "hephaestus.skill_1.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Mech Domain, level 2",
+      "text": "Allies in the activated device's AoE restore 20 Energy and HP equal to 60% ATK per sec.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[0].upgrades.level2"
+      ],
+      "hash": "0f567336f7147825"
+    },
+    {
+      "id": "hephaestus.skill_1.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Mech Domain, level 3",
+      "text": "Enemies in the activated device's AoE gain -20% ATK and -30% ATK SPD.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[0].upgrades.level3"
+      ],
+      "hash": "859ed2a7d33d1e81"
+    },
+    {
+      "id": "hephaestus.skill_1.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Mech Domain, level 4",
+      "text": "If all devices are activated, decreases DMG dealt by enemies by 40%, and grants all allies 50% DMG bonus and 80% ATK SPD.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[0].upgrades.level4"
+      ],
+      "hash": "9c2953bc87b3809b"
+    },
+    {
+      "id": "hephaestus.skill_2.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Artisan's Insight, level 2",
+      "text": "Reduces Armor and M-RES by 30%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[1].upgrades.level2"
+      ],
+      "hash": "77630ecb91a79c0f"
+    },
+    {
+      "id": "hephaestus.skill_2.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Artisan's Insight, level 3",
+      "text": "Duration extends by 1s for each activated device on the field.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[1].upgrades.level3"
+      ],
+      "hash": "087a8d91db080c07"
+    },
+    {
+      "id": "hephaestus.skill_2.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Artisan's Insight, level 4",
+      "text": "Reduces Armor and M-RES by 50%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[1].upgrades.level4"
+      ],
+      "hash": "b3784ece86679367"
+    },
+    {
+      "id": "hephaestus.skill_3.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Primal Resonance, level 2",
+      "text": "Hephaestus's Energy Regen +30%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[2].upgrades.level2"
+      ],
+      "hash": "ae9efa46fb687954"
+    },
+    {
+      "id": "hephaestus.skill_3.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Primal Resonance, level 3",
+      "text": "Hephaestus's Energy Regen +40%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[2].upgrades.level3"
+      ],
+      "hash": "a83be96c54218277"
+    },
+    {
+      "id": "hephaestus.skill_3.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Primal Resonance, level 4",
+      "text": "Hephaestus gains 200 initial Energy on entry.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[2].upgrades.level4"
+      ],
+      "hash": "7a06ec2f08564162"
+    },
+    {
+      "id": "hephaestus.skill_4.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Molten Aegis, level 2",
+      "text": "Restores HP equal to 170% ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[3].upgrades.level2"
+      ],
+      "hash": "043a57cedd2e824f"
+    },
+    {
+      "id": "hephaestus.skill_4.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Molten Aegis, level 3",
+      "text": "For each activated device on the field, further reduces incoming DMG by 7.5%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[3].upgrades.level3"
+      ],
+      "hash": "fcb2d5c7a46f5fd5"
+    },
+    {
+      "id": "hephaestus.skill_4.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Molten Aegis, level 4",
+      "text": "Healing is increased to HP equal to 200% of ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/hephaestus.json#skills[3].upgrades.level4"
+      ],
+      "hash": "c09d0c412f35ca75"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "hephaestus.targeted_heal.gap",
+      "text": "Not yet tested: targeted heal.",
+      "claims": [
+        "hephaestus.targeted_heal"
+      ]
+    }
+  ],
+  "takeaways": [],
+  "meta": {
+    "generatedAt": "2026-12-11",
+    "sectionHashes": {
+      "overview": "823723f729e37bea",
+      "mechanics": "17d459c359e48a44",
+      "behavior": "4f53cda18c2baa0c",
+      "dependencies": "1129a202e56e852c",
+      "progression": "8706897ed4ba20f9",
+      "gaps": "9917ad260c00eb47"
+    }
+  }
+}

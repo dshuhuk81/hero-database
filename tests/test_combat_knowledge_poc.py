@@ -639,6 +639,23 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(claim["evidence"]["confirmed"], 1)
 
 
+class DeclaredMechanicsTests(unittest.TestCase):
+    """Every bound skill has reviewed properties that match its current text."""
+
+    def test_every_binding_is_reviewed_against_the_current_skill_text(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        initialize(db)
+        consolidate(db, {"schema_version": 2, "battles": []})
+        catalog = json.loads((ROOT / "scripts/combat_knowledge/rules.json").read_text())
+        for hero in ("dionysus", "caishen", "hephaestus"):
+            self.assertIn(hero, catalog["bindings"])
+        for hero, (_, mechanic) in catalog["bindings"].items():
+            body = json.loads(db.execute("SELECT r.body FROM revision r JOIN current c ON c.claim=r.claim AND c.hash=r.hash "
+                                         "WHERE r.claim=?", (f"{hero}.{mechanic}",)).fetchone()[0])
+            self.assertTrue(body["binding_reviewed"], hero)
+
+
 class KnowledgeStoreTests(unittest.TestCase):
     def test_reimport_is_idempotent_and_guide_renders_declared_claims(self):
         db = sqlite3.connect(":memory:")

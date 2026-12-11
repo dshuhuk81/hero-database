@@ -1,0 +1,355 @@
+{
+  "heroId": "dionysus",
+  "guideVersion": 1,
+  "knowledge": {
+    "snapshotVersion": 1,
+    "analysisVersion": 1
+  },
+  "maturity": "mechanical",
+  "overview": {
+    "mechanicTags": [
+      "TEAM_ATK_SPD_UP",
+      "TEAM_CC_IMMUNITY",
+      "TEAM_CDR",
+      "TEAM_DAMAGE_REDUCTION",
+      "TEAM_DEBUFF_CLEANSE",
+      "TEAM_ENERGY_RESTORE",
+      "TEAM_HEAL",
+      "TEAM_SHIELD",
+      "SELF_DAMAGE_REDUCTION",
+      "SELF_HIT_AVOID"
+    ],
+    "statements": [
+      {
+        "id": "dionysus.overview.identity",
+        "section": "overview",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "text": "Faction: Starglint. Role: Arcane. Class: Support.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/dionysus.json#faction",
+          "src/data/heroes/dionysus.json#role",
+          "src/data/heroes/dionysus.json#class"
+        ],
+        "hash": "cf4a180a91562635"
+      }
+    ]
+  },
+  "mechanics": [
+    {
+      "id": "dionysus.skill_1",
+      "title": "Toast of the Gods",
+      "statements": [
+        {
+          "id": "dionysus.skill_1.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Grants all allies the [Frenzy] state for 5s: ATK SPD +50%, Energy Regen +30%, Skill CD -30%, Move SPD +50%, ATK +20%.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/dionysus.json#skills[0].description"
+          ],
+          "hash": "107d92127917bf0b"
+        }
+      ]
+    },
+    {
+      "id": "dionysus.skill_2",
+      "title": "Vintage Vivace",
+      "statements": [
+        {
+          "id": "dionysus.skill_2.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Dionysus no longer performs Normal Attacks. Instead, she wanders the battlefield and raises a toast every 2.5s, restoring HP equal to 120% of ATK to the most vulnerable ally.",
+          "claims": [
+            "dionysus.skill_2@2b064a723f6b"
+          ],
+          "dependsOn": [
+            "src/data/heroes/dionysus.json#skills[1].description"
+          ],
+          "hash": "2448c1c06dc57a48"
+        }
+      ]
+    },
+    {
+      "id": "dionysus.skill_3",
+      "title": "Bacchic Blessing",
+      "statements": [
+        {
+          "id": "dionysus.skill_3.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Dionysus raises a toast, increasing all allies' P&M-RES by 15% for 15s for each unique ally class on the battlefield.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/dionysus.json#skills[2].description"
+          ],
+          "hash": "3951390ec362b4b3"
+        }
+      ]
+    },
+    {
+      "id": "dionysus.skill_4",
+      "title": "Drunken Phantasm",
+      "statements": [
+        {
+          "id": "dionysus.skill_4.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "When Dionysus takes DMG from a nearby enemy, she reduces the DMG taken by 50% and blinks behind the safest ally. This can only trigger once every 8s.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/dionysus.json#skills[3].description"
+          ],
+          "hash": "28bae986c25dcb7b"
+        }
+      ]
+    }
+  ],
+  "abilityLinks": [],
+  "behavior": [],
+  "dependencies": {
+    "mandatory": [],
+    "enabling": [],
+    "amplifying": [
+      {
+        "id": "dionysus.relic.base",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Revelry Queen",
+        "text": "When casting Bacchic Blessing, Dionysus buffs her allies based on their classes. This effect lasts until the battle ends and can stack up to 3 times.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/dionysus.json#relic.description"
+        ],
+        "hash": "4a7d51a726503ab2"
+      },
+      {
+        "id": "dionysus.relic.level2",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Revelry Queen, level 2",
+        "text": "Tank/Warrior: DMG RED +20%. Mage/Archer: DMG bonus +20%. Support/Assassin: Energy Regen +25%.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/dionysus.json#relic.upgrades.level2"
+        ],
+        "hash": "70ade492a01c67fb"
+      },
+      {
+        "id": "dionysus.relic.level3",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Revelry Queen, level 3",
+        "text": "Reduces Bacchic Blessing's cooldown to 20s.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/dionysus.json#relic.upgrades.level3"
+        ],
+        "hash": "4677873dd4028217"
+      },
+      {
+        "id": "dionysus.relic.level4",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Revelry Queen, level 4",
+        "text": "Casts Bacchic Blessing upon entering battle and restores 200 Energy to each affected Deity if at least 3 classes are affected.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/dionysus.json#relic.upgrades.level4"
+        ],
+        "hash": "a147505b65dc49c9"
+      }
+    ],
+    "limiting": []
+  },
+  "progression": [
+    {
+      "id": "dionysus.skill_1.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Toast of the Gods, level 2",
+      "text": "While in the [Frenzy] state, increases ATK SPD to 60% and Energy Regen to 35%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[0].upgrades.level2"
+      ],
+      "hash": "d6300de0207697f1"
+    },
+    {
+      "id": "dionysus.skill_1.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Toast of the Gods, level 3",
+      "text": "Duration extends to 7s.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[0].upgrades.level3"
+      ],
+      "hash": "09226902edd6a8eb"
+    },
+    {
+      "id": "dionysus.skill_1.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Toast of the Gods, level 4",
+      "text": "Using this skill also removes all debuffs from an ally and makes them immune to Crowd Control for 2s.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[0].upgrades.level4"
+      ],
+      "hash": "48903a91e9462314"
+    },
+    {
+      "id": "dionysus.skill_2.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Vintage Vivace, level 2",
+      "text": "Restores HP equal to 160% of ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[1].upgrades.level2"
+      ],
+      "hash": "250a4c5bc039535a"
+    },
+    {
+      "id": "dionysus.skill_2.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Vintage Vivace, level 3",
+      "text": "The healed unit also gains 30% DMG RED.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[1].upgrades.level3"
+      ],
+      "hash": "0b54c1b41b91736b"
+    },
+    {
+      "id": "dionysus.skill_2.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Vintage Vivace, level 4",
+      "text": "Restores HP equal to 200% of ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[1].upgrades.level4"
+      ],
+      "hash": "f6546364abd575b8"
+    },
+    {
+      "id": "dionysus.skill_3.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Bacchic Blessing, level 2",
+      "text": "Increases all allies' P&M-RES by 20%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[2].upgrades.level2"
+      ],
+      "hash": "3dadcd8cf6c7082f"
+    },
+    {
+      "id": "dionysus.skill_3.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Bacchic Blessing, level 3",
+      "text": "For each unique ally class on the battlefield, grants all allies a shield equal to 50% of her ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[2].upgrades.level3"
+      ],
+      "hash": "800774899e297795"
+    },
+    {
+      "id": "dionysus.skill_3.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Bacchic Blessing, level 4",
+      "text": "Duration extends to 20s.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[2].upgrades.level4"
+      ],
+      "hash": "7b883d322a92576e"
+    },
+    {
+      "id": "dionysus.skill_4.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Drunken Phantasm, level 2",
+      "text": "Reduces 70% of the next DMG taken.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[3].upgrades.level2"
+      ],
+      "hash": "43a3d55ab6048e83"
+    },
+    {
+      "id": "dionysus.skill_4.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Drunken Phantasm, level 3",
+      "text": "This effect can only trigger once every 6s.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[3].upgrades.level3"
+      ],
+      "hash": "f81f818cf4deae37"
+    },
+    {
+      "id": "dionysus.skill_4.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Drunken Phantasm, level 4",
+      "text": "Becomes immune to the next DMG taken.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/dionysus.json#skills[3].upgrades.level4"
+      ],
+      "hash": "7fde1f742f94e944"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "dionysus.targeted_heal.gap",
+      "text": "Not yet tested: targeted heal.",
+      "claims": [
+        "dionysus.targeted_heal"
+      ]
+    }
+  ],
+  "takeaways": [],
+  "meta": {
+    "generatedAt": "2026-12-11",
+    "sectionHashes": {
+      "overview": "18e24bbfc5dd0a58",
+      "mechanics": "b3bf6a598917c39b",
+      "behavior": "4f53cda18c2baa0c",
+      "dependencies": "87aea88503ce0092",
+      "progression": "9d2e3c0035d81bf8",
+      "gaps": "225a7c98a2c8daeb"
+    }
+  }
+}

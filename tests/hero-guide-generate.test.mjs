@@ -16,7 +16,7 @@ const statements = (guide) => [
   ...guide.progression,
 ];
 
-for (const id of ["zeus", "heket", "dionysus"]) {
+for (const id of ["zeus", "heket", "dionysus", "caishen", "hephaestus", "nidhogg"]) {
   test(`${id}: the generated guide passes the validator`, () => {
     const result = validateGuide(build(id), { hero: heroOf(id), snapshot });
     assert.deepEqual(result.errors, []);
@@ -81,7 +81,8 @@ test("an outdated declared claim is not cited", () => {
 });
 
 test("maturity follows the available knowledge", () => {
-  assert.equal(build("dionysus").maturity, "static");
+  assert.equal(build("nidhogg").maturity, "static");
+  assert.equal(build("dionysus").maturity, "mechanical");
   assert.equal(build("heket").maturity, "combat");
 });
 
