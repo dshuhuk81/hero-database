@@ -446,6 +446,35 @@
         "mode"
       ],
       "detail_dimensions": []
+    },
+    "venus.inviolable_trigger_conditions.v1": {
+      "guide_summary": "Inviolable's immunity started only when its cooldown was over and the damage taken since the last trigger, including the triggering hit, reached the stored threshold.",
+      "hero": "venus",
+      "mechanic": "damage_threshold_immunity",
+      "question": "When Venus's Inviolable immunity buff is applied, was the passive's cooldown over (cdTime 0 or less) and did the damage counter plus the triggering hit reach the stored threshold (lostMaxHp)?",
+      "eligibility": "A data buff applied by Venus to herself, with the id the passive stores as invincibleBuffId, in the same millisecond as the hit that may have caused it; counted once per instance and millisecond. The passive's state (lostHp, lostMaxHp, cdTime) must be recorded before it.",
+      "outcome": "confirmed when cdTime was 0 or less and lostHp plus the damage of that millisecond reached lostMaxHp. Cases the relic's extra trigger (HP below 40 percent) could explain, or whose HP after the hit is unknown, stay ambiguous; failed otherwise.",
+      "params": {
+        "hero": "H_WeiNaSi",
+        "feature": "H_WeiNaSi_skill0_Model",
+        "relic_hp_percent": 40
+      },
+      "alternatives": [
+        "the relic trigger below 40 percent HP",
+        "the passive state was recorded at another moment than the trigger",
+        "another source applies the same immunity buff"
+      ],
+      "limitations": [
+        "The counter and cooldown are read from the passive state the game stores, not recomputed from the damage log. Damage of the same millisecond is summed as one hit, and the relic's extra trigger is judged only by Venus's HP after the hit."
+      ],
+      "scope_dimensions": [
+        "client_build",
+        "hero_development"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": []
     }
   },
   "ontology_fields": [

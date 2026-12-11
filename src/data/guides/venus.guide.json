@@ -153,6 +153,44 @@
           "hash": "501dc509791e370d"
         }
       ]
+    },
+    {
+      "id": "venus.inviolable_trigger_conditions.v1",
+      "title": "damage threshold immunity",
+      "statements": [
+        {
+          "id": "venus.inviolable_trigger_conditions.v1",
+          "section": "behavior",
+          "kind": "observed",
+          "evidence": "observed",
+          "text": "Checked: Inviolable's immunity started only when its cooldown was over and the damage taken since the last trigger, including the triggering hit, reached the stored threshold. Observed: 18 of 22 eligible cases matched, 4 deviated, across 9 independent battles; cause not established.",
+          "claims": [
+            "venus.inviolable_trigger_conditions.v1"
+          ],
+          "dependsOn": [],
+          "scope": {
+            "mode": [
+              "alliance_boss",
+              "friend_battle",
+              "stage",
+              "tower"
+            ]
+          },
+          "sample": {
+            "eligible": 22,
+            "battles": 9,
+            "confirmed": 18
+          },
+          "limitations": [
+            "The counter and cooldown are read from the passive state the game stores, not recomputed from the damage log. Damage of the same millisecond is summed as one hit, and the relic's extra trigger is judged only by Venus's HP after the hit."
+          ],
+          "deviation": {
+            "failed": 4,
+            "eligible": 22
+          },
+          "hash": "ed8a6ed9a92a1488"
+        }
+      ]
     }
   ],
   "dependencies": {
@@ -379,7 +417,7 @@
     "sectionHashes": {
       "overview": "2b8772431aa50120",
       "mechanics": "23f4140b6d241ca7",
-      "behavior": "041f6f6ba96532f8",
+      "behavior": "5e867b0d3392a293",
       "dependencies": "0195e2e4d4d63a99",
       "progression": "505b849b588d3ce0",
       "gaps": "4f53cda18c2baa0c"

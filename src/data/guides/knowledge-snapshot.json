@@ -338,6 +338,35 @@
       "summary": "Inviolable's stored cooldown and damage threshold match the skill text at the upgrade levels given in the profile.",
       "type": "rule"
     },
+    "venus.inviolable_trigger_conditions.v1": {
+      "coverage": {
+        "mode": {
+          "alliance_boss": 1,
+          "friend_battle": 1,
+          "stage": 1,
+          "tower": 6
+        }
+      },
+      "evidence": {
+        "ambiguous": 0,
+        "confirmed": 18,
+        "eligible": 22,
+        "failed": 4,
+        "independent_battles": 9
+      },
+      "hero": "venus",
+      "limitations": [
+        "The counter and cooldown are read from the passive state the game stores, not recomputed from the damage log. Damage of the same millisecond is summed as one hit, and the relic's extra trigger is judged only by Venus's HP after the hit."
+      ],
+      "mechanic": "damage_threshold_immunity",
+      "scope": {},
+      "status": "contradicted",
+      "statusReasons": [
+        "at least one eligible opportunity contradicts the expected outcome"
+      ],
+      "summary": "Inviolable's immunity started only when its cooldown was over and the damage taken since the last trigger, including the triggering hit, reached the stored threshold.",
+      "type": "rule"
+    },
     "venus.skill_3@10f4ffd79a17": {
       "hero": "venus",
       "status": "declared",

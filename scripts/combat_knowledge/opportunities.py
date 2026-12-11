@@ -503,6 +503,61 @@ def inviolable_state(rec, rule):
     return trials
 
 
+def inviolable_trigger(rec, rule):
+    """Each application of Venus's immunity buff: was the passive ready and the damage counter over the threshold?"""
+    params = rule['params']
+    hp, maximum, state, trials, seen = {}, {}, {}, [], set()
+    by_ms = {}
+    for row in rec.rows:
+        by_ms.setdefault(row.get('ms'), []).append(row)
+    for line, row in enumerate(rec.rows, 1):
+        track_hp(hp, maximum, row)
+        kind, instance = row.get('kind'), known(row.get('instance'))
+        if (kind == 'FEATURE_ENTER' and row.get('hero') == params['hero'] and row.get('feature') == params['feature']
+                and instance):
+            fields = dict(item.split(':', 1) for item in str(row.get('self_state', '')).split(',') if ':' in item)
+            if 'lostMaxHp' in fields and 'cdTime' in fields:
+                state[instance] = fields
+            continue
+        if not (kind == 'BUFF_ADD' and row.get('src') == params['hero'] and row.get('dst') == params['hero']
+                and row.get('via') == 'data'):
+            continue
+        target = known(row.get('dst_instance'))
+        fields = state.get(target)
+        if not target or not fields or str(row.get('id')) != str(fields.get('invincibleBuffId')):
+            continue
+        if (target, row.get('ms')) in seen:
+            continue
+        seen.add((target, row.get('ms')))
+        if rec.camp_set(row, 'dst_') != {'1'}:
+            trials.append(rec.record(line, 'ineligible', 'not an allied Venus', actor=target))
+            continue
+        lost, threshold, cooldown = integer(fields.get('lostHp')), integer(fields['lostMaxHp']), integer(fields['cdTime'])
+        hit = sum(integer(r.get('out')) or 0 for r in by_ms.get(row.get('ms'), [])
+                  if r.get('kind') == 'DAMAGE' and r.get('dst_instance') == target)
+        after = next((integer(r.get('after')) for r in by_ms.get(row.get('ms'), [])
+                      if r.get('kind') == 'HIT_APPLIED' and r.get('dst_instance') == target), None)
+        details = dict(actor=target, damage_before=fields.get('lostHp'), threshold=fields['lostMaxHp'],
+                       hit=hit, cooldown_left=fields['cdTime'])
+        if None in (lost, threshold, cooldown) or threshold <= 0:
+            trials.append(rec.record(line, 'unobservable', 'passive counter not recorded', **details))
+            continue
+        ready, over = cooldown <= 0, lost + hit >= threshold
+        if ready and over:
+            trials.append(rec.record(line, 'confirmed', **details))
+            continue
+        # The relic adds a trigger the first time HP falls below 40 percent. When HP after the hit is
+        # unknown or below that line, it could explain a trigger the base rule does not.
+        top = maximum.get(target)
+        if after is None or not top or after * 100 < top * params['relic_hp_percent']:
+            trials.append(rec.record(line, 'ambiguous', 'the relic trigger below 40 percent HP could explain it',
+                                     **details))
+        else:
+            trials.append(rec.record(line, 'failed', 'cooldown still running' if not ready else 'counter below threshold',
+                                     hp_after=after, max_hp=top, **details))
+    return trials
+
+
 CLASSIFIERS = {
     'mazu.injured_callback_hp_rise.v1': mazu_heal,
     'zeus.hits_per_living_enemy.v1': zeus_hits,
@@ -513,6 +568,7 @@ CLASSIFIERS = {
     'hephaestus.heal_target_lowest_hp_ratio.v1': lowest_hp_heal,
     'caishen.ingot_heal_below_half_hp.v1': ingot_heal,
     'venus.inviolable_state_level4.v1': inviolable_state,
+    'venus.inviolable_trigger_conditions.v1': inviolable_trigger,
 }
 
 

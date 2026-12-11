@@ -749,6 +749,35 @@ class HealTargetTests(unittest.TestCase):
     def test_ingot_heal_without_hp_is_unobservable(self):
         self.assertEqual(self.caishen("nil")["outcome"], "unobservable")
 
+    def venus(self, lost, cooldown, hit, maximum=100, after=70, threshold=50):
+        state = f"cdTime:{cooldown},cdTimeLength:16384,hpRate:204,invincibleBuffId:30156101,lostHp:{lost},lostMaxHp:{threshold}"
+        rows = [lineup("H_WeiNaSi", "@v"), {"kind": "COMBATANT_SNAPSHOT", "hero": "H_WeiNaSi", "instance": "@v",
+                                           "camp": "1", "CurHp": str(maximum), "Hp": str(maximum), "ms": "500"},
+                {"kind": "FEATURE_ENTER", "hero": "H_WeiNaSi", "feature": "H_WeiNaSi_skill0_Model", "instance": "@v",
+                 "camp": "1", "self_state": state, "ms": "4000"},
+                {"kind": "DAMAGE", "dst_instance": "@v", "dst_camp": "1", "out": str(hit), "ms": "5000"},
+                {"kind": "HIT_APPLIED", "dst_instance": "@v", "dst_camp": "1", "before": "100", "after": str(after), "ms": "5000"},
+                {"kind": "BUFF_ADD", "src": "H_WeiNaSi", "dst": "H_WeiNaSi", "via": "data", "id": "30156101",
+                 "src_instance": "@v", "dst_instance": "@v", "src_camp": "1", "dst_camp": "1", "ms": "5000"}]
+        self.runs += 1
+        root = self.root / f"run{self.runs}"
+        write_capture(root / "session_test/01_stage_5229", "venus", rows)
+        return next(iter_battles([root]))["opportunities"]["venus.inviolable_trigger_conditions.v1"][-1]
+
+    def test_inviolable_with_ready_cooldown_and_threshold_reached_is_confirmed(self):
+        self.assertEqual(self.venus(lost=20, cooldown=0, hit=40)["outcome"], "confirmed")
+
+    def test_inviolable_during_cooldown_at_high_hp_fails(self):
+        trial = self.venus(lost=20, cooldown=9000, hit=40)
+        self.assertEqual((trial["outcome"], trial["reason"]), ("failed", "cooldown still running"))
+
+    def test_inviolable_below_forty_percent_hp_stays_open_for_the_relic_trigger(self):
+        self.assertEqual(self.venus(lost=0, cooldown=9000, hit=10, after=30)["outcome"], "ambiguous")
+
+    def test_inviolable_counter_below_threshold_fails(self):
+        trial = self.venus(lost=0, cooldown=0, hit=10)
+        self.assertEqual((trial["outcome"], trial["reason"]), ("failed", "counter below threshold"))
+
 
 class DeclaredMechanicsTests(unittest.TestCase):
     """Every bound skill has reviewed properties that match its current text."""
