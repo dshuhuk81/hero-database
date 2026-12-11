@@ -27,7 +27,7 @@ const heroCardImage = (id: string, width = 240) => (
   `${HERO_ASSET_BASE}/cards/${encodeURIComponent(id)}-${width}.webp?v=${HERO_IMAGE_VERSION}`
 );
 
-const activeChallenge = eventsData.campaigns[0];
+const activeChallenge: (typeof eventsData.campaigns)[number] & { startDate?: string; endDate?: string } = eventsData.campaigns[0];
 
 const formatChallengeDateRange = (startDate?: string, endDate?: string) => {
   if (!startDate || !endDate) return undefined;

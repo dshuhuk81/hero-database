@@ -1,7 +1,7 @@
 {
   "campaigns": [
     {
-      "id": "ananke-event",
+      "id": "venus-event",
       "name": {
         "en": "Timed Challenge",
         "de": "Zeit-Herausforderung",
@@ -9,9 +9,7 @@
         "ru": "Временное испытание",
         "zh": "限时挑战"
       },
-      "hero": "ananke",
-      "startDate": "2026-11-13",
-      "endDate": "2026-11-26",
+      "hero": "venus",
       "description": {
         "en": "Recommended team compositions for timed challenge stages.",
         "de": "Empfohlene Teamaufstellungen für zeitlich begrenzte Herausforderungsstufen.",
@@ -23,71 +21,71 @@
         {
           "id": 1,
           "name": {
-            "en": "Echoes of the Spinning Wheel"
+            "en": "Fairer Than a Dove"
           },
           "composition": {
-            "front": ["Leo", "Cancer"],
-            "back": ["Sagittarius", "Ananke", "Libra"]
+            "front": [],
+            "back": []
           }
         },
         {
           "id": 2,
           "name": {
-            "en": "Unanswered Threads"
+            "en": "Redder Than a Rose"
           },
           "composition": {
-            "front": ["Taurus", "Aries"],
-            "back": ["Ananke"]
+            "front": [],
+            "back": []
           }
         },
         {
           "id": 3,
           "name": {
-            "en": "Where Warp and Weft Intersect"
+            "en": "Pursuit of True Beauty"
           },
           "composition": {
-            "front": ["Phoenix", "Ananke"],
-            "back": ["Poseidon", "Meret", "Aries"]
+            "front": [],
+            "back": []
           }
         },
         {
           "id": 4,
           "name": {
-            "en": "Sound of Tearing Silk"
+            "en": "Breath of the West Wind"
           },
           "composition": {
-            "front": ["Heracles", "Ares"],
-            "back": ["Ananke", "Meret", "Phoenix"]
+            "front": [],
+            "back": []
           }
         },
         {
           "id": 5,
           "name": {
-            "en": "Returned Time"
+            "en": "Wave-Encircled Sea"
           },
           "composition": {
-             "front": ["Heracles", "Ares"],
-            "back": ["Ananke", "Meret", "Phoenix"]
+            "front": [],
+            "back": []
           }
         },
         {
           "id": 6,
           "name": {
-            "en": "The Shuttle Passes No More"
+            "en": "When Can I Be Like a Swallow, No Longer Silent?"
           },
           "composition": {
-            "front": ["Heracles", "Ares"],
-            "back": ["Ananke", "Meret", "Phoenix"]
+            "front": [],
+            "back": []
           }
         },
         {
           "id": 7,
           "name": {
-            "en": "Where Warp and Weft Intersect"
+            "en": "Tomorrow, Lovers Will Love Again"
           },
           "composition": {
-            "front": ["Heracles", "Ares"],
-            "back": ["Ananke", "Meret", "Bastet"]
+            "front": [],
+            "back": []
           }
         }
       ]
