@@ -26,6 +26,8 @@ Repository-Audit und Offline-Pilot, 11. Dezember 2026. Untersucht wurden der Glo
 
 **Ein nachprüfbarer Fehler im bisherigen Auswertungsweg:** In analyze() werden Zeilen nach Kampfzeit sortiert, bevor auf rückwärts springende Zeit geprüft wird. Diese Warnung kann einen Reset im ursprünglichen Strom übersehen. _fight_mechanics() überspringt Helden ohne eigenen Skill-Callback. hero_report() schreibt bei fehlendem Tod „survived“ und bei fehlendem Energienachweis „never“. Solche Formulierungen brauchen ein belegtes Beobachtungsende und vollständige Abdeckung. Der Splitter ordnet unbekannte Modi standardmäßig PvE zu. Für neue Wissensaussagen muss der numerische Modus erhalten bleiben.
 
+*Behoben am 11. Dezember 2026, jeweils mit Test:* Die Prüfung auf Uhr-Resets läuft jetzt auf der aufgezeichneten Reihenfolge vor dem Sortieren; in den 29 vorhandenen Kämpfen schlägt sie nicht an. `_fight_mechanics()` erkennt Teilnahme an Lineup-, Snapshot-, Skill- oder Todeszeilen, ein Held ohne eigenen Cast fällt nicht mehr aus dem Bericht. `hero_report()` schreibt „survived“ nur bei aufgezeichnetem Kampfende und „never“ nur bei Kampfende und beobachteten Energiewerten, sonst „no death recorded (no battle end)“ bzw. „?“. Der Splitter setzt `experiment.mode` nur für Codes aus `BATTLE_MODES` auf PvE, unbekannte Codes erhalten `unspecified`. Auf den vorhandenen Archiven ändern sich dadurch keine Berichtszahlen, weil alle Kämpfe ein Kampfende haben und die geprüften Helden in jedem ihrer Kämpfe casten.
+
 ## 3. Lücken und Architektur
 
 | Lücke | Inkrementelle Umsetzung |

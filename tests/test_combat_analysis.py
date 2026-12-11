@@ -93,6 +93,13 @@ class CombatAnalysisTests(unittest.TestCase):
         self.assertIn("does not establish cancellation or interruption", finding["reason"])
         self.assertNotIn("incomplete cast", finding["reason"])
 
+    def test_clock_reset_is_detected_in_recorded_order(self):
+        reset = "Battle-clock reset detected"
+        self.assertFalse(any(reset in w for w in analyze(self.meta, self.rows)["coverage_warnings"]))
+        rows = self.rows + [{"ms": "200", "kind": "DAMAGE", "src": "H_Enemy", "src_instance": "@9", "src_camp": "2",
+                             "dst": "H_ZaoJun", "dst_instance": "@1", "dst_camp": "1", "out": "10"}]
+        self.assertTrue(any(reset in w for w in analyze(self.meta, rows)["coverage_warnings"]))
+
     def test_symbolic_runtime_alias_is_not_reported_as_second_instance(self):
         rows = self.rows + [
             {"ms": "50", "kind": "FEATURE_ENTER", "hero": "H_ZaoJun", "instance": "?", "camp": "1", "feature": "H_ZaoJun_skill0_Model", "method": "tick"},
@@ -174,6 +181,42 @@ class CombatAnalysisTests(unittest.TestCase):
 
 
 class HeroReportTests(unittest.TestCase):
+    def report(self, *fights):
+        from combat_analysis import hero_report
+        with tempfile.TemporaryDirectory() as temp:
+            folders = []
+            for index, rows in enumerate(fights, 1):
+                folder = Path(temp) / f"{index:02d}_stage_1"
+                folder.mkdir()
+                (folder / "capture_manifest.json").write_text(json.dumps(
+                    {"capture_id": f"f{index}", "battle": {"param": "1", "result": "victory"}}))
+                (folder / "events.jsonl").write_text("\n".join(json.dumps(row) for row in rows))
+                folders.append(folder)
+            return hero_report(folders, "H_ZaoJun")
+
+    def test_fight_without_own_cast_is_still_reported(self):
+        text = self.report([
+            {"ms": "0", "kind": "COMBATANT_SNAPSHOT", "hero": "H_ZaoJun", "instance": "@1", "camp": "1"},
+            {"ms": "500", "kind": "PLAYER_DEAD", "hero": "H_ZaoJun", "instance": "@1", "camp": "1"},
+            {"ms": "900", "kind": "BATTLE_END"},
+        ])
+        self.assertIn("1 fight(s)", text)
+        self.assertIn("| 0.5 |", text)
+
+    def test_survival_and_energy_need_complete_observation(self):
+        cast = {"ms": "100", "kind": "PLAYER_SKILL", "phase": "start", "hero": "H_ZaoJun",
+                "instance": "@1", "camp": "1", "skill": "401414"}
+        energy = {"ms": "200", "kind": "ENERGY_CHANGE", "hero": "H_ZaoJun", "instance": "@1",
+                  "camp": "1", "after": "300", "gained": "300", "reason": "1"}
+        complete = self.report([cast, energy, {"ms": "900", "kind": "BATTLE_END"}])
+        self.assertIn("survived", complete)
+        self.assertIn("never", complete)
+        partial = self.report([cast])
+        self.assertNotIn("survived", partial)
+        self.assertIn("no death recorded", partial)
+        self.assertNotIn("never", partial)
+
+
     def test_skill_label_names_skill_ids_but_not_buff_ids(self):
         from combat_analysis import skill_label
         self.assertEqual(skill_label("401424"), "Ferry the Dead (401424)")
@@ -205,6 +248,8 @@ class FightSplitterTests(unittest.TestCase):
             scene("a", "BATTLE_END", result="1"),
             scene("b", "BATTLE_STATE", state="6", mode="63", param="0"),
             {"ms": "50", "kind": "DAMAGE", "src": "H_ZaoJun", "src_instance": "@1", "src_camp": "1", "out": "2048"},
+            scene("c", "BATTLE_STATE", state="6", mode="999", param="7"),
+            {"ms": "50", "kind": "DAMAGE", "src": "H_ZaoJun", "src_instance": "@1", "src_camp": "1", "out": "2048"},
         ]
         with tempfile.TemporaryDirectory() as temp:
             splitter = FightSplitter(Path(temp), meta, "1", None)
@@ -212,7 +257,9 @@ class FightSplitterTests(unittest.TestCase):
                 splitter.feed(row)
             splitter.close()
             folders = sorted(p.name for p in Path(temp).iterdir())
-            self.assertEqual(folders, ["01_stage_5042", "02_friend_battle_0"])
+            self.assertEqual(folders, ["01_stage_5042", "02_friend_battle_0", "03_mode999_7"])
+            third = json.loads((Path(temp) / folders[2] / "capture_manifest.json").read_text())
+            self.assertEqual(third["experiment"]["mode"], "unspecified")
             first = json.loads((Path(temp) / folders[0] / "capture_manifest.json").read_text())
             self.assertEqual(first["battle"]["result"], "victory")
             self.assertEqual(first["battle"]["seed"], "77")

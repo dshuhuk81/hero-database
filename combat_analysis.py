@@ -677,6 +677,8 @@ def analyze(
 ) -> dict[str, Any]:
     fixed_one = number(meta.get("fixed_point_one"))
     rows = descale(rows, fixed_one) if fixed_one else [dict(row) for row in rows]
+    # Check for a clock reset in recorded order; after sorting by time it can no longer be seen.
+    clock_reset = any(stamp(b) + 1000 < stamp(a) for a, b in zip(rows, rows[1:]) if stamp(b) > 0)
     rows.sort(key=stamp)
     hero = meta.get("hero") or {}
     runtime = str(hero.get("runtime_identity", ""))
@@ -728,7 +730,7 @@ def analyze(
         warnings.append(f"Selected target resolved to {len(reported_targets)} concrete instances; hero-specific totals may be incomplete or aggregated.")
     if not hooks["ready"] or hooks["fatal_events"]:
         warnings.append("Capture hook health is incomplete; interpret missing actions cautiously.")
-    if any(stamp(b) + 1000 < stamp(a) for a, b in zip(rows, rows[1:]) if stamp(b) > 0):
+    if clock_reset:
         warnings.append("Battle-clock reset detected; this capture may contain multiple fights.")
 
     by_skill = []
@@ -1114,10 +1116,15 @@ def _fight_mechanics(folder: Path, runtime: str, camp: str) -> dict[str, Any] | 
         hero = row.get("hero")
         return hero == runtime or str(hero).startswith(runtime + "_") or str(row.get("master") or "").split("#", 1)[0] == runtime
     hero_rows = [row for row in rows if row.get("kind") == "PLAYER_SKILL" and own(row) and str(row.get("camp")) == camp]
-    if not hero_rows:
+    # Participation does not require a cast: a hero that died before casting is still part of the fight.
+    present = [row for row in rows if row.get("kind") in ("PLAYER_SKILL", "COMBATANT_SNAPSHOT", "PLAYER_DEAD", "PLAYER_LINEUP")
+               and own(row) and str(row.get("camp")) == camp and row.get("instance") not in UNKNOWN]
+    if not present:
         return None
-    me = str(next((row for row in hero_rows if row.get("hero") == runtime), hero_rows[0]).get("instance"))
-    mine = {str(row.get("instance")) for row in hero_rows}
+    anchor = (next((row for row in hero_rows if row.get("hero") == runtime), None)
+              or next((row for row in present if row.get("hero") == runtime), present[0]))
+    me = str(anchor.get("instance"))
+    mine = {str(row.get("instance")) for row in hero_rows} | {me}
     # Summons that never cast a player skill still deal damage under the hero's master.
     mine |= {str(row.get("src_instance")) for row in rows if row.get("kind") in ("DAMAGE", "HIT_APPLIED")
              and str(row.get("src_master") or "").split("#", 1)[0] == runtime}
@@ -1191,6 +1198,8 @@ def _fight_mechanics(folder: Path, runtime: str, camp: str) -> dict[str, Any] | 
         "folder": folder.name, "result": battle.get("result") or (meta.get("experiment") or {}).get("result", "unknown"),
         "stage": battle.get("param") or (meta.get("experiment") or {}).get("stage", "?"),
         "seconds": end_ms / 1000, "death": death / 1000 if death is not None else None,
+        # Absence claims ("survived", "never full") need a recorded battle end and observed energy.
+        "end_observed": any(row.get("kind") == "BATTLE_END" for row in rows), "energy_observed": bool(energy),
         "damage_share": sum(team_damage.get(i, 0.0) for i in mine) / total if total else None,
         "casts": casts, "chains": _cast_chains(casts), "buffs": buffs, "energy_gained": gained, "energy_full": full_at / 1000 if full_at is not None else None,
         "last_hits": [(stamp(r) / 1000, r.get("src"), number(r.get("hp_lost"))) for r in taken if death is not None and death - 3000 <= stamp(r) <= death],
@@ -1212,7 +1221,8 @@ def hero_report(folders: Iterable[str | Path], runtime: str, camp: str = "1") ->
     lines += ["## Fights", "", "| Fight | Stage | Result | Length (s) | Died at (s) | Team damage share |", "|---|---|---|---:|---:|---:|"]
     for f in fights:
         share = f"{f['damage_share']:.0%}" if f["damage_share"] is not None else "?"
-        died = f"{f['death']:.1f}" if f["death"] is not None else "survived"
+        died = (f"{f['death']:.1f}" if f["death"] is not None
+                else "survived" if f["end_observed"] else "no death recorded (no battle end)")
         lines.append(f"| {f['folder']} | {f['stage']} | {f['result']} | {f['seconds']:.1f} | {died} | {share} |")
 
     lines += ["", "## Skill use", "", "| Skill | Casts | Fights | First cast (s, median) | Duration (s, median) | Energy at start (median) |", "|---|---:|---:|---:|---:|---:|"]
@@ -1269,7 +1279,8 @@ def hero_report(folders: Iterable[str | Path], runtime: str, camp: str = "1") ->
 
     lines += ["", "## Energy", "", "| Fight | Full Energy at (s) | " + " | ".join(ENERGY_REASONS.values()) + " |", "|---|---:|" + "---:|" * len(ENERGY_REASONS)]
     for f in fights:
-        full = f"{f['energy_full']:.1f}" if f["energy_full"] is not None else "never"
+        full = (f"{f['energy_full']:.1f}" if f["energy_full"] is not None
+                else "never" if f["end_observed"] and f["energy_observed"] else "?")
         lines.append(f"| {f['folder']} | {full} | " + " | ".join(f"{f['energy_gained'].get(k, 0):,.0f}" for k in ENERGY_REASONS) + " |")
 
     lines += ["", "## Deaths: hits taken in the last 3 seconds", ""]

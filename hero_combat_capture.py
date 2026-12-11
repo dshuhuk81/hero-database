@@ -589,7 +589,9 @@ class FightSplitter:
         meta["battle"] = {"mode": mode, "mode_name": mode_name, "param": param, "sub_param": info.get("sub_param"),
                           "seed": info.get("seed"), "rounds": info.get("round"), "replay": info.get("replay"),
                           "scene_class": info.get("scene_class"), "result": result}
-        meta["experiment"].update(stage=f"{mode_name}:{param}", mode="pvp" if mode in PVP_MODES else "pve", result=result)
+        # Only a mode code listed in BATTLE_MODES is classified; an unknown code is not assumed to be PvE.
+        kind = "pvp" if mode in PVP_MODES else ("pve" if mode in BATTLE_MODES else "unspecified")
+        meta["experiment"].update(stage=f"{mode_name}:{param}", mode=kind, result=result)
         meta["event_count"] = len(rows)
         with (outdir / "events.jsonl").open("w", encoding="utf-8") as fh:
             for row in self.header + rows:
