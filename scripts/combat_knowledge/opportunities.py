@@ -481,6 +481,28 @@ def ingot_heal(rec, rule):
     return trials
 
 
+def inviolable_state(rec, rule):
+    params = rule['params']
+    seen, trials = set(), []
+    for line, row in enumerate(rec.rows, 1):
+        if not (row.get('kind') == 'FEATURE_ENTER' and row.get('hero') == params['hero']
+                and row.get('feature') == params['feature']):
+            continue
+        instance = known(row.get('instance'))
+        state = dict(item.split(':', 1) for item in str(row.get('self_state', '')).split(',') if ':' in item)
+        if not instance or instance in seen or 'cdTimeLength' not in state or 'hpRate' not in state:
+            continue
+        seen.add(instance)
+        if rec.camp_set(row, '') != {'1'}:
+            trials.append(rec.record(line, 'ineligible', 'not an allied Venus', actor=instance))
+            continue
+        cd, rate = integer(state['cdTimeLength']), integer(state['hpRate'])
+        ok = cd == params['cd_length'] and rate in params['hp_rates']
+        trials.append(rec.record(line, 'confirmed' if ok else 'failed', cd_length=state['cdTimeLength'],
+                                 hp_rate=state['hpRate'], actor=instance))
+    return trials
+
+
 CLASSIFIERS = {
     'mazu.injured_callback_hp_rise.v1': mazu_heal,
     'zeus.hits_per_living_enemy.v1': zeus_hits,
@@ -490,6 +512,7 @@ CLASSIFIERS = {
     'dionysus.heal_target_lowest_hp_ratio.v1': lowest_hp_heal,
     'hephaestus.heal_target_lowest_hp_ratio.v1': lowest_hp_heal,
     'caishen.ingot_heal_below_half_hp.v1': ingot_heal,
+    'venus.inviolable_state_level4.v1': inviolable_state,
 }
 
 

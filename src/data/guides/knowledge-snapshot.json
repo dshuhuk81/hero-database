@@ -11,7 +11,7 @@
         "mode": {}
       },
       "evidence": {
-        "ambiguous": 93,
+        "ambiguous": 120,
         "confirmed": 0,
         "eligible": 0,
         "failed": 0,
@@ -38,18 +38,18 @@
     "caishen.ingot_heal_below_half_hp.v1": {
       "coverage": {
         "mode": {
-          "alliance_boss": 4,
+          "alliance_boss": 5,
           "friend_battle": 2,
-          "stage": 2,
-          "tower": 6
+          "stage": 3,
+          "tower": 12
         }
       },
       "evidence": {
         "ambiguous": 0,
-        "confirmed": 52,
-        "eligible": 52,
+        "confirmed": 98,
+        "eligible": 98,
         "failed": 0,
-        "independent_battles": 14
+        "independent_battles": 22
       },
       "hero": "caishen",
       "limitations": [
@@ -59,8 +59,8 @@
       "scope": {},
       "status": "observed",
       "statusReasons": [
-        "client_build unknown in 11 of 14 decided battles",
-        "hero_development unknown in 2 of 14 decided battles"
+        "client_build unknown in 11 of 22 decided battles",
+        "hero_development unknown in 2 of 22 decided battles"
       ],
       "summary": "Each Golden Ingot heal went to an ally that was below half of their max HP.",
       "type": "rule"
@@ -122,15 +122,15 @@
     "dionysus.heal_target_lowest_hp_ratio.v1": {
       "coverage": {
         "mode": {
-          "alliance_boss": 4
+          "alliance_boss": 5
         }
       },
       "evidence": {
-        "ambiguous": 97,
-        "confirmed": 15,
-        "eligible": 15,
+        "ambiguous": 106,
+        "confirmed": 21,
+        "eligible": 21,
         "failed": 0,
-        "independent_battles": 4
+        "independent_battles": 5
       },
       "hero": "dionysus",
       "limitations": [
@@ -145,7 +145,7 @@
       },
       "status": "observed",
       "statusReasons": [
-        "client_build unknown in 1 of 4 decided battles",
+        "client_build unknown in 1 of 5 decided battles",
         "mode: confirmations only in ['alliance_boss']"
       ],
       "summary": "Vintage Vivace healed the ally with the lowest share of their max HP.",
@@ -165,15 +165,15 @@
     "heket.replacement_at_base_limit.v1": {
       "coverage": {
         "mode": {
-          "alliance_boss": 2
+          "alliance_boss": 3
         }
       },
       "evidence": {
-        "ambiguous": 186,
-        "confirmed": 6,
-        "eligible": 6,
+        "ambiguous": 208,
+        "confirmed": 7,
+        "eligible": 7,
         "failed": 0,
-        "independent_battles": 2
+        "independent_battles": 3
       },
       "hero": "heket",
       "limitations": [
@@ -214,15 +214,15 @@
         "mode": {
           "alliance_boss": 5,
           "stage": 2,
-          "tower": 3
+          "tower": 9
         }
       },
       "evidence": {
-        "ambiguous": 25,
-        "confirmed": 24,
-        "eligible": 24,
+        "ambiguous": 28,
+        "confirmed": 34,
+        "eligible": 34,
         "failed": 0,
-        "independent_battles": 10
+        "independent_battles": 16
       },
       "hero": "hephaestus",
       "limitations": [
@@ -238,7 +238,7 @@
       },
       "status": "observed",
       "statusReasons": [
-        "client_build unknown in 7 of 10 decided battles"
+        "client_build unknown in 7 of 16 decided battles"
       ],
       "summary": "Molten Aegis healed the ally with the lowest share of their max HP.",
       "type": "rule"
@@ -258,15 +258,15 @@
       "coverage": {
         "mode": {
           "alliance_boss": 1,
-          "stage": 3
+          "stage": 4
         }
       },
       "evidence": {
         "ambiguous": 0,
-        "confirmed": 14,
-        "eligible": 14,
+        "confirmed": 18,
+        "eligible": 18,
         "failed": 0,
-        "independent_battles": 4
+        "independent_battles": 5
       },
       "hero": "mazu",
       "limitations": [
@@ -276,12 +276,13 @@
       "scope": {
         "hero_development": [
           "{\"evo_raw\":\"15\",\"level\":\"452\"}",
-          "{\"evo_raw\":\"15\",\"level\":\"457\"}"
+          "{\"evo_raw\":\"15\",\"level\":\"457\"}",
+          "{\"evo_raw\":\"15\",\"level\":\"458\"}"
         ]
       },
       "status": "observed",
       "statusReasons": [
-        "client_build unknown in 4 of 4 decided battles"
+        "client_build unknown in 4 of 5 decided battles"
       ],
       "summary": "An injured ally's HP rose after a recorded Mazu heal callback.",
       "type": "rule"
@@ -303,6 +304,40 @@
       "status": "unknown",
       "type": "hypothesis"
     },
+    "venus.inviolable_state_level4.v1": {
+      "coverage": {
+        "mode": {
+          "alliance_boss": 1,
+          "friend_battle": 3,
+          "stage": 3,
+          "tower": 6
+        }
+      },
+      "evidence": {
+        "ambiguous": 0,
+        "confirmed": 13,
+        "eligible": 13,
+        "failed": 0,
+        "independent_battles": 13
+      },
+      "hero": "venus",
+      "limitations": [
+        "Only the values the game stores in the passive are read. Whether the immunity actually fires at that damage and respects that cooldown is not tested here, and the relic's extra trigger below 40% HP is a separate case."
+      ],
+      "mechanic": "damage_threshold_immunity",
+      "scope": {
+        "client_build": [
+          "1.3.25 (1102719)"
+        ],
+        "hero_development": [
+          "{\"evo_raw\":\"16\",\"level\":\"458\"}"
+        ]
+      },
+      "status": "supported",
+      "statusReasons": [],
+      "summary": "Inviolable's stored cooldown and damage threshold match the skill text at the upgrade levels given in the profile.",
+      "type": "rule"
+    },
     "venus.skill_3@10f4ffd79a17": {
       "hero": "venus",
       "status": "declared",
@@ -311,18 +346,18 @@
     "zeus.hits_per_living_enemy.v1": {
       "coverage": {
         "mode": {
-          "alliance_boss": 4,
-          "friend_battle": 4,
+          "alliance_boss": 5,
+          "friend_battle": 5,
           "stage": 1,
-          "tower": 5
+          "tower": 11
         }
       },
       "evidence": {
-        "ambiguous": 6,
-        "confirmed": 68,
-        "eligible": 90,
-        "failed": 22,
-        "independent_battles": 14
+        "ambiguous": 12,
+        "confirmed": 108,
+        "eligible": 143,
+        "failed": 35,
+        "independent_battles": 22
       },
       "hero": "zeus",
       "limitations": [

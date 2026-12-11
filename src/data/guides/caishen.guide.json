@@ -135,7 +135,7 @@
           "section": "behavior",
           "kind": "observed",
           "evidence": "observed",
-          "text": "Checked: Each Golden Ingot heal went to an ally that was below half of their max HP. Observed: 52 of 52 eligible cases matched, across 14 independent battles.",
+          "text": "Checked: Each Golden Ingot heal went to an ally that was below half of their max HP. Observed: 98 of 98 eligible cases matched, across 22 independent battles.",
           "claims": [
             "caishen.ingot_heal_below_half_hp.v1"
           ],
@@ -149,14 +149,14 @@
             ]
           },
           "sample": {
-            "eligible": 52,
-            "battles": 14,
-            "confirmed": 52
+            "eligible": 98,
+            "battles": 22,
+            "confirmed": 98
           },
           "limitations": [
             "Only the HP condition at the moment of the heal is tested. The healed amount, the 8s cooldown per Deity, the ingot count, the replenish cooldown and the nearby range are not tested, and HP at the heal row can differ from HP at the moment the trigger fired."
           ],
-          "hash": "80614ad50f558233"
+          "hash": "b30d9edc38081189"
         }
       ]
     }
@@ -385,7 +385,7 @@
     "sectionHashes": {
       "overview": "061831a4a5205aab",
       "mechanics": "7dfbbc79e84cd728",
-      "behavior": "119c24ffab54f1a7",
+      "behavior": "f3bfbf3337b5bda5",
       "dependencies": "4f3e9e5ae26fbf88",
       "progression": "d8435c48b6b5af1f",
       "gaps": "4f53cda18c2baa0c"

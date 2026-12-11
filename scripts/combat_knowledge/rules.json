@@ -414,6 +414,38 @@
       "detail_dimensions": [
         "target_hero"
       ]
+    },
+    "venus.inviolable_state_level4.v1": {
+      "guide_summary": "Inviolable's stored cooldown and damage threshold match the skill text at the upgrade levels given in the profile.",
+      "hero": "venus",
+      "mechanic": "damage_threshold_immunity",
+      "question": "Does Venus's passive state in a fight store the cooldown (16s, upgrade level 4) and damage threshold (20 percent of max HP, upgrade level 3) that the skill upgrade text names?",
+      "eligibility": "The first FEATURE_ENTER row of the Inviolable passive (H_WeiNaSi_skill0_Model) of an allied Venus instance that records cdTimeLength and hpRate.",
+      "outcome": "confirmed when cdTimeLength is 16384 (16s at 1024 per second) and hpRate is 204 or 205 (20 percent of 1024); failed otherwise.",
+      "params": {
+        "hero": "H_WeiNaSi",
+        "feature": "H_WeiNaSi_skill0_Model",
+        "cd_length": 16384,
+        "hp_rates": [
+          204,
+          205
+        ]
+      },
+      "alternatives": [
+        "the stored values come from a different upgrade level than the one the profile names",
+        "the stored threshold is expressed against a different base than max HP"
+      ],
+      "limitations": [
+        "Only the values the game stores in the passive are read. Whether the immunity actually fires at that damage and respects that cooldown is not tested here, and the relic's extra trigger below 40% HP is a separate case."
+      ],
+      "scope_dimensions": [
+        "client_build",
+        "hero_development"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": []
     }
   },
   "ontology_fields": [

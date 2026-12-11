@@ -1,0 +1,388 @@
+{
+  "heroId": "venus",
+  "guideVersion": 1,
+  "knowledge": {
+    "snapshotVersion": 1,
+    "analysisVersion": 1
+  },
+  "maturity": "combat",
+  "overview": {
+    "mechanicTags": [],
+    "statements": [
+      {
+        "id": "venus.overview.identity",
+        "section": "overview",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "text": "Faction: Clubs. Role: Hefty. Class: Tank.",
+        "facts": [
+          {
+            "label": "Faction",
+            "value": "Clubs"
+          },
+          {
+            "label": "Role",
+            "value": "Hefty"
+          },
+          {
+            "label": "Class",
+            "value": "Tank"
+          }
+        ],
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/venus.json#faction",
+          "src/data/heroes/venus.json#role",
+          "src/data/heroes/venus.json#class"
+        ],
+        "hash": "a9d17aa9d0eb65eb"
+      }
+    ]
+  },
+  "mechanics": [
+    {
+      "id": "venus.skill_1",
+      "title": "Sanctuary of Beauty",
+      "statements": [
+        {
+          "id": "venus.skill_1.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Venus deploys [Sanctuary of Beauty], Taunting all enemies and inflicting [Adoration] for 5s. If the target already has [Adoration], additionally reduces their ATK by 50% for 5s. During this period, Venus gains a Shield equal to 8% of her max HP every second.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/venus.json#skills[0].description"
+          ],
+          "hash": "6c158f321461ffce"
+        }
+      ]
+    },
+    {
+      "id": "venus.skill_2",
+      "title": "Morning Star Veil",
+      "statements": [
+        {
+          "id": "venus.skill_2.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Gains a Shield equal to 20% of max HP and restores 8% of max HP every second for the next 8s.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/venus.json#skills[1].description"
+          ],
+          "hash": "99dc0a21456bfe81"
+        }
+      ]
+    },
+    {
+      "id": "venus.skill_3",
+      "title": "Inviolable",
+      "statements": [
+        {
+          "id": "venus.skill_3.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Passive: When Venus takes cumulative DMG equal to 25% of her max HP, she becomes Immune to DMG for 3s. This effect can trigger at most 1 time every 20s.",
+          "claims": [
+            "venus.skill_3@10f4ffd79a17"
+          ],
+          "dependsOn": [
+            "src/data/heroes/venus.json#skills[2].description"
+          ],
+          "hash": "120a71092ec8fd7f"
+        }
+      ]
+    },
+    {
+      "id": "venus.skill_4",
+      "title": "Love at First Sight",
+      "statements": [
+        {
+          "id": "venus.skill_4.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Passive: At the start of battle, Venus inflicts [Adoration] on the enemy unit with the highest ATK ([Adoration]: DMG dealt by the target to Venus is reduced by 20%).",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/venus.json#skills[3].description"
+          ],
+          "hash": "5bf0cbcaaac0164b"
+        }
+      ]
+    }
+  ],
+  "abilityLinks": [],
+  "behavior": [
+    {
+      "id": "venus.inviolable_state_level4.v1",
+      "title": "damage threshold immunity",
+      "statements": [
+        {
+          "id": "venus.inviolable_state_level4.v1",
+          "section": "behavior",
+          "kind": "observed",
+          "evidence": "observed",
+          "text": "Checked: Inviolable's stored cooldown and damage threshold match the skill text at the upgrade levels given in the profile. Observed: 13 of 13 eligible cases matched, across 13 independent battles.",
+          "claims": [
+            "venus.inviolable_state_level4.v1"
+          ],
+          "dependsOn": [],
+          "scope": {
+            "mode": [
+              "alliance_boss",
+              "friend_battle",
+              "stage",
+              "tower"
+            ],
+            "client_build": [
+              "1.3.25 (1102719)"
+            ]
+          },
+          "sample": {
+            "eligible": 13,
+            "battles": 13,
+            "confirmed": 13
+          },
+          "limitations": [
+            "Only the values the game stores in the passive are read. Whether the immunity actually fires at that damage and respects that cooldown is not tested here, and the relic's extra trigger below 40% HP is a separate case."
+          ],
+          "hash": "501dc509791e370d"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "mandatory": [],
+    "enabling": [],
+    "amplifying": [
+      {
+        "id": "venus.relic.base",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Paris's Offering",
+        "text": "Enhances [Inviolable], increasing the duration for which it grants immunity to DMG to 4s.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/venus.json#relic.description"
+        ],
+        "hash": "92e5191c02953a51"
+      },
+      {
+        "id": "venus.relic.level2",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Paris's Offering, level 2",
+        "text": "If Venus's HP drops below 40% for the first time, triggers [Inviolable] an additional time.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/venus.json#relic.upgrades.level2"
+        ],
+        "hash": "9a488bc94ccebe37"
+      },
+      {
+        "id": "venus.relic.level3",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Paris's Offering, level 3",
+        "text": "Enhances [Love at First Sight]. [Adoration]: DMG dealt by the target to all allied units is reduced by 30%.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/venus.json#relic.upgrades.level3"
+        ],
+        "hash": "f56a8fe281658e6a"
+      },
+      {
+        "id": "venus.relic.level4",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Paris's Offering, level 4",
+        "text": "When [Inviolable] is triggered, Venus Taunts enemies within 3m of herself for 3s. For every 1 enemy currently taunted by Venus on the field, Venus restores 5% of her max HP every 2s (this effect can trigger for up to 5 enemies).",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/venus.json#relic.upgrades.level4"
+        ],
+        "hash": "612f423f4f3caa60"
+      }
+    ],
+    "limiting": []
+  },
+  "progression": [
+    {
+      "id": "venus.skill_1.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Sanctuary of Beauty, level 2",
+      "text": "During this period, Venus gains a Shield equal to 9% of her max HP every second.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[0].upgrades.level2"
+      ],
+      "hash": "fe9694ea9b7d46d0"
+    },
+    {
+      "id": "venus.skill_1.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Sanctuary of Beauty, level 3",
+      "text": "During this period, Venus gains a Shield equal to 10% of her max HP every second.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[0].upgrades.level3"
+      ],
+      "hash": "83f8449fb5b11e73"
+    },
+    {
+      "id": "venus.skill_1.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Sanctuary of Beauty, level 4",
+      "text": "During this period, Venus gains a Shield equal to 11% of her max HP every second.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[0].upgrades.level4"
+      ],
+      "hash": "6aa652bda251c391"
+    },
+    {
+      "id": "venus.skill_2.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Morning Star Veil, level 2",
+      "text": "Gains a Shield equal to 25% of max HP.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[1].upgrades.level2"
+      ],
+      "hash": "52aaa50d45583361"
+    },
+    {
+      "id": "venus.skill_2.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Morning Star Veil, level 3",
+      "text": "Restores 12% of max HP every second for the next 8s.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[1].upgrades.level3"
+      ],
+      "hash": "0c57a65507dafc53"
+    },
+    {
+      "id": "venus.skill_2.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Morning Star Veil, level 4",
+      "text": "Gains a Shield equal to 30% of max HP.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[1].upgrades.level4"
+      ],
+      "hash": "172a62b664e11729"
+    },
+    {
+      "id": "venus.skill_3.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Inviolable, level 2",
+      "text": "This effect can trigger at most 1 time every 18s.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[2].upgrades.level2"
+      ],
+      "hash": "7601a88a38958def"
+    },
+    {
+      "id": "venus.skill_3.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Inviolable, level 3",
+      "text": "The cumulative DMG required to trigger this effect is reduced to 20% of max HP.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[2].upgrades.level3"
+      ],
+      "hash": "86b57c97da59f503"
+    },
+    {
+      "id": "venus.skill_3.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Inviolable, level 4",
+      "text": "This effect can trigger at most 1 time every 16s.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[2].upgrades.level4"
+      ],
+      "hash": "61ad4ac622ab9f70"
+    },
+    {
+      "id": "venus.skill_4.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Love at First Sight, level 2",
+      "text": "[Adoration]: DMG dealt by the target to Venus is reduced by 23%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[3].upgrades.level2"
+      ],
+      "hash": "7e53583e16231599"
+    },
+    {
+      "id": "venus.skill_4.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Love at First Sight, level 3",
+      "text": "[Adoration]: DMG dealt by the target to Venus is reduced by 26%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[3].upgrades.level3"
+      ],
+      "hash": "cc24d50bc7fd282e"
+    },
+    {
+      "id": "venus.skill_4.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Love at First Sight, level 4",
+      "text": "[Adoration]: DMG dealt by the target to Venus is reduced by 30%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/venus.json#skills[3].upgrades.level4"
+      ],
+      "hash": "7ae26f74c4f63b87"
+    }
+  ],
+  "gaps": [],
+  "takeaways": [],
+  "meta": {
+    "generatedAt": "2026-12-11",
+    "sectionHashes": {
+      "overview": "2b8772431aa50120",
+      "mechanics": "23f4140b6d241ca7",
+      "behavior": "041f6f6ba96532f8",
+      "dependencies": "0195e2e4d4d63a99",
+      "progression": "505b849b588d3ce0",
+      "gaps": "4f53cda18c2baa0c"
+    }
+  }
+}

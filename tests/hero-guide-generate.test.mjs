@@ -16,7 +16,7 @@ const statements = (guide) => [
   ...guide.progression,
 ];
 
-for (const id of ["zeus", "heket", "dionysus", "caishen", "hephaestus", "nidhogg"]) {
+for (const id of ["zeus", "heket", "dionysus", "caishen", "hephaestus", "venus", "nidhogg"]) {
   test(`${id}: the generated guide passes the validator`, () => {
     const result = validateGuide(build(id), { hero: heroOf(id), snapshot });
     assert.deepEqual(result.errors, []);
@@ -39,8 +39,9 @@ test("Zeus: the contradicted rule is stated neutrally with the store's counts", 
   const guide = build("zeus");
   const stated = statements(guide).find((s) => s.claims?.includes("zeus.hits_per_living_enemy.v1"));
   assert.equal(stated.evidence, "observed");
-  assert.deepEqual(stated.deviation, { failed: 22, eligible: 90 });
-  assert.match(stated.text, /^Checked: .*Observed: 68 of 90 eligible cases matched, 22 deviated, across 14 independent battles; cause not established\.$/);
+  const ev = snapshot.claims["zeus.hits_per_living_enemy.v1"].evidence;
+  assert.deepEqual(stated.deviation, { failed: ev.failed, eligible: ev.eligible });
+  assert.match(stated.text, new RegExp(`^Checked: .*Observed: ${ev.confirmed} of ${ev.eligible} eligible cases matched, ${ev.failed} deviated, across ${ev.independent_battles} independent battles; cause not established\\.$`));
   assert.doesNotMatch(stated.text, /wrong|false|incorrect|broken/i);
   const text = guide.mechanics.flatMap((m) => m.statements).find((s) => s.dependsOn?.[0].includes("skills[0].description"));
   assert.equal(text.evidence, "confirmed");
@@ -49,8 +50,9 @@ test("Zeus: the contradicted rule is stated neutrally with the store's counts", 
 test("Heqet: the observed rule carries mode, sample and the store's limitations", () => {
   const stated = statements(build("heket")).find((s) => s.claims?.includes("heket.replacement_at_base_limit.v1"));
   assert.deepEqual(stated.scope.mode, ["alliance_boss"]);
-  assert.deepEqual(stated.sample, { eligible: 6, battles: 2, confirmed: 6 });
-  assert.match(stated.text, /Observed: 6 of 6 eligible cases matched, across 2 independent battles\.$/);
+  const ev = snapshot.claims["heket.replacement_at_base_limit.v1"].evidence;
+  assert.deepEqual(stated.sample, { eligible: ev.eligible, battles: ev.independent_battles, confirmed: ev.confirmed });
+  assert.match(stated.text, new RegExp(`Observed: ${ev.confirmed} of ${ev.eligible} eligible cases matched, across ${ev.independent_battles} independent battles\\.$`));
   assert.deepEqual(stated.limitations, snapshot.claims["heket.replacement_at_base_limit.v1"].limitations);
 });
 
@@ -64,7 +66,7 @@ test("the overview carries its facts as label and value pairs next to the source
 
 test("unclassified cases of a rule are listed as a gap", () => {
   const gaps = build("heket").gaps;
-  assert.ok(gaps.some((g) => g.claims.includes("heket.replacement_at_base_limit.v1") && /186/.test(g.text)));
+  assert.ok(gaps.some((g) => g.claims.includes("heket.replacement_at_base_limit.v1") && new RegExp(String(snapshot.claims["heket.replacement_at_base_limit.v1"].evidence.ambiguous)).test(g.text)));
 });
 
 test("unknown rules and untested hypotheses are never statements, only gaps", () => {
@@ -91,7 +93,7 @@ test("an outdated declared claim is not cited", () => {
 
 test("maturity follows the available knowledge", () => {
   assert.equal(build("nidhogg").maturity, "static");
-  assert.equal(build("venus").maturity, "mechanical");
+  assert.equal(build("venus").maturity, "combat");
   assert.equal(build("dionysus").maturity, "combat");
   assert.equal(build("heket").maturity, "combat");
 });
@@ -113,7 +115,7 @@ test("progression and relic come verbatim from the hero data with exact paths", 
 test("section hashes change only for the section whose sources changed", () => {
   const a = build("heket");
   const changed = structuredClone(snapshot);
-  changed.claims["heket.replacement_at_base_limit.v1"].evidence.eligible = 7;
+  changed.claims["heket.replacement_at_base_limit.v1"].evidence.eligible += 1;
   const b = build("heket", changed);
   assert.notEqual(a.meta.sectionHashes.behavior, b.meta.sectionHashes.behavior);
   assert.equal(a.meta.sectionHashes.mechanics, b.meta.sectionHashes.mechanics);

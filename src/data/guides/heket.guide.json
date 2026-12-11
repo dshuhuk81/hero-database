@@ -126,7 +126,7 @@
           "section": "behavior",
           "kind": "observed",
           "evidence": "observed",
-          "text": "Checked: When Heqet summoned a frog at the frog limit, the frog with the lowest HP was the one removed. Observed: 6 of 6 eligible cases matched, across 2 independent battles.",
+          "text": "Checked: When Heqet summoned a frog at the frog limit, the frog with the lowest HP was the one removed. Observed: 7 of 7 eligible cases matched, across 3 independent battles.",
           "claims": [
             "heket.replacement_at_base_limit.v1"
           ],
@@ -140,14 +140,14 @@
             ]
           },
           "sample": {
-            "eligible": 6,
-            "battles": 2,
-            "confirmed": 6
+            "eligible": 7,
+            "battles": 3,
+            "confirmed": 7
           },
           "limitations": [
             "The active frog limit follows from the relic level measured in the fight; without it the limit is unknown. Frog HP is rebuilt from the fight log, and HP gained or lost within the same instant keeps a case open. Equal lowest HP is a tie that cannot be resolved, and the skill text does not say whether the lowest absolute HP or the lowest HP share counts, so cases where the two disagree stay open."
           ],
-          "hash": "e77088c2cf1f90e9"
+          "hash": "1a83c5f70a32ed53"
         }
       ]
     }
@@ -372,7 +372,7 @@
   "gaps": [
     {
       "id": "heket.replacement_at_base_limit.v1.ambiguous",
-      "text": "186 further cases of this check could not be classified.",
+      "text": "208 further cases of this check could not be classified.",
       "claims": [
         "heket.replacement_at_base_limit.v1"
       ]
@@ -384,10 +384,10 @@
     "sectionHashes": {
       "overview": "0564a0b84d634e3c",
       "mechanics": "cf3e7e5432586c63",
-      "behavior": "f69e8b47b0ee76d3",
+      "behavior": "c0e71e2ce127885f",
       "dependencies": "b07abde663056cd5",
       "progression": "e9ca87696d189434",
-      "gaps": "f521b9581a896020"
+      "gaps": "4278e367b453469c"
     }
   }
 }

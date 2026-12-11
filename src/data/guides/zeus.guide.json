@@ -132,7 +132,7 @@
           "section": "behavior",
           "kind": "observed",
           "evidence": "observed",
-          "text": "Checked: Every enemy alive through a whole Almighty Thunderstrike cast took the declared number of hits. Observed: 68 of 90 eligible cases matched, 22 deviated, across 14 independent battles; cause not established.",
+          "text": "Checked: Every enemy alive through a whole Almighty Thunderstrike cast took the declared number of hits. Observed: 108 of 143 eligible cases matched, 35 deviated, across 22 independent battles; cause not established.",
           "claims": [
             "zeus.hits_per_living_enemy.v1"
           ],
@@ -146,19 +146,19 @@
             ]
           },
           "sample": {
-            "eligible": 90,
-            "battles": 14,
-            "confirmed": 68
+            "eligible": 143,
+            "battles": 22,
+            "confirmed": 108
           },
           "limitations": [
             "The skill text says all units; allied units are not checked.",
             "A hit is matched to its cast by skill and unit, because the game log does not link hits to casts directly."
           ],
           "deviation": {
-            "failed": 22,
-            "eligible": 90
+            "failed": 35,
+            "eligible": 143
           },
-          "hash": "7e3636a9ec283a20"
+          "hash": "03c3a75f9fe31b8e"
         }
       ]
     }
@@ -383,7 +383,7 @@
   "gaps": [
     {
       "id": "zeus.hits_per_living_enemy.v1.ambiguous",
-      "text": "6 further cases of this check could not be classified.",
+      "text": "12 further cases of this check could not be classified.",
       "claims": [
         "zeus.hits_per_living_enemy.v1"
       ]
@@ -395,10 +395,10 @@
     "sectionHashes": {
       "overview": "6e350b07b8fe996f",
       "mechanics": "9f86b0bccf0aa2b8",
-      "behavior": "30707b4f2b778b2b",
+      "behavior": "570e2661247acee5",
       "dependencies": "610678eab28a2a35",
       "progression": "7f3a27aff122d283",
-      "gaps": "a59f22f4a0d91010"
+      "gaps": "0b4a2fe3b8bebcca"
     }
   }
 }
