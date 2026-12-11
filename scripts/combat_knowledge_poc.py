@@ -1,4 +1,4 @@
-"""Read offline per-fight recordings and emit five observational combat fingerprints."""
+"""Read offline per-fight recordings and emit mechanic-specific combat observations."""
 
 import argparse
 import hashlib
@@ -9,9 +9,10 @@ from pathlib import Path
 
 NAMES = {
     'zeus': 'H_ZhouSi', 'chaos': 'H_KaESi', 'heket': 'H_HaiKuiTe',
-    'athena': 'H_YaDianNa', 'mazu': 'H_MaZu',
+    'venus': 'H_WeiNaSi', 'athena': 'H_YaDianNa', 'mazu': 'H_MaZu',
 }
 DEFINITIONS = {
+    'venus': 'Self-applied data-hook buff matching the allied Venus passive instance’s recorded invincibleBuffId. Other sources, generic immunity and nearby hits alone do not identify Inviolable.',
     'zeus': 'Positive enemy DAMAGE calculator outputs with explicit Zeus skill 50051x within 0–10 s. Opening casts and matching outputs are recorded signals.',
     'chaos': 'Second and subsequent Universal Ruin cast starts by the same Chaos instance in this fight. The first start is a recorded signal. Growth is unmeasured.',
     'heket': 'Distinct frog instances created with Heqet explicitly recorded as master. A witnessed creation is a recorded signal; the zero-creation rate is unavailable.',
@@ -30,6 +31,28 @@ def integer(value):
         return int(value)
     except (TypeError, ValueError):
         return None
+
+
+def heal_opportunity(row, source_camps, target_camps):
+    """Classify a Mazu 20133x callback, independent of the subsequent HP change."""
+    skill = str(row.get('skill', ''))
+    if (row.get('kind') != 'HEAL' or row.get('src') != NAMES['mazu']
+            or len(skill) != 6 or not skill.isdigit() or not skill.startswith('20133')):
+        return None
+    if source_camps == {'-1'} or target_camps == {'-1'}:
+        return 'ineligible'
+    if (source_camps != {'1'} or target_camps != {'1'}
+            or not known(row.get('src_instance')) or not known(row.get('dst_instance'))):
+        return 'ambiguous'
+    before, maximum = integer(row.get('before')), integer(row.get('max_hp'))
+    if before is None or maximum is None or maximum <= 0 or not 0 <= before <= maximum:
+        return 'ambiguous'
+    if before == 0 or before == maximum:
+        return 'ineligible'
+    after = integer(row.get('after'))
+    if after is None or not 0 <= after <= maximum:
+        return 'unobservable'
+    return 'confirmed' if after > before else 'failed'
 
 
 def examine(path, manifest, rows):
@@ -76,15 +99,51 @@ def examine(path, manifest, rows):
             return str(direct) == '1'
         return camps.get(row.get(prefix + 'instance')) == {'1'}
 
+    def camp_set(row, prefix):
+        direct = known(row.get(prefix + 'camp'))
+        return {str(direct)} if direct is not None else camps.get(row.get(prefix + 'instance'), set())
+
+    heal_trials = []
     first_cast = {}
     seen_frogs = set()
+    immunity_ids = {}
+    venus_present = False
     seen_shields = set()
     for line, row in enumerate(rows, 1):
         kind = row.get('kind')
         ms = integer(row.get('ms'))
         skill = str(row.get('skill', ''))
         actor = row.get('src')
+        if kind == 'HEAL' and actor == NAMES['mazu']:
+            outcome = heal_opportunity(row, camp_set(row, 'src_'), camp_set(row, 'dst_'))
+            if outcome:
+                heal_trials.append({'line': line, 'seq': row.get('seq'), 'file': str(events),
+                                    'outcome': outcome, 'before': row.get('before'),
+                                    'after': row.get('after'), 'max_hp': row.get('max_hp')})
         fields = {}
+        if any(row.get(field) == NAMES['venus'] and allied(row, prefix)
+               for field, prefix in (('hero', ''), ('src', 'src_'), ('dst', 'dst_'))):
+            venus_present = True
+        if (row.get('hero') == NAMES['venus'] and allied(row, '')
+                and row.get('feature') == 'H_WeiNaSi_skill0_Model'
+                and kind in ('FEATURE_INIT', 'FEATURE_ENTER', 'FEATURE_EXIT')):
+            instance = known(row.get('instance'))
+            params = dict(item.split(':', 1) for item in str(row.get('self_state', '')).split(',') if ':' in item)
+            buff_id = integer(params.get('invincibleBuffId'))
+            if instance and buff_id and buff_id > 0:
+                immunity_ids[instance] = (str(buff_id), line)
+        if kind == 'BUFF_ADD' and actor == NAMES['venus'] and allied(row, 'src_'):
+            instance = known(row.get('src_instance'))
+            binding = immunity_ids.get(instance)
+            if (not binding or row.get('via') != 'data' or row.get('dst') != actor
+                    or row.get('dst_instance') != instance or str(row.get('id')) != binding[0]):
+                continue
+            slug = 'venus'
+            fields = {'actor': instance, 'buff_id': binding[0], 'feature_line': binding[1]}
+            obs = observations[slug]
+            obs['count'] += 1
+            obs['evidence'].append(dict(fields, file=str(events), line=line, ms=ms, seq=row.get('seq')))
+            continue
         if kind == 'PLAYER_SKILL' and row.get('phase') == 'start' and allied(row, ''):
             if row.get('hero') == NAMES['zeus'] and skill.startswith('50051') and len(skill) == 6 and ms is not None and 0 <= ms <= 10000:
                 exposed.add('zeus')
@@ -140,6 +199,11 @@ def examine(path, manifest, rows):
         obs['evidence'].append(dict(fields, file=str(events), line=line, ms=ms, seq=row.get('seq')))
     for slug, obs in observations.items():
         obs['signal_observed'] = bool(obs['count'] or slug in exposed)
+    # Keep historical exports identical when this hero has no recorded participation.
+    if not venus_present:
+        observations.pop('venus')
+    else:
+        observations['venus']['actor_observed'] = True
     return {
         'capture_id': manifest['capture_id'], 'fight': path.name, 'session': session,
         'context': {
@@ -157,6 +221,7 @@ def examine(path, manifest, rows):
             ],
         },
         'observations': observations,
+        'opportunities': {'mazu.injured_callback_hp_rise.v1': heal_trials},
     }
 
 

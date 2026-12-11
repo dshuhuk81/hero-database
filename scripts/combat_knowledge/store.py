@@ -5,6 +5,16 @@ import json
 import sqlite3
 from pathlib import Path
 
+OBSERVED = {
+    "venus": "Selbstanwendungen der im Venus-Passivzustand gespeicherten Immunitäts-Buff-ID",
+    "zeus": "positive gegnerbezogene Schadensberechnungen mit explizitem Skill 50051x im Zeitfenster 0–10 s",
+    "chaos": "weitere Starts von Universal Ruin derselben Chaos-Instanz nach ihrem ersten Start",
+    "heket": "unterschiedliche Froschinstanzen mit Heqet als aufgezeichnetem Besitzer",
+    "athena": "Anwendungen des Schild-Buffs 20062401 mit Athena als Quelle",
+    "mazu": "Heilungsereignisse 20133x von Mazu mit positiver effektiver Heilung an Verbündeten",
+}
+
+
 ROOT = Path(__file__).resolve().parents[2]
 RULES = Path(__file__).with_name("rules.json")
 
@@ -25,6 +35,8 @@ def initialize(db):
             claim TEXT PRIMARY KEY, hash TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS battle (
             capture_id TEXT PRIMARY KEY, body TEXT NOT NULL);
+        CREATE UNIQUE INDEX IF NOT EXISTS battle_source
+            ON battle(json_extract(body, '$.source_sha256'));
     """)
 
 
@@ -49,9 +61,16 @@ def consolidate(db, report, root=ROOT, catalog=None):
                 "source": f"{file}#skills[id={skill_id}]", "name": skill["name"],
                 "statement": skill["description"], "upgrades": skill.get("upgrades"),
             })
+            ontology = dict.fromkeys(catalog.get("ontology_fields", ()))
+            binding = catalog.get("declared_mechanics", {}).get(hero, {})
+            reviewed = binding.get("source_digest") == digest([skill["description"], skill.get("upgrades")])
+            if reviewed:
+                ontology.update(binding["properties"])
+            ontology.update(source=source["claim_id"], provenance=[source])
             revision(db, hero + "." + mechanic, {
-                "hero": hero, "mechanic": mechanic, "status": "unknown", "depends_on": [source],
-                "analysis_version": catalog["version"], **catalog["templates"][mechanic],
+                "hero": hero, "mechanic": mechanic, "ontology": ontology, "status": "unknown", "depends_on": [source],
+                "analysis_version": catalog["version"], "binding_reviewed": reviewed,
+                **catalog["templates"][mechanic],
                 "validation": "Check the predicted outcome in eligible opportunities with complete observables; retain counterexamples and compare matched conditions.",
             })
         for battle in report["battles"]:
@@ -62,7 +81,25 @@ def consolidate(db, report, root=ROOT, catalog=None):
             previous = db.execute("SELECT body FROM battle WHERE capture_id=?", (key,)).fetchone()
             if previous and previous[0] != content:
                 raise ValueError(f"Conflicting capture revision {key}, review both input reports")
-            db.execute("INSERT OR IGNORE INTO battle VALUES (?, ?)", (key, content))
+            if previous:
+                continue
+            fingerprint = battle["source_sha256"]
+            duplicate = db.execute("SELECT capture_id FROM battle WHERE json_extract(body, '$.source_sha256')=?",
+                                   (fingerprint,)).fetchone()
+            if duplicate:
+                raise ValueError(f"Source already imported as {duplicate[0]}, review alias {key}")
+            db.execute("INSERT INTO battle VALUES (?, ?)", (key, content))
+            for hero, obs in battle["observations"].items():
+                if not obs["count"]:
+                    continue
+                context = battle["context"]
+                revision(db, f"{hero}.observed.{key}", {
+                    "level": 2, "status": "observed", "hero": hero, "capture_id": key,
+                    "statement": f"{obs['count']} {OBSERVED[hero]}.",
+                    "source": obs["evidence"][0], "source_sha256": fingerprint,
+                    "mode": context["mode"], "stage": context["stage"], "game_version": context["client_build"],
+                    "analysis_version": report["schema_version"],
+                })
 
 
 def guide(db, hero):
@@ -72,7 +109,14 @@ def guide(db, hero):
         ON c.claim=r.claim AND c.hash=r.hash ORDER BY r.claim
     """):
         row = json.loads(raw)
-        if row["hero"] == hero and row.get("status") == "declared":
+        if row["hero"] != hero:
+            continue
+        if row.get("status") == "observed":
+            source = row["source"]
+            result.append(f"Aufzeichnung {row['capture_id']} ({row['mode']}, {row['stage']})"
+                          f" · {row['statement']} Quelle: {source['file']}:{source['line']}"
+                          f" · Claim {claim}@{version[:12]}")
+        if row.get("status") == "declared":
             result.append(f"**{row['name']}** (laut Skilltext, Basisbeschreibung). {row['statement']}\n\n"
                           f"Quelle: {row['source']} · Claim {claim}@{version[:12]}")
     if not result:

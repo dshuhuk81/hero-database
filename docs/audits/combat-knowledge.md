@@ -61,3 +61,59 @@ Datenfluss: Manifest und JSONL → Kampfidentität und Qualitätsprüfung → Be
 4. **Declared** für belegten Regeltext, **observed** für direkt beschriebene Ereignisse, **derived** für explizite logische Abhängigkeit. **Supported** verlangt wiederholbare, eindeutig zugeordnete Beobachtung in den relevanten Bedingungen. **Validated** setzt einen geeigneten kontrollierten Vergleich mit Gegenprobe und überprüften Störgrößen voraus. **Contradicted** verlinkt positive und negative Evidenz. **Unknown** gilt für offene Mechanikfragen, **outdated** für überprüfungsbedürftige frühere Revisionen. Keine automatische Aufwertung anhand der Eventzahl.
 5. Als Provider kann Heqet eine Minion-Instanz erzeugen. Ihre minionspezifische Unterstützung konsumiert eine lebende verbündete Minion-Instanz. Erst Typ, Besitzer, Camp und konkrete Wirkung verknüpfen die beiden Regeln. Provider/Consumer-Kanten besitzen eigene Statuswerte theoretisch, mechanisch abgeleitet, beobachtet, validiert oder widersprochen. Die Teamwirksamkeit benötigt eine weitere Untersuchung.
 6. Bei Änderungsmeldung zuerst betroffene Skill-, Relikt- oder Regelrevision bestimmen. Abhängige Aussagen und Guide-Sätze entlang der gespeicherten Kanten zur Prüfung markieren. Alte Evidenz bleibt an die alte Revision gebunden. Ohne Änderungsdetails ist Übertragbarkeit auf den neuen Build offen. Ein neuer Quellenhash beweist eine Änderung der Quelle; er datiert kein Spielupdate.
+
+## 4. Fünf Helden im ausführbaren Pilot
+
+Die Abfragen lesen Camp 1. „Signal“ bezeichnet einen beobachteten Einstieg, etwa einen Cast-Start oder einen passenden Eintrag. Ein Signal ist kein Nenner für die Erfolgsquote der Spielmechanik. Die Zahlen in beiden Sitzungsspalten bedeuten **Kämpfe mit Signal / Kämpfe mit positivem Befund / Ereignisse**. Die Regelauswahl nutzte eine Sichtung beider Archive. Der Dezembervergleich prüft Übertragbarkeit auf eine andere Sitzung, ohne verblindeten Versuchsaufbau.
+
+| Held und Mechanik | Chaos-Sitzung, 26 Kämpfe | Hladgunnr-Sitzung, 3 Kämpfe | Durch Quellen gedeckte Aussage und offene Hypothese |
+|---|---:|---:|---|
+| Zeus · Burst | 16 / 16 / 125 | 0 / 0 / 0 | In 16 Kämpfen gab es in den ersten zehn Sekunden positive gegnerbezogene DAMAGE-Berechnungen mit expliziter Zeus-Skill-ID 50051x. Der Kittext beschreibt drei Treffer. Für die tatsächliche Trefferzahl je berechtigtem Ziel fehlen Cast-zu-Treffer-Kanten und ein vollständiger Zielbestand bei Einschlag. Erstbeleg 01_stage_5228, Zeile 1243. |
+| Chaos · Skalierung | 10 / 1 / 8 | 0 / 0 / 0 | Nur der Allianzboss-Kampf enthält weitere Starts von Universal Ruin derselben Instanz, dort acht. Damit war wiederholtes Wirken in diesem Kampf möglich. Ob Feldradius und Schaden nach den deklarierten Grenzen wachsen, verlangt die Feldinstanz und Vorher-/Nachherwerte. 23_alliance_boss_1, Zeile 7595. |
+| Heqet · Beschwörung | 1 / 1 / 35 | 0 / 0 / 0 | Im Bosskampf entstanden 35 verschiedene Froschinstanzen mit Heqet als aufgezeichnetem Besitzer. Gleichzeitige Zahl, Auswahl bei Ersetzung und Höchstgrenze erfordern Todes-/Despawn-Belege, HP und aktives Relikt. 23_alliance_boss_1, Zeile 286. |
+| Athena · Verteidigung | 9 / 8 / 8 | 1 / 1 / 1 | Schild-Buff 20062401 wurde mit Athena als Quelle aufgezeichnet. Eine Anwendung belegt weder Absorption noch die Auswahl aller Verbündeten innerhalb einer Aura. Dafür fehlen die vollständigen Positionen zum Auswahlzeitpunkt, Radius, Quellenskill-Zuordnung und Schildverbrauch. 01_stage_5228, Zeile 838; spätere Sitzung 03_friend_battle_0, Zeile 555. |
+| Mazu · Unterstützung | 3 / 3 / 12 | 1 / 1 / 2 | Direkte HEAL-Zeilen mit Skill 20133x zeigen effektive Heilung an Verbündeten. Ob der deklarierte Skill jeweils den schwächsten Verbündeten auswählte, erfordert bestätigtes Slotmapping und den Zustand aller Kandidaten vor Auswahl. 03_stage_5230, Zeile 2561; spätere Sitzung 02_alliance_boss_1, Zeile 1016. |
+
+Die Belegpfade beziehen sich auf events.jsonl im jeweiligen Kampfunterordner. Der JSON-Export nennt zu **jeder** gezählten Beobachtung Datei, physische Zeile, Zeit und Sequenz. Unknowns werden mitgeführt. Die SQLite-Guideausgabe enthält Quellenreferenzen auf die deklarierte Basisbeschreibung und auf die begrenzten Kampfbeobachtungen. Die offenen Kausalhypothesen sind separat abrufbar.
+
+### Mazu mit ergebnisunabhängigem Nenner
+
+Die Regel `mazu.injured_callback_hp_rise.v1` prüft die enge Frage, ob die Empfänger-HP innerhalb eines bereits beobachteten Heilungs-Callbacks steigen. Vorausgesetzt sind eine explizite Skill-ID 20133x, eindeutige eigene und verbündete Instanzen und vor dem Callback gemessene HP zwischen null und Maximum. Erst dann entscheidet der Nachherwert. Ein fehlender Nachherwert ist *unobservable*, ein fehlender Vorherwert *ambiguous*. Ein belegter ausbleibender HP-Anstieg bleibt als *failed* bei den Quellen erhalten.
+
+| Bestand | Berechtigte Callbacks | HP stiegen | Berechtigt, HP stiegen nicht | Nicht berechtigt | Unklar / unbeobachtbar |
+|---|---:|---:|---:|---:|---:|
+| 1. Dezember, Kampagne 5230, 5233 und 5236 | 12 | 12 | 0 | 0 | 0 / 0 |
+| 9. Dezember, Allianzboss | 2 | 2 | 0 | 44 | 0 / 0 |
+
+Diese Messung ist auf bereits ausgelöste Callbacks konditioniert. Ein fehlender Cast oder ein verwundeter Verbündeter, für den kein Callback auftrat, geht nicht in diesen Nenner ein. Eine exemplarische Guide-Aussage lautet „Im aufgezeichneten Allianzboss-Kampf stiegen bei beiden erfassten Heilungen an einem zuvor verletzten verbündeten Ziel dessen HP.“ Für einen allgemeinen Mechanikstatus fehlen Build, Investitionsvarianten und die Auswahlgegenprobe.
+
+## 5. Ausführung, Aufwand und nächste Ausbaustufen
+
+Vom Repository-Stamm aus, mit Python-Standardbibliothek und getrenntem Ausgabeordner:
+
+```bash
+mkdir -p fights/knowledge
+python3 scripts/combat_knowledge_poc.py fights/session_chaos_20261201_154758/events.jsonl fights/session_hladgunnr_20261209_123900 > fights/knowledge/pilot.json
+python3 scripts/combat_knowledge/store.py fights/knowledge/pilot.sqlite --import-report fights/knowledge/pilot.json
+python3 scripts/combat_knowledge/store.py fights/knowledge/pilot.sqlite --hypotheses
+python3 scripts/combat_knowledge/store.py fights/knowledge/pilot.sqlite --guide chaos
+python3 -m unittest discover -s tests -p 'test_combat*.py'
+```
+
+Der [Adapter](../../scripts/combat_knowledge_poc.py) liest jeden Einzelkampf einmal von der Platte und wertet ihn für alle fünf Helden aus. Die physische Zeile bleibt auch nach einer fehlerhaften JSON-Zeile referenzierbar. Der [Store](../../scripts/combat_knowledge/store.py) speichert die verdichteten Beobachtungen und versionierten Aussagen transaktional. Erneuter Import desselben Berichts verändert den Evidenzbestand nicht. Claim-Revisionen schließen die verwendete Quellrevision ein. Ein Quellenwechsel erzeugt eine neue Hypothesenrevision. Die Guide-Abfrage benötigt die Rohaufzeichnungen nicht mehr. Die Datenbank ist ein lokales Forschungsartefakt.
+
+| Evaluationsfrage | Ergebnis und Grenze |
+|---|---|
+| Reproduzierbarkeit | Der bestehende Analyzer reproduzierte in allen 29 Kämpfen Metrik-Dictionaries und Coverage-Warnungen der archivierten HERO_ANALYSIS.json ohne externes Config-Verzeichnis. Das prüft Konsistenz des Rebuilds. Es validiert keine mechanische Deutung. |
+| Stabilität | Für Athena und Mazu finden sich dieselben engen Signale in der zweiten Sitzung. Für die anderen drei Helden fehlt dort ein entsprechendes Signal. Ein Kampf mit acht weiteren Casts bleibt ein Kampf. |
+| Aufwand | Ein Lauf des bisherigen analyze() über vorgeladene Rohzeilen dauerte hier rund 2,54 s, der teuerste Einzelkampf rund 0,61 s. Der Pilot benötigt auf diesem Rechner rund 2 s einschließlich JSONL-Lesen. Beide Messungen haben unterschiedliche Grenzen und begründen keinen Geschwindigkeitsfaktor. Die bestehenden Cast-/Buff-Suchen durchsuchen Listen wiederholt. Beim Ausbau pro Instanz, Typ und Skill indexieren und nur geänderte Quellen und Regelversionen nachverarbeiten. Der Pilot liest aktuell einen ganzen Kampf in den Speicher. |
+| Pflege | Fünf geprüfte Bindungen, fünf prüfbare Vorlagen und fünf Rohdatenabfragen. Neue Helden mit derselben Mechanik können Vorlagen nutzen. Änderungen an Sprache, Runtime-ID oder Semantik benötigen eine geprüfte neue Bindung. |
+| Wissensumfang | Deklarierte Fähigkeiten und kontextgebundene L2-Beobachtungen sind textfähig. Eine universelle Aussage über Radiuswachstum, Schaden pro Ziel, Froschcap oder optimale Partner wäre mit diesen Daten zu stark. |
+
+### Roadmap und Abnahme
+
+1. **Archivimport härten.** Kontextschema und Messkanäle versionieren, Alias- und Replaykonflikte mit beiden Provenienzen aufbewahren. Rohdatenhash, Manifesthash und Analyseversion als Cache-Schlüssel einsetzen. Legacy-Captures ohne eindeutige Kampfgrenzen zur Einzelprüfung kennzeichnen.
+2. **Mechanikvorlagen ausbauen.** Nach der HP-Prüfung zunächst die Skill-ID-Zuordnungen und bei Summons den Lebenszyklus schließen. Für jede Hypothese die vollständige Menge der Gelegenheiten, Gegenbeispiele und fehlenden Bedingungen indexieren. Kausalbeziehungen werden nur aus expliziten Referenzen oder kontrollierten Vergleichen aufgewertet.
+3. **Gezielt Daten erheben.** Zuerst Archive mit passenden Rohereignissen und bisher ungeprüften Kontexten abfragen. Für Mazu bei gleichem Gegner zwei verletzte Verbündete mit gegensätzlicher Reihenfolge nach absoluten und relativen HP vergleichen. Für Heqet vor und nach Erreichen des belegten Caps prüfen. Für Chaos einen langen Kampf mit dokumentiertem Feldzustand wählen. Replay- und Seedwerte dokumentieren; Steuerbarkeit des Seeds ist offen. Pro Paar Modus, Investment und veränderte Variable dokumentieren. Unkontrollierbare Bedingungen als Beobachtungsstudie führen.
+4. **Wissensvalidierung und Veröffentlichung.** Review für Statuswechsel, Regeln für gegensätzliche Beobachtungen und transitive Abhängigkeiten ergänzen. Provider/Consumer-Kanten erst bei passender Entitätsklasse und Zielbedingung materialisieren. Der Pilot enthält keinen automatischen experimentellen Validator und keine Veröffentlichung. Ein neuer Build löst gezielte Revalidierung aus.
+5. **Tests als Abnahme.** Identischer Reimport und kopierte Dateien dürfen das Gewicht nicht erhöhen. Verschiedene Modi, Entwicklungsstände und unbekannte Builds bleiben getrennt. Zeitnachbarschaft darf keine Skillbeziehung erzeugen. Synthetische Fälle simulieren belegten Widerspruch, unberechtigte Ziele und fehlende Messung. Echter Archivtest prüft Zeilennummern und Eventidentität. Vor einer produktiven Freigabe zusätzlich unabhängige Kämpfe mit bekannten Reliktstufen, Gegentests und neuen Builds auswerten. Bis dahin bleibt die Übertragbarkeit über die dokumentierten Bedingungen hinaus offen.

@@ -1,42 +1,250 @@
 {
   "version": 1,
   "bindings": {
-    "zeus": ["skill_1", "multi_hit"],
-    "chaos": ["skill_1", "repeat_cast_growth"],
-    "heket": ["skill_1", "summon_limit"],
-    "athena": ["skill_1", "area_shield"],
-    "mazu": ["skill_1", "targeted_heal"]
+    "zeus": [
+      "skill_1",
+      "multi_hit"
+    ],
+    "chaos": [
+      "skill_1",
+      "repeat_cast_growth"
+    ],
+    "heket": [
+      "skill_1",
+      "summon_limit"
+    ],
+    "athena": [
+      "skill_1",
+      "area_shield"
+    ],
+    "mazu": [
+      "skill_1",
+      "targeted_heal"
+    ],
+    "venus": [
+      "skill_3",
+      "damage_threshold_immunity"
+    ]
   },
   "templates": {
     "multi_hit": {
-      "trigger": "cast starts", "conditions": ["target eligible at impact", "caster alive", "cast completes"],
-      "outcome": "declared hit count per eligible target", "compare": "one target versus several targets",
-      "observables": ["cast identity", "target eligibility", "individual landed hits with causal link"],
-      "alternatives": ["echo or delayed damage", "target died between hits"]
+      "trigger": "cast starts",
+      "conditions": [
+        "target eligible at impact",
+        "caster alive",
+        "cast completes"
+      ],
+      "outcome": "declared hit count per eligible target",
+      "compare": "one target versus several targets",
+      "observables": [
+        "cast identity",
+        "target eligibility",
+        "individual landed hits with causal link"
+      ],
+      "alternatives": [
+        "echo or delayed damage",
+        "target died between hits"
+      ]
     },
     "repeat_cast_growth": {
-      "trigger": "recast while field exists", "conditions": ["same field instance", "prior expansion count known"],
-      "outcome": "field expands until the declared cap, then damage increases", "compare": "first cast versus subsequent casts across cap",
-      "observables": ["cast", "field owner and instance", "radius or multiplier before and after"],
-      "alternatives": ["field replaced", "external damage modifier"]
+      "trigger": "recast while field exists",
+      "conditions": [
+        "same field instance",
+        "prior expansion count known"
+      ],
+      "outcome": "field expands until the declared cap, then damage increases",
+      "compare": "first cast versus subsequent casts across cap",
+      "observables": [
+        "cast",
+        "field owner and instance",
+        "radius or multiplier before and after"
+      ],
+      "alternatives": [
+        "field replaced",
+        "external damage modifier"
+      ]
     },
     "summon_limit": {
-      "trigger": "summon at capacity", "conditions": ["owner and active limit known", "all living summons and HP observed"],
-      "outcome": "lowest-HP owned frog is replaced", "compare": "below cap versus at cap, repeat with relic limit change",
-      "observables": ["owner", "spawn", "removal", "pre-event summon HP and count"],
-      "alternatives": ["simultaneous ordinary death", "different active relic"]
+      "trigger": "summon at capacity",
+      "conditions": [
+        "owner and active limit known",
+        "all living summons and HP observed"
+      ],
+      "outcome": "lowest-HP owned frog is replaced",
+      "compare": "below cap versus at cap, repeat with relic limit change",
+      "observables": [
+        "owner",
+        "spawn",
+        "removal",
+        "pre-event summon HP and count"
+      ],
+      "alternatives": [
+        "simultaneous ordinary death",
+        "different active relic"
+      ]
     },
     "area_shield": {
-      "trigger": "first aura cast", "conditions": ["known cast ordinal", "living ally with measured position"],
-      "outcome": "shield applied to allies within aura", "compare": "otherwise matched allies just inside and outside aura",
-      "observables": ["aura boundary", "ally positions", "shield source and target"],
-      "alternatives": ["another shield provider", "target moved"]
+      "trigger": "first aura cast",
+      "conditions": [
+        "known cast ordinal",
+        "living ally with measured position"
+      ],
+      "outcome": "shield applied to allies within aura",
+      "compare": "otherwise matched allies just inside and outside aura",
+      "observables": [
+        "aura boundary",
+        "ally positions",
+        "shield source and target"
+      ],
+      "alternatives": [
+        "another shield provider",
+        "target moved"
+      ]
     },
     "targeted_heal": {
-      "trigger": "heal cast", "conditions": ["multiple eligible allies", "pre-cast HP and maximum HP for all candidates"],
-      "outcome": "selected ally satisfies weakest-target rule", "compare": "vary absolute HP independently of percentage HP",
-      "observables": ["candidate set", "selection instant", "direct heal recipient"],
-      "alternatives": ["tie break", "target became ineligible", "periodic heal"]
+      "trigger": "heal cast",
+      "conditions": [
+        "multiple eligible allies",
+        "pre-cast HP and maximum HP for all candidates"
+      ],
+      "outcome": "selected ally satisfies weakest-target rule",
+      "compare": "vary absolute HP independently of percentage HP",
+      "observables": [
+        "candidate set",
+        "selection instant",
+        "direct heal recipient"
+      ],
+      "alternatives": [
+        "tie break",
+        "target became ineligible",
+        "periodic heal"
+      ]
+    },
+    "damage_threshold_immunity": {
+      "trigger": "accumulated incoming damage reaches the skill threshold",
+      "conditions": [
+        "owner alive",
+        "skill level and relic known",
+        "cooldown ready"
+      ],
+      "outcome": "self immunity buff becomes active",
+      "compare": "hits before and after the threshold, with shielding and without; record relic HP-trigger separately",
+      "observables": [
+        "incoming hits and HP loss",
+        "max HP",
+        "passive counter and cooldown",
+        "bound immunity buff application and removal"
+      ],
+      "alternatives": [
+        "relic HP trigger",
+        "shield absorbed the hit",
+        "unrelated immunity"
+      ]
+    }
+  },
+  "ontology_fields": [
+    "source",
+    "trigger",
+    "conditions",
+    "target",
+    "target_selection",
+    "effect",
+    "value",
+    "scaling",
+    "duration",
+    "cooldown",
+    "internal_cooldown",
+    "stack_rules",
+    "limitations",
+    "dependencies",
+    "interactions",
+    "reset_conditions",
+    "unlock_requirements",
+    "provenance"
+  ],
+  "declared_mechanics": {
+    "zeus": {
+      "source_digest": "b458a0567f738898993e1b8c20da9faa1fbc72f51c1545307d85ac57a1fb6cfb",
+      "properties": {
+        "target": "all units (source wording)",
+        "effect": "repeated damage",
+        "value": {
+          "hits": 3,
+          "per_hit": 120,
+          "unit": "percent of ATK"
+        }
+      }
+    },
+    "chaos": {
+      "source_digest": "20e347043267982477acff451795f44b3f2eea47308a249a2e22e14da8aad8d8",
+      "properties": {
+        "trigger": "recast with existing Singularity",
+        "target": "enemies within field",
+        "effect": "expansion and immediate damage",
+        "stack_rules": "up to three expansions, then up to ten damage increases",
+        "scaling": {
+          "per_later_cast": 200,
+          "unit": "percent of ATK"
+        }
+      }
+    },
+    "heket": {
+      "source_digest": "3cbd259f65ce19eea91293158da7c792f51c4e65ae63c4a15a9219b57b3c345f",
+      "properties": {
+        "trigger": "summon at frog limit",
+        "target": "owned frog",
+        "target_selection": "lowest HP",
+        "effect": "eliminate and resummon",
+        "value": {
+          "base_frog_limit": 3
+        },
+        "dependencies": [
+          "active relic changes limit"
+        ]
+      }
+    },
+    "athena": {
+      "source_digest": "08a962a5b35a50074212f117639347ddf57b5f745e3274e26449347b197f857f",
+      "properties": {
+        "trigger": "first aura cast",
+        "target": "allies within aura",
+        "effect": "shield",
+        "value": {
+          "amount": 200,
+          "unit": "percent of Athena ATK"
+        }
+      }
+    },
+    "mazu": {
+      "source_digest": "cf02914a14ae16e0d331d86f8a4c59575f3603432d25f2d2318dc3ec93cbac87",
+      "properties": {
+        "target": "allied unit",
+        "target_selection": "weakest (metric unspecified)",
+        "effect": "heal",
+        "scaling": {
+          "atk_percent": 200,
+          "lost_hp_percent": 10
+        }
+      }
+    },
+    "venus": {
+      "source_digest": "3c17d6b89e97ffd006a87a2c48fbff138cce01aa63bb59526a802e46d6a37a98",
+      "properties": {
+        "target": "self",
+        "effect": "damage immunity",
+        "duration": {
+          "seconds": 3,
+          "scope": "base skill"
+        },
+        "cooldown": {
+          "seconds": 20,
+          "scope": "base skill"
+        },
+        "value": {
+          "max_hp_percent": 25,
+          "scope": "base skill"
+        }
+      }
     }
   }
 }

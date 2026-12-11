@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from scripts.combat_knowledge.store import consolidate, guide, initialize
-from scripts.combat_knowledge_poc import iter_battles
+from scripts.combat_knowledge_poc import heal_opportunity, iter_battles
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,7 +45,7 @@ class CombatKnowledgePocTests(unittest.TestCase):
         write_capture(self.root / "session_test/01_stage_5229", "early", rows)
         battle, = iter_battles([self.root])
         observed = battle["observations"]["zeus"]
-        self.assertTrue(observed["eligible"])
+        self.assertTrue(observed["signal_observed"])
         self.assertEqual(observed["count"], 1)
         self.assertEqual(observed["evidence"][0]["line"], 2)
 
@@ -57,8 +57,34 @@ class CombatKnowledgePocTests(unittest.TestCase):
         write_capture(self.root / "session_test/01_stage_5229", "single", rows)
         battle, = iter_battles([self.root])
         observed = battle["observations"]["chaos"]
-        self.assertTrue(observed["eligible"])
+        self.assertTrue(observed["signal_observed"])
         self.assertEqual(observed["count"], 0)
+
+    def test_eligibility_is_decided_before_outcome(self):
+        callback = {"kind": "HEAL", "src": "H_MaZu", "src_instance": "@m", "dst_instance": "@h",
+                    "skill": "201334", "max_hp": 100, "before": 20}
+        for change, expected in [
+            ({"after": 40}, "confirmed"), ({"after": 20}, "failed"),
+            ({"after": None}, "unobservable"), ({"before": 100}, "ineligible"),
+            ({"before": None}, "ambiguous"),
+        ]:
+            with self.subTest(change=change):
+                self.assertEqual(heal_opportunity(dict(callback, **change), {"1"}, {"1"}), expected)
+        self.assertEqual(heal_opportunity(callback, {"1"}, set()), "ambiguous")
+
+    def test_venus_requires_instance_bound_immunity_id_and_self_application(self):
+        binding = dict(kind="FEATURE_INIT", feature="H_WeiNaSi_skill0_Model",
+                       hero="H_WeiNaSi", camp="1", instance="v", self_state="invincibleBuffId:81")
+        buff = dict(kind="BUFF_ADD", src="H_WeiNaSi", dst="H_WeiNaSi", src_instance="v",
+                    dst_instance="v", id="81", via="data")
+        rows = [binding, dict(buff, id="118"), dict(buff, src="H_Ally"), dict(buff, via="id"),
+                dict(buff, dst_instance="other"), buff]
+        write_capture(self.root / "session_test/01", "venus-test", rows)
+        battle, = iter_battles([self.root])
+        observed = battle["observations"]["venus"]
+        self.assertEqual(observed["count"], 1)
+        self.assertEqual(observed["evidence"][0]["feature_line"], 1)
+        self.assertEqual(observed["evidence"][0]["line"], 6)
 
     def test_owner_and_beneficiary_must_match(self):
         summon = {"kind": "SUMMON_CREATE", "master": "H_HaiKuiTe", "master_instance": "@h",
@@ -84,7 +110,22 @@ class CombatKnowledgePocTests(unittest.TestCase):
         write_capture(self.root / "copied_session/01_stage_5229", "child", rows)
         fights = list(iter_battles([self.root, child, self.root]))
         self.assertEqual([fight["capture_id"] for fight in fights], ["child"])
-        self.assertFalse(fights[0]["observations"]["mazu"]["eligible"])
+        self.assertFalse(fights[0]["observations"]["mazu"]["signal_observed"])
+
+    def test_identical_settings_are_one_observed_context(self):
+        for i, (mode, level) in enumerate([("stage", "100"), ("stage", "100"), ("tower", "200")]):
+            folder = self.root / "session" / str(i)
+            row = dict(lineup("H_ZhouSi", "@z"), level=level, seq=str(i))
+            write_capture(folder, str(i), [row])
+            path = folder / "capture_manifest.json"
+            manifest = json.loads(path.read_text())
+            manifest["battle"].update(mode_name=mode, replay="true")
+            path.write_text(json.dumps(manifest))
+        contexts = [b["context"] for b in iter_battles([self.root])]
+        self.assertEqual(len(contexts), 3)
+        self.assertEqual({(c["mode"], c["recorded_lineup_rows"][0]["level"]) for c in contexts},
+                         {("stage", "100"), ("tower", "200")})
+        self.assertTrue(all(c["client_build"] is None and c["replay"] == "true" for c in contexts))
 
     def test_conflicting_capture_id_rejects_changed_events(self):
         for session, hero in (("original", "H_ZhouSi"), ("conflict", "H_KaESi")):
@@ -120,3 +161,22 @@ class KnowledgeStoreTests(unittest.TestCase):
         self.assertIn("Universal Ruin", guide_text)
         self.assertIn("chaos.skill_1@", guide_text)
         self.assertNotIn("chaos.repeat_cast_growth@", guide_text)
+
+    def test_skill_change_revises_dependent_hypothesis_and_retains_history(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        initialize(db)
+        report = {"schema_version": 1, "battles": []}
+        catalog = {"version": 1, "bindings": {"chaos": ["skill_1", "growth"]},
+                   "templates": {"growth": {"trigger": "recast"}}}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "src/data/heroes/chaos.json"
+            path.parent.mkdir(parents=True)
+            for statement in ["Historical wording", "Revised wording"]:
+                skill = {"id": "skill_1", "name": "Universal Ruin", "description": statement}
+                path.write_text(json.dumps({"skills": [skill]}))
+                consolidate(db, report, root=Path(temp), catalog=catalog)
+            revisions = db.execute("SELECT body FROM revision WHERE claim='chaos.growth'").fetchall()
+            self.assertEqual(len({json.loads(row[0])["depends_on"][0]["revision"] for row in revisions}), 2)
+            self.assertIn("Revised wording", guide(db, "chaos"))
+            self.assertNotIn("Historical wording", guide(db, "chaos"))

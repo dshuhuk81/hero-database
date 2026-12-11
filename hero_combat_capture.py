@@ -69,7 +69,7 @@ def hero_records() -> list[dict]:
     return records
 
 
-def resolve_hero(name: str, runtime_root: Path) -> dict:
+def resolve_hero(name: str, runtime_root: Path, config_root: Path | None = None) -> dict:
     heroes = hero_records()
     key = name.casefold().strip()
     matches = [h for h in heroes if key in {
@@ -98,7 +98,10 @@ def resolve_hero(name: str, runtime_root: Path) -> dict:
     # The generated Lua dump can lag behind the latest extracted game config.
     # Prefer it for compatibility, but use the current JSON extraction for new heroes.
     if not runtime:
-        for skin_json in sorted(runtime_root.glob(LATEST_SKIN_JSON_GLOB), reverse=True):
+        candidates = sorted(runtime_root.glob(LATEST_SKIN_JSON_GLOB), reverse=True)
+        if config_root:
+            candidates.insert(0, config_root / "hero_skin.json")
+        for skin_json in candidates:
             try:
                 skins = json.loads(skin_json.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
@@ -1059,7 +1062,7 @@ def main() -> None:
     if args.hero_report is not None:
         if not args.hero: ap.error('hero is required for --hero-report')
         from combat_analysis import hero_report
-        hero = resolve_hero(args.hero, args.runtime_root)
+        hero = resolve_hero(args.hero, args.runtime_root, config_root)
         # A session folder holds the whole raw log; its fight subfolders are the captures.
         folders = args.hero_report or sorted(p.parent for p in (ROOT / 'fights').rglob('capture_manifest.json')
                                              if (p.parent / 'events.jsonl').exists() and not p.parent.name.startswith('session_'))
@@ -1079,7 +1082,7 @@ def main() -> None:
         import frida
     except ModuleNotFoundError as exc:
         raise SystemExit("Python package `frida` is required for live capture") from exc
-    hero = resolve_hero(args.hero, args.runtime_root); stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    hero = resolve_hero(args.hero, args.runtime_root, config_root); stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     prefix = "session_" if args.session else ""
     outdir = Path(args.out) if args.out else ROOT / "fights" / f"{prefix}{hero['slug']}_{stamp}"
     outdir.mkdir(parents=True, exist_ok=True)
