@@ -16,8 +16,6 @@ jobs:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           COMMITS_JSON: ${{ toJson(github.event.commits) }}
           PUSHER: ${{ github.event.pusher.name }}
-          COMPARE_URL: ${{ github.event.compare }}
-          REPO: ${{ github.repository }}
         run: |
           if [ -z "$WEBHOOK_URL" ]; then
             echo "DISCORD_WEBHOOK_URL not set, skipping."
@@ -32,16 +30,16 @@ jobs:
 
           LIST=$(echo "$COMMITS_JSON" | jq -r '
             .[:10]
-            | map("- [`" + .id[0:7] + "`](" + .url + ") " + (.message | split("\n")[0] | .[0:100]))
+            | map("- " + (.message | split("\n")[0] | .[0:100]))
             | join("\n")')
           if [ "$COUNT" -gt 10 ]; then
             LIST="$LIST"$'\n'"- ... and $((COUNT - 10)) more"
           fi
 
           PAYLOAD=$(jq -n \
-            --arg title "$REPO: $COUNT new commit(s) on main" \
+            --arg title "Motto Immortal DB: $COUNT update(s)" \
             --arg desc "$LIST" \
-            --arg url "$COMPARE_URL" \
+            --arg url "https://motto-immortal-db.com" \
             --arg by "Pushed by $PUSHER" \
             '{embeds: [{title: $title, description: $desc, url: $url, color: 5814783, footer: {text: $by}}]}')
 
