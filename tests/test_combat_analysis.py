@@ -232,6 +232,64 @@ class HeroReportTests(unittest.TestCase):
                          [("401414", 1000, 9000, 2), ("401451", 9500, 9900, 1), ("401414", 12000, 13000, 1)])
 
 
+class CaptureContextTests(unittest.TestCase):
+    DUMPSYS = "  Packages:\n    versionCode=238 minSdk=21 targetSdk=34\n    versionName=2.3.8\n"
+
+    def experiment(self, **changes):
+        return dict({"client_build": "", "automation": "unknown"}, **changes)
+
+    def profile(self, body):
+        from hero_combat_capture import load_profile
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        path = Path(temp.name) / "profile.json"
+        path.write_text(json.dumps(body))
+        return load_profile(path)
+
+    def test_build_is_parsed_from_dumpsys(self):
+        from hero_combat_capture import parse_client_build
+        self.assertEqual(parse_client_build(self.DUMPSYS), "2.3.8 (238)")
+        self.assertIsNone(parse_client_build("Unable to find package"))
+
+    def test_cli_build_wins_and_detected_build_fills_the_gap(self):
+        from hero_combat_capture import capture_context
+        experiment, _ = capture_context(self.experiment(client_build="manual"), "zeus", None, "2.3.8 (238)")
+        self.assertEqual((experiment["client_build"], experiment["client_build_source"]), ("manual", "cli"))
+        experiment, gaps = capture_context(self.experiment(), "zeus", None, "2.3.8 (238)")
+        self.assertEqual((experiment["client_build"], experiment["client_build_source"]), ("2.3.8 (238)", "adb"))
+        self.assertNotIn("client_build", gaps)
+        experiment, gaps = capture_context(self.experiment(), "zeus", None, None)
+        self.assertIsNone(experiment["client_build_source"])
+        self.assertIn("client_build", gaps)
+
+    def test_profile_is_copied_with_digest_and_supplies_automation(self):
+        from hero_combat_capture import capture_context
+        profile = self.profile({"account": {"automation": "auto"},
+                                "heroes": {"heket": {"relic": {"name": "R", "level": 3}}}})
+        self.assertEqual(len(profile["sha256"]), 64)
+        experiment, gaps = capture_context(self.experiment(), "heket", profile, "b")
+        self.assertEqual(experiment["profile"]["body"]["heroes"]["heket"]["relic"]["level"], 3)
+        self.assertEqual((experiment["automation"], experiment["automation_source"]), ("auto", "profile"))
+        self.assertEqual(gaps, [])
+
+    def test_missing_context_is_listed_as_gaps(self):
+        from hero_combat_capture import capture_context
+        _, gaps = capture_context(self.experiment(), "heket", None, None)
+        self.assertEqual(gaps, ["client_build", "profile", "automation", "heroes.heket.relic"])
+        profile = self.profile({"account": {"automation": None}, "heroes": {"heket": {"relic": None}}})
+        _, gaps = capture_context(self.experiment(automation="manual"), "heket", profile, "b")
+        self.assertEqual(gaps, ["heroes.heket.relic"])
+
+    def test_missing_profile_file_is_none_and_broken_profile_fails(self):
+        from hero_combat_capture import load_profile
+        self.assertIsNone(load_profile(Path("/nonexistent/profile.json")))
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "profile.json"
+            path.write_text("{broken")
+            with self.assertRaises(ValueError):
+                load_profile(path)
+
+
 class FightSplitterTests(unittest.TestCase):
     def test_session_writes_one_folder_per_fought_scene(self):
         meta = {"capture_id": "session_x", "fixed_point_one": 1024,

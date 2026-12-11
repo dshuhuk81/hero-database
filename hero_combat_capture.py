@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime as dt
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -530,6 +531,71 @@ BATTLE_MODES = {
     82: "team_boss",
 }
 PVP_MODES = {5, 11, 63, 68, 71, 81}
+PROFILE_DEFAULT = ROOT / "fights" / "profile.json"
+
+
+def parse_client_build(dumpsys: str) -> str | None:
+    """Return 'versionName (versionCode)' from `dumpsys package` output, or None."""
+    name = re.search(r"versionName=(\S+)", dumpsys)
+    code = re.search(r"versionCode=(\d+)", dumpsys)
+    if not name:
+        return None
+    return f"{name.group(1)} ({code.group(1)})" if code else name.group(1)
+
+
+def detect_client_build(package: str) -> str | None:
+    try:
+        out = subprocess.run([str(ADB), "shell", "dumpsys", "package", package],
+                             capture_output=True, text=True, timeout=15).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return parse_client_build(out)
+
+
+def load_profile(path: Path) -> dict | None:
+    """Local account profile (relics, investment, automation). Missing file -> None."""
+    path = Path(path)
+    if not path.is_file():
+        return None
+    raw = path.read_bytes()
+    try:
+        body = json.loads(raw)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"Profile {path} is not valid JSON: {error}") from error
+    return {"path": str(path), "sha256": hashlib.sha256(raw).hexdigest(),
+            "modified": dt.datetime.fromtimestamp(path.stat().st_mtime).astimezone().isoformat(), "body": body}
+
+
+def _declared(value) -> bool:
+    if isinstance(value, dict):
+        return any(_declared(item) for item in value.values())
+    return value not in (None, "", "unknown")
+
+
+def capture_context(experiment: dict, slug: str, profile: dict | None, detected_build: str | None) -> tuple[dict, list[str]]:
+    """Merge CLI values, detected build and the profile; list every context value still missing."""
+    experiment, gaps = dict(experiment), []
+    if experiment.get("client_build"):
+        experiment["client_build_source"] = "cli"
+    elif detected_build:
+        experiment.update(client_build=detected_build, client_build_source="adb")
+    else:
+        experiment.update(client_build=None, client_build_source=None)
+        gaps.append("client_build")
+    experiment["profile"] = profile
+    if profile is None:
+        gaps.append("profile")
+    body = (profile or {}).get("body") or {}
+    if _declared(experiment.get("automation")):
+        experiment["automation_source"] = "cli"
+    elif _declared((body.get("account") or {}).get("automation")):
+        experiment.update(automation=body["account"]["automation"], automation_source="profile")
+    else:
+        experiment["automation_source"] = None
+        gaps.append("automation")
+    if not _declared(((body.get("heroes") or {}).get(slug) or {}).get("relic")):
+        gaps.append(f"heroes.{slug}.relic")
+    return experiment, gaps
 SCENE_KINDS = {"BATTLE_STATE", "ROUND_END", "BATTLE_END"}
 STATE_FIGHTING = "6"
 RESULTS = {"1": "victory", "0": "defeat"}
@@ -1041,7 +1107,9 @@ def main() -> None:
     ap.add_argument("--automation", choices=("unknown", "auto", "manual"), default="unknown")
     ap.add_argument("--result", choices=("unknown", "victory", "defeat", "timeout"), default="unknown",
                     help="known result; may be corrected in capture_manifest.json after the fight")
-    ap.add_argument("--client-build", default="", help="client/build identifier for comparison validation")
+    ap.add_argument("--client-build", default="", help="client/build identifier; read from the device via adb when omitted")
+    ap.add_argument("--profile", type=Path, default=PROFILE_DEFAULT,
+                    help="local account profile (relics, investment, automation) copied into every manifest")
     ap.add_argument("--expect", action="append", default=[],
                     help="expected behavior to audit; repeat for multiple expectations")
     ap.add_argument("--notes", default="", help="formation/investment notes stored in the manifest")
@@ -1101,6 +1169,15 @@ def main() -> None:
                           "automation": args.automation, "result": args.result,
                           "client_build": args.client_build, "expectations": args.expect,
                           "notes": args.notes}
+    try:
+        profile = load_profile(args.profile)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    detected = None if args.client_build else detect_client_build(args.package)
+    meta["experiment"], meta["context_gaps"] = capture_context(meta["experiment"], hero["slug"], profile, detected)
+    if meta["context_gaps"]:
+        print("WARNING: context missing, claims from this capture stay scoped as unknown: "
+              + ", ".join(meta["context_gaps"]) + f" (profile: {args.profile})", file=sys.stderr, flush=True)
     if args.variant != "single" and not args.capture_all:
         raise SystemExit("Controlled experiment variants require --capture-all")
     if args.variant != "single" and not args.experiment:

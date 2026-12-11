@@ -162,8 +162,8 @@ def zeus_hits(rec, rule):
 
 def heket_replacement(rec, rule):
     limit = rule['params']['base_frog_limit']
-    relics = {row.get('instance'): known(row.get('relic')) for row in rec.rows
-              if row.get('kind') == 'PLAYER_LINEUP' and row.get('hero') == HEKET}
+    # Lineup relic fields are unreadable ('?'); the relic comes from the user's profile, if declared.
+    relic_declared = (getattr(rec, 'profile_heroes', {}).get(rule['hero']) or {}).get('relic') not in (None, '', {})
     # A replaced frog's death can be logged before or after the creation in the same tick.
     # Each same-tick death of an owned frog is paired with at most one creation.
     owned, unpaired, paired, trials = {}, [], set(), []
@@ -193,8 +193,8 @@ def heket_replacement(rec, rule):
                                 if dead.get('ms') == ms and dead.get('kind') == 'PLAYER_DEAD'
                                 and dead.get('instance') in frogs and dead.get('instance') not in paired), [])
                 paired.update(removed)
-            reason = ('active frog limit unknown: relic state not captured' if relics.get(master) is None
-                      else 'active frog limit unknown: relic-to-limit mapping not reviewed')
+            reason = ('active frog limit unknown: relic-to-limit mapping not reviewed' if relic_declared
+                      else 'active frog limit unknown: relic state not captured')
             trials.append(rec.record(line, 'ambiguous', reason, master=master, living_before=living,
                                      removed_same_tick=removed, new_frog=row.get('summon_instance')))
         unpaired = [item for item in unpaired if item[0] == ms]
@@ -270,6 +270,7 @@ CLASSIFIERS = {
 }
 
 
-def classify(rows, events_file, catalog):
+def classify(rows, events_file, catalog, profile_heroes=None):
     rec = Recording(rows, events_file)
+    rec.profile_heroes = profile_heroes or {}
     return {rule_id: CLASSIFIERS[rule_id](rec, rule) for rule_id, rule in catalog['opportunity_rules'].items()}

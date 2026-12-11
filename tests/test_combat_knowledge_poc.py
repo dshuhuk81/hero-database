@@ -128,6 +128,39 @@ class CombatKnowledgePocTests(unittest.TestCase):
                          {("stage", "100"), ("tower", "200")})
         self.assertTrue(all(c["client_build"] is None and c["replay"] == "true" for c in contexts))
 
+    def test_context_carries_build_source_development_and_profile(self):
+        def snap(hero, instance, fields):
+            return {"kind": "COMBATANT_SNAPSHOT", "hero": hero, "instance": instance, "camp": "1",
+                    "player_fields": fields}
+        rows = [snap("H_ZhouSi", "@z", "level:452,evo:16"), snap("H_ZhouSi", "@z", "level:999,evo:1"),
+                snap("H_MaZu", "@m", "level:9223372036854775807,evo:12"),
+                dict(snap("H_YaDianNa", "@enemy", "level:1,evo:1"), camp="-1")]
+        write_capture(self.root / "session_test/01_stage_5229", "ctx", rows)
+        path = self.root / "session_test/01_stage_5229/capture_manifest.json"
+        manifest = json.loads(path.read_text())
+        manifest["experiment"] = {"client_build": "2.3.8 (238)", "client_build_source": "adb",
+                                  "profile": {"sha256": "abc", "body": {"heroes": {"zeus": {"relic": "R"}}}}}
+        manifest["context_gaps"] = ["heroes.zeus.relic"]
+        path.write_text(json.dumps(manifest))
+        context = next(iter_battles([self.root]))["context"]
+        self.assertEqual((context["client_build"], context["client_build_source"]), ("2.3.8 (238)", "adb"))
+        self.assertEqual(context["development"], {"zeus": {"level": "452", "evo_raw": "16"}, "mazu": None})
+        self.assertEqual(context["profile_sha256"], "abc")
+        self.assertEqual(context["profile_heroes"], {"zeus": {"relic": "R"}})
+        self.assertEqual(context["capture_context_gaps"], ["heroes.zeus.relic"])
+
+    def test_heket_with_declared_relic_names_the_unreviewed_mapping(self):
+        frog = {"kind": "SUMMON_CREATE", "master": "H_HaiKuiTe", "master_instance": "@h",
+                "summon": "H_HaiKuiTe_Frog", "camp": "1", "ms": "1000"}
+        rows = [lineup("H_HaiKuiTe", "@h")] + [dict(frog, summon_instance=f"@f{i}") for i in range(4)]
+        write_capture(self.root / "session_test/01_stage_5229", "relic", rows)
+        path = self.root / "session_test/01_stage_5229/capture_manifest.json"
+        manifest = json.loads(path.read_text())
+        manifest["experiment"] = {"profile": {"sha256": "x", "body": {"heroes": {"heket": {"relic": "R"}}}}}
+        path.write_text(json.dumps(manifest))
+        trial, = next(iter_battles([self.root]))["opportunities"]["heket.replacement_at_base_limit.v1"]
+        self.assertEqual(trial["reason"], "active frog limit unknown: relic-to-limit mapping not reviewed")
+
     def test_conflicting_capture_id_rejects_changed_events(self):
         for session, hero in (("original", "H_ZhouSi"), ("conflict", "H_KaESi")):
             write_capture(self.root / session / "01_stage_5229", "shared", [lineup(hero, "@1")])
@@ -274,7 +307,8 @@ def battle(capture_id, outcomes, mode="stage", stage="5229", seed="1", build=Non
               for i, outcome in enumerate(outcomes, 1)]
     return {"capture_id": capture_id, "source_sha256": source or "sha-" + capture_id,
             "context": {"mode": mode, "stage": stage, "seed": seed, "client_build": build,
-                        "investment": None, "recorded_lineup_rows": []},
+                        "investment": None, "recorded_lineup_rows": [],
+                        "development": {"mazu": {"level": "452", "evo_raw": "16"}}},
             "observations": {}, "opportunities": {RULE: trials}}
 
 
@@ -377,7 +411,7 @@ class StatusTests(unittest.TestCase):
         claim = self.status(battle("a", ["confirmed"], build="2.3.8"),
                             battle("b", ["confirmed"], mode="tower", seed="2", build="2.3.8"))
         self.assertEqual(claim["status"], "supported")
-        self.assertEqual(claim["scope"], {"client_build": ["2.3.8"]})
+        self.assertEqual(claim["scope"]["client_build"], ["2.3.8"])
 
     def test_many_events_in_one_context_stay_observed(self):
         claim = self.status(*[battle(str(i), ["confirmed"] * 50, seed=str(i), build="2.3.8") for i in range(5)])
@@ -406,6 +440,20 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(claim["contradiction"]["confirmations"], 2)
         self.assertEqual(claim["contradiction"]["failures"], 2)
         self.assertIn("hypothesis", claim["contradiction"]["note"])
+
+    def test_development_of_the_rule_hero_is_a_scope_dimension(self):
+        def staged(capture_id, mode, seed, development):
+            item = battle(capture_id, ["confirmed"], mode=mode, seed=seed, build="2.3.8")
+            item["context"]["development"] = {"mazu": development}
+            return item
+        known = {"level": "452", "evo_raw": "16"}
+        claim = self.status(staged("a", "stage", "1", known), staged("b", "tower", "2", known))
+        self.assertEqual(claim["status"], "supported")
+        self.assertEqual(claim["scope"]["hero_development"], ['{"evo_raw":"16","level":"452"}'])
+        self.db.execute("DELETE FROM battle")
+        claim = self.status(staged("c", "stage", "3", known), staged("d", "tower", "4", None))
+        self.assertEqual(claim["status"], "observed")
+        self.assertIn("hero_development unknown in 1 of 2 decided battles", claim["status_reasons"])
 
     def test_changed_skill_text_marks_rule_outdated_and_keeps_evidence(self):
         catalog = json.loads((ROOT / "scripts/combat_knowledge/rules.json").read_text())

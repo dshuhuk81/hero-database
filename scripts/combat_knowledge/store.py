@@ -61,7 +61,18 @@ def independence_key(battle):
 
 
 def missing(value):
-    return value in (None, "")
+    return value in (None, "") or (isinstance(value, dict) and all(missing(item) for item in value.values()))
+
+
+def dimension_value(context, rule, name):
+    """Context value for a dimension; hero_* dimensions resolve for the rule's own hero."""
+    if name == "hero_development":
+        value = (context.get("development") or {}).get(rule["hero"])
+    elif name == "hero_relic":
+        value = ((context.get("profile_heroes") or {}).get(rule["hero"]) or {}).get("relic")
+    else:
+        value = context.get(name)
+    return encode(value) if isinstance(value, (dict, list)) and not missing(value) else value
 
 
 def assess(rule, counts, confirming, decided_contexts, confirming_contexts):
@@ -82,17 +93,18 @@ def assess(rule, counts, confirming, decided_contexts, confirming_contexts):
     reasons, scope = [], {}
     if len(confirming) < 2:
         reasons.append("confirmations come from a single independent battle")
-    for dimension in rule.get("scope_dimensions", []):
-        values = [context.get(dimension) for context in decided_contexts]
+    for name in rule.get("scope_dimensions", []):
+        values = [dimension_value(context, rule, name) for context in decided_contexts]
         unknown = sum(1 for value in values if missing(value))
         if unknown:
-            reasons.append(f"{dimension} unknown in {unknown} of {len(values)} decided battles")
+            reasons.append(f"{name} unknown in {unknown} of {len(values)} decided battles")
         else:
-            scope[dimension] = sorted({str(value) for value in values})
-    for dimension in rule.get("coverage_dimensions", []):
-        values = {str(context[dimension]) for context in confirming_contexts if not missing(context.get(dimension))}
+            scope[name] = sorted({str(value) for value in values})
+    for name in rule.get("coverage_dimensions", []):
+        values = {str(value) for value in (dimension_value(context, rule, name) for context in confirming_contexts)
+                  if not missing(value)}
         if len(values) < 2:
-            reasons.append(f"{dimension}: confirmations only in {sorted(values) or ['unknown']}")
+            reasons.append(f"{name}: confirmations only in {sorted(values) or ['unknown']}")
     return ("observed" if reasons else "supported"), reasons, scope
 
 
@@ -130,12 +142,11 @@ def aggregate(rule_id, rule, battles):
             if trial["outcome"] == "failed":
                 counterexamples.append({"ref": f"{trial['file']}:{trial['line']}", "details": trial["details"]})
             if trial["outcome"] in DECIDED:
-                values = {dimension: battle["context"].get(dimension) for dimension in analysed}
-                values.update({dimension: trial["details"].get(dimension)
-                               for dimension in rule.get("detail_dimensions", [])})
-                for dimension, value in values.items():
+                values = {name: dimension_value(battle["context"], rule, name) for name in analysed}
+                values.update({name: trial["details"].get(name) for name in rule.get("detail_dimensions", [])})
+                for name, value in values.items():
                     label = "unknown" if missing(value) else str(value)
-                    observed_values[trial["outcome"]].setdefault(dimension, set()).add(label)
+                    observed_values[trial["outcome"]].setdefault(name, set()).add(label)
         if not any(trial["outcome"] in DECIDED for trial in trials):
             continue
         key = independence_key(battle)

@@ -40,6 +40,23 @@ def integer(value):
         return None
 
 
+INT64_MAX = '9223372036854775807'  # unset level sentinel seen in snapshots
+
+
+def development(first_snapshots, owners):
+    """Level and raw evo per allied pilot hero from its first snapshot; None when unknown or ambiguous."""
+    result = {}
+    for slug, runtime in NAMES.items():
+        states = {(snap['level'], snap['evo_raw']) for instance, snap in first_snapshots.items()
+                  if owners.get(instance) == (runtime, '1')}
+        if not states:
+            continue
+        level, evo = next(iter(states))
+        usable = len(states) == 1 and level not in (None, INT64_MAX) and evo is not None
+        result[slug] = {'level': level, 'evo_raw': evo} if usable else None
+    return result
+
+
 def examine(path, manifest, rows):
     session = path.parent.name
     events = Path(session) / path.name / 'events.jsonl'
@@ -52,6 +69,7 @@ def examine(path, manifest, rows):
     seen_loadouts = set()
     actors = {}
     first_snapshots = {}
+    snapshot_owner = {}
     end_ms = None
     for number, row in enumerate(rows, 1):
         for prefix in ('', 'src_', 'dst_'):
@@ -66,6 +84,7 @@ def examine(path, manifest, rows):
         if kind == 'PLAYER_SKILL' and row.get('phase') == 'start' and instance:
             actors.setdefault(instance, {key: known(row.get(key)) for key in ('hero', 'camp', 'master')})
         if kind == 'COMBATANT_SNAPSHOT' and instance and instance not in first_snapshots:
+            snapshot_owner[instance] = (row.get('hero'), str(known(row.get('camp'))))
             raw_fields = dict(part.split(':', 1) for part in row.get('player_fields', '').split(',') if ':' in part)
             first_snapshots[instance] = {
                 'level': known(raw_fields.get('level')), 'evo_raw': known(raw_fields.get('evo')),
@@ -178,11 +197,17 @@ def examine(path, manifest, rows):
         observations.pop('venus')
     else:
         observations['venus']['actor_observed'] = True
+    profile = conditions.get('profile') or {}
+    profile_heroes = (profile.get('body') or {}).get('heroes') or {}
     return {
         'capture_id': manifest['capture_id'], 'fight': path.name, 'session': session,
         'context': {
             'manifest': str(events.with_name('capture_manifest.json')), 'started_at': manifest.get('started_at'),
             'package': manifest.get('package'), 'client_build': known(conditions.get('client_build')),
+            'client_build_source': known(conditions.get('client_build_source')),
+            'development': development(first_snapshots, snapshot_owner),
+            'profile_sha256': profile.get('sha256'), 'profile_heroes': profile_heroes,
+            'capture_context_gaps': manifest.get('context_gaps'),
             'schema_version': manifest.get('schema_version'), 'fixed_point_one': manifest.get('fixed_point_one'),
             'mode': battle.get('mode_name'), 'mode_code': integer(battle.get('mode')), 'replay': battle.get('replay'), 'stage': battle.get('param'), 'seed': battle.get('seed'),
             'sub_stage': battle.get('sub_param'), 'result': battle.get('result'),
@@ -195,7 +220,7 @@ def examine(path, manifest, rows):
             ],
         },
         'observations': observations,
-        'opportunities': classify(rows, events, CATALOG),
+        'opportunities': classify(rows, events, CATALOG, profile_heroes),
     }
 
 

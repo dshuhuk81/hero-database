@@ -157,7 +157,8 @@
         "Conditioned on callbacks that fired; casts without a callback and the weakest-target selection are not tested."
       ],
       "scope_dimensions": [
-        "client_build"
+        "client_build",
+        "hero_development"
       ],
       "coverage_dimensions": [
         "mode"
@@ -186,7 +187,8 @@
         "Hits are linked by skill ID and instance, not by an explicit cast-to-hit reference."
       ],
       "scope_dimensions": [
-        "client_build"
+        "client_build",
+        "hero_development"
       ],
       "coverage_dimensions": [
         "mode"
@@ -213,7 +215,9 @@
         "Relic state and current frog HP are not captured, so every case stays ambiguous until both are recorded."
       ],
       "scope_dimensions": [
-        "client_build"
+        "client_build",
+        "hero_development",
+        "hero_relic"
       ],
       "coverage_dimensions": [
         "mode"
@@ -235,7 +239,8 @@
         "Without aura radius and positions every candidate is ambiguous; received_shield is still recorded as an observation."
       ],
       "scope_dimensions": [
-        "client_build"
+        "client_build",
+        "hero_development"
       ],
       "coverage_dimensions": [
         "mode"
@@ -262,7 +267,8 @@
         "Assumes the creating cast plus three expansions; the declared text does not say whether the creating cast counts as an expansion."
       ],
       "scope_dimensions": [
-        "client_build"
+        "client_build",
+        "hero_development"
       ],
       "coverage_dimensions": [
         "mode"

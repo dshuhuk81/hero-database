@@ -41,6 +41,26 @@ $PY hero_combat_capture.py charon --session $RT
 
 Stop with `q` + Enter or Ctrl-C. Repeatable fixed-opponent fights for A/B tests: `friend_battle` (mode 63).
 
+## Capture context: build, profile and gaps
+
+Knowledge claims can only become `supported` when the context of each fight is known (see `docs/audits/combat-knowledge.md`). The capture fills it like this:
+
+- **Client build:** read from the device with `adb shell dumpsys package <package>` (`versionName (versionCode)`). `--client-build` overrides it. The manifest records `client_build_source` (`adb` or `cli`). Caveat: on 2026-12-11 the Global APK reported `1.3.25 (1102719)` while earlier handoffs name "Global 2.3.8"; the APK version may differ from the version shown in game, and in-game resource updates may not change it. Until that is clarified, pass the in-game version with `--client-build` if it matters for a comparison.
+- **Hero development:** level and `evo` per unit come from the combat snapshots; nothing to enter. `evo` is kept as a raw value.
+- **Profile:** values the recording cannot read (relics, investment, Auto/Manual) come from a local profile, by default `fights/profile.json` (gitignored, override with `--profile`). Every capture copies it into the manifest with its SHA-256 and modification time, so later edits do not rewrite old fights. Keys under `heroes` are the slugs from `src/data/heroes/` (for Heqet: `heket`). Use `null` for anything you do not know; do not guess. `relic` may be a string or an object, whatever describes the in-game state unambiguously.
+
+```json
+{
+  "account": { "automation": null },
+  "heroes": {
+    "heket": { "relic": null, "investment": null, "notes": null },
+    "venus": { "relic": null, "investment": null, "notes": null }
+  }
+}
+```
+
+- **Gaps:** every missing value is listed in `context_gaps` in the manifest and printed as a warning at start (for example `client_build`, `profile`, `automation`, `heroes.heket.relic`). The capture still runs.
+
 ## Mechanics report across fights
 
 ```bash
