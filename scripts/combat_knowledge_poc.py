@@ -71,6 +71,62 @@ def relics(loadouts):
     return result
 
 
+def parse_dump(text):
+    """Parse the probe's table dump ({key:value,...}, nested) into dicts; scalars stay strings."""
+    def value(pos):
+        if text[pos] != '{':
+            end = pos
+            while end < len(text) and text[end] not in ',}':
+                end += 1
+            return text[pos:end], end
+        result, pos = {}, pos + 1
+        while text[pos] != '}':
+            colon = text.index(':', pos)
+            key = text[pos:colon]
+            result[key], pos = value(colon + 1)
+            if text[pos] == ',':
+                pos += 1
+        return result, pos + 1
+    try:
+        parsed, end = value(0)
+    except (ValueError, IndexError):
+        return None
+    return parsed if end == len(text) else None
+
+
+def investments(rows, snapshot_owner):
+    """Investment per allied pilot hero and the team totem from the probe's HERO_INPUT rows.
+
+    The server input keys heroes by battle instance id, which later rows carry as `instance`.
+    `equips` are the equipment slots (the client config calls the ids equip_detail; the site shows them
+    as artifacts), `race` is kept raw. Awakened effects have no field in this input and are not read.
+    """
+    members = {}
+    totem = None
+    for row in rows:
+        if row.get('kind') != 'HERO_INPUT' or str(row.get('camp')) != '1':
+            continue
+        data = parse_dump(row.get('data') or '')
+        if row.get('hero') == 'H_MainPlayer' and data:
+            totem = {'level': data.get('level'), 'totem_id': data.get('totem_id')}
+        elif row.get('status') == 'found' and data and known(row.get('instance')):
+            members[row['instance']] = data
+    result = {}
+    for slug, runtime in NAMES.items():
+        found = [data for instance, data in members.items() if snapshot_owner.get(instance) == (runtime, '1')]
+        if len(found) != 1:
+            if found:
+                result[slug] = None
+            continue
+        data = found[0]
+        equips = data.get('equips') if isinstance(data.get('equips'), dict) else {}
+        artifacts = [{'pos': pos, 'id': item.get('id'), 'level': item.get('lv'), 'suit': item.get('race')}
+                     for pos, item in sorted(equips.items()) if isinstance(item, dict)]
+        result[slug] = {'artifacts': artifacts, 'throne_level': data.get('throne_equip_level'),
+                        'relic_level': data.get('exclusive_equip_level'), 'hero_id': data.get('id')}
+    return result, totem
+
+
 def examine(path, manifest, rows):
     session = path.parent.name
     events = Path(session) / path.name / 'events.jsonl'
@@ -211,6 +267,7 @@ def examine(path, manifest, rows):
         observations.pop('venus')
     else:
         observations['venus']['actor_observed'] = True
+    hero_input, totem = investments(rows, snapshot_owner)
     profile = conditions.get('profile') or {}
     profile_heroes = (profile.get('body') or {}).get('heroes') or {}
     return {
@@ -221,6 +278,7 @@ def examine(path, manifest, rows):
             'client_build_source': known(conditions.get('client_build_source')),
             'development': development(first_snapshots, snapshot_owner),
             'relic': relics(loadouts),
+            'hero_input': hero_input, 'totem': totem,
             'profile_sha256': profile.get('sha256'), 'profile_heroes': profile_heroes,
             'capture_context_gaps': manifest.get('context_gaps'),
             'schema_version': manifest.get('schema_version'), 'fixed_point_one': manifest.get('fixed_point_one'),

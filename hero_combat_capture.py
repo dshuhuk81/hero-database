@@ -232,6 +232,50 @@ local function loadout(p)
     player_state=tostring(p), data_state=tostring(d)
   }
 end
+-- The server input of the fight (equips, sig, buffs, ... per hero, and the team totem) is the scene's
+-- curRoundData: attacker_team/defender_team.heros[instanceId] and .totem. It is dumped as read-only text;
+-- what each field means is decided offline from the recordings, not here.
+local function dump(v,depth)
+  if type(v)~='table' then return tostring(v) end
+  if depth<=0 then return '{..}' end
+  local keys={}; for k in pairs(v) do keys[#keys+1]=k end
+  table.sort(keys,function(a,b) return tostring(a)<tostring(b) end)
+  local out={}
+  for i,k in ipairs(keys) do
+    if i>60 then out[#out+1]='...'; break end
+    local x=v[k]; local t=type(x)
+    if t~='function' and t~='userdata' and t~='thread' then out[#out+1]=tostring(k)..':'..dump(x,depth-1) end
+  end
+  return '{'..table.concat(out,',')..'}'
+end
+local function try(fn) local ok,v=pcall(fn); if ok then return v,nil end; return nil,tostring(v) end
+local function battleTeam(p)
+  local scene,err=try(function() return SceneManager:getCurSceneModel() end)
+  if type(scene)~='table' then return nil,'no scene model'..(err and (': '..err) or '') end
+  local key=camp(p)==1 and 'attacker_team' or 'defender_team'
+  local roots={scene.curRoundData, scene.arrayData and scene.arrayData.battleData}
+  for _,root in ipairs(roots) do
+    if type(root)=='table' and type(root[key])=='table' then return root[key],nil end
+  end
+  return nil,'no '..key..' in curRoundData or arrayData.battleData'
+end
+-- Heroes are created before their instance id exists and before curRoundData is set, so the input is
+-- read once per team when the main player (camp avatar) is created: the totem, then every hero
+-- keyed by its battle instance id, which later rows (COMBATANT_SNAPSHOT) carry as `instance`.
+local function emitPackage(p)
+  if who(p)~='H_MainPlayer' then return end
+  local team,why=battleTeam(p)
+  if not team then emit('HERO_INPUT',{hero='H_MainPlayer',status='no battle input',reason=why}); return end
+  local c=camp(p)
+  emit('HERO_INPUT',{hero='H_MainPlayer',camp=c,status=type(team.totem)=='table' and 'totem' or 'no totem',data=dump(team.totem,3)})
+  local heros=team.heros
+  if type(heros)~='table' then emit('HERO_INPUT',{hero='team',camp=c,status='no heros',heros_type=type(heros)}); return end
+  local keys={}; for k in pairs(heros) do keys[#keys+1]=tostring(k) end
+  table.sort(keys)
+  for _,k in ipairs(keys) do
+    emit('HERO_INPUT',{hero='team_member',camp=c,instance=k,status='found',data=dump(heros[k],4)})
+  end
+end
 local function skillName(s)
   if not s then return 'nil' end
   return safe(function() return s:get_skillName() end,
@@ -317,6 +361,7 @@ if PD then
     local o=table.pack(old(self,player,...));
     local eq=loadout(player)
     emit('PLAYER_LINEUP',{hero=who(player),instance=iid(player),camp=camp(player),master=master(player),position=pos(player),cur_hp=hp(player,'CurHp'),max_hp=hp(player,'Hp'),atk=hp(player,'Atk'),energy=hp(player,'Rage'),level=eq.level,relic_level=eq.relic_level,relic_tier=eq.relic_tier,relic_skill=eq.relic_skill,hero_evo=eq.hero_evo,hero_lv=eq.hero_lv,hero_clv=eq.hero_clv,hero_combat=eq.hero_combat,server_skills=eq.server_skills,talent_ids=eq.talent_ids,player_state=eq.player_state,data_state=eq.data_state})
+    safe(function() emitPackage(player) end)
     return table.unpack(o,1,o.n)
   end end
   if type(PD.changeEnergy)=='function' then local old=PD.changeEnergy;PD.changeEnergy=function(self,reason,delta,...)

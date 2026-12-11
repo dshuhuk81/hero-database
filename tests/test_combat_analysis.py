@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from combat_analysis import analyze, compare, rebuild, save_report
-from hero_combat_capture import FightSplitter
+from hero_combat_capture import FightSplitter, lua_probe
 
 
 class CombatAnalysisTests(unittest.TestCase):
@@ -230,6 +230,16 @@ class HeroReportTests(unittest.TestCase):
         chains = _cast_chains(casts)
         self.assertEqual([(c["skill"], c["start"], c["end"], c["casts"]) for c in chains],
                          [("401414", 1000, 9000, 2), ("401451", 9500, 9900, 1), ("401414", 12000, 13000, 1)])
+
+
+class ProbeTests(unittest.TestCase):
+    def test_probe_dumps_the_fight_input_for_lineup_units(self):
+        probe = lua_probe("H_HaiKuiTe", "/sdcard/probe.log")
+        self.assertIn("emit('HERO_INPUT'", probe)
+        self.assertIn("curRoundData", probe)
+        self.assertIn("team.totem", probe)
+        self.assertIn("team_member", probe)
+        self.assertNotIn("%TARGET%", probe)
 
 
 class CaptureContextTests(unittest.TestCase):

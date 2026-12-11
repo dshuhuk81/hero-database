@@ -244,6 +244,34 @@ class CombatKnowledgePocTests(unittest.TestCase):
         trial = self.replacement([100, 100, 100, 100, 100], removed=0, maxima=[120, 100, 100, 100, 100])
         self.assertEqual(trial["reason"], "lowest absolute HP and lowest HP ratio disagree")
 
+    def test_hero_input_gives_investment_and_totem(self):
+        member = ("{equips:{1:{affix:{},exp:0,id:130301,lrace:0,lv:5,oid:9,race:3},"
+                  "2:{affix:{},exp:0,id:130302,lrace:0,lv:4,oid:8,race:3}},"
+                  "exclusive_equip_level:30,id:3012,sig:{},throne_equip_level:0}")
+        rows = [lineup("H_HaiKuiTe", "@h"),
+                {"kind": "COMBATANT_SNAPSHOT", "hero": "H_HaiKuiTe", "instance": "@h", "camp": "1", "ms": "1"},
+                {"kind": "HERO_INPUT", "hero": "H_MainPlayer", "camp": "1", "status": "totem",
+                 "data": "{level:7,totem_id:1005}"},
+                {"kind": "HERO_INPUT", "hero": "team_member", "camp": "1", "status": "found",
+                 "instance": "@h", "data": member},
+                {"kind": "HERO_INPUT", "hero": "team_member", "camp": "-1", "status": "found",
+                 "instance": "@enemy", "data": member}]
+        write_capture(self.root / "session_test/01_stage_5229", "input", rows)
+        context = next(iter_battles([self.root]))["context"]
+        self.assertEqual(context["totem"], {"level": "7", "totem_id": "1005"})
+        self.assertEqual(context["hero_input"]["heket"], {
+            "artifacts": [{"pos": "1", "id": "130301", "level": "5", "suit": "3"},
+                          {"pos": "2", "id": "130302", "level": "4", "suit": "3"}],
+            "throne_level": "0", "relic_level": "30", "hero_id": "3012"})
+
+    def test_hero_input_without_a_matching_snapshot_is_left_out(self):
+        rows = [lineup("H_HaiKuiTe", "@h"),
+                {"kind": "HERO_INPUT", "hero": "team_member", "camp": "1", "status": "found",
+                 "instance": "@other", "data": "{id:3012}"}]
+        write_capture(self.root / "session_test/01_stage_5229", "input2", rows)
+        context = next(iter_battles([self.root]))["context"]
+        self.assertEqual(context["hero_input"], {})
+
     def test_heket_unreadable_tier_leaves_the_limit_unknown(self):
         trial, = self.heket_trials("?", 4)
         self.assertEqual(trial["outcome"], "ambiguous")
