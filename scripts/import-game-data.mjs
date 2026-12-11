@@ -1,11 +1,11 @@
 // Imports the game data the Android agent exports and validates it.
 //   npm run import:game-data [-- --from <dir>]
 // Reads hero_releases.json and events.global.json from <dir> (default: the android repo's
-// out/site_data) and writes them to src/data/generated/. Exits 1 without writing on errors.
+// out/site_data) and writes them to src/data/generated/. events.kr.json (KR client) is optional. Exits 1 without writing on errors.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateBosses, validateEventRewards, validateEvents, validateHeroReleases, validateOdyssey } from "./lib/game-data.mjs";
+import { applyFirstSeen, validateBosses, validateEventRewards, validateEvents, validateHeroReleases, validateOdyssey } from "./lib/game-data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fromIndex = process.argv.indexOf("--from");
@@ -37,6 +37,9 @@ const bosses = existsSync(join(FROM, BOSSES)) ? read(BOSSES) : null;
 // Optional: event_rewards.global.json (leaderboard rewards) from export_event_rewards.py.
 const EVENT_REWARDS = "event_rewards.global.json";
 const eventRewards = existsSync(join(FROM, EVENT_REWARDS)) ? read(EVENT_REWARDS) : null;
+// Optional: events.kr.json (KR client events, Korean labels) from export_events.py --region kr, for /kr/events.
+const KR_EVENTS = "events.kr.json";
+const krEvents = existsSync(join(FROM, KR_EVENTS)) ? read(KR_EVENTS) : null;
 const heroErrors = validateHeroReleases(heroes);
 const { errors: eventErrors, warnings } = validateEvents(events, knownGameIds);
 const odysseyResult = odyssey ? validateOdyssey(odyssey) : { errors: [], warnings: [] };
@@ -44,10 +47,12 @@ const bossResult = bosses ? validateBosses(bosses) : { errors: [], warnings: [] 
 const rewardResult = eventRewards
   ? validateEventRewards(eventRewards, new Set(events.events.map((event) => event.id)))
   : { errors: [], warnings: [] };
-const errors = [...heroErrors, ...eventErrors, ...rewardResult.errors, ...odysseyResult.errors, ...bossResult.errors];
+const krResult = krEvents ? validateEvents(krEvents, knownGameIds) : { errors: [], warnings: [] };
+const errors = [...heroErrors, ...eventErrors, ...rewardResult.errors, ...odysseyResult.errors, ...bossResult.errors, ...krResult.errors.map((error) => `kr ${error}`)];
 // Per-quest/per-reward warnings would flood the log; the summary line from the validator is enough.
 warnings.push(...odysseyResult.warnings.filter((warning) => warning.startsWith("odyssey:")));
 warnings.push(...bossResult.warnings);
+warnings.push(...krResult.warnings.map((warning) => `kr ${warning}`));
 warnings.push(...rewardResult.warnings.filter((warning) => !warning.endsWith("no matching event")));
 
 for (const warning of warnings) console.warn(`warning: ${warning}`);
@@ -59,27 +64,25 @@ if (errors.length) {
 
 // Events that are not in the committed file yet get "firstSeen"; the events page shows a "new" pill for a few days.
 // Known events keep their date. Without a committed file (first import) nothing is flagged.
-const previousFile = join(OUT, "events.global.json");
-if (existsSync(previousFile)) {
-  const previous = new Map(JSON.parse(readFileSync(previousFile, "utf-8")).events.map((event) => [event.id, event]));
-  const today = events.generatedAt.slice(0, 10);
-  const added = [];
-  for (const event of events.events) {
-    const known = previous.get(event.id);
-    if (known?.firstSeen) event.firstSeen = known.firstSeen;
-    else if (!known) {
-      event.firstSeen = today;
-      added.push(event);
-    }
-  }
-  for (const event of added) console.log(`new event: ${event.id} ${event.label} (${event.start} - ${event.end})`);
-  console.log(`${added.length} new event(s)`);
-}
+const committedEvents = (file) => (existsSync(join(OUT, file)) ? JSON.parse(readFileSync(join(OUT, file), "utf-8")).events : null);
+const reportNew = (label, added) => {
+  if (!added) return;
+  for (const event of added) console.log(`new ${label}event: ${event.id} ${event.label} (${event.start} - ${event.end})`);
+  console.log(`${added.length} new ${label}event(s)`);
+};
+const previousGlobal = committedEvents("events.global.json");
+reportNew("", previousGlobal && applyFirstSeen(events, previousGlobal));
+const previousKr = krEvents && committedEvents(KR_EVENTS);
+if (krEvents) reportNew("KR ", previousKr && applyFirstSeen(krEvents, previousKr));
 
 mkdirSync(OUT, { recursive: true });
 for (const file of FILES) {
   const data = file === "events.global.json" ? events : read(file);
   writeFileSync(join(OUT, file), JSON.stringify(data, null, 2) + "\n");
+}
+if (krEvents) {
+  writeFileSync(join(OUT, KR_EVENTS), JSON.stringify(krEvents, null, 2) + "\n");
+  console.log(`Imported ${krEvents.events.length} KR events`);
 }
 if (odyssey) {
   writeFileSync(join(OUT, ODYSSEY), JSON.stringify(odyssey, null, 2) + "\n");

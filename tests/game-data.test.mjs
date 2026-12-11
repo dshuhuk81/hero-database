@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateBosses, validateEventRewards, validateEvents, validateHeroReleases } from "../scripts/lib/game-data.mjs";
+import { applyFirstSeen, validateBosses, validateEventRewards, validateEvents, validateHeroReleases } from "../scripts/lib/game-data.mjs";
 
 const event = (over = {}) => ({
   id: 1,
@@ -119,4 +119,20 @@ test("event rewards: a daily list needs valid days and known rewards", () => {
   assert.deepEqual(validateEventRewards(ok), { errors: [], warnings: [] });
   const bad = rewardData({ events: { 9: { kind: "daily", days: [{ day: 0, rewards: [[103, 77, 1]] }] } } });
   assert.equal(validateEventRewards(bad).errors.length, 2);
+});
+
+test("applyFirstSeen keeps known dates and flags new events with the export date", () => {
+  const data = { generatedAt: "2026-12-11T08:00:00Z", events: [event({ id: 1 }), event({ id: 2 }), event({ id: 3 })] };
+  const previous = [event({ id: 1, firstSeen: "2026-11-01" }), event({ id: 2 })];
+  const added = applyFirstSeen(data, previous);
+  assert.equal(data.events[0].firstSeen, "2026-11-01");
+  assert.equal(data.events[1].firstSeen, undefined);
+  assert.equal(data.events[2].firstSeen, "2026-12-11");
+  assert.deepEqual(added.map((entry) => entry.id), [3]);
+});
+
+test("applyFirstSeen flags nothing on a first import", () => {
+  const data = { generatedAt: "2026-12-11T08:00:00Z", events: [event({ id: 1 })] };
+  assert.deepEqual(applyFirstSeen(data, null), []);
+  assert.equal(data.events[0].firstSeen, undefined);
 });

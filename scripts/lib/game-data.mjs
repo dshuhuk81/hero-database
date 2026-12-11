@@ -23,6 +23,30 @@ export function validateHeroReleases(data) {
 }
 
 /**
+ * Marks events that the committed file did not have yet with "firstSeen" (the export date); known events
+ * keep their date. With no committed file (previousEvents null, first import) nothing is flagged.
+ * Mutates data.events.
+ * @param {{ generatedAt: string, events: { id: number, firstSeen?: string }[] }} data
+ * @param {{ id: number, firstSeen?: string }[] | null} previousEvents
+ * @returns {object[]} the newly flagged events
+ */
+export function applyFirstSeen(data, previousEvents) {
+  if (!previousEvents) return [];
+  const previous = new Map(previousEvents.map((event) => [event.id, event]));
+  const today = data.generatedAt.slice(0, 10);
+  const added = [];
+  for (const event of data.events) {
+    const known = previous.get(event.id);
+    if (known?.firstSeen) event.firstSeen = known.firstSeen;
+    else if (!known) {
+      event.firstSeen = today;
+      added.push(event);
+    }
+  }
+  return added;
+}
+
+/**
  * @param {{ events?: object[] }} data
  * @param {Set<number>} knownGameIds game ids present in game_id_mapping.json
  * @returns {{ errors: string[], warnings: string[] }}

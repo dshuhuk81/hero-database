@@ -1,0 +1,1087 @@
+{
+  "generatedAt": "2026-12-11T10:02:30Z",
+  "client": "KR",
+  "events": [
+    {
+      "id": 200380001,
+      "label": "페이백 보상",
+      "family": "페이백",
+      "series": "rebate",
+      "start": "2026-01-15",
+      "end": "2027-01-15",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 200760002,
+      "label": "신 신규 스킨",
+      "family": "스킨 할인",
+      "series": "skin_discount",
+      "start": "2026-01-16",
+      "end": "2026-01-24",
+      "category": "offers"
+    },
+    {
+      "id": 200760003,
+      "label": "신 신규 스킨",
+      "family": "스킨 할인",
+      "series": "skin_discount",
+      "start": "2026-03-02",
+      "end": "2026-03-10",
+      "category": "offers"
+    },
+    {
+      "id": 200820002,
+      "label": "기프트 배포 · 1단계",
+      "family": "기프트",
+      "series": "give_red_packet",
+      "start": "2026-03-23",
+      "end": "2026-03-29",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 200900003,
+      "label": "영웅 직접 구매 · 나타",
+      "family": "영웅 직접 구매",
+      "series": "hero_shop",
+      "start": "2026-03-24",
+      "end": "2026-03-30",
+      "category": "offers",
+      "derivedLabel": true,
+      "heroGameId": 5006,
+      "hero": "나타"
+    },
+    {
+      "id": 200890002,
+      "label": "소비 기프트 · 2단계",
+      "family": "충전",
+      "series": "charge_activity",
+      "start": "2026-04-13",
+      "end": "2026-04-21",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 200820001,
+      "label": "기프트 배포 · 1단계",
+      "family": "기프트",
+      "series": "give_red_packet",
+      "start": "2026-04-23",
+      "end": "2026-05-06",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 201500001,
+      "label": "축제 선물",
+      "family": "출석",
+      "series": "carnival_sign",
+      "start": "2026-09-25",
+      "end": "2026-10-12",
+      "category": "events"
+    },
+    {
+      "id": 200390001,
+      "label": "순백의 기다림 · 흘라드구드",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-09-27",
+      "end": "2026-10-03",
+      "category": "banners",
+      "heroGameId": 4009,
+      "hero": "흘라드구드"
+    },
+    {
+      "id": 200390002,
+      "label": "하늘의 눈물 · 테프누트",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-09-27",
+      "end": "2026-10-03",
+      "category": "banners",
+      "heroGameId": 1009,
+      "hero": "테프누트"
+    },
+    {
+      "id": 201230001,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2026-09-27",
+      "end": "2026-10-03",
+      "category": "banners"
+    },
+    {
+      "id": 201250001,
+      "label": "선택 상점",
+      "family": "선물",
+      "series": "choose_gift",
+      "start": "2026-09-29",
+      "end": "2026-10-01",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 200390003,
+      "label": "연 · 나타",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-10-01",
+      "end": "2026-10-07",
+      "category": "banners",
+      "heroGameId": 5006,
+      "hero": "나타"
+    },
+    {
+      "id": 200810001,
+      "label": "기간 한정 대할인",
+      "family": "한정 할인",
+      "series": "mystery_shop",
+      "start": "2026-10-06",
+      "end": "2026-10-12",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 201250002,
+      "label": "선택 상점",
+      "family": "선물",
+      "series": "choose_gift",
+      "start": "2026-10-13",
+      "end": "2026-10-15",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 200390004,
+      "label": "영걸 야화 · 헤라클레스",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-10-15",
+      "end": "2026-10-21",
+      "category": "banners",
+      "heroGameId": 2009,
+      "hero": "헤라클레스"
+    },
+    {
+      "id": 200390008,
+      "label": "눈물의 수집 · 여발",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-10-15",
+      "end": "2026-10-21",
+      "category": "banners",
+      "heroGameId": 3010,
+      "hero": "여발"
+    },
+    {
+      "id": 201230002,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2026-10-15",
+      "end": "2026-10-21",
+      "category": "banners"
+    },
+    {
+      "id": 200390010,
+      "label": "시간 역행 윤회 · 크로노스",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-10-22",
+      "end": "2026-10-28",
+      "category": "banners",
+      "heroGameId": 5007,
+      "hero": "크로노스"
+    },
+    {
+      "id": 200560001,
+      "label": "사방 유람 · 1단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2026-10-23",
+      "end": "2026-10-27",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201400001,
+      "label": "창조 대회",
+      "family": "특별 이벤트",
+      "series": "active_gem_creation",
+      "start": "2026-10-23",
+      "end": "2026-10-29",
+      "category": "events"
+    },
+    {
+      "id": 201571001,
+      "label": "마법 거울 기원",
+      "family": "사방 유람",
+      "series": "monthly_treasure_hunt",
+      "start": "2026-10-23",
+      "end": "2026-10-29",
+      "category": "recurring"
+    },
+    {
+      "id": 200560002,
+      "label": "사방 유람 · 2단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2026-10-30",
+      "end": "2026-11-03",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201250003,
+      "label": "선택 상점",
+      "family": "선물",
+      "series": "choose_gift",
+      "start": "2026-10-30",
+      "end": "2026-11-01",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 201500004,
+      "label": "축제 선물",
+      "family": "출석",
+      "series": "carnival_sign",
+      "start": "2026-10-30",
+      "end": "2026-11-05",
+      "category": "events"
+    },
+    {
+      "id": 200390006,
+      "label": "피안의 끊어진 혼 · 맹파",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-11-01",
+      "end": "2026-11-07",
+      "category": "banners",
+      "heroGameId": 4010,
+      "hero": "맹파"
+    },
+    {
+      "id": 200390007,
+      "label": "설국 · 스카디",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-11-01",
+      "end": "2026-11-07",
+      "category": "banners",
+      "heroGameId": 1010,
+      "hero": "스카디"
+    },
+    {
+      "id": 201230003,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2026-11-01",
+      "end": "2026-11-07",
+      "category": "banners"
+    },
+    {
+      "id": 201391009,
+      "label": "신의 귀환 · 흘라드구드",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2026-11-03",
+      "end": "2026-11-09",
+      "category": "banners",
+      "heroGameId": 4009,
+      "hero": "흘라드구드"
+    },
+    {
+      "id": 201090002,
+      "label": "이벤트 · 201090002",
+      "family": "특별 이벤트",
+      "series": "active_20109",
+      "start": "2026-11-04",
+      "end": "2026-11-10",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 200560003,
+      "label": "사방 유람 · 3단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2026-11-06",
+      "end": "2026-11-10",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201250004,
+      "label": "선택 상점",
+      "family": "선물",
+      "series": "choose_gift",
+      "start": "2026-11-08",
+      "end": "2026-11-10",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 200390014,
+      "label": "지성의 다과회 · 헤라",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-11-11",
+      "end": "2026-11-17",
+      "category": "banners",
+      "heroGameId": 5008,
+      "hero": "헤라"
+    },
+    {
+      "id": 200560004,
+      "label": "사방 유람 · 4단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2026-11-13",
+      "end": "2026-11-17",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201110002,
+      "label": "토템 랭킹 · 2단계",
+      "family": "랭킹",
+      "series": "active_rank3",
+      "start": "2026-11-14",
+      "end": "2026-11-20",
+      "category": "leaderboards",
+      "derivedLabel": true
+    },
+    {
+      "id": 201310001,
+      "label": "행운의 룰렛",
+      "family": "행운의 룰렛",
+      "series": "lucky_pin",
+      "start": "2026-11-15",
+      "end": "2026-11-21",
+      "category": "offers"
+    },
+    {
+      "id": 201391010,
+      "label": "신의 귀환 · 바스테트",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2026-11-15",
+      "end": "2026-11-21",
+      "category": "banners",
+      "heroGameId": 2005,
+      "hero": "바스테트"
+    },
+    {
+      "id": 200560005,
+      "label": "사방 유람 · 5단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2026-11-20",
+      "end": "2026-11-24",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201250005,
+      "label": "선택 상점",
+      "family": "선물",
+      "series": "choose_gift",
+      "start": "2026-11-20",
+      "end": "2026-11-22",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 200390009,
+      "label": "모래의 춤 · 메르트",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "category": "banners",
+      "heroGameId": 2010,
+      "hero": "메르트"
+    },
+    {
+      "id": 200390020,
+      "label": "개구리는 어디로 갈까 · 헤케트",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "category": "banners",
+      "heroGameId": 3012,
+      "hero": "헤케트"
+    },
+    {
+      "id": 201230004,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "category": "banners"
+    },
+    {
+      "id": 201120002,
+      "label": "미덕 수집 랭킹 · 2단계",
+      "family": "랭킹",
+      "series": "active_rank4",
+      "start": "2026-11-24",
+      "end": "2026-11-30",
+      "category": "leaderboards",
+      "derivedLabel": true
+    },
+    {
+      "id": 200790001,
+      "label": "흑요의 대축제",
+      "family": "특별 이벤트",
+      "series": "black_friday",
+      "start": "2026-11-26",
+      "end": "2026-12-02",
+      "category": "events"
+    },
+    {
+      "id": 200811001,
+      "label": "기간 한정 대할인",
+      "family": "한정 할인",
+      "series": "mystery_shop",
+      "start": "2026-11-26",
+      "end": "2026-12-02",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 200891001,
+      "label": "봉헌의 메아리",
+      "family": "충전",
+      "series": "charge_activity",
+      "start": "2026-11-26",
+      "end": "2026-12-02",
+      "category": "offers"
+    },
+    {
+      "id": 201501001,
+      "label": "축제 선물",
+      "family": "출석",
+      "series": "carnival_sign",
+      "start": "2026-11-26",
+      "end": "2026-12-02",
+      "category": "events"
+    },
+    {
+      "id": 201541001,
+      "label": "비밀 서약 릴레이",
+      "family": "선물",
+      "series": "black_friday_chain_gift",
+      "start": "2026-11-26",
+      "end": "2026-11-26",
+      "category": "offers"
+    },
+    {
+      "id": 200560006,
+      "label": "사방 유람 · 6단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2026-11-27",
+      "end": "2026-12-01",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201391011,
+      "label": "신의 귀환 · 테프누트",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2026-11-27",
+      "end": "2026-12-03",
+      "category": "banners",
+      "heroGameId": 1009,
+      "hero": "테프누트"
+    },
+    {
+      "id": 201541002,
+      "label": "비밀 서약 릴레이",
+      "family": "선물",
+      "series": "black_friday_chain_gift",
+      "start": "2026-11-27",
+      "end": "2026-11-27",
+      "category": "offers"
+    },
+    {
+      "id": 201541003,
+      "label": "비밀 서약 릴레이",
+      "family": "선물",
+      "series": "black_friday_chain_gift",
+      "start": "2026-11-28",
+      "end": "2026-11-28",
+      "category": "offers"
+    },
+    {
+      "id": 201541004,
+      "label": "비밀 서약 릴레이",
+      "family": "선물",
+      "series": "black_friday_chain_gift",
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "category": "offers"
+    },
+    {
+      "id": 201541005,
+      "label": "비밀 서약 릴레이",
+      "family": "선물",
+      "series": "black_friday_chain_gift",
+      "start": "2026-11-30",
+      "end": "2026-11-30",
+      "category": "offers"
+    },
+    {
+      "id": 201161001,
+      "label": "성주 전쟁 · 하데스",
+      "family": "특별 이벤트",
+      "series": "seawar",
+      "start": "2026-12-01",
+      "end": "2026-12-07",
+      "category": "events",
+      "heroGameId": 5009,
+      "hero": "하데스"
+    },
+    {
+      "id": 201541006,
+      "label": "비밀 서약 릴레이",
+      "family": "선물",
+      "series": "black_friday_chain_gift",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "category": "offers"
+    },
+    {
+      "id": 201541007,
+      "label": "비밀 서약 릴레이",
+      "family": "선물",
+      "series": "black_friday_chain_gift",
+      "start": "2026-12-02",
+      "end": "2026-12-02",
+      "category": "offers"
+    },
+    {
+      "id": 200560007,
+      "label": "사방 유람 · 7단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2026-12-04",
+      "end": "2026-12-08",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 200390012,
+      "label": "공범 · 세르케트",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-12-08",
+      "end": "2026-12-16",
+      "category": "banners",
+      "heroGameId": 2011,
+      "hero": "세르케트"
+    },
+    {
+      "id": 200390013,
+      "label": "불화의 정원 · 에리스",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-12-08",
+      "end": "2026-12-16",
+      "category": "banners",
+      "heroGameId": 3011,
+      "hero": "에리스"
+    },
+    {
+      "id": 201230005,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2026-12-08",
+      "end": "2026-12-16",
+      "category": "banners"
+    },
+    {
+      "id": 201310002,
+      "label": "행운의 룰렛",
+      "family": "행운의 룰렛",
+      "series": "lucky_pin",
+      "start": "2026-12-08",
+      "end": "2026-12-14",
+      "category": "offers"
+    },
+    {
+      "id": 201391012,
+      "label": "신의 귀환 · 봉이",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2026-12-10",
+      "end": "2026-12-16",
+      "category": "banners",
+      "heroGameId": 3008,
+      "hero": "봉이"
+    },
+    {
+      "id": 200560008,
+      "label": "사방 유람 · 8단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2026-12-11",
+      "end": "2026-12-15",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300001,
+      "label": "신들의 합동 전투 · 1단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2026-12-12",
+      "end": "2026-12-16",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201090003,
+      "label": "이벤트 · 201090003",
+      "family": "특별 이벤트",
+      "series": "active_20109",
+      "start": "2026-12-13",
+      "end": "2026-12-19",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 200810002,
+      "label": "기간 한정 대할인",
+      "family": "한정 할인",
+      "series": "mystery_shop",
+      "start": "2026-12-17",
+      "end": "2026-12-23",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 200560009,
+      "label": "사방 유람 · 9단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2026-12-18",
+      "end": "2026-12-22",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201250006,
+      "label": "선택 상점",
+      "family": "선물",
+      "series": "choose_gift",
+      "start": "2026-12-18",
+      "end": "2026-12-20",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 201391013,
+      "label": "신의 귀환 · 헤라클레스",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2026-12-18",
+      "end": "2026-12-24",
+      "category": "banners",
+      "heroGameId": 2009,
+      "hero": "헤라클레스"
+    },
+    {
+      "id": 201161002,
+      "label": "성주 전쟁 · 가이아",
+      "family": "특별 이벤트",
+      "series": "seawar",
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "category": "events",
+      "heroGameId": 5010,
+      "hero": "가이아"
+    },
+    {
+      "id": 201110003,
+      "label": "토템 랭킹 · 3단계",
+      "family": "랭킹",
+      "series": "active_rank3",
+      "start": "2026-12-23",
+      "end": "2026-12-29",
+      "category": "leaderboards",
+      "derivedLabel": true
+    },
+    {
+      "id": 200560010,
+      "label": "사방 유람 · 10단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2026-12-25",
+      "end": "2026-12-29",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300002,
+      "label": "신들의 합동 전투 · 2단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2026-12-26",
+      "end": "2026-12-30",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201310003,
+      "label": "행운의 룰렛",
+      "family": "행운의 룰렛",
+      "series": "lucky_pin",
+      "start": "2026-12-28",
+      "end": "2027-01-03",
+      "category": "offers"
+    },
+    {
+      "id": 201391014,
+      "label": "신의 귀환 · 정위",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2026-12-28",
+      "end": "2027-01-03",
+      "category": "banners",
+      "heroGameId": 4005,
+      "hero": "정위"
+    },
+    {
+      "id": 200390011,
+      "label": "장인의 마음 · 헤파이스토스",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-12-31",
+      "end": "2027-01-06",
+      "category": "banners",
+      "heroGameId": 4011,
+      "hero": "헤파이스토스"
+    },
+    {
+      "id": 200390015,
+      "label": "우주 유람 · 누트",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2026-12-31",
+      "end": "2027-01-06",
+      "category": "banners",
+      "heroGameId": 1012,
+      "hero": "누트"
+    },
+    {
+      "id": 201230006,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2026-12-31",
+      "end": "2027-01-06",
+      "category": "banners"
+    },
+    {
+      "id": 200560011,
+      "label": "사방 유람 · 11단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2027-01-01",
+      "end": "2027-01-05",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201120003,
+      "label": "미덕 수집 랭킹 · 3단계",
+      "family": "랭킹",
+      "series": "active_rank4",
+      "start": "2027-01-02",
+      "end": "2027-01-08",
+      "category": "leaderboards",
+      "derivedLabel": true
+    },
+    {
+      "id": 201250007,
+      "label": "선택 상점",
+      "family": "선물",
+      "series": "choose_gift",
+      "start": "2027-01-07",
+      "end": "2027-01-09",
+      "category": "offers",
+      "derivedLabel": true
+    },
+    {
+      "id": 200560012,
+      "label": "사방 유람 · 12단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2027-01-08",
+      "end": "2027-01-12",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300003,
+      "label": "신들의 합동 전투 · 3단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-01-09",
+      "end": "2027-01-13",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201391015,
+      "label": "신의 귀환 · 여발",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2027-01-09",
+      "end": "2027-01-15",
+      "category": "banners",
+      "heroGameId": 3010,
+      "hero": "여발"
+    },
+    {
+      "id": 200560013,
+      "label": "사방 유람 · 13단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2027-01-15",
+      "end": "2027-01-19",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201090004,
+      "label": "이벤트 · 201090004",
+      "family": "특별 이벤트",
+      "series": "active_20109",
+      "start": "2027-01-21",
+      "end": "2027-01-27",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 200560014,
+      "label": "사방 유람 · 14단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2027-01-22",
+      "end": "2027-01-26",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300004,
+      "label": "신들의 합동 전투 · 4단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-01-23",
+      "end": "2027-01-27",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 200560015,
+      "label": "사방 유람 · 15단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2027-01-29",
+      "end": "2027-02-02",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201110004,
+      "label": "토템 랭킹 · 4단계",
+      "family": "랭킹",
+      "series": "active_rank3",
+      "start": "2027-01-31",
+      "end": "2027-02-06",
+      "category": "leaderboards",
+      "derivedLabel": true
+    },
+    {
+      "id": 200560016,
+      "label": "사방 유람 · 16단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2027-02-05",
+      "end": "2027-02-09",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300005,
+      "label": "신들의 합동 전투 · 5단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-02-06",
+      "end": "2027-02-10",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 200560017,
+      "label": "사방 유람 · 17단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2027-02-12",
+      "end": "2027-02-16",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 200560018,
+      "label": "사방 유람 · 18단계",
+      "family": "사방 유람",
+      "series": "treasure_hunt",
+      "start": "2027-02-19",
+      "end": "2027-02-23",
+      "category": "recurring",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300006,
+      "label": "신들의 합동 전투 · 6단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-02-20",
+      "end": "2027-02-24",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300007,
+      "label": "신들의 합동 전투 · 7단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-03-06",
+      "end": "2027-03-10",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300008,
+      "label": "신들의 합동 전투 · 8단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-03-20",
+      "end": "2027-03-24",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300009,
+      "label": "신들의 합동 전투 · 9단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-04-03",
+      "end": "2027-04-07",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300010,
+      "label": "신들의 합동 전투 · 10단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-04-17",
+      "end": "2027-04-21",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300011,
+      "label": "신들의 합동 전투 · 11단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-05-01",
+      "end": "2027-05-05",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300012,
+      "label": "신들의 합동 전투 · 12단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-05-15",
+      "end": "2027-05-19",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300013,
+      "label": "신들의 합동 전투 · 13단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-05-29",
+      "end": "2027-06-02",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300014,
+      "label": "신들의 합동 전투 · 14단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-06-12",
+      "end": "2027-06-16",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300015,
+      "label": "신들의 합동 전투 · 15단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-06-26",
+      "end": "2027-06-30",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300016,
+      "label": "신들의 합동 전투 · 16단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-07-10",
+      "end": "2027-07-14",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300017,
+      "label": "신들의 합동 전투 · 17단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-07-24",
+      "end": "2027-07-28",
+      "category": "events",
+      "derivedLabel": true
+    },
+    {
+      "id": 201300018,
+      "label": "신들의 합동 전투 · 18단계",
+      "family": "신들의 합동 전투",
+      "series": "team_boss",
+      "start": "2027-08-07",
+      "end": "2027-08-11",
+      "category": "events",
+      "derivedLabel": true
+    }
+  ]
+}
