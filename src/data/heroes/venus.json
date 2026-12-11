@@ -10,7 +10,7 @@
   "class": "Tank",
   "tierClass": "Tanks",
   "rarity": "legendary",
-  "description": "",
+  "description": "Venus is the goddess of love, beauty, and prosperity. She can make flowers bloom in barren lands and warm cold hearts once more. Legend has it that she was born on the moonlit sea, emerging from a seashell. If she gently opens her shell, new love is born into the world; if she softly blows away a single petal, she can resolve decades of hatred.",
   "evolution": "Divine V",
   "level": 300,
   "stats": {
@@ -46,58 +46,58 @@
   "skills": [
     {
       "id": "skill_1",
-      "name": "Domain of Beauty",
-      "description": "Venus expands the Domain of Beauty, taunting all enemies and inflicting Infatuation for 5s. If a target is already Infatuated, their ATK is additionally reduced by 50% for 5s.\nDuring the duration, Venus gains a shield every second equal to 8% of her Max HP.",
+      "name": "Sanctuary of Beauty",
+      "description": "Venus deploys [Sanctuary of Beauty], Taunting all enemies and inflicting [Adoration] for 5s. If the target already has [Adoration], additionally reduces their ATK by 50% for 5s. During this period, Venus gains a Shield equal to 8% of her max HP every second.",
       "upgrades": {
-        "level2": "Shield gained per second during the duration increases to 9% of Max HP.",
-        "level3": "Shield gained per second during the duration increases to 10% of Max HP.",
-        "level4": "Shield gained per second during the duration increases to 11% of Max HP."
+        "level2": "During this period, Venus gains a Shield equal to 9% of her max HP every second.",
+        "level3": "During this period, Venus gains a Shield equal to 10% of her max HP every second.",
+        "level4": "During this period, Venus gains a Shield equal to 11% of her max HP every second."
       },
       "damageType": "",
       "isUltimate": true
     },
     {
       "id": "skill_2",
-      "name": "Morningstar Aegis",
-      "description": "Gains a shield equal to 20% of her Max HP, and recovers HP per second for the next 8s equal to 8% of her Max HP.",
+      "name": "Morning Star Veil",
+      "description": "Gains a Shield equal to 20% of max HP and restores 8% of max HP every second for the next 8s.",
       "upgrades": {
-        "level2": "Shield gained increases to 25% of Max HP.",
-        "level3": "HP recovered per second over the next 8s increases to 12% of Max HP.",
-        "level4": "Shield gained increases to 30% of Max HP."
+        "level2": "Gains a Shield equal to 25% of max HP.",
+        "level3": "Restores 12% of max HP every second for the next 8s.",
+        "level4": "Gains a Shield equal to 30% of max HP."
       },
       "damageType": ""
     },
     {
       "id": "skill_3",
       "name": "Inviolable",
-      "description": "Passive: After taking cumulative DMG equal to 25% of her Max HP, Venus enters a DMG Immunity state for 3s. This effect can trigger at most once every 20s.",
+      "description": "Passive: When Venus takes cumulative DMG equal to 25% of her max HP, she becomes Immune to DMG for 3s. This effect can trigger at most 1 time every 20s.",
       "upgrades": {
-        "level2": "This effect can trigger at most once every 18s.",
-        "level3": "Cumulative DMG required to trigger is reduced to 20% of Max HP.",
-        "level4": "This effect can trigger at most once every 16s."
+        "level2": "This effect can trigger at most 1 time every 18s.",
+        "level3": "The cumulative DMG required to trigger this effect is reduced to 20% of max HP.",
+        "level4": "This effect can trigger at most 1 time every 16s."
       },
       "damageType": ""
     },
     {
       "id": "skill_4",
       "name": "Love at First Sight",
-      "description": "Passive: When battle starts, Venus inflicts Infatuation on the enemy unit with the highest ATK. (Infatuation: Reduces DMG dealt to Venus by 20%.)",
+      "description": "Passive: At the start of battle, Venus inflicts [Adoration] on the enemy unit with the highest ATK ([Adoration]: DMG dealt by the target to Venus is reduced by 20%).",
       "upgrades": {
-        "level2": "Infatuation: Reduces DMG dealt to Venus by 23%.",
-        "level3": "Infatuation: Reduces DMG dealt to Venus by 26%.",
-        "level4": "Infatuation: Reduces DMG dealt to Venus by 30%."
+        "level2": "[Adoration]: DMG dealt by the target to Venus is reduced by 23%.",
+        "level3": "[Adoration]: DMG dealt by the target to Venus is reduced by 26%.",
+        "level4": "[Adoration]: DMG dealt by the target to Venus is reduced by 30%."
       },
       "damageType": ""
     }
   ],
   "relic": {
-    "name": "Gift of Paris",
-    "description": "Enhances [Inviolable], increasing its DMG Immunity duration to 4s.",
+    "name": "Paris's Offering",
+    "description": "Enhances [Inviolable], increasing the duration for which it grants immunity to DMG to 4s.",
     "damageType": "",
     "upgrades": {
-      "level2": "When Venus's HP falls below 40% for the first time, triggers [Inviolable] 1 additional time.",
-      "level3": "Enhances [Love at First Sight]: Infatuation now reduces DMG dealt by the target to all allied units by 30%.",
-      "level4": "When [Inviolable] triggers, Venus taunts enemies within 3 meters around her for 3s. For every 1 enemy taunted by Venus on the field, Venus recovers 5% Max HP every 2s (triggers for up to 5 enemies)."
+      "level2": "If Venus's HP drops below 40% for the first time, triggers [Inviolable] an additional time.",
+      "level3": "Enhances [Love at First Sight]. [Adoration]: DMG dealt by the target to all allied units is reduced by 30%.",
+      "level4": "When [Inviolable] is triggered, Venus Taunts enemies within 3m of herself for 3s. For every 1 enemy currently taunted by Venus on the field, Venus restores 5% of her max HP every 2s (this effect can trigger for up to 5 enemies)."
     }
   },
   "synergies": [],
