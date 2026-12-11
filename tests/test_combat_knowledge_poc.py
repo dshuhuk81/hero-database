@@ -149,6 +149,31 @@ class CombatKnowledgePocTests(unittest.TestCase):
         self.assertEqual(context["profile_heroes"], {"zeus": {"relic": "R"}})
         self.assertEqual(context["capture_context_gaps"], ["heroes.zeus.relic"])
 
+    def test_measured_relic_comes_from_the_lineup_probe(self):
+        def lineup_row(hero, instance, **relic):
+            return dict(lineup(hero, instance), **relic)
+        rows = [lineup_row("H_HaiKuiTe", "@h", relic_level="35", relic_tier="4", relic_skill="301264"),
+                lineup_row("H_ZhouSi", "@z", relic_level="0", relic_tier="0", relic_skill="none"),
+                lineup_row("H_MaZu", "@m", relic_level="nil", relic_tier="?", relic_skill="?"),
+                lineup("H_YaDianNa", "@a"),
+                lineup_row("H_HaiKuiTe", "@enemy", camp="-1", relic_level="1", relic_tier="1", relic_skill="301261")]
+        write_capture(self.root / "session_test/01_stage_5229", "relic-probe", rows)
+        context = next(iter_battles([self.root]))["context"]
+        self.assertEqual(context["relic"], {
+            "heket": {"upgrade": "35", "tier": "4", "skill": "301264"},
+            "zeus": {"upgrade": "0", "tier": "0", "skill": "none"},
+            "mazu": None, "athena": None})
+
+    def test_heket_with_measured_relic_names_the_unreviewed_mapping(self):
+        frog = {"kind": "SUMMON_CREATE", "master": "H_HaiKuiTe", "master_instance": "@h",
+                "summon": "H_HaiKuiTe_Frog", "camp": "1", "ms": "1000"}
+        rows = [dict(lineup("H_HaiKuiTe", "@h"), relic_level="35", relic_tier="4", relic_skill="301264")]
+        rows += [dict(frog, summon_instance=f"@f{i}") for i in range(4)]
+        write_capture(self.root / "session_test/01_stage_5229", "measured", rows)
+        trial, = next(iter_battles([self.root]))["opportunities"]["heket.replacement_at_base_limit.v1"]
+        self.assertEqual(trial["reason"], "active frog limit unknown: relic-to-limit mapping not reviewed")
+        self.assertEqual(trial["details"]["relic"], {"upgrade": "35", "tier": "4", "skill": "301264"})
+
     def test_heket_with_declared_relic_names_the_unreviewed_mapping(self):
         frog = {"kind": "SUMMON_CREATE", "master": "H_HaiKuiTe", "master_instance": "@h",
                 "summon": "H_HaiKuiTe_Frog", "camp": "1", "ms": "1000"}
@@ -454,6 +479,16 @@ class StatusTests(unittest.TestCase):
         claim = self.status(staged("c", "stage", "3", known), staged("d", "tower", "4", None))
         self.assertEqual(claim["status"], "observed")
         self.assertIn("hero_development unknown in 1 of 2 decided battles", claim["status_reasons"])
+
+    def test_measured_relic_takes_precedence_over_the_profile(self):
+        from scripts.combat_knowledge.store import dimension_value
+        rule = {"hero": "heket"}
+        measured = {"upgrade": "35", "tier": "4", "skill": "301264"}
+        context = {"relic": {"heket": measured}, "profile_heroes": {"heket": {"relic": "profile text"}}}
+        self.assertEqual(dimension_value(context, rule, "hero_relic"), '{"skill":"301264","tier":"4","upgrade":"35"}')
+        context["relic"] = {"heket": None}
+        self.assertEqual(dimension_value(context, rule, "hero_relic"), "profile text")
+        self.assertIsNone(dimension_value({"relic": {}}, rule, "hero_relic"))
 
     def test_changed_skill_text_marks_rule_outdated_and_keeps_evidence(self):
         catalog = json.loads((ROOT / "scripts/combat_knowledge/rules.json").read_text())

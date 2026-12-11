@@ -57,6 +57,20 @@ def development(first_snapshots, owners):
     return result
 
 
+def relics(loadouts):
+    """Relic (exclusive equipment) per allied pilot hero from the lineup probe; tier 0 = none equipped."""
+    result = {}
+    for slug, runtime in NAMES.items():
+        states = {(row['relic_level'], row['relic_tier'], row['relic_skill']) for row in loadouts
+                  if row['hero'] == runtime and str(row['camp']) == '1'}
+        if not states:
+            continue
+        upgrade, tier, skill = next(iter(states))
+        usable = len(states) == 1 and str(upgrade).isdigit() and str(tier).isdigit()
+        result[slug] = {'upgrade': upgrade, 'tier': tier, 'skill': skill} if usable else None
+    return result
+
+
 def examine(path, manifest, rows):
     session = path.parent.name
     events = Path(session) / path.name / 'events.jsonl'
@@ -91,7 +105,7 @@ def examine(path, manifest, rows):
                 'atk_raw': known(row.get('Atk')), 'hp_raw': known(row.get('Hp')), 'snapshot_line': number,
             }
         if row.get('kind') == 'PLAYER_LINEUP' and row.get('hero') in NAMES.values():
-            item = {key: known(row.get(key)) for key in ('hero', 'camp', 'level', 'relic', 'throne', 'divination', 'max_hp', 'atk')}
+            item = {key: known(row.get(key)) for key in ('hero', 'camp', 'level', 'relic_level', 'relic_tier', 'relic_skill', 'max_hp', 'atk')}
             key = tuple(item.values())
             if key not in seen_loadouts:
                 seen_loadouts.add(key)
@@ -206,6 +220,7 @@ def examine(path, manifest, rows):
             'package': manifest.get('package'), 'client_build': known(conditions.get('client_build')),
             'client_build_source': known(conditions.get('client_build_source')),
             'development': development(first_snapshots, snapshot_owner),
+            'relic': relics(loadouts),
             'profile_sha256': profile.get('sha256'), 'profile_heroes': profile_heroes,
             'capture_context_gaps': manifest.get('context_gaps'),
             'schema_version': manifest.get('schema_version'), 'fixed_point_one': manifest.get('fixed_point_one'),
@@ -220,7 +235,7 @@ def examine(path, manifest, rows):
             ],
         },
         'observations': observations,
-        'opportunities': classify(rows, events, CATALOG, profile_heroes),
+        'opportunities': classify(rows, events, CATALOG, profile_heroes, relics(loadouts)),
     }
 
 

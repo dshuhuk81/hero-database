@@ -69,7 +69,10 @@ def dimension_value(context, rule, name):
     if name == "hero_development":
         value = (context.get("development") or {}).get(rule["hero"])
     elif name == "hero_relic":
-        value = ((context.get("profile_heroes") or {}).get(rule["hero"]) or {}).get("relic")
+        # A relic measured by the lineup probe wins over the user's profile entry.
+        value = (context.get("relic") or {}).get(rule["hero"])
+        if missing(value):
+            value = ((context.get("profile_heroes") or {}).get(rule["hero"]) or {}).get("relic")
     else:
         value = context.get(name)
     return encode(value) if isinstance(value, (dict, list)) and not missing(value) else value

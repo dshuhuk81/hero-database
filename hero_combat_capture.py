@@ -202,13 +202,33 @@ local function firstValue(obj, names)
   end
   return '?'
 end
+-- Player_Model.heroData is the server-provided Battle_CreatePlayerData. The relic is the
+-- exclusive equipment: exclusive_equip_level -> ex_equip_upgrade[level].skill_level (tier 1-4)
+-- -> ex_equip_detail[playerId].ex_skill[tier], the same lookup as ExEquipModifier_Model:spawn.
+-- Throne and divination have no field there; skills and talent_ids are kept raw.
+local function sortedPairs(t, withKeys)
+  local a={}; if type(t)~='table' then return '?' end
+  for k,v in pairs(t) do a[#a+1]=withKeys and (tostring(k)..':'..tostring(v)) or tostring(v) end
+  table.sort(a); return table.concat(a,';')
+end
 local function loadout(p)
   local d=safe(function() return p.data end,nil)
+  local h=safe(function() return p.heroData end,nil)
+  if type(h)~='table' then h={} end
+  local exLevel=h.exclusive_equip_level
+  local tier,exSkill='?','?'
+  if type(exLevel)=='number' and exLevel>0 then
+    tier=safe(function() return ConfigManager:getCfgByName('ex_equip_upgrade')[exLevel].skill_level end,'?')
+    exSkill=safe(function()
+      local row=ConfigManager:getCfgByName('ex_equip_detail')[p:get_playerId()]
+      return row and row.ex_skill[tier] or 'none' end,'?')
+  elseif exLevel==0 then tier,exSkill=0,'none' end
   return {
     level=firstValue(p,{'get_level','getLevel','level','heroLevel'}) ~= '?' and firstValue(p,{'get_level','getLevel','level','heroLevel'}) or firstValue(d,{'level','heroLevel','lv'}),
-    relict=firstValue(p,{'get_relic','getRelic','get_relic_level','relic','relicLevel'}) ~= '?' and firstValue(p,{'get_relic','getRelic','get_relic_level','relic','relicLevel'}) or firstValue(d,{'relic','relicLevel','relicLv','exclusiveLevel'}),
-    throne=firstValue(p,{'get_throne','getThrone','get_throne_level','throne','throneLevel'}) ~= '?' and firstValue(p,{'get_throne','getThrone','get_throne_level','throne','throneLevel'}) or firstValue(d,{'throne','throneLevel','throneLv'}),
-    divination=firstValue(p,{'get_divination','getDivination','divination','divinationLevel'}) ~= '?' and firstValue(p,{'get_divination','getDivination','divination','divinationLevel'}) or firstValue(d,{'divination','divinationLevel','divinationLv','augury'}),
+    relic_level=exLevel==nil and 'nil' or exLevel, relic_tier=tier, relic_skill=exSkill,
+    hero_evo=h.evo==nil and '?' or h.evo, hero_lv=h.lv==nil and '?' or h.lv, hero_clv=h.clv==nil and '?' or h.clv,
+    hero_combat=h.combat==nil and '?' or h.combat,
+    server_skills=sortedPairs(h.skill,true), talent_ids=sortedPairs(h.talent_ids,false),
     player_state=tostring(p), data_state=tostring(d)
   }
 end
@@ -296,7 +316,7 @@ if PD then
   if type(PD.init)=='function' then local old=PD.init;PD.init=function(self,player,...)
     local o=table.pack(old(self,player,...));
     local eq=loadout(player)
-    emit('PLAYER_LINEUP',{hero=who(player),instance=iid(player),camp=camp(player),master=master(player),position=pos(player),cur_hp=hp(player,'CurHp'),max_hp=hp(player,'Hp'),atk=hp(player,'Atk'),energy=hp(player,'Rage'),level=eq.level,relic=eq.relict,throne=eq.throne,divination=eq.divination,player_state=eq.player_state,data_state=eq.data_state})
+    emit('PLAYER_LINEUP',{hero=who(player),instance=iid(player),camp=camp(player),master=master(player),position=pos(player),cur_hp=hp(player,'CurHp'),max_hp=hp(player,'Hp'),atk=hp(player,'Atk'),energy=hp(player,'Rage'),level=eq.level,relic_level=eq.relic_level,relic_tier=eq.relic_tier,relic_skill=eq.relic_skill,hero_evo=eq.hero_evo,hero_lv=eq.hero_lv,hero_clv=eq.hero_clv,hero_combat=eq.hero_combat,server_skills=eq.server_skills,talent_ids=eq.talent_ids,player_state=eq.player_state,data_state=eq.data_state})
     return table.unpack(o,1,o.n)
   end end
   if type(PD.changeEnergy)=='function' then local old=PD.changeEnergy;PD.changeEnergy=function(self,reason,delta,...)
@@ -701,12 +721,12 @@ def write_report(outdir: Path, meta: dict, rows: list[dict]) -> None:
              f"- Hero ID: `{hero['id']}`", f"- Runtime: `{hero['runtime_identity']}`", f"- Events: {len(rows)}", "",
              f"- Mode: `{(meta.get('experiment') or {}).get('stage') or (meta.get('experiment') or {}).get('mode') or 'unspecified'}`", "",
              "## Time-Challenge / Lineup snapshot", "",
-             "Die Werte stammen aus der Battle-Runtime. `?` bedeutet, dass der Client den Wert unter einem anderen Namen oder nicht im Player-Objekt bereitstellt.", "",
-             "| Seite | Held/Runtime | Instance | Level | Relict | Throne | Divination | Camp |", "|---|---|---|---:|---|---|---|---|"]
+             "Die Werte stammen aus `heroData` der Battle-Runtime. Relikt-Stufe = `ex_equip_upgrade[Upgrade].skill_level` (1-4), 0 = kein Relikt. `?` bedeutet nicht ausgelesen; Aufnahmen vor dem 11.12.2026 enthalten diese Felder nicht.", "",
+             "| Seite | Held/Runtime | Instance | Level | Evo | Relikt-Upgrade | Relikt-Stufe | Relikt-Skill | Camp |", "|---|---|---|---:|---:|---:|---:|---|---|"]
     for row in lineups:
-        lines.append(f"| {side(row)} | `{row.get('hero','?')}` | `{row.get('instance','?')}` | {row.get('level','?')} | {row.get('relic','?')} | {row.get('throne','?')} | {row.get('divination','?')} | `{row.get('camp','?')}` |")
+        lines.append(f"| {side(row)} | `{row.get('hero','?')}` | `{row.get('instance','?')}` | {row.get('level','?')} | {row.get('hero_evo','?')} | {row.get('relic_level','?')} | {row.get('relic_tier','?')} | {row.get('relic_skill','?')} | `{row.get('camp','?')}` |")
     if not lineups:
-        lines.append("| — | Keine PLAYER_LINEUP-Daten erfasst | — | — | — | — | — | — |")
+        lines.append("| — | Keine PLAYER_LINEUP-Daten erfasst | — | — | — | — | — | — | — |")
     lines += ["", "Bei unbekannten Camp-Codes bleibt die Zuordnung absichtlich als `Camp X` erhalten, damit eigene Helden und Gegner nicht vertauscht werden.", "",
               "## Direct combat totals", "", "| Path | Events | Output | Share |", "|---|---:|---:|---:|"]
     for p,x in sorted(paths.items()): lines.append(f"| {p} | {x['events']} | {x['sum']:,} | {(x['sum']/total*100 if total else 0):.2f}% |")

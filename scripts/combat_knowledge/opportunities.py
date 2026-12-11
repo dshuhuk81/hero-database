@@ -162,8 +162,10 @@ def zeus_hits(rec, rule):
 
 def heket_replacement(rec, rule):
     limit = rule['params']['base_frog_limit']
-    # Lineup relic fields are unreadable ('?'); the relic comes from the user's profile, if declared.
-    relic_declared = (getattr(rec, 'profile_heroes', {}).get(rule['hero']) or {}).get('relic') not in (None, '', {})
+    # The relic is measured by the lineup probe (new captures) or declared in the user's profile.
+    measured = getattr(rec, 'relic', {}).get(rule['hero'])
+    relic_declared = measured is not None or (
+        (getattr(rec, 'profile_heroes', {}).get(rule['hero']) or {}).get('relic') not in (None, '', {}))
     # A replaced frog's death can be logged before or after the creation in the same tick.
     # Each same-tick death of an owned frog is paired with at most one creation.
     owned, unpaired, paired, trials = {}, [], set(), []
@@ -196,7 +198,7 @@ def heket_replacement(rec, rule):
             reason = ('active frog limit unknown: relic-to-limit mapping not reviewed' if relic_declared
                       else 'active frog limit unknown: relic state not captured')
             trials.append(rec.record(line, 'ambiguous', reason, master=master, living_before=living,
-                                     removed_same_tick=removed, new_frog=row.get('summon_instance')))
+                                     removed_same_tick=removed, new_frog=row.get('summon_instance'), relic=measured))
         unpaired = [item for item in unpaired if item[0] == ms]
         frogs.add(known(row.get('summon_instance')))
         frogs.discard(None)
@@ -270,7 +272,8 @@ CLASSIFIERS = {
 }
 
 
-def classify(rows, events_file, catalog, profile_heroes=None):
+def classify(rows, events_file, catalog, profile_heroes=None, relic=None):
     rec = Recording(rows, events_file)
     rec.profile_heroes = profile_heroes or {}
+    rec.relic = relic or {}
     return {rule_id: CLASSIFIERS[rule_id](rec, rule) for rule_id, rule in catalog['opportunity_rules'].items()}
