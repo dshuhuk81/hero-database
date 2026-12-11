@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from scripts.combat_knowledge.opportunities import CLASSIFIERS
-from scripts.combat_knowledge.store import consolidate, guide, initialize, rule_evidence
+from scripts.combat_knowledge.store import consolidate, export_snapshot, guide, initialize, rule_evidence
 from scripts.combat_knowledge_poc import heal_opportunity, iter_battles
 
 
@@ -516,6 +516,35 @@ class RuleEvidenceTests(unittest.TestCase):
     def test_rule_claim_depends_on_skill_source(self):
         consolidate(self.db, report(battle("a", ["confirmed"])))
         self.assertEqual(self.evidence()["depends_on"][0]["claim_id"], "mazu.skill_1")
+
+
+class SnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        initialize(self.db)
+        consolidate(self.db, report(battle("a", ["confirmed", "failed"]), battle("b", ["confirmed"], seed="2")))
+
+    def test_rule_claim_exports_status_counts_and_limitations_only(self):
+        claim = export_snapshot(self.db)["claims"][RULE]
+        stored = rule_evidence(self.db, RULE)
+        self.assertEqual(claim["type"], "rule")
+        self.assertEqual(claim["status"], stored["status"])
+        for key in ("eligible", "confirmed", "failed", "independent_battles"):
+            self.assertEqual(claim["evidence"][key], stored["evidence"][key])
+        self.assertEqual(claim["limitations"], stored["limitations"])
+        # per-fight references and counterexample details stay in the store
+        self.assertNotIn("counterexamples", claim)
+        self.assertNotIn("events.jsonl", json.dumps(claim))
+
+    def test_declared_skill_claim_is_bound_to_its_revision(self):
+        claims = export_snapshot(self.db)["claims"]
+        declared = [key for key, value in claims.items() if value["type"] == "declared"]
+        self.assertTrue(declared)
+        for key in declared:
+            claim, _, version = key.partition("@")
+            self.assertRegex(version, r"^[0-9a-f]{12}$")
+            self.assertEqual(claims[key]["status"], "declared")
 
 
 class StatusTests(unittest.TestCase):

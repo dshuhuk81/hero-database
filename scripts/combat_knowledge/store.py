@@ -263,6 +263,36 @@ def rule_evidence(db, rule_id):
     return json.loads(row[0]) if row else None
 
 
+def export_snapshot(db):
+    """Claims the hero guide may cite, reduced to ids, status, counts and limitations.
+
+    Declared skill claims are keyed `claim@<revision prefix>` so a guide citing an old skill
+    text stops resolving once the text changes. Rule claims keep their rule id; their counts
+    are what a guide statement has to match. Per-fight observations, source references and
+    counterexample details stay in the store.
+    """
+    claims = {}
+    for claim, version, raw in db.execute("""
+        SELECT r.claim, r.hash, r.body FROM revision r JOIN current c
+        ON c.claim=r.claim AND c.hash=r.hash ORDER BY r.claim
+    """):
+        body = json.loads(raw)
+        if body.get("claim_type") == "mechanical_rule":
+            evidence = body.get("evidence", {})
+            claims[claim] = {
+                "type": "rule", "status": body["status"], "hero": body.get("hero"),
+                "evidence": {key: evidence.get(key, 0) for key in
+                             ("eligible", "confirmed", "failed", "ambiguous", "independent_battles")},
+                "limitations": body.get("limitations", []), "scope": body.get("scope", {}),
+                "statusReasons": body.get("status_reasons", []),
+            }
+        elif body.get("status") == "declared":
+            claims[f"{claim}@{version[:12]}"] = {"type": "declared", "status": "declared", "hero": body.get("hero")}
+        elif body.get("mechanic") and not body.get("capture_id"):
+            claims[claim] = {"type": "hypothesis", "status": body["status"], "hero": body.get("hero")}
+    return {"version": 1, "claims": claims}
+
+
 def guide(db, hero):
     result = []
     for claim, version, raw in db.execute("""
@@ -301,6 +331,8 @@ def main():
     actions.add_argument("--import-report", type=Path)
     actions.add_argument("--guide", metavar="HERO")
     actions.add_argument("--hypotheses", action="store_true")
+    actions.add_argument("--export-snapshot", action="store_true",
+                         help="print the claims a hero guide may cite as JSON")
     args = parser.parse_args()
     if args.import_report:
         db = sqlite3.connect(args.database)
@@ -314,6 +346,8 @@ def main():
         try:
             if args.guide:
                 print(guide(db, args.guide))
+            elif args.export_snapshot:
+                print(json.dumps(export_snapshot(db), indent=2, sort_keys=True))
             else:
                 for (raw,) in db.execute("SELECT body FROM revision JOIN current USING(claim, hash) ORDER BY claim"):
                     if json.loads(raw).get("mechanic"):

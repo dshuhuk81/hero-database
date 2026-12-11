@@ -1,0 +1,182 @@
+{
+  "claims": {
+    "athena.area_shield": {
+      "hero": "athena",
+      "status": "unknown",
+      "type": "hypothesis"
+    },
+    "athena.first_cast_shield_targets.v1": {
+      "evidence": {
+        "ambiguous": 93,
+        "confirmed": 0,
+        "eligible": 0,
+        "failed": 0,
+        "independent_battles": 0
+      },
+      "hero": "athena",
+      "limitations": [
+        "Without aura radius and positions every candidate is ambiguous; received_shield is still recorded as an observation."
+      ],
+      "scope": {},
+      "status": "unknown",
+      "statusReasons": [
+        "no decided opportunity"
+      ],
+      "type": "rule"
+    },
+    "athena.skill_1@2e52f40d3bb7": {
+      "hero": "athena",
+      "status": "declared",
+      "type": "declared"
+    },
+    "chaos.post_expansion_multiplier_rise.v1": {
+      "evidence": {
+        "ambiguous": 0,
+        "confirmed": 5,
+        "eligible": 5,
+        "failed": 0,
+        "independent_battles": 1
+      },
+      "hero": "chaos",
+      "limitations": [
+        "Assumes the creating cast plus three expansions; the declared text does not say whether the creating cast counts as an expansion."
+      ],
+      "scope": {
+        "hero_development": [
+          "{\"evo_raw\":\"16\",\"level\":\"452\"}"
+        ]
+      },
+      "status": "observed",
+      "statusReasons": [
+        "confirmations come from a single independent battle",
+        "client_build unknown in 1 of 1 decided battles",
+        "mode: confirmations only in ['alliance_boss']"
+      ],
+      "type": "rule"
+    },
+    "chaos.repeat_cast_growth": {
+      "hero": "chaos",
+      "status": "unknown",
+      "type": "hypothesis"
+    },
+    "chaos.skill_1@ff55b2ebd553": {
+      "hero": "chaos",
+      "status": "declared",
+      "type": "declared"
+    },
+    "heket.replacement_at_base_limit.v1": {
+      "evidence": {
+        "ambiguous": 186,
+        "confirmed": 6,
+        "eligible": 6,
+        "failed": 0,
+        "independent_battles": 2
+      },
+      "hero": "heket",
+      "limitations": [
+        "The active limit follows from the measured relic tier; without it the limit is unknown. Frog HP is replayed from spawn snapshots, hits and heals (HP gained or lost inside the same tick keeps a case open). Equal lowest HP is a tie with unknown tie-break, and a disagreement between lowest absolute HP and lowest HP ratio is ambiguous because the skill text does not say which one counts."
+      ],
+      "scope": {
+        "client_build": [
+          "1.3.25 (1102719)"
+        ],
+        "hero_development": [
+          "{\"evo_raw\":\"14\",\"level\":\"458\"}"
+        ],
+        "hero_relic": [
+          "{\"skill\":\"301264\",\"tier\":\"4\",\"upgrade\":\"30\"}"
+        ]
+      },
+      "status": "observed",
+      "statusReasons": [
+        "mode: confirmations only in ['alliance_boss']"
+      ],
+      "type": "rule"
+    },
+    "heket.skill_1@26059aa19777": {
+      "hero": "heket",
+      "status": "declared",
+      "type": "declared"
+    },
+    "heket.summon_limit": {
+      "hero": "heket",
+      "status": "unknown",
+      "type": "hypothesis"
+    },
+    "mazu.injured_callback_hp_rise.v1": {
+      "evidence": {
+        "ambiguous": 0,
+        "confirmed": 14,
+        "eligible": 14,
+        "failed": 0,
+        "independent_battles": 4
+      },
+      "hero": "mazu",
+      "limitations": [
+        "Conditioned on callbacks that fired; casts without a callback and the weakest-target selection are not tested."
+      ],
+      "scope": {
+        "hero_development": [
+          "{\"evo_raw\":\"15\",\"level\":\"452\"}",
+          "{\"evo_raw\":\"15\",\"level\":\"457\"}"
+        ]
+      },
+      "status": "observed",
+      "statusReasons": [
+        "client_build unknown in 4 of 4 decided battles"
+      ],
+      "type": "rule"
+    },
+    "mazu.skill_1@5f306ae11db2": {
+      "hero": "mazu",
+      "status": "declared",
+      "type": "declared"
+    },
+    "mazu.targeted_heal": {
+      "hero": "mazu",
+      "status": "unknown",
+      "type": "hypothesis"
+    },
+    "venus.damage_threshold_immunity": {
+      "hero": "venus",
+      "status": "unknown",
+      "type": "hypothesis"
+    },
+    "venus.skill_3@10f4ffd79a17": {
+      "hero": "venus",
+      "status": "declared",
+      "type": "declared"
+    },
+    "zeus.hits_per_living_enemy.v1": {
+      "evidence": {
+        "ambiguous": 6,
+        "confirmed": 68,
+        "eligible": 90,
+        "failed": 22,
+        "independent_battles": 14
+      },
+      "hero": "zeus",
+      "limitations": [
+        "Source wording says all units; allies are not checked.",
+        "Hits are linked by skill ID and instance, not by an explicit cast-to-hit reference."
+      ],
+      "scope": {},
+      "status": "contradicted",
+      "statusReasons": [
+        "at least one eligible opportunity contradicts the expected outcome"
+      ],
+      "type": "rule"
+    },
+    "zeus.multi_hit": {
+      "hero": "zeus",
+      "status": "unknown",
+      "type": "hypothesis"
+    },
+    "zeus.skill_1@b1406ba147c4": {
+      "hero": "zeus",
+      "status": "declared",
+      "type": "declared"
+    }
+  },
+  "version": 1
+}
