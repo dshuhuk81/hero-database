@@ -35,6 +35,36 @@
       "status": "declared",
       "type": "declared"
     },
+    "caishen.ingot_heal_below_half_hp.v1": {
+      "coverage": {
+        "mode": {
+          "alliance_boss": 4,
+          "friend_battle": 2,
+          "stage": 2,
+          "tower": 6
+        }
+      },
+      "evidence": {
+        "ambiguous": 0,
+        "confirmed": 52,
+        "eligible": 52,
+        "failed": 0,
+        "independent_battles": 14
+      },
+      "hero": "caishen",
+      "limitations": [
+        "Only the HP condition at the moment of the heal is tested. The healed amount, the 8s cooldown per Deity, the ingot count, the replenish cooldown and the nearby range are not tested, and HP at the heal row can differ from HP at the moment the trigger fired."
+      ],
+      "mechanic": "threshold_heal_charges",
+      "scope": {},
+      "status": "observed",
+      "statusReasons": [
+        "client_build unknown in 11 of 14 decided battles",
+        "hero_development unknown in 2 of 14 decided battles"
+      ],
+      "summary": "Each Golden Ingot heal went to an ally that was below half of their max HP.",
+      "type": "rule"
+    },
     "caishen.skill_4@0093450400ba": {
       "hero": "caishen",
       "status": "declared",
@@ -88,6 +118,39 @@
       "hero": "chaos",
       "status": "declared",
       "type": "declared"
+    },
+    "dionysus.heal_target_lowest_hp.v1": {
+      "coverage": {
+        "mode": {
+          "alliance_boss": 3
+        }
+      },
+      "evidence": {
+        "ambiguous": 106,
+        "confirmed": 6,
+        "eligible": 6,
+        "failed": 0,
+        "independent_battles": 3
+      },
+      "hero": "dionysus",
+      "limitations": [
+        "The skill text names the target (most vulnerable ally) without naming the metric; absolute HP and HP ratio are both read, and cases where they disagree stay ambiguous. Whether summoned units and the caster count as candidates is not stated; cases where this changes the answer stay ambiguous. HP gained or lost inside the same tick keeps a case open, and equal lowest HP is a tie with unknown tie-break."
+      ],
+      "mechanic": "targeted_heal",
+      "scope": {
+        "client_build": [
+          "1.3.25 (1102719)"
+        ],
+        "hero_development": [
+          "{\"evo_raw\":\"11\",\"level\":\"458\"}"
+        ]
+      },
+      "status": "observed",
+      "statusReasons": [
+        "mode: confirmations only in ['alliance_boss']"
+      ],
+      "summary": "Vintage Vivace healed the ally with the lowest HP.",
+      "type": "rule"
     },
     "dionysus.skill_2@2b064a723f6b": {
       "hero": "dionysus",
@@ -146,6 +209,40 @@
       "mechanic": "summon_limit",
       "status": "unknown",
       "type": "hypothesis"
+    },
+    "hephaestus.heal_target_lowest_hp.v1": {
+      "coverage": {
+        "mode": {
+          "alliance_boss": 3,
+          "stage": 1,
+          "tower": 3
+        }
+      },
+      "evidence": {
+        "ambiguous": 37,
+        "confirmed": 12,
+        "eligible": 12,
+        "failed": 0,
+        "independent_battles": 7
+      },
+      "hero": "hephaestus",
+      "limitations": [
+        "The skill text names the target (weakest ally) without naming the metric; absolute HP and HP ratio are both read, and cases where they disagree stay ambiguous. Whether summoned units and the caster count as candidates is not stated; cases where this changes the answer stay ambiguous. HP gained or lost inside the same tick keeps a case open, and equal lowest HP is a tie with unknown tie-break."
+      ],
+      "mechanic": "targeted_heal",
+      "scope": {
+        "hero_development": [
+          "{\"evo_raw\":\"15\",\"level\":\"452\"}",
+          "{\"evo_raw\":\"15\",\"level\":\"457\"}",
+          "{\"evo_raw\":\"15\",\"level\":\"458\"}"
+        ]
+      },
+      "status": "observed",
+      "statusReasons": [
+        "client_build unknown in 5 of 7 decided battles"
+      ],
+      "summary": "Molten Aegis healed the ally with the lowest HP.",
+      "type": "rule"
     },
     "hephaestus.skill_4@7fee67872b79": {
       "hero": "hephaestus",

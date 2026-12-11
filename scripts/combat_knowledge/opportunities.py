@@ -349,12 +349,150 @@ def chaos_multiplier(rec, rule):
     return trials
 
 
+def track_hp(hp, maximum, row):
+    """Apply one row to the per-instance HP map: spawn snapshots, applied hits and heals."""
+    kind = row.get('kind')
+    if kind == 'COMBATANT_SNAPSHOT' and row.get('hero') != MAIN_PLAYER:
+        instance = known(row.get('instance'))
+        if instance:
+            hp[instance] = integer(row.get('CurHp'))
+            if integer(row.get('Hp')):
+                maximum[instance] = integer(row.get('Hp'))
+    elif kind in ('HIT_APPLIED', 'HEAL') and known(row.get('dst_instance')):
+        hp[row['dst_instance']] = integer(row.get('after'))
+        if kind == 'HEAL' and integer(row.get('max_hp')):
+            maximum[row['dst_instance']] = integer(row.get('max_hp'))
+
+
+def lowest_reading(candidates, target, hp, maximum):
+    """Verdict of one candidate set: was `target` the unit with the lowest HP?
+
+    Returns (outcome, reason, lowest absolute set, hp values). Absolute HP and HP ratio are both
+    read because the skill text does not say which one counts.
+    """
+    values = {unit: hp.get(unit) for unit in candidates}
+    if any(value is None for value in values.values()):
+        return 'ambiguous', 'HP not known for every living ally', set(), values
+    low = min(values.values())
+    by_hp = {unit for unit, value in values.items() if value == low}
+    ratios = {unit: values[unit] / maximum[unit] for unit in candidates if maximum.get(unit)}
+    if len(ratios) == len(candidates):
+        lowest_ratio = min(ratios.values())
+        by_ratio = {unit for unit, value in ratios.items() if value == lowest_ratio}
+        if by_ratio != by_hp:
+            if target in by_hp | by_ratio:
+                return 'ambiguous', 'lowest absolute HP and lowest HP ratio disagree', by_hp, values
+            return 'failed', 'an ally with lower HP stayed alive', by_hp, values
+    if target not in by_hp:
+        return 'failed', 'an ally with lower HP stayed alive', by_hp, values
+    if len(by_hp) > 1:
+        return 'ambiguous', 'tie at the lowest HP: tie-break not known', by_hp, values
+    return 'confirmed', None, by_hp, values
+
+
+def heal_target_verdict(rec, line, row, rule):
+    """Was the healed unit the living ally with the lowest HP, judged from replayed HP?"""
+    params = rule['params']
+    camps = rec.camp_set(row, 'src_')
+    target = known(row.get('dst_instance'))
+    if len(camps) != 1 or not target:
+        return 'ambiguous', 'source camp or target not known', {}
+    camp = next(iter(camps))
+    if rec.camp_set(row, 'dst_') != {camp}:
+        return 'ineligible', 'target is not in the healer\'s camp', {}
+
+    def own_heal(other):
+        return (other.get('kind') == 'HEAL' and other.get('src') == params['src_hero']
+                and skill_of(other, params['skill_prefix']))
+
+    rows, ms = rec.rows, row.get('ms')
+    start = line - 1
+    while start > 0 and rows[start - 1].get('ms') == ms:
+        start -= 1
+    end = line
+    while end < len(rows) and rows[end].get('ms') == ms:
+        end += 1
+    hp, maximum = {}, {}
+    for earlier in rows[:start]:
+        track_hp(hp, maximum, earlier)
+    for same_tick in rows[start:end]:
+        # A unit created in this tick has no earlier HP: its spawn snapshot is its starting value.
+        if same_tick.get('kind') == 'COMBATANT_SNAPSHOT' and same_tick.get('instance') not in hp:
+            track_hp(hp, maximum, same_tick)
+    tick_hp, tick_max = dict(hp), dict(maximum)
+    for same_tick in rows[start:end]:
+        if not own_heal(same_tick):
+            track_hp(tick_hp, tick_max, same_tick)
+
+    living = set(rec.living_before(line, camp))
+    if target not in living:
+        return 'ambiguous', 'target is not among the living allies', {}
+    caster = known(row.get('src_instance'))
+
+    def read(candidates):
+        before = lowest_reading(candidates, target, hp, maximum)
+        after = lowest_reading(candidates, target, tick_hp, tick_max)
+        if before[1] == 'HP not known for every living ally':
+            return before
+        if (after[2], after[0]) != (before[2], before[0]):
+            return ('ambiguous', 'HP changed in the same tick: order of events not recorded', before[2], before[3])
+        return before
+
+    everyone = read(living)
+    details = {'hp': everyone[3], 'lowest': sorted(everyone[2])}
+    # The skill text does not say whether summoned units or the caster are candidates: when either
+    # reading would change the outcome, the case stays open.
+    if living & rec.summoned and read(living - rec.summoned)[0] != everyone[0]:
+        return 'ambiguous', 'summoned allies: whether they count as allies is open', details
+    if caster in living and caster != target and read(living - {caster})[0] != everyone[0]:
+        return 'ambiguous', 'the caster counting as a candidate is not stated', details
+    return everyone[0], everyone[1], details
+
+
+def lowest_hp_heal(rec, rule):
+    params = rule['params']
+    trials = []
+    for line, row in enumerate(rec.rows, 1):
+        if not (row.get('kind') == 'HEAL' and row.get('src') == params['src_hero']
+                and skill_of(row, params['skill_prefix'])):
+            continue
+        outcome, reason, details = heal_target_verdict(rec, line, row, rule)
+        trials.append(rec.record(line, outcome, reason, target=row.get('dst_instance'),
+                                 target_hero=row.get('dst'), **details))
+    return trials
+
+
+def ingot_heal(rec, rule):
+    params = rule['params']
+    trials = []
+    for line, row in enumerate(rec.rows, 1):
+        if not (row.get('kind') == 'HEAL' and row.get('src') == params['src_hero']
+                and str(row.get('skill')) == params['skill'] and row.get('heal_type') == 'hp'):
+            continue
+        source, target = rec.camp_set(row, 'src_'), rec.camp_set(row, 'dst_')
+        before, maximum = integer(row.get('before')), integer(row.get('max_hp'))
+        details = dict(before=row.get('before'), max_hp=row.get('max_hp'), target=row.get('dst_instance'),
+                       target_hero=row.get('dst'))
+        if len(source) != 1 or len(target) != 1:
+            trials.append(rec.record(line, 'ambiguous', 'camp of healer or target not known', **details))
+        elif source != target:
+            trials.append(rec.record(line, 'ineligible', 'target is not in the healer\'s camp', **details))
+        elif before is None or maximum is None or maximum <= 0:
+            trials.append(rec.record(line, 'unobservable', 'HP before the heal not recorded', **details))
+        else:
+            trials.append(rec.record(line, 'confirmed' if before * 2 < maximum else 'failed', **details))
+    return trials
+
+
 CLASSIFIERS = {
     'mazu.injured_callback_hp_rise.v1': mazu_heal,
     'zeus.hits_per_living_enemy.v1': zeus_hits,
     'heket.replacement_at_base_limit.v1': heket_replacement,
     'athena.first_cast_shield_targets.v1': athena_shield,
     'chaos.post_expansion_multiplier_rise.v1': chaos_multiplier,
+    'dionysus.heal_target_lowest_hp.v1': lowest_hp_heal,
+    'hephaestus.heal_target_lowest_hp.v1': lowest_hp_heal,
+    'caishen.ingot_heal_below_half_hp.v1': ingot_heal,
 }
 
 

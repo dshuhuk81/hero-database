@@ -82,7 +82,8 @@ test("an outdated declared claim is not cited", () => {
 
 test("maturity follows the available knowledge", () => {
   assert.equal(build("nidhogg").maturity, "static");
-  assert.equal(build("dionysus").maturity, "mechanical");
+  assert.equal(build("venus").maturity, "mechanical");
+  assert.equal(build("dionysus").maturity, "combat");
   assert.equal(build("heket").maturity, "combat");
 });
 

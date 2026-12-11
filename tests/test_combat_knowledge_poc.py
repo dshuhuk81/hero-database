@@ -639,6 +639,113 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(claim["evidence"]["confirmed"], 1)
 
 
+class HealTargetTests(unittest.TestCase):
+    """Dionysus and Hephaestus heal the ally with the lowest HP; Caishen's ingot heals below half HP."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.runs = 0
+
+    def snapshot(self, instance, current, maximum=100, camp="1", hero="M_Ally"):
+        return {"kind": "COMBATANT_SNAPSHOT", "hero": hero, "instance": instance, "camp": camp,
+                "CurHp": str(current), "Hp": str(maximum), "ms": "500"}
+
+    def heal(self, hps, target, maxima=None, extra=(), rule="dionysus.heal_target_lowest_hp.v1"):
+        """Healer @d plus allies @a0.. with the given HP; the healer heals ally index `target`."""
+        hero, skill = ("H_DiAoNiSuoSi", "500324") if rule.startswith("dionysus") else ("H_HeHuaiSiTuoSi", "401134")
+        rows = [lineup(hero, "@d"), dict(self.snapshot("@d", 100, hero=hero))]
+        for index, value in enumerate(hps):
+            rows += [lineup("M_Ally", f"@a{index}"),
+                     self.snapshot(f"@a{index}", value, (maxima or [100] * len(hps))[index])]
+        rows += [lineup("M_Enemy", "@e", "-1"), self.snapshot("@e", 1, camp="-1", hero="M_Enemy")]
+        rows += list(extra)
+        rows.append({"kind": "HEAL", "src": hero, "src_instance": "@d", "src_camp": "1", "dst_camp": "1",
+                     "dst_instance": f"@a{target}", "skill": skill, "before": str(hps[target]),
+                     "after": str(hps[target] + 10), "max_hp": "100", "ms": "5000"})
+        self.runs += 1
+        root = self.root / f"run{self.runs}"
+        write_capture(root / "session_test/01_stage_5229", "heal", rows)
+        return next(iter_battles([root]))["opportunities"][rule][-1]
+
+    def test_heal_of_the_lowest_ally_is_confirmed(self):
+        trial = self.heal([90, 40, 80], target=1)
+        self.assertEqual((trial["outcome"], trial["reason"]), ("confirmed", None))
+
+    def test_heal_of_a_healthier_ally_fails_when_every_reading_agrees(self):
+        trial = self.heal([90, 40, 80], target=0)
+        self.assertEqual((trial["outcome"], trial["reason"]), ("failed", "an ally with lower HP stayed alive"))
+
+    def test_equal_lowest_hp_is_a_tie(self):
+        trial = self.heal([40, 40, 80], target=0)
+        self.assertEqual((trial["outcome"], trial["reason"]), ("ambiguous", "tie at the lowest HP: tie-break not known"))
+
+    def test_absolute_and_ratio_readings_that_disagree_stay_open(self):
+        # ally 0: 30 of 100 (lowest HP, 30 percent); ally 1: 40 of 400 (10 percent)
+        trial = self.heal([30, 40, 80], target=0, maxima=[100, 400, 100])
+        self.assertEqual((trial["outcome"], trial["reason"]),
+                         ("ambiguous", "lowest absolute HP and lowest HP ratio disagree"))
+
+    def test_target_that_is_lowest_by_neither_reading_fails(self):
+        trial = self.heal([90, 30, 40], target=0, maxima=[100, 100, 400])
+        self.assertEqual(trial["outcome"], "failed")
+
+    def test_unknown_hp_keeps_the_case_open(self):
+        rows_without = [lineup("M_Ally", "@u")]
+        trial = self.heal([90, 40, 80], target=1, extra=rows_without)
+        self.assertEqual((trial["outcome"], trial["reason"]), ("ambiguous", "HP not known for every living ally"))
+
+    def test_enemies_are_never_candidates(self):
+        trial = self.heal([90, 40, 80], target=1)
+        self.assertNotIn("@e", trial["details"]["hp"])
+
+    def test_summoned_ally_with_lower_hp_leaves_the_case_open(self):
+        summon = {"kind": "SUMMON_CREATE", "master": "H_DiAoNiSuoSi", "master_instance": "@d", "summon": "M_Echo",
+                  "summon_instance": "@s", "camp": "1", "ms": "400"}
+        trial = self.heal([90, 40, 80], target=1, extra=[summon, self.snapshot("@s", 10, hero="M_Echo")])
+        self.assertEqual((trial["outcome"], trial["reason"]),
+                         ("ambiguous", "summoned allies: whether they count as allies is open"))
+
+    def test_caster_with_lower_hp_than_the_target_leaves_the_case_open(self):
+        # the healer @d is the lowest unit (20 HP); whether she counts as a candidate is not stated
+        trial = self.heal([90, 40, 80], target=1, extra=[self.snapshot("@d", 20, hero="H_DiAoNiSuoSi")])
+        self.assertEqual((trial["outcome"], trial["reason"]),
+                         ("ambiguous", "the caster counting as a candidate is not stated"))
+
+    def test_target_that_is_lowest_with_or_without_the_caster_is_confirmed(self):
+        trial = self.heal([90, 40, 80], target=1, extra=[self.snapshot("@a1", 15)])
+        self.assertEqual(trial["outcome"], "confirmed")
+
+    def test_hp_change_in_the_same_tick_keeps_the_case_open(self):
+        hit = {"kind": "HIT_APPLIED", "dst_instance": "@a0", "before": "90", "after": "20", "ms": "5000"}
+        trial = self.heal([90, 40, 80], target=1, extra=[hit])
+        self.assertEqual(trial["reason"], "HP changed in the same tick: order of events not recorded")
+
+    def test_hephaestus_rule_reads_its_own_skill(self):
+        trial = self.heal([90, 40, 80], target=1, rule="hephaestus.heal_target_lowest_hp.v1")
+        self.assertEqual(trial["outcome"], "confirmed")
+
+    def caishen(self, before, maximum=100):
+        rows = [lineup("H_CaiShen", "@c"), lineup("M_Ally", "@a"),
+                {"kind": "HEAL", "src": "H_CaiShen", "src_instance": "@c", "src_camp": "1", "dst_camp": "1",
+                 "dst_instance": "@a", "skill": "400224", "heal_type": "hp", "before": before,
+                 "after": "99", "max_hp": str(maximum), "ms": "5000"}]
+        self.runs += 1
+        root = self.root / f"run{self.runs}"
+        write_capture(root / "session_test/01_stage_5229", "ingot", rows)
+        return next(iter_battles([root]))["opportunities"]["caishen.ingot_heal_below_half_hp.v1"][-1]
+
+    def test_ingot_heal_below_half_hp_is_confirmed(self):
+        self.assertEqual(self.caishen("49")["outcome"], "confirmed")
+
+    def test_ingot_heal_at_or_above_half_hp_fails(self):
+        self.assertEqual(self.caishen("50")["outcome"], "failed")
+
+    def test_ingot_heal_without_hp_is_unobservable(self):
+        self.assertEqual(self.caishen("nil")["outcome"], "unobservable")
+
+
 class DeclaredMechanicsTests(unittest.TestCase):
     """Every bound skill has reviewed properties that match its current text."""
 

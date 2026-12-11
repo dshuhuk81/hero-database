@@ -17,6 +17,7 @@ CATALOG = json.loads((Path(__file__).resolve().parent / 'combat_knowledge' / 'ru
 NAMES = {
     'zeus': 'H_ZhouSi', 'chaos': 'H_KaESi', 'heket': 'H_HaiKuiTe',
     'venus': 'H_WeiNaSi', 'athena': 'H_YaDianNa', 'mazu': 'H_MaZu',
+    'dionysus': 'H_DiAoNiSuoSi', 'caishen': 'H_CaiShen', 'hephaestus': 'H_HeHuaiSiTuoSi',
 }
 DEFINITIONS = {
     'venus': 'Self-applied data-hook buff matching the allied Venus passive instance’s recorded invincibleBuffId. Other sources, generic immunity and nearby hits alone do not identify Inviolable.',
@@ -24,6 +25,9 @@ DEFINITIONS = {
     'chaos': 'Second and subsequent Universal Ruin cast starts by the same Chaos instance in this fight. The first start is a recorded signal. Growth is unmeasured.',
     'heket': 'Distinct frog instances created with Heqet explicitly recorded as master. A witnessed creation is a recorded signal; the zero-creation rate is unavailable.',
     'athena': 'Data-hook applications of Athena shield 20062401, counted by source, target and battle timestamp. Skill 200624 starts and matching applications are recorded signals. Absorption is unmeasured.',
+    'dionysus': 'Context only: no signal is recorded here; her checks live in the opportunity rules.',
+    'caishen': 'Context only: no signal is recorded here; his checks live in the opportunity rules.',
+    'hephaestus': 'Context only: no signal is recorded here; his checks live in the opportunity rules.',
     'mazu': 'Mazu skill 20133x heal events with positive effective recovery on a confirmed ally, including herself. Measurable heals, including zero effective recovery, are recorded signals.',
 }
 UNKNOWN = {None, '', '?', 'nil', 'unknown'}

@@ -5,7 +5,7 @@
     "snapshotVersion": 1,
     "analysisVersion": 1
   },
-  "maturity": "mechanical",
+  "maturity": "combat",
   "overview": {
     "mechanicTags": [
       "TEAM_ENERGY_RESTORE",
@@ -111,7 +111,41 @@
     }
   ],
   "abilityLinks": [],
-  "behavior": [],
+  "behavior": [
+    {
+      "id": "caishen.ingot_heal_below_half_hp.v1",
+      "title": "threshold heal charges",
+      "statements": [
+        {
+          "id": "caishen.ingot_heal_below_half_hp.v1",
+          "section": "behavior",
+          "kind": "observed",
+          "evidence": "observed",
+          "text": "Each Golden Ingot heal went to an ally that was below half of their max HP. Observed in 52 of 52 eligible cases across 14 independent battles.",
+          "claims": [
+            "caishen.ingot_heal_below_half_hp.v1"
+          ],
+          "dependsOn": [],
+          "scope": {
+            "mode": [
+              "alliance_boss",
+              "friend_battle",
+              "stage",
+              "tower"
+            ]
+          },
+          "sample": {
+            "eligible": 52,
+            "battles": 14
+          },
+          "limitations": [
+            "Only the HP condition at the moment of the heal is tested. The healed amount, the 8s cooldown per Deity, the ingot count, the replenish cooldown and the nearby range are not tested, and HP at the heal row can differ from HP at the moment the trigger fired."
+          ],
+          "hash": "8ba79fafce5ebf51"
+        }
+      ]
+    }
+  ],
   "dependencies": {
     "mandatory": [],
     "enabling": [],
@@ -329,25 +363,17 @@
       "hash": "bfed794d05f34ba5"
     }
   ],
-  "gaps": [
-    {
-      "id": "caishen.threshold_heal_charges.gap",
-      "text": "Not yet tested: threshold heal charges.",
-      "claims": [
-        "caishen.threshold_heal_charges"
-      ]
-    }
-  ],
+  "gaps": [],
   "takeaways": [],
   "meta": {
     "generatedAt": "2026-12-11",
     "sectionHashes": {
       "overview": "727b7a0c0aeabe0e",
       "mechanics": "7dfbbc79e84cd728",
-      "behavior": "4f53cda18c2baa0c",
+      "behavior": "295315bad7ee78b8",
       "dependencies": "4f3e9e5ae26fbf88",
       "progression": "d8435c48b6b5af1f",
-      "gaps": "10eafcc20ed28327"
+      "gaps": "4f53cda18c2baa0c"
     }
   }
 }
