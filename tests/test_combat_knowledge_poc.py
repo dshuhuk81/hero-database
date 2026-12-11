@@ -164,15 +164,31 @@ class CombatKnowledgePocTests(unittest.TestCase):
             "zeus": {"upgrade": "0", "tier": "0", "skill": "none"},
             "mazu": None, "athena": None})
 
-    def test_heket_with_measured_relic_names_the_unreviewed_mapping(self):
+    def heket_trials(self, tier, summons):
         frog = {"kind": "SUMMON_CREATE", "master": "H_HaiKuiTe", "master_instance": "@h",
                 "summon": "H_HaiKuiTe_Frog", "camp": "1", "ms": "1000"}
-        rows = [dict(lineup("H_HaiKuiTe", "@h"), relic_level="35", relic_tier="4", relic_skill="301264")]
-        rows += [dict(frog, summon_instance=f"@f{i}") for i in range(4)]
-        write_capture(self.root / "session_test/01_stage_5229", "measured", rows)
-        trial, = next(iter_battles([self.root]))["opportunities"]["heket.replacement_at_base_limit.v1"]
-        self.assertEqual(trial["reason"], "active frog limit unknown: relic-to-limit mapping not reviewed")
-        self.assertEqual(trial["details"]["relic"], {"upgrade": "35", "tier": "4", "skill": "301264"})
+        rows = [dict(lineup("H_HaiKuiTe", "@h"), relic_level="35", relic_tier=tier, relic_skill="301264")]
+        rows += [dict(frog, summon_instance=f"@f{i}") for i in range(summons)]
+        self.heket_runs = getattr(self, "heket_runs", 0) + 1
+        root = self.root / f"run{self.heket_runs}"
+        write_capture(root / "session_test/01_stage_5229", f"tier{tier}", rows)
+        return next(iter_battles([root]))["opportunities"]["heket.replacement_at_base_limit.v1"]
+
+    def test_heket_limit_follows_the_measured_relic_tier(self):
+        # tier 4 raises the limit to 5: summons with 3 or 4 living frogs are below it
+        trials = self.heket_trials("4", 6)
+        self.assertEqual([(t["outcome"], t["details"]["living_before"]) for t in trials],
+                         [("ineligible", 3), ("ineligible", 4), ("ambiguous", 5)])
+        self.assertEqual(trials[2]["reason"], "at the active frog limit: frog HP at replacement not tracked")
+        self.assertEqual(trials[2]["details"]["active_limit"], 5)
+        # tiers 1 to 3 give limit 4, tier 0 keeps the base limit 3
+        self.assertEqual([t["outcome"] for t in self.heket_trials("1", 5)], ["ineligible", "ambiguous"])
+        self.assertEqual([t["outcome"] for t in self.heket_trials("0", 4)], ["ambiguous"])
+
+    def test_heket_unreadable_tier_leaves_the_limit_unknown(self):
+        trial, = self.heket_trials("?", 4)
+        self.assertEqual(trial["outcome"], "ambiguous")
+        self.assertEqual(trial["reason"], "active frog limit unknown: relic state not captured")
 
     def test_heket_with_declared_relic_names_the_unreviewed_mapping(self):
         frog = {"kind": "SUMMON_CREATE", "master": "H_HaiKuiTe", "master_instance": "@h",

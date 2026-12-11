@@ -161,9 +161,14 @@ def zeus_hits(rec, rule):
 
 
 def heket_replacement(rec, rule):
-    limit = rule['params']['base_frog_limit']
+    params = rule['params']
+    base = params['base_frog_limit']
+    bonuses = params.get('relic_limit_bonus_by_tier', {})
     # The relic is measured by the lineup probe (new captures) or declared in the user's profile.
     measured = getattr(rec, 'relic', {}).get(rule['hero'])
+    tier = str((measured or {}).get('tier')) if isinstance(measured, dict) else None
+    # A measured tier gives the active limit; a profile text alone does not.
+    limit = base + bonuses[tier] if tier in bonuses else None
     relic_declared = measured is not None or (
         (getattr(rec, 'profile_heroes', {}).get(rule['hero']) or {}).get('relic') not in (None, '', {}))
     # A replaced frog's death can be logged before or after the creation in the same tick.
@@ -185,7 +190,10 @@ def heket_replacement(rec, rule):
         frogs = owned.setdefault(master, set())
         earlier = [item for item in unpaired if item[0] == ms and item[1] == master]
         living = len(frogs) + len(earlier)
-        if living >= limit:
+        if limit is not None and base <= living < limit:
+            trials.append(rec.record(line, 'ineligible', 'below the active frog limit from the measured relic',
+                                     master=master, living_before=living, active_limit=limit, relic=measured))
+        elif living >= base:
             removed = earlier[:1]
             if removed:
                 unpaired.remove(removed[0])
@@ -195,10 +203,15 @@ def heket_replacement(rec, rule):
                                 if dead.get('ms') == ms and dead.get('kind') == 'PLAYER_DEAD'
                                 and dead.get('instance') in frogs and dead.get('instance') not in paired), [])
                 paired.update(removed)
-            reason = ('active frog limit unknown: relic-to-limit mapping not reviewed' if relic_declared
-                      else 'active frog limit unknown: relic state not captured')
+            if limit is not None:
+                reason = 'at the active frog limit: frog HP at replacement not tracked'
+            elif relic_declared:
+                reason = 'active frog limit unknown: relic-to-limit mapping not reviewed'
+            else:
+                reason = 'active frog limit unknown: relic state not captured'
             trials.append(rec.record(line, 'ambiguous', reason, master=master, living_before=living,
-                                     removed_same_tick=removed, new_frog=row.get('summon_instance'), relic=measured))
+                                     removed_same_tick=removed, new_frog=row.get('summon_instance'), relic=measured,
+                                     active_limit=limit))
         unpaired = [item for item in unpaired if item[0] == ms]
         frogs.add(known(row.get('summon_instance')))
         frogs.discard(None)

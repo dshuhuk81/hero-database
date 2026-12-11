@@ -204,7 +204,15 @@
       "eligibility": "A new frog of this Heqet instance while at least the base limit of her frogs is alive. Eligible only when the active limit is known; the relic can change it.",
       "outcome": "confirmed when the frog removed in the same tick had the lowest HP of the living owned frogs at that tick, failed when another frog was removed.",
       "params": {
-        "base_frog_limit": 3
+        "base_frog_limit": 3,
+        "relic_limit_bonus_by_tier": {
+          "0": 0,
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 2
+        },
+        "relic_limit_source": "heket.json relic.description (Frog Limit +1) and relic.upgrades.level4 (Frog Limit +2); level2 and level3 text does not change the limit. Tier N is read as the relic text of level N; this tier-to-text reading is not verified in the client."
       },
       "alternatives": [
         "ordinary death in the same tick",
@@ -212,7 +220,7 @@
         "stale HP snapshot"
       ],
       "limitations": [
-        "Relic state and current frog HP are not captured, so every case stays ambiguous until both are recorded."
+        "The active limit follows from the measured relic tier, but the frog HP at the moment of replacement is not tracked, so cases at the limit stay ambiguous. Without a measured relic tier the limit is unknown."
       ],
       "scope_dimensions": [
         "client_build",
