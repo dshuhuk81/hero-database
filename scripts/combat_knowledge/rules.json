@@ -144,6 +144,7 @@
   },
   "opportunity_rules": {
     "mazu.injured_callback_hp_rise.v1": {
+      "guide_summary": "An injured ally's HP rose after a recorded Mazu heal callback.",
       "hero": "mazu",
       "mechanic": "targeted_heal",
       "question": "Does an already recorded Mazu 20133x heal callback raise the HP of an injured ally?",
@@ -168,6 +169,7 @@
       ]
     },
     "zeus.hits_per_living_enemy.v1": {
+      "guide_summary": "Every enemy alive through a whole Almighty Thunderstrike cast took the declared number of hits.",
       "hero": "zeus",
       "mechanic": "multi_hit",
       "question": "Does every enemy that is alive through a Zeus 50051x cast window take the declared number of hits?",
@@ -198,6 +200,7 @@
       ]
     },
     "heket.replacement_at_base_limit.v1": {
+      "guide_summary": "When Heqet summoned a frog at the frog limit, the frog with the lowest HP was the one removed.",
       "hero": "heket",
       "mechanic": "summon_limit",
       "question": "When Heqet summons at the frog limit, is the owned frog with the lowest HP replaced?",
@@ -234,6 +237,7 @@
       "detail_dimensions": []
     },
     "athena.first_cast_shield_targets.v1": {
+      "guide_summary": "The first Aegis of Halo cast shielded every living ally inside the aura.",
       "hero": "athena",
       "mechanic": "area_shield",
       "question": "Does the first Aegis of Halo cast shield every living ally inside the aura?",
@@ -259,6 +263,7 @@
       ]
     },
     "chaos.post_expansion_multiplier_rise.v1": {
+      "guide_summary": "After the expansion casts, each further Universal Ruin cast dealt a higher immediate damage multiplier than the cast before.",
       "hero": "chaos",
       "mechanic": "repeat_cast_growth",
       "question": "After the expansion casts, does each further Universal Ruin cast deal a higher immediate ATK multiplier than the cast before?",

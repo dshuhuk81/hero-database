@@ -537,6 +537,13 @@ class SnapshotTests(unittest.TestCase):
         self.assertNotIn("counterexamples", claim)
         self.assertNotIn("events.jsonl", json.dumps(claim))
 
+    def test_rule_claim_carries_summary_mechanic_and_mode_coverage(self):
+        claim = export_snapshot(self.db)["claims"][RULE]
+        self.assertTrue(claim["summary"])
+        self.assertTrue(claim["mechanic"])
+        self.assertEqual(claim["coverage"]["mode"], {"stage": 2})
+        self.assertNotIn("events.jsonl", json.dumps(claim))
+
     def test_declared_skill_claim_is_bound_to_its_revision(self):
         claims = export_snapshot(self.db)["claims"]
         declared = [key for key, value in claims.items() if value["type"] == "declared"]

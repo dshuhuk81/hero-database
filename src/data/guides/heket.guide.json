@@ -1,0 +1,378 @@
+{
+  "heroId": "heket",
+  "guideVersion": 1,
+  "knowledge": {
+    "snapshotVersion": 1,
+    "analysisVersion": 1
+  },
+  "maturity": "combat",
+  "overview": {
+    "mechanicTags": [],
+    "statements": [
+      {
+        "id": "heket.overview.identity",
+        "section": "overview",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "text": "Faction: Clubs. Role: Arcane. Class: Support.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/heket.json#faction",
+          "src/data/heroes/heket.json#role",
+          "src/data/heroes/heket.json#class"
+        ],
+        "hash": "d1f5241729efdec4"
+      }
+    ]
+  },
+  "mechanics": [
+    {
+      "id": "heket.skill_1",
+      "title": "Ruins of Myriad Plagues",
+      "statements": [
+        {
+          "id": "heket.skill_1.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Passive: Heqet is considered both a Deity unit and a Minion unit. Active: Summons 2 frogs in front of herself. They inherit 50% of her ATK and 125% of her max HP, and grant all allied minions a Shield equal to 200% of ATK. Up to 3 frogs can exist at once. When the maximum number of frogs is reached, resummons the frog with the lowest HP (eliminates the frog with the lowest HP and resummons it). Frog: Does not perform normal attacks and moves toward the nearest enemy. Active: Releases a croak, dealing DMG equal to 50% of ATK to enemies within 3 meters and reducing their Hit Rate by 25% for 5s. Up to 5 stacks. Passive: When another frog releases a croak, it also releases a coordinated croak (coordinated croaks do not trigger this effect again). Initial CD: 5s. Loop CD: 18s.",
+          "claims": [
+            "heket.skill_1@26059aa19777"
+          ],
+          "dependsOn": [
+            "src/data/heroes/heket.json#skills[0].description"
+          ],
+          "hash": "5f1cfa86cd2713e1"
+        }
+      ]
+    },
+    {
+      "id": "heket.skill_2",
+      "title": "Calamitous Croak",
+      "statements": [
+        {
+          "id": "heket.skill_2.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Summons a frog in front of herself, inheriting 30% of Heqet's ATK and 80% of her max HP.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/heket.json#skills[1].description"
+          ],
+          "hash": "1462ece4b067d00d"
+        }
+      ]
+    },
+    {
+      "id": "heket.skill_3",
+      "title": "Symbiotic Blessing",
+      "statements": [
+        {
+          "id": "heket.skill_3.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Passive: For each frog present, all allied minions gain 20% ATK, and restore HP equal to 15% of ATK every 2s.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/heket.json#skills[2].description"
+          ],
+          "hash": "62c83643fbe6fc02"
+        }
+      ]
+    },
+    {
+      "id": "heket.skill_4",
+      "title": "Toad Creed Crossing",
+      "statements": [
+        {
+          "id": "heket.skill_4.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Passive: When Heqet is about to fall, sacrifices 1 frog, becomes immune to this instance of DMG, and gains a Shield equal to 500% of ATK. This skill has a 30s CD.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/heket.json#skills[3].description"
+          ],
+          "hash": "a0f59c7447ce35fd"
+        }
+      ]
+    }
+  ],
+  "abilityLinks": [],
+  "behavior": [
+    {
+      "id": "heket.replacement_at_base_limit.v1",
+      "title": "summon limit",
+      "statements": [
+        {
+          "id": "heket.replacement_at_base_limit.v1",
+          "section": "behavior",
+          "kind": "observed",
+          "evidence": "observed",
+          "text": "When Heqet summoned a frog at the frog limit, the frog with the lowest HP was the one removed. Observed in 6 of 6 eligible cases across 2 independent battles.",
+          "claims": [
+            "heket.replacement_at_base_limit.v1"
+          ],
+          "dependsOn": [],
+          "scope": {
+            "mode": [
+              "alliance_boss"
+            ],
+            "client_build": [
+              "1.3.25 (1102719)"
+            ]
+          },
+          "sample": {
+            "eligible": 6,
+            "battles": 2
+          },
+          "limitations": [
+            "The active limit follows from the measured relic tier; without it the limit is unknown. Frog HP is replayed from spawn snapshots, hits and heals (HP gained or lost inside the same tick keeps a case open). Equal lowest HP is a tie with unknown tie-break, and a disagreement between lowest absolute HP and lowest HP ratio is ambiguous because the skill text does not say which one counts."
+          ],
+          "hash": "b72568c0ebd37e50"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "mandatory": [],
+    "enabling": [],
+    "amplifying": [
+      {
+        "id": "heket.relic.base",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Nethertoad Unsealed",
+        "text": "Summons 1 frog at the start of battle, inheriting 30% of own ATK and 100% of max HP. Frog Limit +1.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/heket.json#relic.description"
+        ],
+        "hash": "54c5a997bf0171f3"
+      },
+      {
+        "id": "heket.relic.level2",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Nethertoad Unsealed, level 2",
+        "text": "Reduces Toad Creed Crossing's CD to 15s.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/heket.json#relic.upgrades.level2"
+        ],
+        "hash": "424c2f89faff7344"
+      },
+      {
+        "id": "heket.relic.level3",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Nethertoad Unsealed, level 3",
+        "text": "Reduces Toad Creed Crossing's CD to 8s.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/heket.json#relic.upgrades.level3"
+        ],
+        "hash": "9176f75b6775917a"
+      },
+      {
+        "id": "heket.relic.level4",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Nethertoad Unsealed, level 4",
+        "text": "Summons 2 frogs at the start of battle, inheriting 50% of own ATK and 125% of max HP. Frog Limit +2.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/heket.json#relic.upgrades.level4"
+        ],
+        "hash": "3f98ccbc3d1e9346"
+      }
+    ],
+    "limiting": []
+  },
+  "progression": [
+    {
+      "id": "heket.skill_1.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Ruins of Myriad Plagues, level 2",
+      "text": "Grants all allied minions a Shield equal to 300% of ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[0].upgrades.level2"
+      ],
+      "hash": "81fdced2d06db8dc"
+    },
+    {
+      "id": "heket.skill_1.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Ruins of Myriad Plagues, level 3",
+      "text": "Grants all allied minions a Shield equal to 400% of ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[0].upgrades.level3"
+      ],
+      "hash": "2a4534d55d1dacd8"
+    },
+    {
+      "id": "heket.skill_1.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Ruins of Myriad Plagues, level 4",
+      "text": "Summons 3 frogs in front of herself.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[0].upgrades.level4"
+      ],
+      "hash": "2bc67edad4b589fc"
+    },
+    {
+      "id": "heket.skill_2.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Calamitous Croak, level 2",
+      "text": "Inherits 50% of Heqet's ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[1].upgrades.level2"
+      ],
+      "hash": "83a713f87be7f41c"
+    },
+    {
+      "id": "heket.skill_2.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Calamitous Croak, level 3",
+      "text": "Inherits 100% of Heqet's max HP.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[1].upgrades.level3"
+      ],
+      "hash": "6d4d163c0961dc22"
+    },
+    {
+      "id": "heket.skill_2.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Calamitous Croak, level 4",
+      "text": "Inherits 125% of Heqet's max HP.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[1].upgrades.level4"
+      ],
+      "hash": "ec809f02cf43adbb"
+    },
+    {
+      "id": "heket.skill_3.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Symbiotic Blessing, level 2",
+      "text": "All allied minions gain 30% ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[2].upgrades.level2"
+      ],
+      "hash": "fce827d21b38b612"
+    },
+    {
+      "id": "heket.skill_3.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Symbiotic Blessing, level 3",
+      "text": "All allied minions gain 40% ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[2].upgrades.level3"
+      ],
+      "hash": "102fb2d6e9034a0b"
+    },
+    {
+      "id": "heket.skill_3.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Symbiotic Blessing, level 4",
+      "text": "Restore HP equal to 30% of ATK every 2s.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[2].upgrades.level4"
+      ],
+      "hash": "6f162b2c917abd05"
+    },
+    {
+      "id": "heket.skill_4.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Toad Creed Crossing, level 2",
+      "text": "Shield equal to 600% of ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[3].upgrades.level2"
+      ],
+      "hash": "a5c9b8a28ffe03ac"
+    },
+    {
+      "id": "heket.skill_4.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Toad Creed Crossing, level 3",
+      "text": "Shield equal to 700% of ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[3].upgrades.level3"
+      ],
+      "hash": "631ff7a1b906d18c"
+    },
+    {
+      "id": "heket.skill_4.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Toad Creed Crossing, level 4",
+      "text": "Shield equal to 800% of ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/heket.json#skills[3].upgrades.level4"
+      ],
+      "hash": "c02bbbaf421db23d"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "heket.replacement_at_base_limit.v1.ambiguous",
+      "text": "186 further cases of this check could not be classified.",
+      "claims": [
+        "heket.replacement_at_base_limit.v1"
+      ]
+    }
+  ],
+  "takeaways": [],
+  "meta": {
+    "generatedAt": "2026-12-11",
+    "sectionHashes": {
+      "overview": "57c7530ef17af31b",
+      "mechanics": "cf3e7e5432586c63",
+      "behavior": "07e631fa22fc7a4e",
+      "dependencies": "b07abde663056cd5",
+      "progression": "e9ca87696d189434",
+      "gaps": "f521b9581a896020"
+    }
+  }
+}

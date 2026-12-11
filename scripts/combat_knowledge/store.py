@@ -172,7 +172,8 @@ def aggregate(rule_id, rule, battles):
                                                         observed_values["failed"], counts)
     return {
         "rule": rule_id, "hero": rule["hero"], "mechanic": rule["mechanic"], "level": 3,
-        "claim_type": "mechanical_rule", "statement": rule["question"], "status": status,
+        "claim_type": "mechanical_rule", "statement": rule["question"],
+        "summary": rule.get("guide_summary"), "status": status,
         "status_reasons": status_reasons, "scope": scope, **extra,
         "eligibility": rule["eligibility"], "outcome": rule["outcome"],
         "evidence": dict(counts, eligible=sum(counts[name] for name in ELIGIBLE),
@@ -281,6 +282,8 @@ def export_snapshot(db):
             evidence = body.get("evidence", {})
             claims[claim] = {
                 "type": "rule", "status": body["status"], "hero": body.get("hero"),
+                "mechanic": body.get("mechanic"), "summary": body.get("summary"),
+                "coverage": {"mode": body.get("coverage", {}).get("mode", {})},
                 "evidence": {key: evidence.get(key, 0) for key in
                              ("eligible", "confirmed", "failed", "ambiguous", "independent_battles")},
                 "limitations": body.get("limitations", []), "scope": body.get("scope", {}),
@@ -289,7 +292,8 @@ def export_snapshot(db):
         elif body.get("status") == "declared":
             claims[f"{claim}@{version[:12]}"] = {"type": "declared", "status": "declared", "hero": body.get("hero")}
         elif body.get("mechanic") and not body.get("capture_id"):
-            claims[claim] = {"type": "hypothesis", "status": body["status"], "hero": body.get("hero")}
+            claims[claim] = {"type": "hypothesis", "status": body["status"], "hero": body.get("hero"),
+                             "mechanic": body["mechanic"]}
     return {"version": 1, "claims": claims}
 
 

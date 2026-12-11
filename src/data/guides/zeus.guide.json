@@ -1,0 +1,389 @@
+{
+  "heroId": "zeus",
+  "guideVersion": 1,
+  "knowledge": {
+    "snapshotVersion": 1,
+    "analysisVersion": 1
+  },
+  "maturity": "combat",
+  "overview": {
+    "mechanicTags": [
+      "PLAYSTYLE_AREA_DAMAGE",
+      "SELF_ATK_SPEED",
+      "SELF_ENERGY_RESTORE",
+      "SUMMON",
+      "PLAYSTYLE_BASIC_ATTACK_SCALER"
+    ],
+    "statements": [
+      {
+        "id": "zeus.overview.identity",
+        "section": "overview",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "text": "Faction: Starglint. Role: Arcane. Class: Mage.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/zeus.json#faction",
+          "src/data/heroes/zeus.json#role",
+          "src/data/heroes/zeus.json#class"
+        ],
+        "hash": "573b571a391a7b74"
+      }
+    ]
+  },
+  "mechanics": [
+    {
+      "id": "zeus.skill_1",
+      "title": "Almighty Thunderstrike",
+      "statements": [
+        {
+          "id": "zeus.skill_1.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Zeus summons his Echoes and rains down thunderbolts, striking all units 3 times, each dealing DMG equal to 120% of ATK.",
+          "claims": [
+            "zeus.skill_1@b1406ba147c4"
+          ],
+          "dependsOn": [
+            "src/data/heroes/zeus.json#skills[0].description"
+          ],
+          "hash": "6b864a8d92861a9f"
+        }
+      ]
+    },
+    {
+      "id": "zeus.skill_2",
+      "title": "Supreme Judgment",
+      "statements": [
+        {
+          "id": "zeus.skill_2.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Zeus judges the current target, dealing DMG equal to 270% of ATK plus 8% of the target’s current HP (up to 100% of Zeus’s current ATK).",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/zeus.json#skills[1].description"
+          ],
+          "hash": "dbe34e8dfff40262"
+        }
+      ]
+    },
+    {
+      "id": "zeus.skill_3",
+      "title": "Almighty Advent",
+      "statements": [
+        {
+          "id": "zeus.skill_3.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Summons an Echo that inherits 35% of Zeus’s max HP and 75% of his ATK, lasting 15s. If a single hit deals DMG exceeding 20% of his max HP, Zeus creates an Echo and blinks to the safest ally (Passive). This effect has a 20s cooldown.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/zeus.json#skills[2].description"
+          ],
+          "hash": "9fcf7a746e8d241f"
+        }
+      ]
+    },
+    {
+      "id": "zeus.skill_4",
+      "title": "Overload Unleash",
+      "statements": [
+        {
+          "id": "zeus.skill_4.text",
+          "section": "mechanics",
+          "kind": "declared",
+          "evidence": "confirmed",
+          "text": "Increases ATK SPD by 8% and Ultimate DMG by 2% when gaining a buff from an ally. This effect can stack up to 10 times. At max stacks, Zeus gains Thundercrack, dealing 30% increased DMG.",
+          "claims": [],
+          "dependsOn": [
+            "src/data/heroes/zeus.json#skills[3].description"
+          ],
+          "hash": "dff39c4667691d5b"
+        }
+      ]
+    }
+  ],
+  "abilityLinks": [],
+  "behavior": [
+    {
+      "id": "zeus.hits_per_living_enemy.v1",
+      "title": "multi hit",
+      "statements": [
+        {
+          "id": "zeus.hits_per_living_enemy.v1",
+          "section": "behavior",
+          "kind": "observed",
+          "evidence": "observed",
+          "text": "Every enemy alive through a whole Almighty Thunderstrike cast took the declared number of hits. Observed: deviates in 22 of 90 eligible cases across 14 independent battles; cause not established.",
+          "claims": [
+            "zeus.hits_per_living_enemy.v1"
+          ],
+          "dependsOn": [],
+          "scope": {
+            "mode": [
+              "alliance_boss",
+              "friend_battle",
+              "stage",
+              "tower"
+            ]
+          },
+          "sample": {
+            "eligible": 90,
+            "battles": 14
+          },
+          "limitations": [
+            "Source wording says all units; allies are not checked.",
+            "Hits are linked by skill ID and instance, not by an explicit cast-to-hit reference."
+          ],
+          "deviation": {
+            "failed": 22,
+            "eligible": 90
+          },
+          "hash": "f26d4319f894ef85"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "mandatory": [],
+    "enabling": [],
+    "amplifying": [
+      {
+        "id": "zeus.relic.base",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Divine Pulse",
+        "text": "When Zeus casts Almighty Thunderstrike, all Echoes on the field also cast it, dealing 70% of the original DMG.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/zeus.json#relic.description"
+        ],
+        "hash": "cb7c039f4947e031"
+      },
+      {
+        "id": "zeus.relic.level2",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Divine Pulse, level 2",
+        "text": "After each Normal Attack, the next attack triggers Supreme Judgment. Increases Supreme Judgment DMG by 20%.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/zeus.json#relic.upgrades.level2"
+        ],
+        "hash": "0e5cd369e76a8acf"
+      },
+      {
+        "id": "zeus.relic.level3",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Divine Pulse, level 3",
+        "text": "When Zeus casts Almighty Thunderstrike, all Echoes also cast it, dealing 100% of the original DMG.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/zeus.json#relic.upgrades.level3"
+        ],
+        "hash": "813ea29d32a0a2d2"
+      },
+      {
+        "id": "zeus.relic.level4",
+        "section": "dependencies.amplifying",
+        "kind": "declared",
+        "evidence": "confirmed",
+        "label": "Relic: Divine Pulse, level 4",
+        "text": "Echoes can also trigger Divine Pulse and Supreme Judgment.",
+        "claims": [],
+        "dependsOn": [
+          "src/data/heroes/zeus.json#relic.upgrades.level4"
+        ],
+        "hash": "8672fa8845d80bb5"
+      }
+    ],
+    "limiting": []
+  },
+  "progression": [
+    {
+      "id": "zeus.skill_1.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Almighty Thunderstrike, level 2",
+      "text": "Increases DMG dealt to 160%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[0].upgrades.level2"
+      ],
+      "hash": "639d9665f3aad400"
+    },
+    {
+      "id": "zeus.skill_1.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Almighty Thunderstrike, level 3",
+      "text": "Gains 500 Energy on entry.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[0].upgrades.level3"
+      ],
+      "hash": "f65a444db2067192"
+    },
+    {
+      "id": "zeus.skill_1.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Almighty Thunderstrike, level 4",
+      "text": "Increases DMG dealt to 200%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[0].upgrades.level4"
+      ],
+      "hash": "96f81f602624c3a7"
+    },
+    {
+      "id": "zeus.skill_2.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Supreme Judgment, level 2",
+      "text": "Increases DMG dealt to 300% of ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[1].upgrades.level2"
+      ],
+      "hash": "fd0ad7d462d0230d"
+    },
+    {
+      "id": "zeus.skill_2.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Supreme Judgment, level 3",
+      "text": "This skill ignores Dodge Rate.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[1].upgrades.level3"
+      ],
+      "hash": "70c73fc4bfb8533c"
+    },
+    {
+      "id": "zeus.skill_2.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Supreme Judgment, level 4",
+      "text": "Deals DMG equal to 12% of the target’s current HP (up to 150% of Zeus’s current ATK).",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[1].upgrades.level4"
+      ],
+      "hash": "c8401e69cf91c6e8"
+    },
+    {
+      "id": "zeus.skill_3.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Almighty Advent, level 2",
+      "text": "Echoes inherit 50% of Zeus’s max HP.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[2].upgrades.level2"
+      ],
+      "hash": "567906ee6e7c9035"
+    },
+    {
+      "id": "zeus.skill_3.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Almighty Advent, level 3",
+      "text": "Echoes inherit the Overload Unleash effect.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[2].upgrades.level3"
+      ],
+      "hash": "22ad7e8c1cbe8841"
+    },
+    {
+      "id": "zeus.skill_3.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Almighty Advent, level 4",
+      "text": "Echoes inherit 100% of Zeus’s ATK.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[2].upgrades.level4"
+      ],
+      "hash": "28b8f6b904fc8098"
+    },
+    {
+      "id": "zeus.skill_4.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Overload Unleash, level 2",
+      "text": "Increases ATK SPD by 12% and Ultimate DMG by 3%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[3].upgrades.level2"
+      ],
+      "hash": "0224755a56d90882"
+    },
+    {
+      "id": "zeus.skill_4.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Overload Unleash, level 3",
+      "text": "Triggers Thundercrack upon reaching 8 stacks.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[3].upgrades.level3"
+      ],
+      "hash": "2a57d8e602644584"
+    },
+    {
+      "id": "zeus.skill_4.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Overload Unleash, level 4",
+      "text": "Increases DMG dealt by 50%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/zeus.json#skills[3].upgrades.level4"
+      ],
+      "hash": "70e15b0eda44e47b"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "zeus.hits_per_living_enemy.v1.ambiguous",
+      "text": "6 further cases of this check could not be classified.",
+      "claims": [
+        "zeus.hits_per_living_enemy.v1"
+      ]
+    }
+  ],
+  "takeaways": [],
+  "meta": {
+    "generatedAt": "2026-12-11",
+    "sectionHashes": {
+      "overview": "37494f9089578409",
+      "mechanics": "9f86b0bccf0aa2b8",
+      "behavior": "4c682024bb0e86a7",
+      "dependencies": "610678eab28a2a35",
+      "progression": "7f3a27aff122d283",
+      "gaps": "a59f22f4a0d91010"
+    }
+  }
+}
