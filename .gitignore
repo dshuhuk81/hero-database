@@ -59,3 +59,13 @@ fights/
 
 # documentations (not relevant to the project on live)
 docs/
+
+# Offline combat knowledge pilot and its audit
+!scripts/combat_knowledge_poc.py
+!scripts/combat_knowledge/*.py
+!tests/test_combat_knowledge_poc.py
+!/docs/
+/docs/*
+!/docs/audits/
+/docs/audits/*
+!/docs/audits/combat-knowledge.md

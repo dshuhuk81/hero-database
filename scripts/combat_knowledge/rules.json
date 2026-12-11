@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "bindings": {
+    "zeus": ["skill_1", "multi_hit"],
+    "chaos": ["skill_1", "repeat_cast_growth"],
+    "heket": ["skill_1", "summon_limit"],
+    "athena": ["skill_1", "area_shield"],
+    "mazu": ["skill_1", "targeted_heal"]
+  },
+  "templates": {
+    "multi_hit": {
+      "trigger": "cast starts", "conditions": ["target eligible at impact", "caster alive", "cast completes"],
+      "outcome": "declared hit count per eligible target", "compare": "one target versus several targets",
+      "observables": ["cast identity", "target eligibility", "individual landed hits with causal link"],
+      "alternatives": ["echo or delayed damage", "target died between hits"]
+    },
+    "repeat_cast_growth": {
+      "trigger": "recast while field exists", "conditions": ["same field instance", "prior expansion count known"],
+      "outcome": "field expands until the declared cap, then damage increases", "compare": "first cast versus subsequent casts across cap",
+      "observables": ["cast", "field owner and instance", "radius or multiplier before and after"],
+      "alternatives": ["field replaced", "external damage modifier"]
+    },
+    "summon_limit": {
+      "trigger": "summon at capacity", "conditions": ["owner and active limit known", "all living summons and HP observed"],
+      "outcome": "lowest-HP owned frog is replaced", "compare": "below cap versus at cap, repeat with relic limit change",
+      "observables": ["owner", "spawn", "removal", "pre-event summon HP and count"],
+      "alternatives": ["simultaneous ordinary death", "different active relic"]
+    },
+    "area_shield": {
+      "trigger": "first aura cast", "conditions": ["known cast ordinal", "living ally with measured position"],
+      "outcome": "shield applied to allies within aura", "compare": "otherwise matched allies just inside and outside aura",
+      "observables": ["aura boundary", "ally positions", "shield source and target"],
+      "alternatives": ["another shield provider", "target moved"]
+    },
+    "targeted_heal": {
+      "trigger": "heal cast", "conditions": ["multiple eligible allies", "pre-cast HP and maximum HP for all candidates"],
+      "outcome": "selected ally satisfies weakest-target rule", "compare": "vary absolute HP independently of percentage HP",
+      "observables": ["candidate set", "selection instant", "direct heal recipient"],
+      "alternatives": ["tie break", "target became ineligible", "periodic heal"]
+    }
+  }
+}
