@@ -1,0 +1,32 @@
+---
+// One sourced guide statement: text, evidence badge, scope, sample and limitations.
+// Data shape: scripts/hero-guide/generateGuide.mjs. The text is rendered as given, never rewritten.
+import EvidenceBadge from "./EvidenceBadge.astro";
+
+interface Statement {
+  text: string;
+  label?: string;
+  evidence: "confirmed" | "observed" | "untested";
+  scope?: { mode?: string[]; client_build?: string[] };
+  sample?: { eligible: number; battles: number };
+  limitations?: string[];
+}
+interface Props { statement: Statement; }
+const { statement } = Astro.props;
+const modes = (statement.scope?.mode ?? []).map((m) => m.replace(/_/g, " "));
+const builds = statement.scope?.client_build ?? [];
+const limitations = statement.limitations ?? [];
+---
+<div class="gx-stmt">
+  {statement.label && <p class="gx-stmt-label">{statement.label}</p>}
+  <p class="gx-stmt-text">{statement.text}</p>
+  {(statement.evidence !== "confirmed" || modes.length > 0 || builds.length > 0 || statement.sample) && <div class="gx-stmt-meta">
+    {statement.evidence !== "confirmed" && <EvidenceBadge status={statement.evidence} label="Not confirmed" />}
+    {modes.map((m) => <span class="gx-chip">Mode: {m}</span>)}
+    {builds.map((b) => <span class="gx-chip">Build {b}</span>)}
+    {statement.sample && <span class="gx-ng">{statement.sample.eligible} eligible cases, {statement.sample.battles} independent battles</span>}
+  </div>}
+  {limitations.length > 0 && (
+    <ul class="gx-stmt-limits">{limitations.map((l) => <li>{l}</li>)}</ul>
+  )}
+</div>

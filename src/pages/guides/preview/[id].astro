@@ -1,0 +1,112 @@
+---
+export const prerender = true;
+// Preview of a generated hero guide (src/data/guides/<id>.guide.json). Not linked, not indexed.
+// The existing hand-built guides stay as they are; this route is where the new system is checked.
+import Base from "../../../layouts/Base.astro";
+import GuideSectionNav from "../../../components/guides/GuideSectionNav.astro";
+import GuideStatement from "../../../components/guides/GuideStatement.astro";
+import "../../../styles/guide-v2.css";
+
+const guideModules = import.meta.glob("../../../data/guides/*.guide.json", { eager: true }) as Record<string, { default: any }>;
+const heroModules = import.meta.glob("../../../data/heroes/*.json", { eager: true }) as Record<string, { default: any }>;
+
+export function getStaticPaths() {
+  const modules = import.meta.glob("../../../data/guides/*.guide.json", { eager: true });
+  return Object.keys(modules).map((path) => ({ params: { id: path.split("/").pop()!.replace(".guide.json", "") } }));
+}
+
+const { id } = Astro.params;
+const guide = Object.entries(guideModules).find(([path]) => path.endsWith(`/${id}.guide.json`))![1].default;
+const hero = Object.entries(heroModules).find(([path]) => path.endsWith(`/${id}.json`))![1].default;
+
+const MATURITY = {
+  static: "Based on game data only.",
+  mechanical: "Based on game data and declared mechanics.",
+  combat: "Based on game data and recorded combat observations.",
+} as Record<string, string>;
+const faction = String(hero.faction ?? "").toLowerCase();
+const skillName = (skillId: string) => hero.skills.find((s: any) => s.id === skillId)?.name ?? skillId;
+
+// Progression statements are grouped by the skill they belong to (id: <hero>.<skill>.<level>).
+const progression = new Map<string, any[]>();
+for (const s of guide.progression) {
+  const skillId = s.id.split(".")[1];
+  progression.set(skillId, [...(progression.get(skillId) ?? []), s]);
+}
+const relic = guide.dependencies.amplifying;
+---
+<Base title={`${hero.name} - generated guide preview | Motto Immortal`} description={`Generated knowledge guide for ${hero.name}.`} noindex={true}>
+  <div class={`guide-banner guide-banner--${faction}`}>
+    <div class="guide-banner-bg" style={`background-image: url('${hero.image}');`}></div>
+    <div class="guide-banner-overlay"></div>
+    <a class="guide-back" href="/guides"><span>Guides</span></a>
+    <p class="guide-meta-label">Motto Immortal &middot; Hero Knowledge Guide (preview)</p>
+    <div class="guide-banner-content">
+      <h1 class="guide-hero-name">{hero.name}</h1>
+      <div class="guide-badge-row">
+        {hero.faction && <span class="guide-badge">{hero.faction}</span>}
+        {hero.class && <span class="guide-badge">{hero.class}</span>}
+        <a class="guide-badge gx-badge-link" href={`/heroes/${hero.id}`}>Hero Database &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class={`guide-body guide-body--${faction}`}>
+    <GuideSectionNav />
+
+    <section class="guide-section guide-section--detail-heading" data-nav-label="Overview">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">Overview</h2><div class="lt-flourish lt-flourish-center"></div>
+      <p class="gx-maturity">{MATURITY[guide.maturity]} Statements that are not confirmed carry a label; everything else is stated by the game data.</p>
+      {guide.overview.statements.map((s: any) => <GuideStatement statement={s} />)}
+      {guide.overview.mechanicTags.length > 0 && <div class="gx-chips">{guide.overview.mechanicTags.map((t: string) => <span class="gx-chip">{t}</span>)}</div>}
+    </section>
+
+    {guide.mechanics.length > 0 && (
+      <section class="guide-section guide-section--detail-heading" data-nav-label="Mechanics">
+        <h2 class="guide-section-title lt-h2 lt-h2-center">Mechanics</h2><div class="lt-flourish lt-flourish-center"></div>
+        <p class="gx-question">What do the skills say?</p>
+        {guide.mechanics.map((group: any) => (
+          <div class="gx-group">
+            <h3 class="gx-subhead">{group.title}</h3>
+            {group.statements.map((s: any) => <GuideStatement statement={s} />)}
+          </div>
+        ))}
+      </section>
+    )}
+
+    {guide.behavior.length > 0 && (
+      <section class="guide-section guide-section--detail-heading" data-nav-label="Observed behavior">
+        <h2 class="guide-section-title lt-h2 lt-h2-center">Observed Behavior</h2><div class="lt-flourish lt-flourish-center"></div>
+        <p class="gx-question">What did recorded fights show?</p>
+        {guide.behavior.map((group: any) => group.statements.map((s: any) => <GuideStatement statement={{ ...s, label: group.title }} />))}
+      </section>
+    )}
+
+    {relic.length > 0 && (
+      <section class="guide-section guide-section--detail-heading" data-nav-label="Relic">
+        <h2 class="guide-section-title lt-h2 lt-h2-center">Relic</h2><div class="lt-flourish lt-flourish-center"></div>
+        <p class="gx-question">What does the relic change?</p>
+        {relic.map((s: any) => <GuideStatement statement={s} />)}
+      </section>
+    )}
+
+    {progression.size > 0 && (
+      <section class="guide-section guide-section--detail-heading" data-nav-label="Progression">
+        <h2 class="guide-section-title lt-h2 lt-h2-center">Skill Upgrades</h2><div class="lt-flourish lt-flourish-center"></div>
+        {[...progression.entries()].map(([skillId, list]) => (
+          <div class="gx-group">
+            <h3 class="gx-subhead">{skillName(skillId)}</h3>
+            {list.map((s: any) => <GuideStatement statement={s} />)}
+          </div>
+        ))}
+      </section>
+    )}
+
+    {guide.gaps.length > 0 && (
+      <section class="guide-section guide-section--detail-heading" data-nav-label="Open questions">
+        <h2 class="guide-section-title lt-h2 lt-h2-center">Open Questions</h2><div class="lt-flourish lt-flourish-center"></div>
+        <ul class="gx-gaps">{guide.gaps.map((g: any) => <li>{g.text}</li>)}</ul>
+      </section>
+    )}
+  </div>
+</Base>
