@@ -10,6 +10,8 @@
         "zh": "限时挑战"
       },
       "hero": "venus",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-24",
       "description": {
         "en": "Recommended team compositions for timed challenge stages.",
         "de": "Empfohlene Teamaufstellungen für zeitlich begrenzte Herausforderungsstufen.",
@@ -24,8 +26,13 @@
             "en": "Fairer Than a Dove"
           },
           "composition": {
-            "front": [],
-            "back": []
+            "front": [
+              "Venus",
+              "Aries"
+            ],
+            "back": [
+              "Taurus"
+            ]
           }
         },
         {
@@ -34,8 +41,15 @@
             "en": "Redder Than a Rose"
           },
           "composition": {
-            "front": [],
-            "back": []
+            "front": [
+              "Taurus",
+              "Venus"
+            ],
+            "back": [
+              "Sagittarius",
+              "Virgo",
+              "Gemini"
+            ]
           }
         },
         {
@@ -44,8 +58,15 @@
             "en": "Pursuit of True Beauty"
           },
           "composition": {
-            "front": [],
-            "back": []
+            "front": [
+              "Venus",
+              "Nuba"
+            ],
+            "back": [
+              "Wenshen",
+              "Anubis",
+              "Freya"
+            ]
           }
         },
         {
