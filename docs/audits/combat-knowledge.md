@@ -87,6 +87,25 @@ Die Regel `mazu.injured_callback_hp_rise.v1` prüft die enge Frage, ob die Empf�
 
 Diese Messung ist auf bereits ausgelöste Callbacks konditioniert. Ein fehlender Cast oder ein verwundeter Verbündeter, für den kein Callback auftrat, geht nicht in diesen Nenner ein. Eine exemplarische Guide-Aussage lautet „Im aufgezeichneten Allianzboss-Kampf stiegen bei beiden erfassten Heilungen an einem zuvor verletzten verbündeten Ziel dessen HP.“ Für einen allgemeinen Mechanikstatus fehlen Build, Investitionsvarianten und die Auswahlgegenprobe.
 
+### Prüfregeln für alle fünf Pilothelden (Stand 11. Dezember 2026, nach dem ersten Bericht)
+
+Jede Regel steht mit Frage, Regel für berechtigte Fälle, Ergebnis, Alternativerklärungen und Grenzen in [rules.json](../../scripts/combat_knowledge/rules.json) unter `opportunity_rules`; der Klassifizierer liegt in [opportunities.py](../../scripts/combat_knowledge/opportunities.py). Der Store bildet je Regel eine versionierte Aussage der Ebene 3 mit Evidenzblock. `eligible` umfasst bestätigt, fehlgeschlagen und unbeobachtbar. `independent_battles` zählt Kämpfe mit mindestens einem entschiedenen Fall; Kämpfe mit gleichem Modus, gleicher Stage und gleichem Seed zählen einmal. Kontextdimensionen ohne Wert erscheinen als `unknown` und tragen nicht zu `distinct_known_contexts` bei. Der Status ist vorläufig: `contradicted` bei mindestens einem Gegenbeispiel, sonst `observed` bei Bestätigungen, sonst `unknown`. `supported` und `validated` vergibt das System noch nicht.
+
+| Regel | Berechtigt / bestätigt / Gegenbeispiel | Unklar / nicht berechtigt | Unabhängige Kämpfe | Status |
+|---|---:|---:|---:|---|
+| `mazu.injured_callback_hp_rise.v1` | 14 / 14 / 0 | 0 / 44 | 4 | observed |
+| `zeus.hits_per_living_enemy.v1` | 28 / 21 / 7 | 6 / 45 | 8 | contradicted |
+| `heket.replacement_at_base_limit.v1` | 0 / 0 / 0 | 28 / 0 | 0 | unknown |
+| `athena.first_cast_shield_targets.v1` | 0 / 0 / 0 | 68 / 0 | 0 | unknown |
+| `chaos.post_expansion_multiplier_rise.v1` | 5 / 5 / 0 | 0 / 13 | 1 | observed |
+
+- **Zeus.** Ein Gegner zählt, wenn er vor dem Cast als Kampfeinheit aufgezeichnet ist und bis zum nächsten 50051x-Start oder Kampfende lebt. In der Kampagne sterben die meisten Ziele vorher und sind nicht berechtigt. Beschworene Gegner sind *ambiguous*, weil offen ist, ob „all units“ sie einschließt. Der Spieler-Avatar `H_MainPlayer` ist keine Kampfeinheit. Die sieben Gegenbeispiele bleiben mit Ziel und Trefferzahl erhalten: Anubis (Turm 727) erhielt in drei Kämpfen keinen Treffer, der Allianzboss in einem Fenster keinen, ein Freundeskampf-Ziel fünf. Mögliche Ursachen (Unverwundbarkeit, Unsichtbarkeit, Echos, verzögerte Blitze) sind nicht geprüft.
+- **Chaos.** Multiplikator = `power` der ersten passenden DAMAGE-Zeile geteilt durch `CurAtk` aus einem Snapshot im selben Tick. Im Allianzbosskampf lag er bei 7,0 / 7,0 / 7,45 / 10,0 / 13,0 / 16,97 / 19,0 / 22,0 / 26,78 über neun Casts. Die Regel nimmt vier Casts für Erschaffung und Ausdehnung an. Bereits der vierte Cast steigt, und die Schritte von rund 3,0 weichen von den deklarierten 200 % ab. Beides ist beobachtet, nicht erklärt: ATK-Änderung zwischen Snapshot und Treffer, weitere Modifikatoren oder eine andere Zählung der Ausdehnungen sind offen. Es bleibt ein einzelner Kampf.
+- **Heqet.** In 28 Beschwörungen lebten bereits mindestens drei eigene Frösche; in 26 davon starb im selben Tick genau ein eigener Frosch. Weil Relikt und aktuelle Frosch-HP fehlen, ist die aktive Grenze unbekannt und jeder Fall *ambiguous*.
+- **Athena.** Schild 20062401 wurde nur bei Athena selbst aufgezeichnet (9 der 10 Athena-Kandidaten), bei keinem der 58 anderen Kandidaten. Ohne Aura-Radius und Positionen zum Cast-Zeitpunkt ist keiner davon entscheidbar.
+
+Ein erneuter Import desselben Berichts ändert keine Aussage. Eine neue Analyse derselben Quelldatei ersetzt den gespeicherten Kampf, die Regelaussage erhält eine neue Revision. Eine abweichende Quelldatei unter derselben Kampf-ID wird abgelehnt.
+
 ## 5. Ausführung, Aufwand und nächste Ausbaustufen
 
 Vom Repository-Stamm aus, mit Python-Standardbibliothek und getrenntem Ausgabeordner:

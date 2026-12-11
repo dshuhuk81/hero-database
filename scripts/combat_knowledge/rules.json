@@ -142,6 +142,93 @@
       ]
     }
   },
+  "opportunity_rules": {
+    "mazu.injured_callback_hp_rise.v1": {
+      "hero": "mazu",
+      "mechanic": "targeted_heal",
+      "question": "Does an already recorded Mazu 20133x heal callback raise the HP of an injured ally?",
+      "eligibility": "Explicit skill 20133x, source and target confirmed in camp 1 with known instances, target HP before the callback strictly between 0 and max HP.",
+      "outcome": "confirmed when HP after the callback is higher than before, failed when it is not.",
+      "alternatives": [
+        "heal reduction or anti-heal on the target",
+        "callback recorded before the HP write"
+      ],
+      "limitations": [
+        "Conditioned on callbacks that fired; casts without a callback and the weakest-target selection are not tested."
+      ]
+    },
+    "zeus.hits_per_living_enemy.v1": {
+      "hero": "zeus",
+      "mechanic": "multi_hit",
+      "question": "Does every enemy that is alive through a Zeus 50051x cast window take the declared number of hits?",
+      "eligibility": "Enemy instance (camp -1) recorded before the cast start and not dead before it; the window runs from the cast start to the next 50051x start of the same Zeus instance or BATTLE_END. An enemy that dies inside the window is ineligible.",
+      "outcome": "confirmed when the enemy has exactly the declared number of 50051x DAMAGE rows from this Zeus instance in the window, failed otherwise.",
+      "params": {
+        "declared_hits": 3
+      },
+      "alternatives": [
+        "enemy untargetable, out of range or invisible",
+        "dodge or immunity without a DAMAGE row",
+        "delayed bolts of the previous cast inside this window",
+        "Echoes adding hits"
+      ],
+      "limitations": [
+        "Source wording says all units; allies are not checked.",
+        "Hits are linked by skill ID and instance, not by an explicit cast-to-hit reference."
+      ]
+    },
+    "heket.replacement_at_base_limit.v1": {
+      "hero": "heket",
+      "mechanic": "summon_limit",
+      "question": "When Heqet summons at the frog limit, is the owned frog with the lowest HP replaced?",
+      "eligibility": "A new frog of this Heqet instance while at least the base limit of her frogs is alive. Eligible only when the active limit is known; the relic can change it.",
+      "outcome": "confirmed when the frog removed in the same tick had the lowest HP of the living owned frogs at that tick, failed when another frog was removed.",
+      "params": {
+        "base_frog_limit": 3
+      },
+      "alternatives": [
+        "ordinary death in the same tick",
+        "different active relic limit",
+        "stale HP snapshot"
+      ],
+      "limitations": [
+        "Relic state and current frog HP are not captured, so every case stays ambiguous until both are recorded."
+      ]
+    },
+    "athena.first_cast_shield_targets.v1": {
+      "hero": "athena",
+      "mechanic": "area_shield",
+      "question": "Does the first Aegis of Halo cast shield every living ally inside the aura?",
+      "eligibility": "Living camp-1 unit at the first 200624 start of this Athena instance, and inside the aura at that moment. Aura radius and positions at cast time are not captured, so inside/outside is unknown.",
+      "outcome": "confirmed when the ally receives shield 20062401 from this Athena between cast start and cast end, failed when it does not.",
+      "alternatives": [
+        "ally outside the aura",
+        "shield recorded under another buff ID",
+        "ally moved during the cast"
+      ],
+      "limitations": [
+        "Without aura radius and positions every candidate is ambiguous; received_shield is still recorded as an observation."
+      ]
+    },
+    "chaos.post_expansion_multiplier_rise.v1": {
+      "hero": "chaos",
+      "mechanic": "repeat_cast_growth",
+      "question": "After the expansion casts, does each further Universal Ruin cast deal a higher immediate ATK multiplier than the cast before?",
+      "eligibility": "Universal Ruin (50121x) start of the same Chaos instance after the creating cast and the declared expansions.",
+      "outcome": "multiplier = power of the first matching DAMAGE after the start divided by CurAtk from a snapshot of the same instance in the cast tick. confirmed when it is higher than the previous cast's multiplier, failed when it is not, unobservable when either multiplier is missing.",
+      "params": {
+        "expansion_casts": 4
+      },
+      "alternatives": [
+        "ATK changed between snapshot and hit",
+        "other damage modifiers in power",
+        "field replaced instead of grown"
+      ],
+      "limitations": [
+        "Assumes the creating cast plus three expansions; the declared text does not say whether the creating cast counts as an expansion."
+      ]
+    }
+  },
   "ontology_fields": [
     "source",
     "trigger",

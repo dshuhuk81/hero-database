@@ -4,7 +4,8 @@ import sqlite3
 import tempfile
 import unittest
 
-from scripts.combat_knowledge.store import consolidate, guide, initialize
+from scripts.combat_knowledge.opportunities import CLASSIFIERS
+from scripts.combat_knowledge.store import consolidate, guide, initialize, rule_evidence
 from scripts.combat_knowledge_poc import heal_opportunity, iter_battles
 
 
@@ -133,6 +134,122 @@ class CombatKnowledgePocTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Conflicting"):
             list(iter_battles([self.root]))
 
+    def test_every_catalog_rule_has_a_classifier(self):
+        catalog = json.loads((ROOT / "scripts/combat_knowledge/rules.json").read_text())
+        self.assertEqual(set(catalog["opportunity_rules"]), set(CLASSIFIERS))
+        for rule in catalog["opportunity_rules"].values():
+            self.assertIn(rule["mechanic"], catalog["templates"])
+            self.assertEqual(catalog["bindings"][rule["hero"]][1], rule["mechanic"])
+
+    def test_zeus_hits_are_judged_per_enemy_alive_through_the_window(self):
+        cast = {"kind": "PLAYER_SKILL", "hero": "H_ZhouSi", "instance": "@z", "camp": "1",
+                "skill": "500514", "phase": "start", "ms": "1000"}
+        hit = {"kind": "DAMAGE", "src": "H_ZhouSi", "src_instance": "@z", "src_camp": "1",
+               "dst_camp": "-1", "skill": "500514", "out": "5", "ms": "1200"}
+        rows = [lineup("H_ZhouSi", "@z"), lineup("M_A", "@a", "-1"), lineup("M_B", "@b", "-1"),
+                lineup("M_C", "@c", "-1"), cast,
+                dict(hit, dst_instance="@a"), dict(hit, dst_instance="@a"), dict(hit, dst_instance="@a"),
+                dict(hit, dst_instance="@b"), dict(hit, dst_instance="@c"),
+                {"kind": "PLAYER_DEAD", "hero": "M_C", "instance": "@c", "camp": "-1", "ms": "1300"},
+                lineup("M_Late", "@late", "-1"), dict(cast, phase="end", ms="2000"),
+                {"kind": "BATTLE_END", "ms": "5000"}]
+        write_capture(self.root / "session_test/01_stage_5229", "zeus-hits", rows)
+        battle, = iter_battles([self.root])
+        trials = battle["opportunities"]["zeus.hits_per_living_enemy.v1"]
+        outcomes = {t["details"]["target"]: (t["outcome"], t["details"]["hits"]) for t in trials}
+        self.assertEqual(outcomes, {"@a": ("confirmed", 3), "@b": ("failed", 1), "@c": ("ineligible", 1)})
+        self.assertEqual(trials[0]["line"], 5)
+
+    def test_zeus_ignores_dead_enemies_and_non_combatants(self):
+        rows = [lineup("H_ZhouSi", "@z"), lineup("M_A", "@a", "-1"),
+                {"kind": "PLAYER_DEAD", "hero": "M_A", "instance": "@a", "camp": "-1"},
+                {"kind": "BUFF_REMOVE", "dst": "M_A", "dst_instance": "@a", "id": "1"},
+                {"kind": "COMBATANT_SNAPSHOT", "hero": "H_MainPlayer", "instance": "defender_main_player",
+                 "camp": "-1"},
+                {"kind": "PLAYER_SKILL", "hero": "H_ZhouSi", "instance": "@z", "camp": "1",
+                 "skill": "500514", "phase": "start"},
+                {"kind": "BATTLE_END"}]
+        write_capture(self.root / "session_test/01_stage_5229", "zeus-dead", rows)
+        battle, = iter_battles([self.root])
+        self.assertEqual(battle["opportunities"]["zeus.hits_per_living_enemy.v1"], [])
+
+    def test_zeus_summoned_enemies_are_ambiguous_before_outcome(self):
+        rows = [lineup("H_ZhouSi", "@z"),
+                {"kind": "COMBATANT_SNAPSHOT", "hero": "M_Totem", "instance": "@t", "camp": "-1",
+                 "master": "M_Caster"},
+                {"kind": "PLAYER_SKILL", "hero": "H_ZhouSi", "instance": "@z", "camp": "1",
+                 "skill": "500514", "phase": "start"},
+                {"kind": "BATTLE_END"}]
+        write_capture(self.root / "session_test/01_stage_5229", "zeus-summon", rows)
+        battle, = iter_battles([self.root])
+        trial, = battle["opportunities"]["zeus.hits_per_living_enemy.v1"]
+        self.assertEqual((trial["outcome"], trial["details"]["hits"]), ("ambiguous", 0))
+        self.assertIn("summoned", trial["reason"])
+
+    def test_zeus_window_without_battle_end_is_unobservable(self):
+        rows = [lineup("H_ZhouSi", "@z"), lineup("M_A", "@a", "-1"),
+                {"kind": "PLAYER_SKILL", "hero": "H_ZhouSi", "instance": "@z", "camp": "1",
+                 "skill": "500514", "phase": "start"}]
+        write_capture(self.root / "session_test/01_stage_5229", "zeus-open", rows)
+        battle, = iter_battles([self.root])
+        trial, = battle["opportunities"]["zeus.hits_per_living_enemy.v1"]
+        self.assertEqual(trial["outcome"], "unobservable")
+
+    def test_heqet_at_base_limit_stays_ambiguous_without_relic_state(self):
+        frog = {"kind": "SUMMON_CREATE", "master": "H_HaiKuiTe", "master_instance": "@h",
+                "summon": "H_HaiKuiTe_Frog", "camp": "1", "ms": "4000"}
+        rows = [lineup("H_HaiKuiTe", "@h")]
+        rows += [dict(frog, summon_instance=f"@f{i}", ms="1000") for i in range(3)]
+        rows += [{"kind": "PLAYER_DEAD", "hero": "H_HaiKuiTe_Frog", "instance": "@f1", "camp": "1", "ms": "4000"},
+                 dict(frog, summon_instance="@f3")]
+        write_capture(self.root / "session_test/01_stage_5229", "frogs", rows)
+        battle, = iter_battles([self.root])
+        trial, = battle["opportunities"]["heket.replacement_at_base_limit.v1"]
+        self.assertEqual(trial["outcome"], "ambiguous")
+        self.assertIn("relic", trial["reason"])
+        self.assertEqual(trial["details"]["removed_same_tick"], ["@f1"])
+        self.assertEqual(trial["details"]["living_before"], 3)
+
+    def test_athena_recipients_without_aura_radius_are_ambiguous(self):
+        cast = {"kind": "PLAYER_SKILL", "hero": "H_YaDianNa", "instance": "@a", "camp": "1",
+                "skill": "200624", "phase": "start", "ms": "2000"}
+        shield = {"kind": "BUFF_ADD", "src": "H_YaDianNa", "src_instance": "@a", "dst_instance": "@a",
+                  "id": "20062401", "via": "data", "ms": "2000"}
+        rows = [lineup("H_YaDianNa", "@a"), lineup("H_Ally", "@b"), lineup("M_X", "@x", "-1"),
+                cast, shield, dict(cast, phase="end", ms="2500"), dict(cast, ms="9000")]
+        write_capture(self.root / "session_test/01_stage_5229", "aura", rows)
+        battle, = iter_battles([self.root])
+        trials = battle["opportunities"]["athena.first_cast_shield_targets.v1"]
+        self.assertEqual({t["details"]["candidate"]: t["details"]["received_shield"] for t in trials},
+                         {"@a": True, "@b": False})
+        self.assertEqual({t["outcome"] for t in trials}, {"ambiguous"})
+
+    def test_chaos_multiplier_needs_same_tick_attack_snapshot(self):
+        def cast(ms):
+            return {"kind": "PLAYER_SKILL", "hero": "H_KaESi", "instance": "@c", "camp": "1",
+                    "skill": "501214", "phase": "start", "ms": str(ms)}
+
+        def snap(ms, atk):
+            return {"kind": "COMBATANT_SNAPSHOT", "hero": "H_KaESi", "instance": "@c", "camp": "1",
+                    "CurAtk": str(atk), "ms": str(ms)}
+
+        def hit(ms, power):
+            return {"kind": "DAMAGE", "src": "H_KaESi", "src_instance": "@c", "src_camp": "1",
+                    "dst_camp": "-1", "skill": "501214", "power": str(power), "ms": str(ms)}
+
+        rows = [lineup("H_KaESi", "@c")]
+        for ordinal in range(1, 5):
+            rows += [snap(ordinal * 100, 10), cast(ordinal * 100), hit(ordinal * 100 + 1, 70)]
+        rows += [snap(500, 10), cast(500), hit(501, 90),   # rises -> confirmed
+                 snap(600, 10), cast(600), hit(601, 90),   # equal -> failed
+                 cast(700), hit(701, 200)]                  # no snapshot -> unobservable
+        write_capture(self.root / "session_test/01_stage_5229", "chaos-steps", rows)
+        battle, = iter_battles([self.root])
+        trials = battle["opportunities"]["chaos.post_expansion_multiplier_rise.v1"]
+        self.assertEqual([t["outcome"] for t in trials],
+                         ["ineligible"] * 4 + ["confirmed", "failed", "unobservable"])
+        self.assertEqual(trials[4]["details"]["multiplier"], 9.0)
+
     @unittest.skipUnless((ARCHIVE / "events.jsonl").is_file(), "local Chaos archive unavailable")
     def test_archived_observations_point_back_to_raw_rows(self):
         battle, = iter_battles([ARCHIVE])
@@ -147,12 +264,102 @@ class CombatKnowledgePocTests(unittest.TestCase):
                     self.assertEqual(str(row["seq"]), str(evidence["seq"]))
 
 
+RULE = "mazu.injured_callback_hp_rise.v1"
+
+
+def battle(capture_id, outcomes, mode="stage", stage="5229", seed="1", build=None, source=None):
+    trials = [{"file": f"s/{capture_id}/events.jsonl", "line": i, "seq": str(i), "ms": 0,
+               "outcome": outcome, "reason": None, "details": {}}
+              for i, outcome in enumerate(outcomes, 1)]
+    return {"capture_id": capture_id, "source_sha256": source or "sha-" + capture_id,
+            "context": {"mode": mode, "stage": stage, "seed": seed, "client_build": build,
+                        "investment": None, "recorded_lineup_rows": []},
+            "observations": {}, "opportunities": {RULE: trials}}
+
+
+def report(*battles):
+    return {"schema_version": 2, "battles": list(battles)}
+
+
+class RuleEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        initialize(self.db)
+
+    def evidence(self):
+        return rule_evidence(self.db, RULE)
+
+    def test_repeated_events_in_one_battle_count_as_one_battle(self):
+        consolidate(self.db, report(battle("a", ["confirmed"] * 5), battle("b", ["confirmed"], seed="2")))
+        evidence = self.evidence()
+        self.assertEqual(evidence["evidence"]["eligible"], 6)
+        self.assertEqual(evidence["evidence"]["confirmed"], 6)
+        self.assertEqual(evidence["evidence"]["independent_battles"], 2)
+        self.assertEqual(evidence["status"], "observed")
+
+    def test_same_mode_stage_and_seed_is_not_independent(self):
+        consolidate(self.db, report(battle("a", ["confirmed"]), battle("copy", ["confirmed"])))
+        self.assertEqual(self.evidence()["evidence"]["independent_battles"], 1)
+
+    def test_unknown_context_dimensions_add_no_diversity(self):
+        consolidate(self.db, report(battle("a", ["confirmed"]), battle("b", ["confirmed"], seed="2"),
+                                    battle("c", ["confirmed"], mode="tower", seed="3")))
+        evidence = self.evidence()
+        self.assertEqual(evidence["coverage"]["mode"], {"stage": 2, "tower": 1})
+        self.assertEqual(evidence["coverage"]["client_build"], {"unknown": 3})
+        self.assertEqual(evidence["evidence"]["distinct_known_contexts"], 0)
+
+    def test_failed_opportunity_is_kept_as_counterexample(self):
+        consolidate(self.db, report(battle("a", ["confirmed", "failed", "unobservable", "ineligible"])))
+        evidence = self.evidence()
+        self.assertEqual(evidence["status"], "contradicted")
+        self.assertEqual(evidence["evidence"]["eligible"], 3)
+        self.assertEqual(evidence["evidence"]["ineligible"], 1)
+        self.assertEqual([c["ref"] for c in evidence["counterexamples"]], ["s/a/events.jsonl:2"])
+
+    def test_missing_outcomes_do_not_refute_or_support(self):
+        consolidate(self.db, report(battle("a", ["unobservable", "ambiguous", "ineligible"])))
+        evidence = self.evidence()
+        self.assertEqual(evidence["status"], "unknown")
+        self.assertEqual(evidence["evidence"]["independent_battles"], 0)
+        self.assertEqual(evidence["counterexamples"], [])
+
+    def test_reimport_keeps_evidence_and_reanalysis_replaces_battle(self):
+        consolidate(self.db, report(battle("a", ["confirmed"])))
+        first = self.evidence()
+        consolidate(self.db, report(battle("a", ["confirmed"])))
+        self.assertEqual(self.evidence(), first)
+        consolidate(self.db, report(battle("a", ["failed"])))
+        self.assertEqual(self.evidence()["evidence"]["confirmed"], 0)
+        self.assertEqual(self.evidence()["evidence"]["failed"], 1)
+        history = self.db.execute("SELECT COUNT(*) FROM revision WHERE claim=?", (RULE,)).fetchone()[0]
+        self.assertEqual(history, 2)
+
+    def test_changed_source_under_same_capture_id_is_rejected(self):
+        consolidate(self.db, report(battle("a", ["confirmed"])))
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            consolidate(self.db, report(battle("a", ["confirmed"], source="other")))
+
+    def test_guide_states_rule_denominator_and_counterexamples(self):
+        consolidate(self.db, report(battle("a", ["confirmed", "failed", "ambiguous"])))
+        text = guide(self.db, "mazu")
+        self.assertIn(f"Prüfregel {RULE} (contradicted)", text)
+        self.assertIn("2 berechtigte Fälle in 1 unabhängigen Kämpfen", text)
+        self.assertIn("1 Gegenbeispiele", text)
+        self.assertIn("1 unklar", text)
+
+    def test_rule_claim_depends_on_skill_source(self):
+        consolidate(self.db, report(battle("a", ["confirmed"])))
+        self.assertEqual(self.evidence()["depends_on"][0]["claim_id"], "mazu.skill_1")
+
+
 class KnowledgeStoreTests(unittest.TestCase):
-    def test_reimport_is_idempotent_and_guide_only_uses_declared_claims(self):
+    def test_reimport_is_idempotent_and_guide_renders_declared_claims(self):
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)
         initialize(db)
-        report = {"schema_version": 1, "battles": []}
+        report = {"schema_version": 2, "battles": []}
         consolidate(db, report)
         first = db.execute("SELECT claim, hash FROM revision ORDER BY claim").fetchall()
         consolidate(db, report)
@@ -166,7 +373,7 @@ class KnowledgeStoreTests(unittest.TestCase):
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)
         initialize(db)
-        report = {"schema_version": 1, "battles": []}
+        report = {"schema_version": 2, "battles": []}
         catalog = {"version": 1, "bindings": {"chaos": ["skill_1", "growth"]},
                    "templates": {"growth": {"trigger": "recast"}}}
         with tempfile.TemporaryDirectory() as temp:

@@ -47,10 +47,69 @@ def revision(db, claim, body):
     return {"claim_id": claim, "revision": version}
 
 
+DECIDED = ("confirmed", "failed")
+ELIGIBLE = DECIDED + ("unobservable",)
+CONTEXT_DIMENSIONS = ("mode", "client_build", "investment")
+
+
+def independence_key(battle):
+    """Fights sharing mode, stage and seed are treated as one independent observation."""
+    context = battle["context"]
+    if context.get("seed") in (None, ""):
+        return ("source", battle["source_sha256"])
+    return ("seed", context.get("mode"), context.get("stage"), str(context["seed"]))
+
+
+def aggregate(rule_id, rule, battles):
+    """Evidence for one rule over stored battles. Counts no thresholds and no confidence score."""
+    counts = dict.fromkeys(("confirmed", "failed", "ineligible", "ambiguous", "unobservable"), 0)
+    decided, confirming, reasons, counterexamples = set(), set(), {}, []
+    coverage = {dimension: {} for dimension in CONTEXT_DIMENSIONS}
+    contexts = set()
+    for battle in battles:
+        trials = battle.get("opportunities", {}).get(rule_id, [])
+        for trial in trials:
+            counts[trial["outcome"]] += 1
+            if trial.get("reason"):
+                reasons[trial["reason"]] = reasons.get(trial["reason"], 0) + 1
+            if trial["outcome"] == "failed":
+                counterexamples.append({"ref": f"{trial['file']}:{trial['line']}", "details": trial["details"]})
+        if not any(trial["outcome"] in DECIDED for trial in trials):
+            continue
+        key = independence_key(battle)
+        decided.add(key)
+        if any(trial["outcome"] == "confirmed" for trial in trials):
+            confirming.add(key)
+        values = tuple(battle["context"].get(dimension) for dimension in CONTEXT_DIMENSIONS)
+        for dimension, value in zip(CONTEXT_DIMENSIONS, values):
+            label = "unknown" if value in (None, "") else str(value)
+            coverage[dimension][label] = coverage[dimension].get(label, 0) + 1
+        if all(value not in (None, "") for value in values):
+            contexts.add(values)
+    if counts["failed"]:
+        status = "contradicted"
+    elif counts["confirmed"]:
+        status = "observed"
+    else:
+        status = "unknown"
+    return {
+        "rule": rule_id, "hero": rule["hero"], "mechanic": rule["mechanic"], "level": 3,
+        "claim_type": "mechanical_rule", "statement": rule["question"], "status": status,
+        "eligibility": rule["eligibility"], "outcome": rule["outcome"],
+        "evidence": dict(counts, eligible=sum(counts[name] for name in ELIGIBLE),
+                         independent_battles=len(decided), battles_with_confirmation=len(confirming),
+                         distinct_known_contexts=len(contexts)),
+        "coverage": coverage, "counterexamples": counterexamples,
+        "unresolved_reasons": dict(sorted(reasons.items())),
+        "alternatives": rule.get("alternatives", []), "limitations": rule.get("limitations", []),
+    }
+
+
 def consolidate(db, report, root=ROOT, catalog=None):
-    if report.get("schema_version") != 1 or not isinstance(report.get("battles"), list):
-        raise ValueError("Expected battle observation report schema 1")
+    if report.get("schema_version") != 2 or not isinstance(report.get("battles"), list):
+        raise ValueError("Expected battle observation report schema 2, rerun combat_knowledge_poc.py")
     catalog = catalog or json.loads(RULES.read_text())
+    sources = {}
     with db:
         for hero, (skill_id, mechanic) in catalog["bindings"].items():
             file = Path("src/data/heroes") / (hero + ".json")
@@ -67,28 +126,31 @@ def consolidate(db, report, root=ROOT, catalog=None):
             if reviewed:
                 ontology.update(binding["properties"])
             ontology.update(source=source["claim_id"], provenance=[source])
-            revision(db, hero + "." + mechanic, {
+            sources[hero] = [source]
+            sources[hero].append(revision(db, hero + "." + mechanic, {
                 "hero": hero, "mechanic": mechanic, "ontology": ontology, "status": "unknown", "depends_on": [source],
                 "analysis_version": catalog["version"], "binding_reviewed": reviewed,
                 **catalog["templates"][mechanic],
                 "validation": "Check the predicted outcome in eligible opportunities with complete observables; retain counterexamples and compare matched conditions.",
-            })
+            }))
         for battle in report["battles"]:
             key = battle["capture_id"]
             content = encode(battle)
             if not key:
                 raise ValueError("Missing capture ID")
+            fingerprint = battle["source_sha256"]
             previous = db.execute("SELECT body FROM battle WHERE capture_id=?", (key,)).fetchone()
-            if previous and previous[0] != content:
+            if previous and json.loads(previous[0]).get("source_sha256") != fingerprint:
                 raise ValueError(f"Conflicting capture revision {key}, review both input reports")
             if previous:
-                continue
-            fingerprint = battle["source_sha256"]
-            duplicate = db.execute("SELECT capture_id FROM battle WHERE json_extract(body, '$.source_sha256')=?",
-                                   (fingerprint,)).fetchone()
-            if duplicate:
-                raise ValueError(f"Source already imported as {duplicate[0]}, review alias {key}")
-            db.execute("INSERT INTO battle VALUES (?, ?)", (key, content))
+                # Same source file, newer analysis: replace it. Claims keep their revision history.
+                db.execute("UPDATE battle SET body=? WHERE capture_id=?", (content, key))
+            else:
+                duplicate = db.execute("SELECT capture_id FROM battle WHERE json_extract(body, '$.source_sha256')=?",
+                                       (fingerprint,)).fetchone()
+                if duplicate:
+                    raise ValueError(f"Source already imported as {duplicate[0]}, review alias {key}")
+                db.execute("INSERT INTO battle VALUES (?, ?)", (key, content))
             for hero, obs in battle["observations"].items():
                 if not obs["count"]:
                     continue
@@ -100,6 +162,17 @@ def consolidate(db, report, root=ROOT, catalog=None):
                     "mode": context["mode"], "stage": context["stage"], "game_version": context["client_build"],
                     "analysis_version": report["schema_version"],
                 })
+        battles = [json.loads(body) for (body,) in db.execute("SELECT body FROM battle ORDER BY capture_id")]
+        for rule_id, rule in catalog.get("opportunity_rules", {}).items():
+            body = aggregate(rule_id, rule, battles)
+            body.update(depends_on=sources.get(rule["hero"], []), analysis_version=catalog["version"])
+            revision(db, rule_id, body)
+
+
+def rule_evidence(db, rule_id):
+    row = db.execute("SELECT r.body FROM revision r JOIN current c ON c.claim=r.claim AND c.hash=r.hash "
+                     "WHERE r.claim=?", (rule_id,)).fetchone()
+    return json.loads(row[0]) if row else None
 
 
 def guide(db, hero):
@@ -111,7 +184,15 @@ def guide(db, hero):
         row = json.loads(raw)
         if row["hero"] != hero:
             continue
-        if row.get("status") == "observed":
+        if row.get("rule"):
+            ev = row["evidence"]
+            result.append(
+                f"Prüfregel {row['rule']} ({row['status']}): {row['statement']} "
+                f"{ev['eligible']} berechtigte Fälle in {ev['independent_battles']} unabhängigen Kämpfen: "
+                f"{ev['confirmed']} bestätigt, {ev['failed']} Gegenbeispiele, {ev['unobservable']} ohne "
+                f"beobachtbares Ergebnis; {ev['ambiguous']} unklar, {ev['ineligible']} nicht berechtigt. "
+                f"Grenzen: {' '.join(row['limitations']) or 'keine dokumentiert'} · Claim {claim}@{version[:12]}")
+        elif row.get("status") == "observed":
             source = row["source"]
             result.append(f"Aufzeichnung {row['capture_id']} ({row['mode']}, {row['stage']})"
                           f" · {row['statement']} Quelle: {source['file']}:{source['line']}"

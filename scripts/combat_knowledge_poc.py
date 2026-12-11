@@ -6,6 +6,13 @@ import json
 import sys
 from pathlib import Path
 
+try:
+    from .combat_knowledge.opportunities import classify, heal_opportunity  # noqa: F401
+except ImportError:  # run as a script: scripts/ is on sys.path
+    from combat_knowledge.opportunities import classify, heal_opportunity  # noqa: F401
+
+CATALOG = json.loads((Path(__file__).resolve().parent / 'combat_knowledge' / 'rules.json').read_text())
+
 
 NAMES = {
     'zeus': 'H_ZhouSi', 'chaos': 'H_KaESi', 'heket': 'H_HaiKuiTe',
@@ -31,28 +38,6 @@ def integer(value):
         return int(value)
     except (TypeError, ValueError):
         return None
-
-
-def heal_opportunity(row, source_camps, target_camps):
-    """Classify a Mazu 20133x callback, independent of the subsequent HP change."""
-    skill = str(row.get('skill', ''))
-    if (row.get('kind') != 'HEAL' or row.get('src') != NAMES['mazu']
-            or len(skill) != 6 or not skill.isdigit() or not skill.startswith('20133')):
-        return None
-    if source_camps == {'-1'} or target_camps == {'-1'}:
-        return 'ineligible'
-    if (source_camps != {'1'} or target_camps != {'1'}
-            or not known(row.get('src_instance')) or not known(row.get('dst_instance'))):
-        return 'ambiguous'
-    before, maximum = integer(row.get('before')), integer(row.get('max_hp'))
-    if before is None or maximum is None or maximum <= 0 or not 0 <= before <= maximum:
-        return 'ambiguous'
-    if before == 0 or before == maximum:
-        return 'ineligible'
-    after = integer(row.get('after'))
-    if after is None or not 0 <= after <= maximum:
-        return 'unobservable'
-    return 'confirmed' if after > before else 'failed'
 
 
 def examine(path, manifest, rows):
@@ -99,11 +84,6 @@ def examine(path, manifest, rows):
             return str(direct) == '1'
         return camps.get(row.get(prefix + 'instance')) == {'1'}
 
-    def camp_set(row, prefix):
-        direct = known(row.get(prefix + 'camp'))
-        return {str(direct)} if direct is not None else camps.get(row.get(prefix + 'instance'), set())
-
-    heal_trials = []
     first_cast = {}
     seen_frogs = set()
     immunity_ids = {}
@@ -114,12 +94,6 @@ def examine(path, manifest, rows):
         ms = integer(row.get('ms'))
         skill = str(row.get('skill', ''))
         actor = row.get('src')
-        if kind == 'HEAL' and actor == NAMES['mazu']:
-            outcome = heal_opportunity(row, camp_set(row, 'src_'), camp_set(row, 'dst_'))
-            if outcome:
-                heal_trials.append({'line': line, 'seq': row.get('seq'), 'file': str(events),
-                                    'outcome': outcome, 'before': row.get('before'),
-                                    'after': row.get('after'), 'max_hp': row.get('max_hp')})
         fields = {}
         if any(row.get(field) == NAMES['venus'] and allied(row, prefix)
                for field, prefix in (('hero', ''), ('src', 'src_'), ('dst', 'dst_'))):
@@ -221,7 +195,7 @@ def examine(path, manifest, rows):
             ],
         },
         'observations': observations,
-        'opportunities': {'mazu.injured_callback_hp_rise.v1': heal_trials},
+        'opportunities': classify(rows, events, CATALOG),
     }
 
 
@@ -283,4 +257,4 @@ if __name__ == '__main__':
     for battle in battles:
         for warning in battle['context']['warnings']:
             print(f"{battle['capture_id']}: {warning}", file=sys.stderr)
-    print(json.dumps({'schema_version': 1, 'definitions': DEFINITIONS, 'battles': battles}, indent=2))
+    print(json.dumps({'schema_version': 2, 'definitions': DEFINITIONS, 'battles': battles}, indent=2))
