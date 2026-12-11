@@ -15,6 +15,20 @@
         "kind": "declared",
         "evidence": "confirmed",
         "text": "Faction: Clubs. Role: Arcane. Class: Support.",
+        "facts": [
+          {
+            "label": "Faction",
+            "value": "Clubs"
+          },
+          {
+            "label": "Role",
+            "value": "Arcane"
+          },
+          {
+            "label": "Class",
+            "value": "Support"
+          }
+        ],
         "claims": [],
         "dependsOn": [
           "src/data/heroes/heket.json#faction",
@@ -112,7 +126,7 @@
           "section": "behavior",
           "kind": "observed",
           "evidence": "observed",
-          "text": "When Heqet summoned a frog at the frog limit, the frog with the lowest HP was the one removed. Observed in 6 of 6 eligible cases across 2 independent battles.",
+          "text": "Checked: When Heqet summoned a frog at the frog limit, the frog with the lowest HP was the one removed. Observed: 6 of 6 eligible cases matched, across 2 independent battles.",
           "claims": [
             "heket.replacement_at_base_limit.v1"
           ],
@@ -127,12 +141,13 @@
           },
           "sample": {
             "eligible": 6,
-            "battles": 2
+            "battles": 2,
+            "confirmed": 6
           },
           "limitations": [
-            "The active limit follows from the measured relic tier; without it the limit is unknown. Frog HP is replayed from spawn snapshots, hits and heals (HP gained or lost inside the same tick keeps a case open). Equal lowest HP is a tie with unknown tie-break, and a disagreement between lowest absolute HP and lowest HP ratio is ambiguous because the skill text does not say which one counts."
+            "The active frog limit follows from the relic level measured in the fight; without it the limit is unknown. Frog HP is rebuilt from the fight log, and HP gained or lost within the same instant keeps a case open. Equal lowest HP is a tie that cannot be resolved, and the skill text does not say whether the lowest absolute HP or the lowest HP share counts, so cases where the two disagree stay open."
           ],
-          "hash": "b72568c0ebd37e50"
+          "hash": "e77088c2cf1f90e9"
         }
       ]
     }
@@ -367,9 +382,9 @@
   "meta": {
     "generatedAt": "2026-12-11",
     "sectionHashes": {
-      "overview": "57c7530ef17af31b",
+      "overview": "0564a0b84d634e3c",
       "mechanics": "cf3e7e5432586c63",
-      "behavior": "07e631fa22fc7a4e",
+      "behavior": "f69e8b47b0ee76d3",
       "dependencies": "b07abde663056cd5",
       "progression": "e9ca87696d189434",
       "gaps": "f521b9581a896020"

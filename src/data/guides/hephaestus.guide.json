@@ -31,6 +31,20 @@
         "kind": "declared",
         "evidence": "confirmed",
         "text": "Faction: Hearts. Role: Arcane. Class: Support.",
+        "facts": [
+          {
+            "label": "Faction",
+            "value": "Hearts"
+          },
+          {
+            "label": "Role",
+            "value": "Arcane"
+          },
+          {
+            "label": "Class",
+            "value": "Support"
+          }
+        ],
         "claims": [],
         "dependsOn": [
           "src/data/heroes/hephaestus.json#faction",
@@ -128,7 +142,7 @@
           "section": "behavior",
           "kind": "observed",
           "evidence": "observed",
-          "text": "Molten Aegis healed the ally with the lowest share of their max HP. Observed in 24 of 24 eligible cases across 10 independent battles.",
+          "text": "Checked: Molten Aegis healed the ally with the lowest share of their max HP. Observed: 24 of 24 eligible cases matched, across 10 independent battles.",
           "claims": [
             "hephaestus.heal_target_lowest_hp_ratio.v1"
           ],
@@ -142,12 +156,13 @@
           },
           "sample": {
             "eligible": 24,
-            "battles": 10
+            "battles": 10,
+            "confirmed": 24
           },
           "limitations": [
             "The skill text names the target (weakest ally) without naming the metric. The share reading was fixed after the first recordings were read: in every case where lowest absolute HP and lowest share disagreed, the healed unit had the lowest share, so these recordings are not an independent test of it. Whether summoned units and the caster count as candidates is not stated; cases where this changes the answer stay ambiguous. HP gained or lost inside the same tick keeps a case open, and an equal lowest share is a tie with unknown tie-break."
           ],
-          "hash": "eb349e1acf1062f7"
+          "hash": "ea6eb9b089c1fd2c"
         }
       ]
     }
@@ -382,9 +397,9 @@
   "meta": {
     "generatedAt": "2026-12-11",
     "sectionHashes": {
-      "overview": "823723f729e37bea",
+      "overview": "a8a538f332b9d523",
       "mechanics": "17d459c359e48a44",
-      "behavior": "b23b4c515d2f74f2",
+      "behavior": "2a554dee3a8a0578",
       "dependencies": "1129a202e56e852c",
       "progression": "8706897ed4ba20f9",
       "gaps": "0b6af8b5883a620d"

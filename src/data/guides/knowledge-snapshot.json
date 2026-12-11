@@ -177,7 +177,7 @@
       },
       "hero": "heket",
       "limitations": [
-        "The active limit follows from the measured relic tier; without it the limit is unknown. Frog HP is replayed from spawn snapshots, hits and heals (HP gained or lost inside the same tick keeps a case open). Equal lowest HP is a tie with unknown tie-break, and a disagreement between lowest absolute HP and lowest HP ratio is ambiguous because the skill text does not say which one counts."
+        "The active frog limit follows from the relic level measured in the fight; without it the limit is unknown. Frog HP is rebuilt from the fight log, and HP gained or lost within the same instant keeps a case open. Equal lowest HP is a tie that cannot be resolved, and the skill text does not say whether the lowest absolute HP or the lowest HP share counts, so cases where the two disagree stay open."
       ],
       "mechanic": "summon_limit",
       "scope": {
@@ -326,8 +326,8 @@
       },
       "hero": "zeus",
       "limitations": [
-        "Source wording says all units; allies are not checked.",
-        "Hits are linked by skill ID and instance, not by an explicit cast-to-hit reference."
+        "The skill text says all units; allied units are not checked.",
+        "A hit is matched to its cast by skill and unit, because the game log does not link hits to casts directly."
       ],
       "mechanic": "multi_hit",
       "scope": {},

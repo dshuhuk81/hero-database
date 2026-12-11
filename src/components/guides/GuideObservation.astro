@@ -1,0 +1,57 @@
+---
+interface Props {
+  statement: {
+    text: string;
+    evidence: string;
+    sample?: { eligible: number; battles: number; confirmed?: number };
+    deviation?: { failed: number; eligible: number };
+    limitations?: string[];
+    scope?: { mode?: string[]; client_build?: string[] };
+  };
+}
+const { statement: s } = Astro.props;
+const sample = s.sample;
+const matched = sample?.confirmed;
+const failed = s.deviation?.failed;
+const chart = sample && sample.eligible > 0 && matched !== undefined && failed !== undefined
+  && matched >= 0 && failed >= 0 && matched + failed === sample.eligible;
+// Separate the generator's two labelled sentences without rewriting its claims.
+const parts = /^Checked: ([\s\S]+?) Observed: ([\s\S]+)$/.exec(s.text);
+const modes = (s.scope?.mode ?? []).map((m) => m.replace(/_/g, " "));
+const unconfirmed = s.evidence !== "confirmed";
+---
+<article class="gp-obs">
+  <div class="gp-obs-main">
+    <div class="gp-obs-metric">
+      {chart ? <>
+        <p class="gp-obs-number">{failed} <span>of {sample!.eligible}</span></p>
+        <p class="gp-obs-caption">eligible cases deviated from the skill text</p>
+        <div class="gp-bar" role="img" aria-label={`${matched} cases matched, ${failed} deviated`}>
+          <span style={`flex: ${matched}`}></span><span style={`flex: ${failed}`}></span>
+        </div>
+        <ul class="gp-legend">
+          <li><i></i>{matched} matched</li>
+          <li><i class="is-dev"></i>{failed} deviated</li>
+          <li>{sample!.battles} independent battles</li>
+        </ul>
+      </> : sample ? <>
+        <p class="gp-obs-number">{matched !== undefined ? matched : sample.eligible} <span>of {sample.eligible}</span></p>
+        <p class="gp-obs-caption">eligible cases {matched !== undefined ? "matched" : "seen"} in {sample.battles} independent battles</p>
+      </> : null}
+      <div class="gp-obs-meta">
+        {unconfirmed && <span class="gp-status">Not confirmed</span>}
+        {modes.length > 0 && <span class="gp-modes">Modes: {modes.join(", ")}</span>}
+      </div>
+    </div>
+    <div class="gp-obs-text">
+      {parts ? <>
+        <div><span class="gp-kicker">What was checked</span><p>{parts[1]}</p></div>
+        <div><span class="gp-kicker">What was observed</span><p>{parts[2]}</p></div>
+      </> : <p>{s.text}</p>}
+    </div>
+  </div>
+  {s.limitations?.length && <div class="gp-limits">
+    <span class="gp-kicker">Limits of this check</span>
+    <ul>{s.limitations.map((limit) => <li>{limit}</li>)}</ul>
+  </div>}
+</article>

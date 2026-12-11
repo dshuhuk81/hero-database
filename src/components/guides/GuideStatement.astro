@@ -1,5 +1,5 @@
 ---
-// One sourced guide statement: text, evidence badge, scope, sample and limitations.
+// One sourced guide statement: text, evidence badge, scope and limitations.
 // Data shape: scripts/hero-guide/generateGuide.mjs. The text is rendered as given, never rewritten.
 import EvidenceBadge from "./EvidenceBadge.astro";
 
@@ -8,7 +8,8 @@ interface Statement {
   label?: string;
   evidence: "confirmed" | "observed" | "untested";
   scope?: { mode?: string[]; client_build?: string[] };
-  sample?: { eligible: number; battles: number };
+  sample?: { eligible: number; battles: number; confirmed?: number };
+  deviation?: { failed: number; eligible: number };
   limitations?: string[];
 }
 interface Props { statement: Statement; }
@@ -16,17 +17,34 @@ const { statement } = Astro.props;
 const modes = (statement.scope?.mode ?? []).map((m) => m.replace(/_/g, " "));
 const builds = statement.scope?.client_build ?? [];
 const limitations = statement.limitations ?? [];
+// The key figure of an observation as a tile: how many cases deviated, or how many matched.
+const tile = statement.deviation
+  ? { value: `${statement.deviation.failed} of ${statement.deviation.eligible}`, name: "eligible cases deviated" }
+  : statement.sample && statement.sample.confirmed !== undefined
+    ? { value: `${statement.sample.confirmed} of ${statement.sample.eligible}`, name: "eligible cases matched" }
+    : null;
+const unconfirmed = statement.evidence !== "confirmed";
 ---
 <div class="gx-stmt">
   {statement.label && <p class="gx-stmt-label">{statement.label}</p>}
+  {tile && (
+    <div class="gx-stmt-tile">
+      <span class="gx-stmt-tile-value">{tile.value}</span>
+      <span class="gx-stmt-tile-name">{tile.name}</span>
+    </div>
+  )}
   <p class="gx-stmt-text">{statement.text}</p>
-  {(statement.evidence !== "confirmed" || modes.length > 0 || builds.length > 0 || statement.sample) && <div class="gx-stmt-meta">
-    {statement.evidence !== "confirmed" && <EvidenceBadge status={statement.evidence} label="Not confirmed" />}
-    {modes.map((m) => <span class="gx-chip">Mode: {m}</span>)}
-    {builds.map((b) => <span class="gx-chip">Build {b}</span>)}
-    {statement.sample && <span class="gx-ng">{statement.sample.eligible} eligible cases, {statement.sample.battles} independent battles</span>}
-  </div>}
+  {(unconfirmed || modes.length > 0 || builds.length > 0) && (
+    <div class="gx-stmt-meta">
+      {unconfirmed && <EvidenceBadge status={statement.evidence} label="Not confirmed" />}
+      {modes.length > 0 && <span class="gx-ng">Modes: {modes.join(", ")}</span>}
+      {builds.length > 0 && <span class="gx-ng">Build {builds.join(", ")}</span>}
+    </div>
+  )}
   {limitations.length > 0 && (
-    <ul class="gx-stmt-limits">{limitations.map((l) => <li>{l}</li>)}</ul>
+    <div class="gx-stmt-limits">
+      <p class="gx-stmt-limits-title">Limits</p>
+      <ul>{limitations.map((l) => <li>{l}</li>)}</ul>
+    </div>
   )}
 </div>

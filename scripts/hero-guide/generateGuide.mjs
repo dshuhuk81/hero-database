@@ -71,6 +71,7 @@ function overviewStatement(hero) {
   return [withHash({
     id: `${hero.id}.overview.identity`, section: "overview", kind: "declared", evidence: "confirmed",
     text: parts.map(([label, key]) => `${label}: ${hero[key]}.`).join(" "),
+    facts: parts.map(([label, key]) => ({ label, value: hero[key] })),
     claims: [], dependsOn: parts.map(([, key]) => `${heroFile(hero)}#${key}`),
   })];
 }
@@ -82,13 +83,14 @@ function ruleStatement(id, claim) {
   if (!modes.length) return null;
   const summary = claim.summary || `Observed behavior of ${humanize(claim.mechanic)}.`;
   const contradicted = claim.status === "contradicted";
+  const matched = `${ev.confirmed} of ${ev.eligible} eligible cases matched`;
   const text = contradicted
-    ? `${summary} Observed: deviates in ${ev.failed} of ${ev.eligible} eligible cases across ${ev.independent_battles} independent battles; cause not established.`
-    : `${summary} Observed in ${ev.confirmed} of ${ev.eligible} eligible cases across ${ev.independent_battles} independent battles.`;
+    ? `Checked: ${summary} Observed: ${matched}, ${ev.failed} deviated, across ${ev.independent_battles} independent battles; cause not established.`
+    : `Checked: ${summary} Observed: ${matched}, across ${ev.independent_battles} independent battles.`;
   return withHash({
     id, section: "behavior", kind: "observed", evidence: "observed", text, claims: [id], dependsOn: [],
     scope: { mode: modes, ...(builds.length ? { client_build: builds } : {}) },
-    sample: { eligible: ev.eligible, battles: ev.independent_battles },
+    sample: { eligible: ev.eligible, battles: ev.independent_battles, confirmed: ev.confirmed },
     limitations: claim.limitations || [],
     ...(contradicted ? { deviation: { failed: ev.failed, eligible: ev.eligible } } : {}),
   });

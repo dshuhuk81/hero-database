@@ -89,6 +89,11 @@ test("numbers must come from the cited sources", () => {
   assert.ok(codes(guide({ overview: { statements: [sample] } })).includes("NUMBER_NOT_IN_SOURCE"));
 });
 
+test("a sample with a confirmed count must equal the store", () => {
+  const wrong = { ...observed, id: "y", sample: { eligible: 6, battles: 2, confirmed: 5 } };
+  assert.ok(codes(guide({ overview: { statements: [wrong] } })).includes("SAMPLE_MISMATCH"));
+});
+
 test("an observed statement needs scope and a sample that matches the store", () => {
   const noScope = { ...observed, id: "x", scope: {} };
   assert.ok(codes(guide({ overview: { statements: [noScope] } })).includes("OBSERVED_NEEDS_SCOPE"));

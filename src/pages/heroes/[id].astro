@@ -5,6 +5,7 @@ import Base from "../../layouts/Base.astro";
 import SupportStrip from "../../components/SupportStrip.astro";
 import SectionTabs from "../../components/SectionTabs.astro";
 import HeroDivineThrone from "../../components/HeroDivineThrone.astro";
+import HeroSkills from "../../components/HeroSkills.astro";
 import { heroes, getHeroById } from "../../data/heroes/withRatings";
 import { localizeHeroData } from "../../data/heroes/localize";
 import { getLocaleFromPathname, localizePath, type Locale } from "../../i18n/config";
@@ -128,31 +129,6 @@ function escapeHtml(text: string): string {
 function highlightNumbers(text: string): string {
   return escapeHtml(text).replace(/(\d+(?:[.,]\d+)?%?)/g, '<span class="num">$1</span>');
 }
-
-const skillCards = [
-  ...(hero.skills ?? [])
-    .map((s: any, i: number) => ({
-      id: s.id ?? `skill_${i + 1}`,
-      name: s.name,
-      kind: s.isUltimate ? "Ultimate" : "",
-      description: s.description ?? "",
-      upgrades: Object.entries(s.upgrades ?? {}) as Array<[string, string]>,
-      icon: s.image || `${R2}/skills/${hero.id}_${s.id ?? `skill_${i + 1}`}.webp`,
-      originalIndex: i,
-      isUltimate: Boolean(s.isUltimate),
-    }))
-    .sort((a: any, b: any) => Number(b.isUltimate) - Number(a.isUltimate) || a.originalIndex - b.originalIndex),
-  ...(hero.relic
-    ? [{
-        id: "relic",
-        name: hero.relic.name,
-        kind: "Relic",
-        description: hero.relic.description ?? "",
-        upgrades: Object.entries(hero.relic.upgrades ?? {}) as Array<[string, string]>,
-        icon: hero.relic.image || `${R2}/skills/${hero.id}_relic.webp`,
-      }]
-    : []),
-];
 
 // ------------------------------------------------------------------- misc chips
 function prettyTag(tag: string): string {
@@ -365,57 +341,7 @@ const tabs = [
           <h2 class="lt-h2 lt-h2-center">Skills</h2>
           <div class="lt-flourish lt-flourish-center"></div>
 
-          <div class="lt-skills">
-            <div class="lt-skill-detail">
-              {skillCards.map((s, i) => (
-                <article class={`lt-skill-panel${i === 0 ? " is-active" : ""}`} data-skill={s.id}>
-                  <header class="lt-skill-head">
-                    <div>
-                      <h3 class="lt-skill-name">{s.name}</h3>
-                      {s.kind && (
-                        <div class="lt-skill-tags">
-                          <span class={`lt-tag lt-tag-${s.kind.toLowerCase()}`}>{s.kind}</span>
-                        </div>
-                      )}
-                    </div>
-                    <img class="lt-skill-icon-lg" src={s.icon} alt="" width="72" height="72" loading="lazy" />
-                  </header>
-
-                  <p class="lt-skill-text" set:html={highlightNumbers(s.description)}></p>
-
-                  {s.upgrades.length > 0 && (
-                    <div class="lt-upgrades">
-                      <p class="lt-sublabel">Upgrades</p>
-                      {s.upgrades.map(([level, text]: [string, string]) => (
-                        <div class="lt-upgrade">
-                          <span class="lt-upgrade-lvl">{level.replace("level", "Lv ")}</span>
-                          <span class="lt-upgrade-text" set:html={highlightNumbers(text)}></span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </article>
-              ))}
-            </div>
-
-            <ol class="lt-skill-list">
-              {skillCards.map((s, i) => (
-                <li>
-                  <button class={`lt-skill-item${i === 0 ? " is-active" : ""}`} data-skill-btn={s.id} type="button">
-                    <img src={s.icon} alt="" width="44" height="44" loading="lazy" />
-                    <span class="lt-skill-item-body">
-                      <span class="lt-skill-item-name">{s.name}</span>
-                      {s.kind && (
-                        <span class="lt-skill-tags">
-                          <span class={`lt-tag lt-tag-${s.kind.toLowerCase()}`}>{s.kind}</span>
-                        </span>
-                      )}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <HeroSkills hero={hero} />
         </section>
 
         <!-- ===================================================== DIVINE THRONE -->
@@ -938,118 +864,6 @@ const tabs = [
         border: 1px solid rgba(255, 255, 255, 0.06);
       }
 
-      /* ------------------------------------------------------------- skills */
-      .lt-skills {
-        display: grid;
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-        gap: 22px;
-        align-items: start;
-      }
-      .lt-skill-panel { display: none; }
-      .lt-skill-panel.is-active {
-        display: block;
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: 12px;
-        padding: 24px;
-      }
-      .lt-skill-head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 18px;
-      }
-      .lt-skill-name {
-        margin: 0 0 9px;
-        font-family: var(--font-base);
-        font-weight: 400;
-        font-size: 26px;
-        color: #f5eede;
-      }
-      .lt-skill-icon-lg {
-        width: 72px;
-        height: 72px;
-        border-radius: 10px;
-        border: 1px solid var(--accent-gold-dim);
-        background: rgba(0, 0, 0, 0.4);
-        flex: 0 0 auto;
-      }
-      .lt-skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-      .lt-tag {
-        font-size: 9px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        padding: 4px 8px;
-        border-radius: 4px;
-        border: 1px solid transparent;
-      }
-      .lt-tag-basic { color: #8fbcff; background: rgba(143, 188, 255, 0.12); border-color: rgba(143, 188, 255, 0.3); }
-      .lt-tag-skill { color: #d79cf5; background: rgba(215, 156, 245, 0.12); border-color: rgba(215, 156, 245, 0.3); }
-      .lt-tag-passive { color: #9fe6c0; background: rgba(159, 230, 192, 0.12); border-color: rgba(159, 230, 192, 0.3); }
-      .lt-tag-ultimate { color: #ffbe6b; background: rgba(255, 190, 107, 0.14); border-color: rgba(255, 190, 107, 0.34); }
-      .lt-tag-relic { color: var(--accent-gold-light); background: rgba(217, 178, 95, 0.14); border-color: var(--accent-gold-dim); }
-      .lt-tag-dmg { color: var(--text-secondary); background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
-
-      .lt-skill-text {
-        margin: 20px 0 0;
-        font-size: 15px;
-        line-height: 1.78;
-        color: var(--text-primary);
-      }
-      .lt-upgrades { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-subtle); }
-      .lt-upgrade {
-        display: grid;
-        grid-template-columns: 52px minmax(0, 1fr);
-        gap: 12px;
-        padding: 8px 0;
-        font-size: 13.5px;
-        line-height: 1.6;
-        color: var(--text-secondary);
-      }
-      .lt-upgrade-lvl {
-        font-size: 10px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--accent-gold);
-        padding-top: 3px;
-      }
-
-      .lt-skill-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-      .lt-skill-item {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 13px;
-        padding: 11px 13px;
-        text-align: left;
-        cursor: pointer;
-        background: rgba(255, 255, 255, 0.025);
-        border: 1px solid var(--border-subtle);
-        border-radius: 10px;
-        color: inherit;
-        font: inherit;
-        transition: border-color 0.15s ease, background 0.15s ease;
-      }
-      .lt-skill-item:hover { border-color: var(--accent-gold-dim); }
-      .lt-skill-item.is-active {
-        border-color: var(--accent-gold-light);
-        background: linear-gradient(to right, rgba(217, 178, 95, 0.14), rgba(217, 178, 95, 0.03));
-      }
-      .lt-skill-item img {
-        width: 44px;
-        height: 44px;
-        border-radius: 8px;
-        border: 1px solid var(--border-subtle);
-        background: rgba(0, 0, 0, 0.4);
-        flex: 0 0 auto;
-      }
-      .lt-skill-item-body { display: grid; gap: 6px; min-width: 0; }
-      .lt-skill-item-name {
-        font-family: var(--font-base);
-        font-size: 16px;
-        color: #f5eede;
-      }
-
       /* --------------------------------------------------------- artifacts */
       .lt-artifacts {
         display: grid;
@@ -1297,8 +1111,6 @@ const tabs = [
       @media (max-width: 1000px) {
         .lt-portrait img { max-width: 400px; }
         .lt-duo { grid-template-columns: minmax(0, 1fr); gap: 52px; }
-        .lt-skills { grid-template-columns: minmax(0, 1fr); }
-        .lt-skill-list { order: -1; }
       }
       @media (max-width: 720px) {
         .lt-banner { min-height: 0; }
@@ -1345,27 +1157,7 @@ const tabs = [
         .lt-stat-row { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
         .lt-rank { display: none; }
         .lt-stat-body { padding-left: 10px; }
-        .lt-skill-panel.is-active { padding: 18px; }
-        .lt-skill-icon-lg { width: 54px; height: 54px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .lt-skill-item { transition: none; }
       }
     </style>
 
-    <script>
-      // Skill master-detail switching.
-      const buttons = Array.from(document.querySelectorAll("[data-skill-btn]"));
-      const panels = Array.from(document.querySelectorAll("[data-skill]"));
-
-      for (const button of buttons) {
-        button.addEventListener("click", () => {
-          const id = button.getAttribute("data-skill-btn");
-          for (const other of buttons) other.classList.toggle("is-active", other === button);
-          for (const panel of panels) {
-            panel.classList.toggle("is-active", panel.getAttribute("data-skill") === id);
-          }
-        });
-      }
-    </script>
 </Base>

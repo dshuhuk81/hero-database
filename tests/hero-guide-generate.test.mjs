@@ -40,7 +40,7 @@ test("Zeus: the contradicted rule is stated neutrally with the store's counts", 
   const stated = statements(guide).find((s) => s.claims?.includes("zeus.hits_per_living_enemy.v1"));
   assert.equal(stated.evidence, "observed");
   assert.deepEqual(stated.deviation, { failed: 22, eligible: 90 });
-  assert.match(stated.text, /cause not established/);
+  assert.match(stated.text, /^Checked: .*Observed: 68 of 90 eligible cases matched, 22 deviated, across 14 independent battles; cause not established\.$/);
   assert.doesNotMatch(stated.text, /wrong|false|incorrect|broken/i);
   const text = guide.mechanics.flatMap((m) => m.statements).find((s) => s.dependsOn?.[0].includes("skills[0].description"));
   assert.equal(text.evidence, "confirmed");
@@ -49,8 +49,17 @@ test("Zeus: the contradicted rule is stated neutrally with the store's counts", 
 test("Heqet: the observed rule carries mode, sample and the store's limitations", () => {
   const stated = statements(build("heket")).find((s) => s.claims?.includes("heket.replacement_at_base_limit.v1"));
   assert.deepEqual(stated.scope.mode, ["alliance_boss"]);
-  assert.deepEqual(stated.sample, { eligible: 6, battles: 2 });
+  assert.deepEqual(stated.sample, { eligible: 6, battles: 2, confirmed: 6 });
+  assert.match(stated.text, /Observed: 6 of 6 eligible cases matched, across 2 independent battles\.$/);
   assert.deepEqual(stated.limitations, snapshot.claims["heket.replacement_at_base_limit.v1"].limitations);
+});
+
+test("the overview carries its facts as label and value pairs next to the sourced sentence", () => {
+  const [identity] = build("zeus").overview.statements;
+  assert.deepEqual(identity.facts, [
+    { label: "Faction", value: "Starglint" }, { label: "Role", value: "Arcane" }, { label: "Class", value: "Mage" },
+  ]);
+  assert.equal(identity.text, "Faction: Starglint. Role: Arcane. Class: Mage.");
 });
 
 test("unclassified cases of a rule are listed as a gap", () => {

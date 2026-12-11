@@ -94,7 +94,8 @@ export function validateGuide(guide, { hero, snapshot }) {
       if (!scoped) fail("OBSERVED_NEEDS_SCOPE", id, "observed statements name the mode or build they hold for");
       const [, claim] = ruleClaims[0];
       const ev = claim.evidence || {};
-      if (s.sample?.eligible !== ev.eligible || s.sample?.battles !== ev.independent_battles) {
+      if (s.sample?.eligible !== ev.eligible || s.sample?.battles !== ev.independent_battles
+          || (s.sample?.confirmed !== undefined && s.sample.confirmed !== ev.confirmed)) {
         fail("SAMPLE_MISMATCH", id, `sample must equal the store (${ev.eligible} cases, ${ev.independent_battles} battles)`);
       }
     }

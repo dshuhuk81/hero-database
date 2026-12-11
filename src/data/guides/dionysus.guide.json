@@ -26,6 +26,20 @@
         "kind": "declared",
         "evidence": "confirmed",
         "text": "Faction: Starglint. Role: Arcane. Class: Support.",
+        "facts": [
+          {
+            "label": "Faction",
+            "value": "Starglint"
+          },
+          {
+            "label": "Role",
+            "value": "Arcane"
+          },
+          {
+            "label": "Class",
+            "value": "Support"
+          }
+        ],
         "claims": [],
         "dependsOn": [
           "src/data/heroes/dionysus.json#faction",
@@ -123,7 +137,7 @@
           "section": "behavior",
           "kind": "observed",
           "evidence": "observed",
-          "text": "Vintage Vivace healed the ally with the lowest share of their max HP. Observed in 15 of 15 eligible cases across 4 independent battles.",
+          "text": "Checked: Vintage Vivace healed the ally with the lowest share of their max HP. Observed: 15 of 15 eligible cases matched, across 4 independent battles.",
           "claims": [
             "dionysus.heal_target_lowest_hp_ratio.v1"
           ],
@@ -135,12 +149,13 @@
           },
           "sample": {
             "eligible": 15,
-            "battles": 4
+            "battles": 4,
+            "confirmed": 15
           },
           "limitations": [
             "The skill text names the target (most vulnerable ally) without naming the metric. The share reading was fixed after the first recordings were read: in every case where lowest absolute HP and lowest share disagreed, the healed unit had the lowest share, so these recordings are not an independent test of it. Whether summoned units and the caster count as candidates is not stated; cases where this changes the answer stay ambiguous. HP gained or lost inside the same tick keeps a case open, and an equal lowest share is a tie with unknown tie-break."
           ],
-          "hash": "d6d6c26f67c69936"
+          "hash": "27c3c4416aa76914"
         }
       ]
     }
@@ -375,9 +390,9 @@
   "meta": {
     "generatedAt": "2026-12-11",
     "sectionHashes": {
-      "overview": "18e24bbfc5dd0a58",
+      "overview": "d3aeb45a9819c9d3",
       "mechanics": "b3bf6a598917c39b",
-      "behavior": "c3f82096c6c4395e",
+      "behavior": "b1212fa0450c9d32",
       "dependencies": "87aea88503ce0092",
       "progression": "9d2e3c0035d81bf8",
       "gaps": "3b6ac3d494983f83"
