@@ -118,6 +118,43 @@
   "abilityLinks": [],
   "behavior": [
     {
+      "id": "venus.adoration_target_highest_atk.v1",
+      "title": "damage threshold immunity",
+      "statements": [
+        {
+          "id": "venus.adoration_target_highest_atk.v1",
+          "section": "behavior",
+          "kind": "observed",
+          "evidence": "observed",
+          "text": "Checked: At the start of battle Love at First Sight marked the enemy with the highest ATK. Observed: 13 of 13 eligible cases matched, across 13 independent battles.",
+          "claims": [
+            "venus.adoration_target_highest_atk.v1"
+          ],
+          "dependsOn": [],
+          "scope": {
+            "mode": [
+              "alliance_boss",
+              "friend_battle",
+              "stage",
+              "tower"
+            ],
+            "client_build": [
+              "1.3.25 (1102719)"
+            ]
+          },
+          "sample": {
+            "eligible": 13,
+            "battles": 13,
+            "confirmed": 13
+          },
+          "limitations": [
+            "Only the choice of the marked enemy is tested. The 30 percent damage reduction the marker grants, and the reduction toward all allies from the relic, are not measured here."
+          ],
+          "hash": "029f28229cc3caaa"
+        }
+      ]
+    },
+    {
       "id": "venus.inviolable_state_level4.v1",
       "title": "damage threshold immunity",
       "statements": [
@@ -529,7 +566,7 @@
     "sectionHashes": {
       "overview": "2b8772431aa50120",
       "mechanics": "23f4140b6d241ca7",
-      "behavior": "a02d6c644a17834b",
+      "behavior": "68e869a1fa7c2b3b",
       "dependencies": "0195e2e4d4d63a99",
       "progression": "505b849b588d3ce0",
       "gaps": "4f53cda18c2baa0c"

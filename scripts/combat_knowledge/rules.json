@@ -566,6 +566,37 @@
       "limitations": [
         "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
       ]
+    },
+    "venus.adoration_target_highest_atk.v1": {
+      "guide_summary": "At the start of battle Love at First Sight marked the enemy with the highest ATK.",
+      "hero": "venus",
+      "mechanic": "damage_threshold_immunity",
+      "question": "Is the enemy that receives Venus's Adoration marker (buff 30152101 from skill 301534) at battle start the enemy unit with the highest ATK in its spawn snapshot?",
+      "eligibility": "The first Adoration marker applied by an allied Venus to an enemy within the first second of the fight; enemy candidates are enemy units with a spawn snapshot that records ATK, without summoned units and the player avatar.",
+      "outcome": "confirmed when the marked enemy's ATK is the highest of the candidates and not tied; ambiguous on a tie; failed otherwise.",
+      "params": {
+        "hero": "H_WeiNaSi",
+        "buff_id": "30152101",
+        "start_window_ms": 1000
+      },
+      "alternatives": [
+        "enemy units spawn after the marker is applied",
+        "the skill reads ATK after other effects rather than the spawn value",
+        "summoned enemies count as candidates"
+      ],
+      "limitations": [
+        "Only the choice of the marked enemy is tested. The 30 percent damage reduction the marker grants, and the reduction toward all allies from the relic, are not measured here."
+      ],
+      "scope_dimensions": [
+        "client_build",
+        "hero_development"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": [
+        "target_hero"
+      ]
     }
   },
   "ontology_fields": [

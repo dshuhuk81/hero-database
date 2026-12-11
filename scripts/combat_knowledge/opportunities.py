@@ -600,6 +600,44 @@ def share_of_max_hp(rec, rule):
     return trials
 
 
+def adoration_target(rec, rule):
+    """At battle start Venus marks the enemy with the highest ATK; compare the marked unit with the enemy snapshots."""
+    params = rule['params']
+    atk, trials, seen = {}, [], set()
+    # Spawn snapshots can be written after the marker row within the same millisecond, so read them first.
+    for row in rec.rows:
+        instance = known(row.get('instance'))
+        if (row.get('kind') == 'COMBATANT_SNAPSHOT' and instance and str(row.get('camp')) == '-1'
+                and row.get('hero') != MAIN_PLAYER and instance not in rec.summoned
+                and (integer(row.get('ms')) or 0) <= params['start_window_ms'] and integer(row.get('Atk')) is not None):
+            atk.setdefault(instance, integer(row.get('Atk')))
+    for line, row in enumerate(rec.rows, 1):
+        kind = row.get('kind')
+        if not (kind == 'BUFF_ADD' and str(row.get('id')) == params['buff_id'] and row.get('src') == params['hero']):
+            continue
+        target, source = known(row.get('dst_instance')), known(row.get('src_instance'))
+        if not target or (source, target) in seen:
+            continue
+        seen.add((source, target))
+        details = dict(target=target, target_hero=row.get('dst'), ms=row.get('ms'))
+        if rec.camp_set(row, 'src_') != {'1'}:
+            trials.append(rec.record(line, 'ineligible', 'not an allied Venus', **details))
+        elif integer(row.get('ms')) is None or integer(row.get('ms')) > params['start_window_ms']:
+            trials.append(rec.record(line, 'ineligible', 'not applied at battle start', **details))
+        elif target not in atk or len(atk) < 1:
+            trials.append(rec.record(line, 'unobservable', 'ATK of the marked enemy not recorded', **details))
+        else:
+            best = max(atk.values())
+            leaders = [i for i, v in atk.items() if v == best]
+            if atk[target] == best and len(leaders) > 1:
+                trials.append(rec.record(line, 'ambiguous', 'equal highest ATK: the choice among them is not stated',
+                                         target_atk=atk[target], highest=best, **details))
+            else:
+                trials.append(rec.record(line, 'confirmed' if atk[target] == best else 'failed',
+                                         target_atk=atk[target], highest=best, enemies=len(atk), **details))
+    return trials
+
+
 CLASSIFIERS = {
     'mazu.injured_callback_hp_rise.v1': mazu_heal,
     'zeus.hits_per_living_enemy.v1': zeus_hits,
@@ -612,6 +650,7 @@ CLASSIFIERS = {
     'venus.inviolable_state_level4.v1': inviolable_state,
     'venus.inviolable_trigger_conditions.v1': inviolable_trigger,
     'venus.sanctuary_shield_share.v1': share_of_max_hp,
+    'venus.adoration_target_highest_atk.v1': adoration_target,
     'venus.morning_star_shield_share.v1': share_of_max_hp,
     'venus.morning_star_regen_share.v1': share_of_max_hp,
 }

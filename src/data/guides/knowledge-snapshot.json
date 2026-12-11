@@ -298,6 +298,40 @@
       "status": "unknown",
       "type": "hypothesis"
     },
+    "venus.adoration_target_highest_atk.v1": {
+      "coverage": {
+        "mode": {
+          "alliance_boss": 1,
+          "friend_battle": 3,
+          "stage": 3,
+          "tower": 6
+        }
+      },
+      "evidence": {
+        "ambiguous": 0,
+        "confirmed": 13,
+        "eligible": 13,
+        "failed": 0,
+        "independent_battles": 13
+      },
+      "hero": "venus",
+      "limitations": [
+        "Only the choice of the marked enemy is tested. The 30 percent damage reduction the marker grants, and the reduction toward all allies from the relic, are not measured here."
+      ],
+      "mechanic": "damage_threshold_immunity",
+      "scope": {
+        "client_build": [
+          "1.3.25 (1102719)"
+        ],
+        "hero_development": [
+          "{\"evo_raw\":\"16\",\"level\":\"458\"}"
+        ]
+      },
+      "status": "supported",
+      "statusReasons": [],
+      "summary": "At the start of battle Love at First Sight marked the enemy with the highest ATK.",
+      "type": "rule"
+    },
     "venus.damage_threshold_immunity": {
       "hero": "venus",
       "mechanic": "damage_threshold_immunity",

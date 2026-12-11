@@ -798,6 +798,28 @@ class HealTargetTests(unittest.TestCase):
         trial = self.venus_share("venus.morning_star_shield_share.v1", self.buff("30151201", 25))
         self.assertEqual((trial["outcome"], trial["details"]["share_percent"]), ("failed", 25.0))
 
+    def adoration(self, marked_atk, other_atk):
+        def enemy(instance, atk):
+            return {"kind": "COMBATANT_SNAPSHOT", "hero": "M_Enemy", "instance": instance, "camp": "-1",
+                    "Atk": str(atk), "CurHp": "10", "Hp": "10", "ms": "0"}
+        mark = {"kind": "BUFF_ADD", "id": "30152101", "src": "H_WeiNaSi", "src_instance": "@v", "src_camp": "1",
+                "dst": "M_Enemy", "dst_instance": "@e1", "dst_camp": "-1", "ms": "0"}
+        # The marker row comes before the snapshots, as in the recordings.
+        rows = [lineup("H_WeiNaSi", "@v"), mark, enemy("@e1", marked_atk), enemy("@e2", other_atk)]
+        self.runs += 1
+        root = self.root / f"run{self.runs}"
+        write_capture(root / "session_test/01_stage_5229", "venus", rows)
+        return next(iter_battles([root]))["opportunities"]["venus.adoration_target_highest_atk.v1"][-1]
+
+    def test_adoration_on_the_highest_atk_enemy_is_confirmed(self):
+        self.assertEqual(self.adoration(200, 100)["outcome"], "confirmed")
+
+    def test_adoration_on_a_weaker_enemy_fails(self):
+        self.assertEqual(self.adoration(100, 200)["outcome"], "failed")
+
+    def test_adoration_with_equal_highest_atk_stays_open(self):
+        self.assertEqual(self.adoration(200, 200)["outcome"], "ambiguous")
+
     def test_regeneration_that_reached_max_hp_is_not_eligible(self):
         heal = {"kind": "HEAL", "skill": "301524", "heal_type": "fix", "before": "95", "effective": "5", "after": "100",
                 "max_hp": "100"}
