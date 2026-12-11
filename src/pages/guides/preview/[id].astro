@@ -4,7 +4,8 @@ export const prerender = true;
 // The existing hand-built guides stay as they are; this route is where the new system is checked.
 import Base from "../../../layouts/Base.astro";
 import GuideSectionNav from "../../../components/guides/GuideSectionNav.astro";
-import GuideObservation from "../../../components/guides/GuideObservation.astro";
+import GuideFinding from "../../../components/guides/GuideFinding.astro";
+import playerNotes from "../../../data/guides/player-notes.json";
 import HeroSkills from "../../../components/HeroSkills.astro";
 import "../../../styles/guide-preview.css";
 import "../../../styles/guide-v2.css";
@@ -37,7 +38,16 @@ const identity = [
   { label: "Role", value: hero.role, icon: `/icons/roles/${slug(hero.role)}.webp` },
   { label: "Class", value: hero.class, icon: `/icons/classes/${slug(hero.class)}.webp` },
 ].filter((f) => f.value);
-const hasBehavior = guide.behavior.length > 0 || guide.gaps.length > 0;
+const notes = playerNotes as Record<string, { skill: number; hidden?: boolean; text?: string; ok: string; dev: string }>;
+// Findings grouped by the skill they describe; a finding without a note stays in "Other observations".
+const findings = guide.behavior.flatMap((group: any) => group.statements);
+const skillGroups = (hero.skills ?? []).map((skill: any, index: number) => ({
+  skill,
+  items: findings.filter((f: any) => notes[f.id]?.skill === index && !notes[f.id].hidden),
+})).filter((g: any) => g.items.length > 0);
+const otherFindings = findings.filter((f: any) => notes[f.id] === undefined);
+const hiddenFindings = findings.filter((f: any) => notes[f.id]?.hidden);
+const hasBehavior = findings.length > 0 || guide.gaps.length > 0;
 ---
 <Base title={`${hero.name} - generated guide preview | Motto Immortal`} description={`Generated knowledge guide for ${hero.name}.`} noindex={true}>
   <div class={`guide-banner guide-banner--${faction}`}>
@@ -97,15 +107,35 @@ const hasBehavior = guide.behavior.length > 0 || guide.gaps.length > 0;
     )}
 
     {hasBehavior && (
-      <section class="guide-section guide-section--detail-heading">
-        <h2 class="guide-section-title lt-h2 lt-h2-center">Observed in Recorded Fights</h2>
+      <section class="guide-section guide-section--detail-heading" data-nav-label={`How ${hero.name} Works`}>
+        <h2 class="guide-section-title lt-h2 lt-h2-center">How {hero.name} Works</h2>
         <div class="lt-flourish lt-flourish-center"></div>
-        {guide.behavior.map((group: any) => group.statements.map((s: any) => <GuideObservation statement={s} />))}
+        {skillGroups.map((g: any) => (
+          <article class="gp-skill-card">
+            <div class="gp-skill-head">
+              {g.skill.image && <img src={g.skill.image} alt="" width="48" height="48" />}
+              <h3>{g.skill.name}</h3>
+            </div>
+            {g.items.map((f: any) => <GuideFinding statement={f} note={notes[f.id]} />)}
+          </article>
+        ))}
+        {otherFindings.length > 0 && (
+          <article class="gp-skill-card">
+            <div class="gp-skill-head"><h3>Other observations</h3></div>
+            {otherFindings.map((f: any) => <GuideFinding statement={f} />)}
+          </article>
+        )}
+        {hiddenFindings.length > 0 && (
+          <details class="gp-skill-card gp-more-checks">
+            <summary>Further checks that only confirm skill text</summary>
+            {hiddenFindings.map((f: any) => <GuideFinding statement={f} note={notes[f.id]} />)}
+          </details>
+        )}
         {guide.gaps.length > 0 && (
-          <aside class="gp-open">
-            <span class="gp-kicker">Still unresolved</span>
-            <div>{guide.gaps.map((g: any) => <p>{g.text}</p>)}</div>
-          </aside>
+          <article class="gp-skill-card">
+            <div class="gp-skill-head"><h3>Not yet known</h3></div>
+            {guide.gaps.map((g: any) => <div class="gp-finding"><p class="gp-finding-text">{g.text}</p></div>)}
+          </article>
         )}
       </section>
     )}

@@ -259,6 +259,21 @@
           "limitations": [
             "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
           ],
+          "observed": {
+            "distinct": 2,
+            "name": "share_percent",
+            "unit": "percent of max HP",
+            "values": [
+              {
+                "count": 34,
+                "value": 13
+              },
+              {
+                "count": 5,
+                "value": 5.5
+              }
+            ]
+          },
           "deviation": {
             "failed": 39,
             "eligible": 39
@@ -297,6 +312,17 @@
           "limitations": [
             "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
           ],
+          "observed": {
+            "distinct": 1,
+            "name": "share_percent",
+            "unit": "percent of max HP",
+            "values": [
+              {
+                "count": 22,
+                "value": 25
+              }
+            ]
+          },
           "deviation": {
             "failed": 22,
             "eligible": 22
@@ -337,6 +363,17 @@
           "limitations": [
             "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
           ],
+          "observed": {
+            "distinct": 1,
+            "name": "share_percent",
+            "unit": "percent of max HP",
+            "values": [
+              {
+                "count": 78,
+                "value": 10.9
+              }
+            ]
+          },
           "hash": "4a5f82cd3459afb5"
         }
       ]
@@ -566,7 +603,7 @@
     "sectionHashes": {
       "overview": "2b8772431aa50120",
       "mechanics": "23f4140b6d241ca7",
-      "behavior": "68e869a1fa7c2b3b",
+      "behavior": "27c59f419abd033e",
       "dependencies": "0195e2e4d4d63a99",
       "progression": "505b849b588d3ce0",
       "gaps": "4f53cda18c2baa0c"

@@ -1,0 +1,36 @@
+{
+  "venus.sanctuary_shield_share.v1": {
+    "skill": 0,
+    "text": "At skill level 4, the shield she gains each second is {observed} of her max HP.",
+    "ok": "The shield she gains each second matches the skill text.",
+    "dev": "The shield she gains each second differed from the skill text in {failed} of {eligible} checks."
+  },
+  "venus.morning_star_shield_share.v1": {
+    "skill": 1,
+    "text": "At skill level 4, the shield is {observed} of her max HP.",
+    "ok": "The shield matches the skill text.",
+    "dev": "The shield differed from the skill text in {failed} of {eligible} casts."
+  },
+  "venus.morning_star_regen_share.v1": {
+    "skill": 1,
+    "text": "At skill level 4, each regeneration tick restores {observed} of her max HP.",
+    "ok": "The regeneration each second matches the skill text.",
+    "dev": "The regeneration each second differed from the skill text in {failed} of {eligible} ticks."
+  },
+  "venus.inviolable_state_level4.v1": {
+    "skill": 2,
+    "hidden": true,
+    "ok": "The cooldown and damage threshold Inviolable stores match the skill text.",
+    "dev": "The cooldown and damage threshold Inviolable stores differ from the skill text."
+  },
+  "venus.inviolable_trigger_conditions.v1": {
+    "skill": 2,
+    "ok": "Immunity starts once the damage threshold is reached and the cooldown is over.",
+    "dev": "Immunity usually starts once the damage threshold is reached and the cooldown is over. In {failed} of {eligible} cases it started without both being met."
+  },
+  "venus.adoration_target_highest_atk.v1": {
+    "skill": 3,
+    "ok": "At the start of battle, Love at First Sight marks the enemy with the highest ATK.",
+    "dev": "At the start of battle, Love at First Sight did not always mark the enemy with the highest ATK ({failed} of {eligible} cases)."
+  }
+}

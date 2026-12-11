@@ -881,3 +881,34 @@ class KnowledgeStoreTests(unittest.TestCase):
             self.assertEqual(len({json.loads(row[0])["depends_on"][0]["revision"] for row in revisions}), 2)
             self.assertIn("Revised wording", guide(db, "chaos"))
             self.assertNotIn("Historical wording", guide(db, "chaos"))
+
+
+class ObservedValueTests(unittest.TestCase):
+    def rule(self):
+        return {"hero": "venus", "mechanic": "m", "question": "q", "eligibility": "e", "outcome": "o",
+                "observed_value": {"detail": "share_percent", "unit": "percent of max HP", "decimals": 1}}
+
+    def battle(self, key, trials):
+        context = {"mode": "stage", "stage": "1", "client_build": "b"}
+        return {"capture_id": key, "source_sha256": key, "context": context,
+                "opportunities": {"r": [dict(t, file="f", line=1, reason=None) for t in trials]}}
+
+    def test_decided_values_are_tallied_and_other_outcomes_are_left_out(self):
+        from scripts.combat_knowledge.store import aggregate
+        trials = [
+            {"outcome": "failed", "details": {"share_percent": 25.04}},
+            {"outcome": "failed", "details": {"share_percent": 25.01}},
+            {"outcome": "confirmed", "details": {"share_percent": 30.0}},
+            {"outcome": "ineligible", "details": {"share_percent": 99.0}},
+        ]
+        body = aggregate("r", self.rule(), [self.battle("a", trials)])
+        observed = body["observed_value"]
+        self.assertEqual(observed["values"], [{"value": 25.0, "count": 2}, {"value": 30.0, "count": 1}])
+        self.assertEqual(observed["distinct"], 2)
+
+    def test_rules_without_the_setting_carry_no_observed_value(self):
+        from scripts.combat_knowledge.store import aggregate
+        rule = self.rule()
+        del rule["observed_value"]
+        body = aggregate("r", rule, [self.battle("a", [{"outcome": "confirmed", "details": {}}])])
+        self.assertNotIn("observed_value", body)

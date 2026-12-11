@@ -92,6 +92,7 @@ function ruleStatement(id, claim) {
     scope: { mode: modes, ...(builds.length ? { client_build: builds } : {}) },
     sample: { eligible: ev.eligible, battles: ev.independent_battles, confirmed: ev.confirmed },
     limitations: claim.limitations || [],
+    ...(claim.observedValue ? { observed: claim.observedValue } : {}),
     ...(contradicted ? { deviation: { failed: ev.failed, eligible: ev.eligible } } : {}),
   });
 }

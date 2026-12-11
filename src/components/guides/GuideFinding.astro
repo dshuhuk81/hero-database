@@ -1,0 +1,59 @@
+---
+// One plain-language finding about how a hero behaves, with its evidence kept small and expandable.
+interface Props {
+  statement: {
+    text: string;
+    evidence: string;
+    sample?: { eligible: number; battles: number; confirmed?: number };
+    deviation?: { failed: number; eligible: number };
+    limitations?: string[];
+    scope?: { mode?: string[] };
+    observed?: { unit: string; values: { value: number; count: number }[]; distinct: number };
+  };
+  note?: { text?: string; ok: string; dev: string };
+}
+const { statement: s, note } = Astro.props;
+const sample = s.sample;
+const matched = sample?.confirmed ?? 0;
+const failed = s.deviation?.failed ?? 0;
+const parts = /^Checked: ([\s\S]+?) Observed: ([\s\S]+)$/.exec(s.text);
+const fill = (t: string) => t
+  .replace("{failed}", String(failed)).replace("{eligible}", String(sample?.eligible ?? 0))
+  .replace("{matched}", String(matched)).replace("{battles}", String(sample?.battles ?? 0));
+// The measured value leads when there is one: {observed} becomes "25.0%" or "13.0% (34 of 39) or 5.5% (5 of 39)".
+const obs = s.observed;
+const total = obs ? obs.values.reduce((sum, v) => sum + v.count, 0) : 0;
+const pct = (n: number) => `${n.toFixed(1)}%`;
+const observedText = !obs || obs.values.length === 0 ? "" : obs.values.length === 1 && obs.distinct === 1
+  ? pct(obs.values[0].value)
+  : obs.values.map((v) => `${pct(v.value)} (${v.count} of ${total})`).join(" or ");
+const headline = note
+  ? fill(note.text && observedText ? note.text.replace("{observed}", observedText) : failed > 0 ? note.dev : note.ok)
+  : (parts ? parts[1] : s.text);
+const valueLed = !!note?.text && observedText !== "";
+const chart = !valueLed && !!sample && sample.eligible > 0 && matched + failed === sample.eligible;
+const modes = (s.scope?.mode ?? []).map((m) => m.replace(/_/g, " "));
+const unconfirmed = s.evidence !== "confirmed";
+---
+<div class="gp-finding">
+  <p class="gp-finding-text">{headline}</p>
+  <div class="gp-finding-evidence">
+    {chart && (
+      <div class="gp-bar" role="img" aria-label={`${matched} checks matched, ${failed} deviated`}>
+        {matched > 0 && <span style={`flex: ${matched}`}></span>}
+        {failed > 0 && <span class="is-dev" style={`flex: ${failed}`}></span>}
+      </div>
+    )}
+    {sample && <span class="gp-finding-count">{chart ? `${matched} of ${sample.eligible} checks matched` : valueLed ? `Measured ${sample.eligible} times` : `${sample.eligible} checks`} in {sample.battles} {sample.battles === 1 ? "battle" : "battles"}</span>}
+    {unconfirmed && <span class="gp-status">Not confirmed</span>}
+  </div>
+  <details class="gp-finding-details">
+    <summary>How this was checked</summary>
+    {parts ? <>
+      <p><strong>Checked:</strong> {parts[1]}</p>
+      <p><strong>Observed:</strong> {parts[2]}</p>
+    </> : <p>{s.text}</p>}
+    {modes.length > 0 && <p><strong>Battle types:</strong> {modes.join(", ")}</p>}
+    {s.limitations?.length ? <ul>{s.limitations.map((limit) => <li>{limit}</li>)}</ul> : null}
+  </details>
+</div>

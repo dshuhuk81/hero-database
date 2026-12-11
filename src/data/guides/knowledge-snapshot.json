@@ -422,6 +422,21 @@
         "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
       ],
       "mechanic": "damage_threshold_immunity",
+      "observedValue": {
+        "distinct": 2,
+        "name": "share_percent",
+        "unit": "percent of max HP",
+        "values": [
+          {
+            "count": 34,
+            "value": 13.0
+          },
+          {
+            "count": 5,
+            "value": 5.5
+          }
+        ]
+      },
       "scope": {},
       "status": "contradicted",
       "statusReasons": [
@@ -451,6 +466,17 @@
         "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
       ],
       "mechanic": "damage_threshold_immunity",
+      "observedValue": {
+        "distinct": 1,
+        "name": "share_percent",
+        "unit": "percent of max HP",
+        "values": [
+          {
+            "count": 22,
+            "value": 25.0
+          }
+        ]
+      },
       "scope": {},
       "status": "contradicted",
       "statusReasons": [
@@ -479,6 +505,17 @@
         "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
       ],
       "mechanic": "damage_threshold_immunity",
+      "observedValue": {
+        "distinct": 1,
+        "name": "share_percent",
+        "unit": "percent of max HP",
+        "values": [
+          {
+            "count": 78,
+            "value": 10.9
+          }
+        ]
+      },
       "scope": {
         "client_build": [
           "1.3.25 (1102719)"

@@ -504,7 +504,12 @@
       ],
       "limitations": [
         "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
-      ]
+      ],
+      "observed_value": {
+        "detail": "share_percent",
+        "unit": "percent of max HP",
+        "decimals": 1
+      }
     },
     "venus.morning_star_shield_share.v1": {
       "hero": "venus",
@@ -534,7 +539,12 @@
       ],
       "limitations": [
         "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
-      ]
+      ],
+      "observed_value": {
+        "detail": "share_percent",
+        "unit": "percent of max HP",
+        "decimals": 1
+      }
     },
     "venus.morning_star_regen_share.v1": {
       "hero": "venus",
@@ -565,7 +575,12 @@
       ],
       "limitations": [
         "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
-      ]
+      ],
+      "observed_value": {
+        "detail": "share_percent",
+        "unit": "percent of max HP",
+        "decimals": 1
+      }
     },
     "venus.adoration_target_highest_atk.v1": {
       "guide_summary": "At the start of battle Love at First Sight marked the enemy with the highest ATK.",

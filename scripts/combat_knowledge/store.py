@@ -167,6 +167,21 @@ def aggregate(rule_id, rule, battles):
     status, status_reasons, scope = assess(rule, counts, confirming, list(decided_contexts.values()),
                                            list(confirming_contexts.values()))
     extra = {}
+    spec = rule.get("observed_value")
+    if spec:
+        # What the decided cases actually measured, so a guide can state the value itself.
+        tally = {}
+        for battle in battles:
+            for trial in battle.get("opportunities", {}).get(rule_id, []):
+                value = trial["details"].get(spec["detail"]) if trial["outcome"] in DECIDED else None
+                if isinstance(value, (int, float)):
+                    key = round(value, spec.get("decimals", 1))
+                    tally[key] = tally.get(key, 0) + 1
+        extra["observed_value"] = {
+            "name": spec["detail"], "unit": spec["unit"],
+            "values": [{"value": v, "count": c} for v, c in sorted(tally.items(), key=lambda item: (-item[1], item[0]))][:4],
+            "distinct": len(tally),
+        }
     if status == "contradicted":
         extra["contradiction"] = contradiction_analysis(rule, observed_values["confirmed"],
                                                         observed_values["failed"], counts)
@@ -288,6 +303,7 @@ def export_snapshot(db):
                              ("eligible", "confirmed", "failed", "ambiguous", "independent_battles")},
                 "limitations": body.get("limitations", []), "scope": body.get("scope", {}),
                 "statusReasons": body.get("status_reasons", []),
+                **({"observedValue": body["observed_value"]} if body.get("observed_value") else {}),
             }
         elif body.get("status") == "declared":
             claims[f"{claim}@{version[:12]}"] = {"type": "declared", "status": "declared", "hero": body.get("hero")}
