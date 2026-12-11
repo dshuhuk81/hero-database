@@ -365,29 +365,25 @@ def track_hp(hp, maximum, row):
 
 
 def lowest_reading(candidates, target, hp, maximum):
-    """Verdict of one candidate set: was `target` the unit with the lowest HP?
+    """Verdict of one candidate set: did `target` have the lowest HP share (HP / max HP)?
 
-    Returns (outcome, reason, lowest absolute set, hp values). Absolute HP and HP ratio are both
-    read because the skill text does not say which one counts.
+    Returns (outcome, reason, lowest set by share, (share values, lowest absolute HP set)).
+    The share reading was fixed after the first recordings were read, see the rule's limitations.
     """
     values = {unit: hp.get(unit) for unit in candidates}
-    if any(value is None for value in values.values()):
-        return 'ambiguous', 'HP not known for every living ally', set(), values
-    low = min(values.values())
-    by_hp = {unit for unit, value in values.items() if value == low}
-    ratios = {unit: values[unit] / maximum[unit] for unit in candidates if maximum.get(unit)}
-    if len(ratios) == len(candidates):
-        lowest_ratio = min(ratios.values())
-        by_ratio = {unit for unit, value in ratios.items() if value == lowest_ratio}
-        if by_ratio != by_hp:
-            if target in by_hp | by_ratio:
-                return 'ambiguous', 'lowest absolute HP and lowest HP ratio disagree', by_hp, values
-            return 'failed', 'an ally with lower HP stayed alive', by_hp, values
-    if target not in by_hp:
-        return 'failed', 'an ally with lower HP stayed alive', by_hp, values
-    if len(by_hp) > 1:
-        return 'ambiguous', 'tie at the lowest HP: tie-break not known', by_hp, values
-    return 'confirmed', None, by_hp, values
+    if any(value is None or not maximum.get(unit) for unit, value in values.items()):
+        return 'ambiguous', 'HP not known for every living ally', set(), ({}, set())
+    shares = {unit: values[unit] / maximum[unit] for unit in candidates}
+    low = min(shares.values())
+    by_share = {unit for unit, share in shares.items() if share == low}
+    lowest_hp = min(values.values())
+    by_hp = {unit for unit, value in values.items() if value == lowest_hp}
+    extra = (values, by_hp)
+    if target not in by_share:
+        return 'failed', 'an ally with a lower HP share stayed alive', by_share, extra
+    if len(by_share) > 1:
+        return 'ambiguous', 'tie at the lowest HP share: tie-break not known', by_share, extra
+    return 'confirmed', None, by_share, extra
 
 
 def heal_target_verdict(rec, line, row, rule):
@@ -439,7 +435,8 @@ def heal_target_verdict(rec, line, row, rule):
         return before
 
     everyone = read(living)
-    details = {'hp': everyone[3], 'lowest': sorted(everyone[2])}
+    values, by_hp = everyone[3]
+    details = {'hp': values, 'lowest': sorted(everyone[2]), 'lowest_absolute_hp': target in by_hp}
     # The skill text does not say whether summoned units or the caster are candidates: when either
     # reading would change the outcome, the case stays open.
     if living & rec.summoned and read(living - rec.summoned)[0] != everyone[0]:
@@ -490,8 +487,8 @@ CLASSIFIERS = {
     'heket.replacement_at_base_limit.v1': heket_replacement,
     'athena.first_cast_shield_targets.v1': athena_shield,
     'chaos.post_expansion_multiplier_rise.v1': chaos_multiplier,
-    'dionysus.heal_target_lowest_hp.v1': lowest_hp_heal,
-    'hephaestus.heal_target_lowest_hp.v1': lowest_hp_heal,
+    'dionysus.heal_target_lowest_hp_ratio.v1': lowest_hp_heal,
+    'hephaestus.heal_target_lowest_hp_ratio.v1': lowest_hp_heal,
     'caishen.ingot_heal_below_half_hp.v1': ingot_heal,
 }
 

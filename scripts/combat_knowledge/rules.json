@@ -323,68 +323,6 @@
       ],
       "detail_dimensions": []
     },
-    "dionysus.heal_target_lowest_hp.v1": {
-      "guide_summary": "Vintage Vivace healed the ally with the lowest HP.",
-      "hero": "dionysus",
-      "mechanic": "targeted_heal",
-      "question": "Does a Dionysus 50032x heal go to the living allied unit with the lowest HP?",
-      "eligibility": "A HEAL row from a Dionysus instance with skill 50032x onto a unit of the healer's own camp. HP is replayed from spawn snapshots, applied hits and heals; every living allied unit needs a known HP.",
-      "outcome": "confirmed when the healed unit had the lowest HP of the living allies (lowest absolute HP and lowest HP ratio agree), failed when it was the lowest by neither reading.",
-      "params": {
-        "src_hero": "H_DiAoNiSuoSi",
-        "skill_prefix": "50032"
-      },
-      "alternatives": [
-        "lowest HP ratio instead of lowest absolute HP",
-        "targets limited by range or visibility",
-        "summoned units counting as allies",
-        "tie-break among equal HP"
-      ],
-      "limitations": [
-        "The skill text names the target (most vulnerable ally) without naming the metric; absolute HP and HP ratio are both read, and cases where they disagree stay ambiguous. Whether summoned units and the caster count as candidates is not stated; cases where this changes the answer stay ambiguous. HP gained or lost inside the same tick keeps a case open, and equal lowest HP is a tie with unknown tie-break."
-      ],
-      "scope_dimensions": [
-        "client_build",
-        "hero_development"
-      ],
-      "coverage_dimensions": [
-        "mode"
-      ],
-      "detail_dimensions": [
-        "target_hero"
-      ]
-    },
-    "hephaestus.heal_target_lowest_hp.v1": {
-      "guide_summary": "Molten Aegis healed the ally with the lowest HP.",
-      "hero": "hephaestus",
-      "mechanic": "targeted_heal",
-      "question": "Does a Hephaestus 40113x heal go to the living allied unit with the lowest HP?",
-      "eligibility": "A HEAL row from a Hephaestus instance with skill 40113x onto a unit of the healer's own camp. HP is replayed from spawn snapshots, applied hits and heals; every living allied unit needs a known HP.",
-      "outcome": "confirmed when the healed unit had the lowest HP of the living allies (lowest absolute HP and lowest HP ratio agree), failed when it was the lowest by neither reading.",
-      "params": {
-        "src_hero": "H_HeHuaiSiTuoSi",
-        "skill_prefix": "40113"
-      },
-      "alternatives": [
-        "lowest HP ratio instead of lowest absolute HP",
-        "targets limited by range or visibility",
-        "summoned units counting as allies",
-        "tie-break among equal HP"
-      ],
-      "limitations": [
-        "The skill text names the target (weakest ally) without naming the metric; absolute HP and HP ratio are both read, and cases where they disagree stay ambiguous. Whether summoned units and the caster count as candidates is not stated; cases where this changes the answer stay ambiguous. HP gained or lost inside the same tick keeps a case open, and equal lowest HP is a tie with unknown tie-break."
-      ],
-      "scope_dimensions": [
-        "client_build",
-        "hero_development"
-      ],
-      "coverage_dimensions": [
-        "mode"
-      ],
-      "detail_dimensions": [
-        "target_hero"
-      ]
-    },
     "caishen.ingot_heal_below_half_hp.v1": {
       "guide_summary": "Each Golden Ingot heal went to an ally that was below half of their max HP.",
       "hero": "caishen",
@@ -403,6 +341,68 @@
       ],
       "limitations": [
         "Only the HP condition at the moment of the heal is tested. The healed amount, the 8s cooldown per Deity, the ingot count, the replenish cooldown and the nearby range are not tested, and HP at the heal row can differ from HP at the moment the trigger fired."
+      ],
+      "scope_dimensions": [
+        "client_build",
+        "hero_development"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": [
+        "target_hero"
+      ]
+    },
+    "dionysus.heal_target_lowest_hp_ratio.v1": {
+      "guide_summary": "Vintage Vivace healed the ally with the lowest share of their max HP.",
+      "hero": "dionysus",
+      "mechanic": "targeted_heal",
+      "question": "Does a Dionysus 50032x heal go to the living allied unit with the lowest HP share (HP divided by max HP)?",
+      "eligibility": "A HEAL row from a Dionysus instance with skill 50032x onto a unit of the healer's own camp. HP is replayed from spawn snapshots, applied hits and heals; every living allied unit needs a known HP.",
+      "outcome": "confirmed when the healed unit had the lowest HP share of the living allies, failed when another ally had a lower share. Whether it also had the lowest absolute HP is recorded per case.",
+      "params": {
+        "src_hero": "H_DiAoNiSuoSi",
+        "skill_prefix": "50032"
+      },
+      "alternatives": [
+        "lowest absolute HP instead of lowest HP share",
+        "targets limited by range or visibility",
+        "summoned units counting as allies",
+        "tie-break among equal HP share"
+      ],
+      "limitations": [
+        "The skill text names the target (most vulnerable ally) without naming the metric. The share reading was fixed after the first recordings were read: in every case where lowest absolute HP and lowest share disagreed, the healed unit had the lowest share, so these recordings are not an independent test of it. Whether summoned units and the caster count as candidates is not stated; cases where this changes the answer stay ambiguous. HP gained or lost inside the same tick keeps a case open, and an equal lowest share is a tie with unknown tie-break."
+      ],
+      "scope_dimensions": [
+        "client_build",
+        "hero_development"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": [
+        "target_hero"
+      ]
+    },
+    "hephaestus.heal_target_lowest_hp_ratio.v1": {
+      "guide_summary": "Molten Aegis healed the ally with the lowest share of their max HP.",
+      "hero": "hephaestus",
+      "mechanic": "targeted_heal",
+      "question": "Does a Hephaestus 40113x heal go to the living allied unit with the lowest HP share (HP divided by max HP)?",
+      "eligibility": "A HEAL row from a Hephaestus instance with skill 40113x onto a unit of the healer's own camp. HP is replayed from spawn snapshots, applied hits and heals; every living allied unit needs a known HP.",
+      "outcome": "confirmed when the healed unit had the lowest HP share of the living allies, failed when another ally had a lower share. Whether it also had the lowest absolute HP is recorded per case.",
+      "params": {
+        "src_hero": "H_HeHuaiSiTuoSi",
+        "skill_prefix": "40113"
+      },
+      "alternatives": [
+        "lowest absolute HP instead of lowest HP share",
+        "targets limited by range or visibility",
+        "summoned units counting as allies",
+        "tie-break among equal HP share"
+      ],
+      "limitations": [
+        "The skill text names the target (weakest ally) without naming the metric. The share reading was fixed after the first recordings were read: in every case where lowest absolute HP and lowest share disagreed, the healed unit had the lowest share, so these recordings are not an independent test of it. Whether summoned units and the caster count as candidates is not stated; cases where this changes the answer stay ambiguous. HP gained or lost inside the same tick keeps a case open, and an equal lowest share is a tie with unknown tie-break."
       ],
       "scope_dimensions": [
         "client_build",

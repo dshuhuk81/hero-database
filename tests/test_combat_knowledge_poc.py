@@ -652,7 +652,7 @@ class HealTargetTests(unittest.TestCase):
         return {"kind": "COMBATANT_SNAPSHOT", "hero": hero, "instance": instance, "camp": camp,
                 "CurHp": str(current), "Hp": str(maximum), "ms": "500"}
 
-    def heal(self, hps, target, maxima=None, extra=(), rule="dionysus.heal_target_lowest_hp.v1"):
+    def heal(self, hps, target, maxima=None, extra=(), rule="dionysus.heal_target_lowest_hp_ratio.v1"):
         """Healer @d plus allies @a0.. with the given HP; the healer heals ally index `target`."""
         hero, skill = ("H_DiAoNiSuoSi", "500324") if rule.startswith("dionysus") else ("H_HeHuaiSiTuoSi", "401134")
         rows = [lineup(hero, "@d"), dict(self.snapshot("@d", 100, hero=hero))]
@@ -673,23 +673,27 @@ class HealTargetTests(unittest.TestCase):
         trial = self.heal([90, 40, 80], target=1)
         self.assertEqual((trial["outcome"], trial["reason"]), ("confirmed", None))
 
-    def test_heal_of_a_healthier_ally_fails_when_every_reading_agrees(self):
+    def test_heal_of_a_healthier_ally_fails(self):
         trial = self.heal([90, 40, 80], target=0)
-        self.assertEqual((trial["outcome"], trial["reason"]), ("failed", "an ally with lower HP stayed alive"))
-
-    def test_equal_lowest_hp_is_a_tie(self):
-        trial = self.heal([40, 40, 80], target=0)
-        self.assertEqual((trial["outcome"], trial["reason"]), ("ambiguous", "tie at the lowest HP: tie-break not known"))
-
-    def test_absolute_and_ratio_readings_that_disagree_stay_open(self):
-        # ally 0: 30 of 100 (lowest HP, 30 percent); ally 1: 40 of 400 (10 percent)
-        trial = self.heal([30, 40, 80], target=0, maxima=[100, 400, 100])
         self.assertEqual((trial["outcome"], trial["reason"]),
-                         ("ambiguous", "lowest absolute HP and lowest HP ratio disagree"))
+                         ("failed", "an ally with a lower HP share stayed alive"))
 
-    def test_target_that_is_lowest_by_neither_reading_fails(self):
-        trial = self.heal([90, 30, 40], target=0, maxima=[100, 100, 400])
+    def test_equal_lowest_share_is_a_tie(self):
+        trial = self.heal([40, 40, 80], target=0)
+        self.assertEqual((trial["outcome"], trial["reason"]), ("ambiguous", "tie at the lowest HP share: tie-break not known"))
+
+    def test_lowest_share_without_lowest_absolute_hp_is_confirmed_and_recorded(self):
+        # ally 1: 40 of 400 (10 percent) is the lowest share; ally 0 has the lowest absolute HP (30)
+        trial = self.heal([30, 40, 80], target=1, maxima=[100, 400, 100])
+        self.assertEqual((trial["outcome"], trial["reason"]), ("confirmed", None))
+        self.assertFalse(trial["details"]["lowest_absolute_hp"])
+
+    def test_lowest_absolute_hp_without_lowest_share_fails(self):
+        trial = self.heal([30, 40, 80], target=0, maxima=[100, 400, 100])
         self.assertEqual(trial["outcome"], "failed")
+
+    def test_lowest_by_both_readings_is_recorded(self):
+        self.assertTrue(self.heal([90, 40, 80], target=1)["details"]["lowest_absolute_hp"])
 
     def test_unknown_hp_keeps_the_case_open(self):
         rows_without = [lineup("M_Ally", "@u")]
@@ -723,7 +727,7 @@ class HealTargetTests(unittest.TestCase):
         self.assertEqual(trial["reason"], "HP changed in the same tick: order of events not recorded")
 
     def test_hephaestus_rule_reads_its_own_skill(self):
-        trial = self.heal([90, 40, 80], target=1, rule="hephaestus.heal_target_lowest_hp.v1")
+        trial = self.heal([90, 40, 80], target=1, rule="hephaestus.heal_target_lowest_hp_ratio.v1")
         self.assertEqual(trial["outcome"], "confirmed")
 
     def caishen(self, before, maximum=100):

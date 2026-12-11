@@ -120,17 +120,17 @@
   "abilityLinks": [],
   "behavior": [
     {
-      "id": "hephaestus.heal_target_lowest_hp.v1",
+      "id": "hephaestus.heal_target_lowest_hp_ratio.v1",
       "title": "targeted heal",
       "statements": [
         {
-          "id": "hephaestus.heal_target_lowest_hp.v1",
+          "id": "hephaestus.heal_target_lowest_hp_ratio.v1",
           "section": "behavior",
           "kind": "observed",
           "evidence": "observed",
-          "text": "Molten Aegis healed the ally with the lowest HP. Observed in 12 of 12 eligible cases across 7 independent battles.",
+          "text": "Molten Aegis healed the ally with the lowest share of their max HP. Observed in 24 of 24 eligible cases across 10 independent battles.",
           "claims": [
-            "hephaestus.heal_target_lowest_hp.v1"
+            "hephaestus.heal_target_lowest_hp_ratio.v1"
           ],
           "dependsOn": [],
           "scope": {
@@ -141,13 +141,13 @@
             ]
           },
           "sample": {
-            "eligible": 12,
-            "battles": 7
+            "eligible": 24,
+            "battles": 10
           },
           "limitations": [
-            "The skill text names the target (weakest ally) without naming the metric; absolute HP and HP ratio are both read, and cases where they disagree stay ambiguous. Whether summoned units and the caster count as candidates is not stated; cases where this changes the answer stay ambiguous. HP gained or lost inside the same tick keeps a case open, and equal lowest HP is a tie with unknown tie-break."
+            "The skill text names the target (weakest ally) without naming the metric. The share reading was fixed after the first recordings were read: in every case where lowest absolute HP and lowest share disagreed, the healed unit had the lowest share, so these recordings are not an independent test of it. Whether summoned units and the caster count as candidates is not stated; cases where this changes the answer stay ambiguous. HP gained or lost inside the same tick keeps a case open, and an equal lowest share is a tie with unknown tie-break."
           ],
-          "hash": "3d26d2322baf22c7"
+          "hash": "eb349e1acf1062f7"
         }
       ]
     }
@@ -371,10 +371,10 @@
   ],
   "gaps": [
     {
-      "id": "hephaestus.heal_target_lowest_hp.v1.ambiguous",
-      "text": "37 further cases of this check could not be classified.",
+      "id": "hephaestus.heal_target_lowest_hp_ratio.v1.ambiguous",
+      "text": "25 further cases of this check could not be classified.",
       "claims": [
-        "hephaestus.heal_target_lowest_hp.v1"
+        "hephaestus.heal_target_lowest_hp_ratio.v1"
       ]
     }
   ],
@@ -384,10 +384,10 @@
     "sectionHashes": {
       "overview": "823723f729e37bea",
       "mechanics": "17d459c359e48a44",
-      "behavior": "4935b522101782db",
+      "behavior": "b23b4c515d2f74f2",
       "dependencies": "1129a202e56e852c",
       "progression": "8706897ed4ba20f9",
-      "gaps": "b87fb5f455cff064"
+      "gaps": "0b6af8b5883a620d"
     }
   }
 }
