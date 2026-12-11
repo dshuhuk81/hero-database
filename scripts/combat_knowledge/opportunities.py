@@ -122,7 +122,8 @@ def mazu_heal(rec, rule):
         outcome = heal_opportunity(row, rec.camp_set(row, 'src_'), rec.camp_set(row, 'dst_'))
         if outcome:
             trials.append(rec.record(line, outcome, before=row.get('before'), after=row.get('after'),
-                                     max_hp=row.get('max_hp'), target=row.get('dst_instance')))
+                                     max_hp=row.get('max_hp'), target=row.get('dst_instance'),
+                                     target_hero=row.get('dst')))
     return trials
 
 
@@ -140,21 +141,22 @@ def zeus_hits(rec, rule):
         enemies = rec.living_before(line, '-1')
         if stop is None:
             trials += [rec.record(line, 'unobservable', 'no BATTLE_END or later cast closes the window',
-                                  target=enemy, hits=None) for enemy in enemies]
+                                  target=enemy, target_hero=name, hits=None) for enemy, name in enemies.items()]
             continue
         window = rec.rows[line:stop - 1]
-        for enemy in enemies:
+        for enemy, name in enemies.items():
             hits = sum(1 for row in window if row.get('kind') == 'DAMAGE' and row.get('src_instance') == zeus
                        and row.get('dst_instance') == enemy and skill_of(row, '50051'))
             died = any(row.get('kind') == 'PLAYER_DEAD' and row.get('instance') == enemy for row in window)
             if enemy in rec.summoned:
                 trials.append(rec.record(line, 'ambiguous', 'summoned unit: whether "all units" includes it is open',
-                                         target=enemy, hits=hits))
+                                         target=enemy, target_hero=name, hits=hits))
             elif died:
-                trials.append(rec.record(line, 'ineligible', 'enemy died inside the window', target=enemy, hits=hits))
+                trials.append(rec.record(line, 'ineligible', 'enemy died inside the window',
+                                         target=enemy, target_hero=name, hits=hits))
             else:
                 trials.append(rec.record(line, 'confirmed' if hits == declared else 'failed',
-                                         target=enemy, hits=hits, window_end_line=stop))
+                                         target=enemy, target_hero=name, hits=hits, window_end_line=stop))
     return trials
 
 

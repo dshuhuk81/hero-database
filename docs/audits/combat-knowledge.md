@@ -89,17 +89,28 @@ Diese Messung ist auf bereits ausgelöste Callbacks konditioniert. Ein fehlender
 
 ### Prüfregeln für alle fünf Pilothelden (Stand 11. Dezember 2026, nach dem ersten Bericht)
 
-Jede Regel steht mit Frage, Regel für berechtigte Fälle, Ergebnis, Alternativerklärungen und Grenzen in [rules.json](../../scripts/combat_knowledge/rules.json) unter `opportunity_rules`; der Klassifizierer liegt in [opportunities.py](../../scripts/combat_knowledge/opportunities.py). Der Store bildet je Regel eine versionierte Aussage der Ebene 3 mit Evidenzblock. `eligible` umfasst bestätigt, fehlgeschlagen und unbeobachtbar. `independent_battles` zählt Kämpfe mit mindestens einem entschiedenen Fall; Kämpfe mit gleichem Modus, gleicher Stage und gleichem Seed zählen einmal. Kontextdimensionen ohne Wert erscheinen als `unknown` und tragen nicht zu `distinct_known_contexts` bei. Der Status ist vorläufig: `contradicted` bei mindestens einem Gegenbeispiel, sonst `observed` bei Bestätigungen, sonst `unknown`. `supported` und `validated` vergibt das System noch nicht.
+Jede Regel steht mit Frage, Regel für berechtigte Fälle, Ergebnis, Alternativerklärungen und Grenzen in [rules.json](../../scripts/combat_knowledge/rules.json) unter `opportunity_rules`; der Klassifizierer liegt in [opportunities.py](../../scripts/combat_knowledge/opportunities.py). Der Store bildet je Regel eine versionierte Aussage der Ebene 3 mit Evidenzblock. `eligible` umfasst bestätigt, fehlgeschlagen und unbeobachtbar. `independent_battles` zählt Kämpfe mit mindestens einem entschiedenen Fall; Kämpfe mit gleichem Modus, gleicher Stage und gleichem Seed zählen einmal. Kontextdimensionen ohne Wert erscheinen als `unknown` und tragen nicht zu `distinct_known_contexts` bei. Der Status folgt der Struktur der Evidenz, nicht einer Fallzahl. Jede Regel nennt in `rules.json` ihre Gültigkeitsdimensionen (`scope_dimensions`, derzeit der Client-Build), ihre Abdeckungsdimensionen (`coverage_dimensions`, derzeit der Modus) und Detaildimensionen für die Widerspruchsanalyse, etwa den Zielhelden. Jede Statusentscheidung speichert ihre Begründung in `status_reasons`.
 
-| Regel | Berechtigt / bestätigt / Gegenbeispiel | Unklar / nicht berechtigt | Unabhängige Kämpfe | Status |
+| Status | Bedingung |
+|---|---|
+| unknown | kein entschiedener Fall |
+| contradicted | mindestens ein Gegenbeispiel; Bestätigungen und Gegenbeispiele bleiben verknüpft |
+| observed | Bestätigungen, aber eine der Bedingungen für supported fehlt |
+| supported | kein Gegenbeispiel, Bestätigungen in mindestens zwei unabhängigen Kämpfen, Gültigkeitsdimensionen in allen entschiedenen Kämpfen bekannt (sie bilden dann `scope`), jede Abdeckungsdimension mit mindestens zwei bekannten Werten unter den bestätigenden Kämpfen |
+| outdated | Skilltext passt nicht mehr zum geprüften `source_digest`; Evidenz und `status_before_review` bleiben erhalten |
+| validated | wird nie automatisch vergeben; setzt einen kontrollierten Vergleich voraus, der noch nicht erfasst wird |
+
+Bei `contradicted` listet `contradiction.failure_only_values` Werte, die nur bei Gegenbeispielen und nie bei Bestätigungen auftreten. Das sind Kandidaten für eine unbekannte Bedingung, keine Erklärung.
+
+| Regel | Berechtigt / bestätigt / Gegenbeispiel | Unklar / nicht berechtigt | Unabhängige Kämpfe | Status und Begründung |
 |---|---:|---:|---:|---|
-| `mazu.injured_callback_hp_rise.v1` | 14 / 14 / 0 | 0 / 44 | 4 | observed |
+| `mazu.injured_callback_hp_rise.v1` | 14 / 14 / 0 | 0 / 44 | 4 | observed: Client-Build in allen 4 Kämpfen unbekannt |
 | `zeus.hits_per_living_enemy.v1` | 28 / 21 / 7 | 6 / 45 | 8 | contradicted |
 | `heket.replacement_at_base_limit.v1` | 0 / 0 / 0 | 28 / 0 | 0 | unknown |
 | `athena.first_cast_shield_targets.v1` | 0 / 0 / 0 | 68 / 0 | 0 | unknown |
-| `chaos.post_expansion_multiplier_rise.v1` | 5 / 5 / 0 | 0 / 13 | 1 | observed |
+| `chaos.post_expansion_multiplier_rise.v1` | 5 / 5 / 0 | 0 / 13 | 1 | observed: ein Kampf, nur Allianzboss, Build unbekannt |
 
-- **Zeus.** Ein Gegner zählt, wenn er vor dem Cast als Kampfeinheit aufgezeichnet ist und bis zum nächsten 50051x-Start oder Kampfende lebt. In der Kampagne sterben die meisten Ziele vorher und sind nicht berechtigt. Beschworene Gegner sind *ambiguous*, weil offen ist, ob „all units“ sie einschließt. Der Spieler-Avatar `H_MainPlayer` ist keine Kampfeinheit. Die sieben Gegenbeispiele bleiben mit Ziel und Trefferzahl erhalten: Anubis (Turm 727) erhielt in drei Kämpfen keinen Treffer, der Allianzboss in einem Fenster keinen, ein Freundeskampf-Ziel fünf. Mögliche Ursachen (Unverwundbarkeit, Unsichtbarkeit, Echos, verzögerte Blitze) sind nicht geprüft.
+- **Zeus.** Ein Gegner zählt, wenn er vor dem Cast als Kampfeinheit aufgezeichnet ist und bis zum nächsten 50051x-Start oder Kampfende lebt. In der Kampagne sterben die meisten Ziele vorher und sind nicht berechtigt. Beschworene Gegner sind *ambiguous*, weil offen ist, ob „all units“ sie einschließt. Der Spieler-Avatar `H_MainPlayer` ist keine Kampfeinheit. Die sieben Gegenbeispiele bleiben mit Ziel und Trefferzahl erhalten: Anubis (Turm 727) erhielt in drei Kämpfen keinen Treffer, der Allianzboss in einem Fenster keinen, ein Freundeskampf-Ziel fünf. Nur bei Gegenbeispielen und nie bei Bestätigungen treten die Ziele Anubis, Herakles und Mengpo sowie der Modus Freundeskampf auf; der Allianzboss trennt nicht, weil er in anderen Fenstern drei Treffer erhielt. Mögliche Ursachen (Unverwundbarkeit, Unsichtbarkeit, Echos, verzögerte Blitze) sind nicht geprüft.
 - **Chaos.** Multiplikator = `power` der ersten passenden DAMAGE-Zeile geteilt durch `CurAtk` aus einem Snapshot im selben Tick. Im Allianzbosskampf lag er bei 7,0 / 7,0 / 7,45 / 10,0 / 13,0 / 16,97 / 19,0 / 22,0 / 26,78 über neun Casts. Die Regel nimmt vier Casts für Erschaffung und Ausdehnung an. Bereits der vierte Cast steigt, und die Schritte von rund 3,0 weichen von den deklarierten 200 % ab. Beides ist beobachtet, nicht erklärt: ATK-Änderung zwischen Snapshot und Treffer, weitere Modifikatoren oder eine andere Zählung der Ausdehnungen sind offen. Es bleibt ein einzelner Kampf.
 - **Heqet.** In 28 Beschwörungen lebten bereits mindestens drei eigene Frösche; in 26 davon starb im selben Tick genau ein eigener Frosch. Weil Relikt und aktuelle Frosch-HP fehlen, ist die aktive Grenze unbekannt und jeder Fall *ambiguous*.
 - **Athena.** Schild 20062401 wurde nur bei Athena selbst aufgezeichnet (9 der 10 Athena-Kandidaten), bei keinem der 58 anderen Kandidaten. Ohne Aura-Radius und Positionen zum Cast-Zeitpunkt ist keiner davon entscheidbar.

@@ -60,12 +60,67 @@ def independence_key(battle):
     return ("seed", context.get("mode"), context.get("stage"), str(context["seed"]))
 
 
+def missing(value):
+    return value in (None, "")
+
+
+def assess(rule, counts, confirming, decided_contexts, confirming_contexts):
+    """Status from evidence structure, never from an event-count threshold.
+
+    - unknown: no decided opportunity.
+    - contradicted: at least one failure; confirmations and failures stay linked.
+    - supported: no failure, confirmations in at least two independent battles, every scope
+      dimension (validity scope such as client_build) known in all decided battles, and every
+      coverage dimension showing at least two known values among confirming battles.
+    - observed: confirmations that do not meet the supported conditions.
+    validated needs a recorded controlled comparison and is never assigned here.
+    """
+    if not counts["confirmed"] and not counts["failed"]:
+        return "unknown", ["no decided opportunity"], {}
+    if counts["failed"]:
+        return "contradicted", ["at least one eligible opportunity contradicts the expected outcome"], {}
+    reasons, scope = [], {}
+    if len(confirming) < 2:
+        reasons.append("confirmations come from a single independent battle")
+    for dimension in rule.get("scope_dimensions", []):
+        values = [context.get(dimension) for context in decided_contexts]
+        unknown = sum(1 for value in values if missing(value))
+        if unknown:
+            reasons.append(f"{dimension} unknown in {unknown} of {len(values)} decided battles")
+        else:
+            scope[dimension] = sorted({str(value) for value in values})
+    for dimension in rule.get("coverage_dimensions", []):
+        values = {str(context[dimension]) for context in confirming_contexts if not missing(context.get(dimension))}
+        if len(values) < 2:
+            reasons.append(f"{dimension}: confirmations only in {sorted(values) or ['unknown']}")
+    return ("observed" if reasons else "supported"), reasons, scope
+
+
+def contradiction_analysis(rule, confirmed_values, failed_values, counts):
+    """Values that occur with failures but never with confirmations: candidate unknown conditions."""
+    separating = {}
+    for dimension in sorted(failed_values):
+        only = sorted(failed_values[dimension] - confirmed_values.get(dimension, set()) - {"unknown"})
+        if only:
+            separating[dimension] = only
+    return {
+        "confirmations": counts["confirmed"], "failures": counts["failed"],
+        "failure_only_values": separating,
+        "candidate_explanations": rule.get("alternatives", []),
+        "note": "Separating values are a hypothesis for an unknown condition, not an explanation.",
+    }
+
+
 def aggregate(rule_id, rule, battles):
     """Evidence for one rule over stored battles. Counts no thresholds and no confidence score."""
     counts = dict.fromkeys(("confirmed", "failed", "ineligible", "ambiguous", "unobservable"), 0)
     decided, confirming, reasons, counterexamples = set(), set(), {}, []
     coverage = {dimension: {} for dimension in CONTEXT_DIMENSIONS}
     contexts = set()
+    decided_contexts, confirming_contexts = {}, {}
+    analysed = (["stage"] + list(rule.get("scope_dimensions", [])) + list(rule.get("coverage_dimensions", []))
+                + list(CONTEXT_DIMENSIONS))
+    observed_values = {"confirmed": {}, "failed": {}}
     for battle in battles:
         trials = battle.get("opportunities", {}).get(rule_id, [])
         for trial in trials:
@@ -74,27 +129,37 @@ def aggregate(rule_id, rule, battles):
                 reasons[trial["reason"]] = reasons.get(trial["reason"], 0) + 1
             if trial["outcome"] == "failed":
                 counterexamples.append({"ref": f"{trial['file']}:{trial['line']}", "details": trial["details"]})
+            if trial["outcome"] in DECIDED:
+                values = {dimension: battle["context"].get(dimension) for dimension in analysed}
+                values.update({dimension: trial["details"].get(dimension)
+                               for dimension in rule.get("detail_dimensions", [])})
+                for dimension, value in values.items():
+                    label = "unknown" if missing(value) else str(value)
+                    observed_values[trial["outcome"]].setdefault(dimension, set()).add(label)
         if not any(trial["outcome"] in DECIDED for trial in trials):
             continue
         key = independence_key(battle)
         decided.add(key)
+        decided_contexts[key] = battle["context"]
         if any(trial["outcome"] == "confirmed" for trial in trials):
             confirming.add(key)
+            confirming_contexts[key] = battle["context"]
         values = tuple(battle["context"].get(dimension) for dimension in CONTEXT_DIMENSIONS)
         for dimension, value in zip(CONTEXT_DIMENSIONS, values):
             label = "unknown" if value in (None, "") else str(value)
             coverage[dimension][label] = coverage[dimension].get(label, 0) + 1
         if all(value not in (None, "") for value in values):
             contexts.add(values)
-    if counts["failed"]:
-        status = "contradicted"
-    elif counts["confirmed"]:
-        status = "observed"
-    else:
-        status = "unknown"
+    status, status_reasons, scope = assess(rule, counts, confirming, list(decided_contexts.values()),
+                                           list(confirming_contexts.values()))
+    extra = {}
+    if status == "contradicted":
+        extra["contradiction"] = contradiction_analysis(rule, observed_values["confirmed"],
+                                                        observed_values["failed"], counts)
     return {
         "rule": rule_id, "hero": rule["hero"], "mechanic": rule["mechanic"], "level": 3,
         "claim_type": "mechanical_rule", "statement": rule["question"], "status": status,
+        "status_reasons": status_reasons, "scope": scope, **extra,
         "eligibility": rule["eligibility"], "outcome": rule["outcome"],
         "evidence": dict(counts, eligible=sum(counts[name] for name in ELIGIBLE),
                          independent_battles=len(decided), battles_with_confirmation=len(confirming),
@@ -109,7 +174,7 @@ def consolidate(db, report, root=ROOT, catalog=None):
     if report.get("schema_version") != 2 or not isinstance(report.get("battles"), list):
         raise ValueError("Expected battle observation report schema 2, rerun combat_knowledge_poc.py")
     catalog = catalog or json.loads(RULES.read_text())
-    sources = {}
+    sources, review = {}, {}
     with db:
         for hero, (skill_id, mechanic) in catalog["bindings"].items():
             file = Path("src/data/heroes") / (hero + ".json")
@@ -123,6 +188,7 @@ def consolidate(db, report, root=ROOT, catalog=None):
             ontology = dict.fromkeys(catalog.get("ontology_fields", ()))
             binding = catalog.get("declared_mechanics", {}).get(hero, {})
             reviewed = binding.get("source_digest") == digest([skill["description"], skill.get("upgrades")])
+            review[hero] = "reviewed" if reviewed else ("changed" if binding else "unreviewed")
             if reviewed:
                 ontology.update(binding["properties"])
             ontology.update(source=source["claim_id"], provenance=[source])
@@ -166,6 +232,14 @@ def consolidate(db, report, root=ROOT, catalog=None):
         for rule_id, rule in catalog.get("opportunity_rules", {}).items():
             body = aggregate(rule_id, rule, battles)
             body.update(depends_on=sources.get(rule["hero"], []), analysis_version=catalog["version"])
+            state = review.get(rule["hero"], "unreviewed")
+            if state == "changed":
+                # Skill text no longer matches the reviewed binding: keep the evidence, flag the claim.
+                body.update(status_before_review=body["status"], status="outdated")
+                body["status_reasons"] = body["status_reasons"] + [
+                    "skill text changed since the mechanic binding was reviewed; evidence kept for review"]
+            elif state == "unreviewed":
+                body["status_reasons"] = body["status_reasons"] + ["mechanic binding not reviewed"]
             revision(db, rule_id, body)
 
 
@@ -191,6 +265,7 @@ def guide(db, hero):
                 f"{ev['eligible']} berechtigte Fälle in {ev['independent_battles']} unabhängigen Kämpfen: "
                 f"{ev['confirmed']} bestätigt, {ev['failed']} Gegenbeispiele, {ev['unobservable']} ohne "
                 f"beobachtbares Ergebnis; {ev['ambiguous']} unklar, {ev['ineligible']} nicht berechtigt. "
+                f"Begründung: {'; '.join(row.get('status_reasons', [])) or 'keine'}. "
                 f"Grenzen: {' '.join(row['limitations']) or 'keine dokumentiert'} · Claim {claim}@{version[:12]}")
         elif row.get("status") == "observed":
             source = row["source"]

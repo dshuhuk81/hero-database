@@ -155,6 +155,15 @@
       ],
       "limitations": [
         "Conditioned on callbacks that fired; casts without a callback and the weakest-target selection are not tested."
+      ],
+      "scope_dimensions": [
+        "client_build"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": [
+        "target_hero"
       ]
     },
     "zeus.hits_per_living_enemy.v1": {
@@ -175,6 +184,15 @@
       "limitations": [
         "Source wording says all units; allies are not checked.",
         "Hits are linked by skill ID and instance, not by an explicit cast-to-hit reference."
+      ],
+      "scope_dimensions": [
+        "client_build"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": [
+        "target_hero"
       ]
     },
     "heket.replacement_at_base_limit.v1": {
@@ -193,7 +211,14 @@
       ],
       "limitations": [
         "Relic state and current frog HP are not captured, so every case stays ambiguous until both are recorded."
-      ]
+      ],
+      "scope_dimensions": [
+        "client_build"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": []
     },
     "athena.first_cast_shield_targets.v1": {
       "hero": "athena",
@@ -208,6 +233,15 @@
       ],
       "limitations": [
         "Without aura radius and positions every candidate is ambiguous; received_shield is still recorded as an observation."
+      ],
+      "scope_dimensions": [
+        "client_build"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": [
+        "hero"
       ]
     },
     "chaos.post_expansion_multiplier_rise.v1": {
@@ -226,7 +260,14 @@
       ],
       "limitations": [
         "Assumes the creating cast plus three expansions; the declared text does not say whether the creating cast counts as an expansion."
-      ]
+      ],
+      "scope_dimensions": [
+        "client_build"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": []
     }
   },
   "ontology_fields": [

@@ -158,6 +158,7 @@ class CombatKnowledgePocTests(unittest.TestCase):
         trials = battle["opportunities"]["zeus.hits_per_living_enemy.v1"]
         outcomes = {t["details"]["target"]: (t["outcome"], t["details"]["hits"]) for t in trials}
         self.assertEqual(outcomes, {"@a": ("confirmed", 3), "@b": ("failed", 1), "@c": ("ineligible", 1)})
+        self.assertEqual({t["details"]["target_hero"] for t in trials}, {"M_A", "M_B", "M_C"})
         self.assertEqual(trials[0]["line"], 5)
 
     def test_zeus_ignores_dead_enemies_and_non_combatants(self):
@@ -267,9 +268,9 @@ class CombatKnowledgePocTests(unittest.TestCase):
 RULE = "mazu.injured_callback_hp_rise.v1"
 
 
-def battle(capture_id, outcomes, mode="stage", stage="5229", seed="1", build=None, source=None):
+def battle(capture_id, outcomes, mode="stage", stage="5229", seed="1", build=None, source=None, details=None):
     trials = [{"file": f"s/{capture_id}/events.jsonl", "line": i, "seq": str(i), "ms": 0,
-               "outcome": outcome, "reason": None, "details": {}}
+               "outcome": outcome, "reason": None, "details": dict(details or {})}
               for i, outcome in enumerate(outcomes, 1)]
     return {"capture_id": capture_id, "source_sha256": source or "sha-" + capture_id,
             "context": {"mode": mode, "stage": stage, "seed": seed, "client_build": build,
@@ -348,10 +349,72 @@ class RuleEvidenceTests(unittest.TestCase):
         self.assertIn("2 berechtigte Fälle in 1 unabhängigen Kämpfen", text)
         self.assertIn("1 Gegenbeispiele", text)
         self.assertIn("1 unklar", text)
+        self.assertIn("Begründung: at least one eligible opportunity contradicts", text)
 
     def test_rule_claim_depends_on_skill_source(self):
         consolidate(self.db, report(battle("a", ["confirmed"])))
         self.assertEqual(self.evidence()["depends_on"][0]["claim_id"], "mazu.skill_1")
+
+
+class StatusTests(unittest.TestCase):
+    """Status follows coverage and scope rules, never an event-count threshold."""
+
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        initialize(self.db)
+
+    def status(self, *battles):
+        consolidate(self.db, report(*battles))
+        return rule_evidence(self.db, RULE)
+
+    def test_unknown_scope_dimension_blocks_supported(self):
+        claim = self.status(battle("a", ["confirmed"]), battle("b", ["confirmed"], mode="tower", seed="2"))
+        self.assertEqual(claim["status"], "observed")
+        self.assertTrue(any("client_build" in reason for reason in claim["status_reasons"]))
+
+    def test_repeated_confirmation_across_covered_contexts_is_supported(self):
+        claim = self.status(battle("a", ["confirmed"], build="2.3.8"),
+                            battle("b", ["confirmed"], mode="tower", seed="2", build="2.3.8"))
+        self.assertEqual(claim["status"], "supported")
+        self.assertEqual(claim["scope"], {"client_build": ["2.3.8"]})
+
+    def test_many_events_in_one_context_stay_observed(self):
+        claim = self.status(*[battle(str(i), ["confirmed"] * 50, seed=str(i), build="2.3.8") for i in range(5)])
+        self.assertEqual(claim["status"], "observed")
+        self.assertTrue(any("mode" in reason for reason in claim["status_reasons"]))
+
+    def test_one_independent_battle_stays_observed(self):
+        claim = self.status(battle("a", ["confirmed"], build="2.3.8"),
+                            battle("copy", ["confirmed"], mode="stage", build="2.3.8"))
+        self.assertEqual(claim["status"], "observed")
+
+    def test_validated_is_never_assigned_automatically(self):
+        battles = [battle(str(i), ["confirmed"], mode=mode, seed=str(i), build="2.3.8")
+                   for i, mode in enumerate(["stage", "tower", "alliance_boss", "friend_battle"])]
+        self.assertEqual(self.status(*battles)["status"], "supported")
+
+    def test_contradiction_names_values_seen_only_in_failures(self):
+        claim = self.status(
+            battle("a", ["confirmed"], details={"target_hero": "M_A"}),
+            battle("b", ["confirmed"], mode="tower", seed="2", details={"target_hero": "M_A"}),
+            battle("c", ["failed", "failed"], mode="tower", seed="3", details={"target_hero": "M_B"}))
+        self.assertEqual(claim["status"], "contradicted")
+        separating = claim["contradiction"]["failure_only_values"]
+        self.assertNotIn("mode", separating)
+        self.assertEqual(separating["target_hero"], ["M_B"])
+        self.assertEqual(claim["contradiction"]["confirmations"], 2)
+        self.assertEqual(claim["contradiction"]["failures"], 2)
+        self.assertIn("hypothesis", claim["contradiction"]["note"])
+
+    def test_changed_skill_text_marks_rule_outdated_and_keeps_evidence(self):
+        catalog = json.loads((ROOT / "scripts/combat_knowledge/rules.json").read_text())
+        catalog["declared_mechanics"]["mazu"]["source_digest"] = "reviewed-before-text-change"
+        consolidate(self.db, report(battle("a", ["confirmed"])), catalog=catalog)
+        claim = rule_evidence(self.db, RULE)
+        self.assertEqual(claim["status"], "outdated")
+        self.assertEqual(claim["status_before_review"], "observed")
+        self.assertEqual(claim["evidence"]["confirmed"], 1)
 
 
 class KnowledgeStoreTests(unittest.TestCase):
