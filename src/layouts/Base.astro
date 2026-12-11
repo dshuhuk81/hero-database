@@ -16,6 +16,8 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Keep an unlinked page out of search engines. */
   noindex?: boolean;
+  /** html lang for a page outside the site locales (e.g. "ko" for /kr/events); nav and footer stay in `locale`. */
+  lang?: string;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   locale = getLocaleFromPathname(Astro.url.pathname),
   jsonLd,
   noindex = false,
+  lang,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -42,7 +45,7 @@ const documentDescription = isUnderConstruction
 ---
 
 <!DOCTYPE html>
-<html lang={locale} data-lang={locale}>
+<html lang={lang ?? locale} data-lang={locale}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />

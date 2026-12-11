@@ -10,7 +10,8 @@ export default defineConfig({
 
   output: 'static',
 
-  integrations: [sitemap()],
+  // /kr/ pages (KR client, Korean) are reachable by URL only: kept out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/kr/') })],
 
   vite: {
     server: {

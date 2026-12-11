@@ -1,0 +1,90 @@
+---
+// /kr/events: event schedule of the Korean client, in Korean, for Korean players.
+// Reachable by URL only: noindex, not in the sitemap (astro.config.mjs), not in the navigation.
+// Event and hero names come from the KR client (src/data/generated/events.kr.json); the UI strings
+// below are our own translations, kept in one place so a native speaker can review them.
+export const prerender = true;
+
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import EventBoard from "../../components/events/EventBoard.astro";
+import { krEvents, krEventsMeta } from "../../data/eventsKr";
+import { heroThumbUrl } from "../../utils/heroThumb";
+
+const page = {
+  metaTitle: "이벤트 일정 (한국 서버) | Motto Immortal Database",
+  metaDescription: "이모탈 라이징: 불멸의 각성 한국 서버의 영웅 배너, 이벤트, 랭킹, 상점 일정을 한눈에 확인하세요.",
+  tag: "이벤트",
+  headline: "이모탈 라이징 이벤트",
+  subtitle: "진행 중인 이벤트와 예정된 이벤트를 한눈에 확인하세요.",
+};
+
+const copy = {
+  source: "한국 클라이언트 데이터",
+  updated: "설정 업데이트",
+  title: "한국 서버 이벤트 일정",
+  description: "한국 클라이언트 설정에 있는 영웅 배너, 특별 이벤트, 랭킹, 정기 이벤트, 상점 및 패키지 일정입니다.",
+  today: "오늘",
+  previous: "이전 기간",
+  next: "다음 기간",
+  all: "전체",
+  empty: "이 기간에 예정된 이벤트가 없습니다.",
+  selectEvent: "이벤트 막대를 선택하면 전체 일정을 볼 수 있습니다.",
+};
+
+const scriptCopy = {
+  rightNow: "지금",
+  running: "진행 중",
+  upcoming: "예정",
+  nothingRunning: "현재 진행 중인 이벤트가 없습니다.",
+  nothingUpcoming: "아직 예정된 이벤트가 없습니다.",
+  endsToday: "오늘 종료",
+  endsIn: "{n}일 후 종료",
+  startsTomorrow: "내일",
+  startsIn: "{n}일 후",
+  ongoing: "이미 진행 중",
+  starts: "시작",
+  ends: "종료",
+  duration: "기간",
+  days: "{n}일",
+  isNew: "신규",
+  viewTimeline: "타임라인",
+  viewList: "목록",
+  rewardsTitle: "순위 보상",
+  wishTitle: "소원 아이템",
+  dailyTitle: "일일 보상",
+  dayLabel: "{n}일차",
+  rankSingle: "{n}위",
+  rankRange: "{a}-{b}위",
+  range: "범위",
+};
+
+const categories = [
+  { id: "banners", label: "영웅 배너" },
+  { id: "events", label: "특별 이벤트" },
+  { id: "leaderboards", label: "랭킹" },
+  { id: "recurring", label: "정기 이벤트" },
+  { id: "offers", label: "상점 & 패키지" },
+];
+
+const events = krEvents.map((event) => ({ ...event, heroImage: heroThumbUrl(event.heroGameId) }));
+const generatedLabel = new Intl.DateTimeFormat("ko-KR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
+  new Date(`${krEventsMeta.generated.slice(0, 10)}T00:00:00Z`),
+);
+---
+
+<Base title={page.metaTitle} description={page.metaDescription} lang="ko" noindex>
+  <PageHero tag={page.tag} headline={page.headline} subtitle={page.subtitle} />
+
+  <EventBoard
+    events={events}
+    client={krEventsMeta.client}
+    generatedLabel={generatedLabel}
+    copy={copy}
+    scriptCopy={scriptCopy}
+    categories={categories}
+    dateLocale="ko-KR"
+    zoomSuffix="일"
+    timeZoneLabel="날짜"
+  />
+</Base>
