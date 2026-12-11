@@ -1,0 +1,440 @@
+---
+// The event board shared by /events (Global, 5 locales) and /kr/events (KR client, Korean): overview,
+// "right now", timeline/list calendar, event dialog and tooltip. All text arrives already translated.
+import "../../styles/events.css";
+import type { GlobalEvent } from "../../data/eventsGlobal";
+
+export interface EventBoardCopy {
+  source: string;
+  updated: string;
+  title: string;
+  description: string;
+  today: string;
+  previous: string;
+  next: string;
+  all: string;
+  empty: string;
+  selectEvent: string;
+}
+
+interface Props {
+  /** Events with a resolved hero thumbnail (heroThumbUrl). */
+  events: (GlobalEvent & { heroImage?: string | null })[];
+  /** Client name shown next to the live dot, e.g. "GLOBAL" or "KR". */
+  client: string;
+  /** Formatted config date shown after copy.updated. */
+  generatedLabel: string;
+  copy: EventBoardCopy;
+  /** Strings for the calendar script; "{n}", "{a}", "{b}" are filled in the browser. */
+  scriptCopy: Record<string, string>;
+  categories: { id: string; label: string }[];
+  /** Locale for Intl date formatting in the browser (e.g. "de", "ko-KR"). */
+  dateLocale: string;
+  /** Unit after the zoom buttons' day count ("d", "天", "일"). */
+  zoomSuffix: string;
+  /** Corner label of the timeline's date row. */
+  timeZoneLabel?: string;
+  /** Rewards per event id for the dialog (see EventsPage); none -> no reward section. */
+  rewards?: Record<string, unknown>;
+}
+
+const { events, client, generatedLabel, copy, scriptCopy, categories, dateLocale, zoomSuffix, timeZoneLabel = "UTC", rewards = {} } = Astro.props;
+const zoomOptions = [7, 14, 30, 60, 90];
+const json = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
+const clientData = json(events);
+const categoryData = json(categories);
+const rewardData = json(rewards);
+const scriptCopyData = json(scriptCopy);
+---
+
+  <main class="page-wrapper events-page page-content">
+    <slot name="before" />
+    <section class="events-overview" aria-labelledby="events-title">
+      <div class="events-overview-copy">
+        <p class="content-heading-kicker">{copy.source}</p>
+        <h2 id="events-title">{copy.title}</h2>
+        <p>{copy.description}</p>
+      </div>
+      <div class="events-source">
+        <span class="events-live-dot" aria-hidden="true"></span>
+        <span>{client}</span>
+        <small>{copy.updated} {generatedLabel}</small>
+      </div>
+    </section>
+
+    <section class="right-now" aria-labelledby="right-now-title" data-right-now>
+      <h2 id="right-now-title">{scriptCopy.rightNow}</h2>
+      <div class="right-now-grid">
+        <div>
+          <h3>{scriptCopy.running}</h3>
+          <ul class="right-now-list" data-running></ul>
+        </div>
+        <div>
+          <h3>{scriptCopy.upcoming}</h3>
+          <ul class="right-now-list" data-upcoming></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="calendar-shell" aria-label={copy.title} data-locale={dateLocale} data-tz-label={timeZoneLabel} data-view="timeline">
+      <header class="calendar-toolbar">
+        <div>
+          <p class="calendar-range" data-calendar-range></p>
+          <p class="calendar-hint">{copy.selectEvent}</p>
+        </div>
+        <div class="calendar-actions">
+          <div class="calendar-view" role="group" aria-label={scriptCopy.viewTimeline}>
+            <button type="button" data-view-switch="timeline" class="active">{scriptCopy.viewTimeline}</button>
+            <button type="button" data-view-switch="list">{scriptCopy.viewList}</button>
+          </div>
+          <div class="calendar-zoom" role="group" aria-label={scriptCopy.range}>
+            {zoomOptions.map((days) => (
+              <button type="button" data-zoom={days} class={days === 30 ? "active" : ""}>{days}{zoomSuffix}</button>
+            ))}
+          </div>
+          <div class="calendar-nav" aria-label="Calendar navigation">
+            <button type="button" data-shift="previous" aria-label={copy.previous}>‹</button>
+            <button type="button" data-today>{copy.today}</button>
+            <button type="button" data-shift="next" aria-label={copy.next}>›</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="calendar-filters" aria-label="Event categories">
+        <button type="button" class="active" data-filter="all">{copy.all}</button>
+        {categories.map((category) => (
+          <button type="button" data-filter={category.id}>
+            <span class={`category-mark category-mark--${category.id}`} aria-hidden="true"></span>
+            {category.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="calendar-scroll" data-calendar-scroll tabindex="0">
+        <div class="calendar-canvas" data-calendar-canvas></div>
+      </div>
+      <div class="calendar-agenda" data-calendar-agenda></div>
+      <p class="calendar-empty" data-calendar-empty hidden>{copy.empty}</p>
+    </section>
+  </main>
+
+  <dialog class="event-dialog" data-event-dialog>
+    <button type="button" class="event-dialog-close" data-dialog-close aria-label="Close">×</button>
+    <span class="event-dialog-category" data-dialog-category></span>
+    <h2 data-dialog-title></h2>
+    <p class="event-dialog-family" data-dialog-family></p>
+    <dl>
+      <div><dt>{scriptCopy.starts}</dt><dd data-dialog-start></dd></div>
+      <div><dt>{scriptCopy.ends}</dt><dd data-dialog-end></dd></div>
+      <div><dt>{scriptCopy.duration}</dt><dd data-dialog-duration></dd></div>
+    </dl>
+    <section class="event-dialog-rewards" data-dialog-rewards hidden>
+      <h3 data-dialog-rewards-title>{scriptCopy.rewardsTitle}</h3>
+      <ol class="event-reward-ranks" data-dialog-reward-list></ol>
+      <div class="event-reward-tiles event-reward-pool" data-dialog-reward-pool hidden></div>
+    </section>
+  </dialog>
+
+  <aside class="event-tooltip" data-event-tooltip role="tooltip" hidden>
+    <span class="event-tooltip-category" data-tooltip-category></span>
+    <strong data-tooltip-title></strong>
+    <span class="event-tooltip-family" data-tooltip-family></span>
+    <span class="event-tooltip-dates" data-tooltip-dates></span>
+  </aside>
+
+  <script type="application/json" id="global-event-data" set:html={clientData}></script>
+  <script type="application/json" id="event-category-data" set:html={categoryData}></script>
+
+  <script type="application/json" id="event-reward-data" set:html={rewardData}></script>
+  <script type="application/json" id="event-copy-data" set:html={scriptCopyData}></script>
+
+  <script>
+    import { assignLanes, daysUntil, runningEvents, upcomingEvents } from "../../data/eventTimeline.js";
+    import type { GlobalEvent } from "../../data/eventsGlobal";
+
+    type CalendarEvent = GlobalEvent & { heroImage?: string };
+    type LanedEvent = CalendarEvent & { lane: number };
+    type Category = { id: string; label: string };
+
+    const root = document.querySelector<HTMLElement>(".calendar-shell");
+    const canvas = root?.querySelector<HTMLElement>("[data-calendar-canvas]");
+    const agenda = root?.querySelector<HTMLElement>("[data-calendar-agenda]");
+    const scroll = root?.querySelector<HTMLElement>("[data-calendar-scroll]");
+    const rangeLabel = root?.querySelector<HTMLElement>("[data-calendar-range]");
+    const empty = root?.querySelector<HTMLElement>("[data-calendar-empty]");
+    const runningList = document.querySelector<HTMLElement>("[data-running]");
+    const upcomingList = document.querySelector<HTMLElement>("[data-upcoming]");
+    const readJson = (id: string) => JSON.parse(document.getElementById(id)?.textContent || "null");
+    const events: CalendarEvent[] | null = readJson("global-event-data");
+    const categories: Category[] | null = readJson("event-category-data");
+    const copy: Record<string, string> | null = readJson("event-copy-data");
+    type RewardTile = { name: string; icon: string; rarity: string; amount: number; short: string };
+    type RewardTier = { from: number; to: number; rewards: RewardTile[] };
+    type EventRewards = { kind: "leaderboard"; ranks: RewardTier[] } | { kind: "wishlist"; tiles: RewardTile[] } | { kind: "daily"; days: { day: number; rewards: RewardTile[] }[] };
+    const rewardsByEvent: Record<string, EventRewards> = readJson("event-reward-data") || {};
+
+    if (root && canvas && agenda && scroll && rangeLabel && empty && runningList && upcomingList && events && categories && copy) {
+      const locale = root.dataset.locale || "en";
+      const timeZoneLabel = root.dataset.tzLabel || "UTC";
+      const dialog = document.querySelector<HTMLDialogElement>("[data-event-dialog]");
+      const tooltip = document.querySelector<HTMLElement>("[data-event-tooltip]");
+      const setText = (scope: ParentNode, selector: string, text: string) => {
+        const node = scope.querySelector(selector);
+        if (node) node.textContent = text;
+      };
+      const dayMs = 86400000;
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
+      const labelWidth = () => (isMobile() ? 36 : 156);
+      const fill = (template: string, n: number) => template.replace("{n}", String(n));
+      let zoom = isMobile() ? 7 : 30;
+      let activeFilter = "all";
+      let anchor = addDays(parseDate(todayIso), -2);
+
+      function parseDate(value: string) {
+        return new Date(`${value}T00:00:00Z`);
+      }
+      function addDays(date: Date, amount: number) {
+        return new Date(date.getTime() + amount * dayMs);
+      }
+      function iso(date: Date) {
+        return date.toISOString().slice(0, 10);
+      }
+      function formatDate(date: Date, options: Intl.DateTimeFormatOptions) {
+        return new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...options }).format(date);
+      }
+      const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" };
+      function escapeHtml(value: unknown) {
+        return String(value).replace(/[&<>'"]/g, (c) => entities[c]);
+      }
+      const durationDays = (item: CalendarEvent) => daysUntil(item.end, item.start) + 1;
+      const categoryLabel = (id: string) => categories.find((entry) => entry.id === id)?.label || id;
+      const endsText = (item: CalendarEvent) => {
+        const left = daysUntil(item.end, todayIso);
+        return left === 0 ? copy.endsToday : fill(copy.endsIn, left);
+      };
+      const startsText = (item: CalendarEvent) => {
+        const left = daysUntil(item.start, todayIso);
+        return left === 1 ? copy.startsTomorrow : fill(copy.startsIn, left);
+      };
+      const newDays = 7;
+      const isNew = (item: CalendarEvent) => Boolean(item.firstSeen) && daysUntil(todayIso, item.firstSeen!) <= newDays && daysUntil(todayIso, item.firstSeen!) >= 0;
+      const newPill = (item: CalendarEvent) => (isNew(item) ? `<em class="new-pill">${escapeHtml(copy.isNew)}</em>` : "");
+      const heroImg = (item: CalendarEvent) => (item.heroImage ? `<img class="event-hero" src="${escapeHtml(item.heroImage)}" alt="" width="22" height="22" loading="lazy" decoding="async" onerror="this.remove()" />` : "");
+      function watchBrokenHeroImages(scope: ParentNode) {
+        scope.querySelectorAll("img.event-hero").forEach((img) => {
+          img.addEventListener("error", () => img.replaceWith(Object.assign(document.createElement("span"), { className: "event-hero event-hero--missing" })), { once: true });
+        });
+      }
+
+      const openDialog = (item: CalendarEvent) => {
+        if (!(dialog instanceof HTMLDialogElement)) return;
+        dialog.dataset.category = item.category;
+        setText(dialog, "[data-dialog-category]", categoryLabel(item.category));
+        const title = dialog.querySelector("[data-dialog-title]");
+        if (title) title.innerHTML = `${escapeHtml(item.label)} ${newPill(item)}`;
+        setText(dialog, "[data-dialog-family]", item.hero || item.family);
+        const long: Intl.DateTimeFormatOptions = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+        setText(dialog, "[data-dialog-start]", formatDate(parseDate(item.start), long));
+        setText(dialog, "[data-dialog-end]", formatDate(parseDate(item.end), long));
+        setText(dialog, "[data-dialog-duration]", fill(copy.days, durationDays(item)));
+        renderRewards(item);
+        dialog.showModal();
+      };
+
+      const renderRewards = (item: CalendarEvent) => {
+        if (!(dialog instanceof HTMLDialogElement)) return;
+        const section = dialog.querySelector<HTMLElement>("[data-dialog-rewards]");
+        const list = dialog.querySelector<HTMLElement>("[data-dialog-reward-list]");
+        const pool = dialog.querySelector<HTMLElement>("[data-dialog-reward-pool]");
+        const heading = dialog.querySelector<HTMLElement>("[data-dialog-rewards-title]");
+        if (!section || !list || !pool || !heading) return;
+        const entry = rewardsByEvent[String(item.id)];
+        section.hidden = !entry;
+        list.innerHTML = "";
+        list.hidden = true;
+        pool.innerHTML = "";
+        pool.hidden = true;
+        if (!entry) return;
+        const tile = (reward: RewardTile) => {
+          const title = `${reward.name}${reward.amount > 1 ? ` x${reward.amount.toLocaleString("en-US")}` : ""}`;
+          const icon = reward.icon ? `<img src="/items/bosses/${escapeHtml(reward.icon)}.webp" alt="" width="96" height="96" loading="lazy" decoding="async">` : "";
+          const amount = reward.short ? `<span class="event-reward-amount">${escapeHtml(reward.short)}</span>` : "";
+          return `<span class="event-reward" data-rarity="${escapeHtml(reward.rarity)}" title="${escapeHtml(title)}">${icon}${amount}<span class="sr-only">${escapeHtml(title)}</span></span>`;
+        };
+        if (entry.kind === "wishlist") {
+          heading.textContent = copy.wishTitle;
+          pool.innerHTML = entry.tiles.map(tile).join("");
+          pool.hidden = false;
+          return;
+        }
+        if (entry.kind === "daily") {
+          heading.textContent = copy.dailyTitle;
+          list.innerHTML = entry.days
+            .map((day) => `<li><span class="event-reward-rank">${escapeHtml(copy.dayLabel.replace("{n}", String(day.day)))}</span><span class="event-reward-tiles">${day.rewards.map(tile).join("")}</span></li>`)
+            .join("");
+          list.hidden = false;
+          return;
+        }
+        heading.textContent = copy.rewardsTitle;
+        const rankLabel = (tier: RewardTier) =>
+          tier.from === tier.to
+            ? copy.rankSingle.replace("{n}", String(tier.from))
+            : copy.rankRange.replace("{a}", String(tier.from)).replace("{b}", String(tier.to));
+        list.innerHTML = entry.ranks
+          .map((tier) => `<li><span class="event-reward-rank">${escapeHtml(rankLabel(tier))}</span><span class="event-reward-tiles">${tier.rewards.map(tile).join("")}</span></li>`)
+          .join("");
+        list.hidden = false;
+      };
+
+      function positionTooltip(target: Element, pointerEvent?: PointerEvent) {
+        if (!(tooltip instanceof HTMLElement)) return;
+        const rect = target.getBoundingClientRect();
+        const gap = 14;
+        const x = pointerEvent?.clientX ?? rect.right;
+        const y = pointerEvent?.clientY ?? rect.top;
+        const box = tooltip.getBoundingClientRect();
+        let left = x + gap;
+        let top = y + gap;
+        if (left + box.width > window.innerWidth - 12) left = x - box.width - gap;
+        if (top + box.height > window.innerHeight - 12) top = window.innerHeight - box.height - 12;
+        tooltip.style.left = `${Math.max(12, left)}px`;
+        tooltip.style.top = `${Math.max(12, top)}px`;
+      }
+      const showTooltip = (item: CalendarEvent, target: Element, pointerEvent?: PointerEvent) => {
+        if (!(tooltip instanceof HTMLElement)) return;
+        tooltip.dataset.category = item.category;
+        setText(tooltip, "[data-tooltip-category]", `${categoryLabel(item.category)} · ${fill(copy.days, durationDays(item))}`);
+        setText(tooltip, "[data-tooltip-title]", item.label);
+        setText(tooltip, "[data-tooltip-family]", item.hero || item.family);
+        const short: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" };
+        setText(tooltip, "[data-tooltip-dates]", `${formatDate(parseDate(item.start), short)} – ${formatDate(parseDate(item.end), short)}`);
+        tooltip.hidden = false;
+        positionTooltip(target, pointerEvent);
+      };
+      function hideTooltip() {
+        if (tooltip instanceof HTMLElement) tooltip.hidden = true;
+      }
+      const bindEventButtons = (scope: ParentNode) => {
+        scope.querySelectorAll<HTMLElement>("[data-event-id]").forEach((button) => {
+          const item = events.find((entry) => String(entry.id) === button.dataset.eventId);
+          if (!item) return;
+          button.addEventListener("pointerenter", (event) => showTooltip(item, button, event));
+          button.addEventListener("pointermove", (event) => positionTooltip(button, event));
+          button.addEventListener("pointerleave", hideTooltip);
+          button.addEventListener("focus", () => showTooltip(item, button));
+          button.addEventListener("blur", hideTooltip);
+          button.addEventListener("click", () => { hideTooltip(); openDialog(item); });
+        });
+      };
+
+      const renderRightNow = () => {
+        const row = (item: CalendarEvent, meta: string) => `<li><button type="button" class="right-now-item" data-event-id="${item.id}" data-category="${item.category}"><span class="category-mark category-mark--${item.category}"></span>${heroImg(item)}<strong>${escapeHtml(item.label)}</strong>${newPill(item)}<small>${escapeHtml(meta)}</small></button></li>`;
+        const running: CalendarEvent[] = runningEvents(events, todayIso).slice(0, 6);
+        const upcoming: CalendarEvent[] = upcomingEvents(events, todayIso, 4);
+        runningList.innerHTML = running.length ? running.map((item) => row(item, endsText(item))).join("") : `<li class="right-now-empty">${escapeHtml(copy.nothingRunning)}</li>`;
+        upcomingList.innerHTML = upcoming.length ? upcoming.map((item) => row(item, startsText(item))).join("") : `<li class="right-now-empty">${escapeHtml(copy.nothingUpcoming)}</li>`;
+        for (const list of [runningList, upcomingList]) { bindEventButtons(list); watchBrokenHeroImages(list); }
+      };
+
+      const renderGantt = (rangeStart: Date, rangeEnd: Date, visible: CalendarEvent[]) => {
+        const dayWidth = Math.max(14, Math.floor((scroll.clientWidth - labelWidth()) / zoom));
+        const dense = dayWidth < 28;
+        canvas.classList.toggle("is-dense", dense);
+        canvas.style.setProperty("--calendar-days", String(zoom));
+        canvas.style.setProperty("--calendar-day-width", `${dayWidth}px`);
+        const dayInfo = (index: number) => {
+          const date = addDays(rangeStart, index);
+          return { date, today: iso(date) === todayIso, weekend: date.getUTCDay() === 0 || date.getUTCDay() === 6 };
+        };
+
+        let html = `<div class="calendar-date-row"><div class="calendar-corner">${escapeHtml(timeZoneLabel)}</div><div class="calendar-days">`;
+        for (let index = 0; index < zoom; index += 1) {
+          const { date, today, weekend } = dayInfo(index);
+          html += `<div class="calendar-day${today ? " is-today" : ""}${weekend ? " is-weekend" : ""}"><span>${escapeHtml(formatDate(date, { weekday: "short" }))}</span><strong>${date.getUTCDate()}</strong>${date.getUTCDate() === 1 ? `<small>${escapeHtml(formatDate(date, { month: "short" }))}</small>` : ""}</div>`;
+        }
+        html += "</div></div>";
+
+        categories.filter((category) => activeFilter === "all" || category.id === activeFilter).forEach((category) => {
+          const items: LanedEvent[] = assignLanes(visible.filter((item) => item.category === category.id));
+          const laneCount = Math.max(1, ...items.map((item) => item.lane + 1));
+          html += `<section class="calendar-group" data-category="${category.id}"><div class="calendar-group-label"><span class="category-mark category-mark--${category.id}"></span><strong>${escapeHtml(category.label)}</strong><small>${items.length}</small></div><div class="calendar-track" style="--lane-count:${laneCount}">`;
+          for (let index = 0; index < zoom; index += 1) {
+            const { today, weekend } = dayInfo(index);
+            html += `<i class="calendar-cell${today ? " is-today" : ""}${weekend ? " is-weekend" : ""}" style="grid-column:${index + 1};"></i>`;
+          }
+          items.forEach((item) => {
+            const startOffset = Math.max(0, daysUntil(item.start, iso(rangeStart)));
+            const endOffset = Math.min(zoom - 1, daysUntil(item.end, iso(rangeStart)));
+            const span = endOffset - startOffset + 1;
+            const clippedStart = item.start < iso(rangeStart);
+            const clippedEnd = item.end > iso(rangeEnd);
+            const left = daysUntil(item.end, todayIso);
+            const badge = !clippedEnd && left >= 0 && left <= 3 && durationDays(item) > 3 ? `<small class="calendar-event-badge">${escapeHtml(endsText(item))}</small>` : "";
+            const narrow = span * dayWidth < 90;
+            const classes = ["calendar-event", clippedStart && "is-clipped-start", clippedEnd && "is-clipped-end", item.series === "rerun_card_push" && "is-rerun", narrow && "is-narrow"].filter(Boolean).join(" ");
+            html += `<button type="button" class="${classes}" data-event-id="${item.id}" style="grid-column:${startOffset + 1} / span ${span};grid-row:${item.lane + 1}" aria-label="${escapeHtml(item.label)} · ${item.start} – ${item.end}">${heroImg(item)}<span>${escapeHtml(item.label)}</span>${newPill(item)}${badge}</button>`;
+          });
+          html += "</div></section>";
+        });
+        canvas.innerHTML = html;
+        bindEventButtons(canvas);
+        watchBrokenHeroImages(canvas);
+      };
+
+      const renderAgenda = (rangeStartIso: string, visible: CalendarEvent[]) => {
+        const groups = new Map<string, CalendarEvent[]>();
+        [...visible].sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end)).forEach((item) => {
+          const key = item.start < rangeStartIso ? "ongoing" : item.start;
+          groups.set(key, [...(groups.get(key) || []), item]);
+        });
+        agenda.innerHTML = [...groups.entries()].map(([key, items]) => {
+          const title = key === "ongoing" ? copy.ongoing : formatDate(parseDate(key), { weekday: "short", day: "numeric", month: "short" });
+          const rows = items.map((item) => `<li><button type="button" class="agenda-item" data-event-id="${item.id}" data-category="${item.category}"><span class="category-mark category-mark--${item.category}"></span>${heroImg(item)}<span class="agenda-text"><strong>${escapeHtml(item.label)}${newPill(item)}</strong><small>${escapeHtml(formatDate(parseDate(item.start), { day: "numeric", month: "short" }))} – ${escapeHtml(formatDate(parseDate(item.end), { day: "numeric", month: "short" }))}</small></span></button></li>`).join("");
+          return `<section class="agenda-group"><h3>${escapeHtml(title)}</h3><ul>${rows}</ul></section>`;
+        }).join("");
+        bindEventButtons(agenda);
+        watchBrokenHeroImages(agenda);
+      };
+
+      const render = () => {
+        hideTooltip();
+        const rangeStart = anchor;
+        const rangeEnd = addDays(rangeStart, zoom - 1);
+        const visible = events.filter((item) => item.end >= iso(rangeStart) && item.start <= iso(rangeEnd) && (activeFilter === "all" || item.category === activeFilter));
+        rangeLabel.textContent = `${formatDate(rangeStart, { day: "numeric", month: "short" })} – ${formatDate(rangeEnd, { day: "numeric", month: "short", year: "numeric" })}`;
+        renderGantt(rangeStart, rangeEnd, visible);
+        renderAgenda(iso(rangeStart), visible);
+        empty.hidden = visible.length > 0;
+      };
+
+      root.querySelectorAll<HTMLElement>("[data-filter]").forEach((button) => button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter ?? "all";
+        root.querySelectorAll("[data-filter]").forEach((entry) => entry.classList.toggle("active", entry === button));
+        render();
+      }));
+      root.querySelectorAll<HTMLElement>("[data-zoom]").forEach((entry) => entry.classList.toggle("active", Number(entry.dataset.zoom) === zoom));
+      root.querySelectorAll<HTMLElement>("[data-view-switch]").forEach((button) => button.addEventListener("click", () => {
+        root.dataset.view = button.dataset.viewSwitch;
+        root.querySelectorAll("[data-view-switch]").forEach((entry) => entry.classList.toggle("active", entry === button));
+      }));
+      root.querySelectorAll<HTMLElement>("[data-zoom]").forEach((button) => button.addEventListener("click", () => {
+        zoom = Number(button.dataset.zoom);
+        root.querySelectorAll("[data-zoom]").forEach((entry) => entry.classList.toggle("active", entry === button));
+        render();
+      }));
+      root.querySelector("[data-today]")?.addEventListener("click", () => { anchor = addDays(parseDate(todayIso), -2); render(); scroll.scrollLeft = 0; });
+      root.querySelectorAll<HTMLElement>("[data-shift]").forEach((button) => button.addEventListener("click", () => {
+        anchor = addDays(anchor, (button.dataset.shift === "next" ? 1 : -1) * zoom);
+        render();
+        scroll.scrollLeft = 0;
+      }));
+      dialog?.querySelector("[data-dialog-close]")?.addEventListener("click", () => dialog.close());
+      dialog?.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+      scroll.addEventListener("scroll", hideTooltip, { passive: true });
+      let resizeTimer: number | undefined;
+      window.addEventListener("resize", () => { hideTooltip(); clearTimeout(resizeTimer); resizeTimer = window.setTimeout(render, 150); });
+      renderRightNow();
+      render();
+    }
+  </script>
