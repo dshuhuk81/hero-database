@@ -475,6 +475,97 @@
         "mode"
       ],
       "detail_dimensions": []
+    },
+    "venus.sanctuary_shield_share.v1": {
+      "hero": "venus",
+      "scope_dimensions": [
+        "client_build",
+        "hero_development"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": [],
+      "guide_summary": "Sanctuary of Beauty's shield each second was the share of max HP the skill text states at the upgrade level in the profile.",
+      "mechanic": "damage_threshold_immunity",
+      "question": "Is each per-second shield of Sanctuary of Beauty (buff 30153401) about 11 percent of Venus's max HP, the value of upgrade level 4?",
+      "eligibility": "A data buff 30153401 applied by Venus to herself with a recorded numeric value and a known max HP, counted once per instance and millisecond.",
+      "outcome": "confirmed when value is within 5 percent (relative) of 11 percent of max HP; failed otherwise.",
+      "params": {
+        "kind": "buff",
+        "hero": "H_WeiNaSi",
+        "buff_id": "30153401",
+        "expected_percent": 11,
+        "tolerance_percent": 5
+      },
+      "alternatives": [
+        "the buff value is stored before a max HP change",
+        "a different upgrade level than the profile names"
+      ],
+      "limitations": [
+        "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
+      ]
+    },
+    "venus.morning_star_shield_share.v1": {
+      "hero": "venus",
+      "scope_dimensions": [
+        "client_build",
+        "hero_development"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": [],
+      "guide_summary": "Morning Star Veil's shield was the share of max HP the skill text states at the upgrade level in the profile.",
+      "mechanic": "damage_threshold_immunity",
+      "question": "Is the shield of Morning Star Veil (buff 30151201) about 30 percent of Venus's max HP, the value of upgrade level 4?",
+      "eligibility": "A data buff 30151201 applied by Venus to herself with a recorded numeric value and a known max HP, counted once per instance and millisecond.",
+      "outcome": "confirmed when value is within 5 percent (relative) of 30 percent of max HP; failed otherwise.",
+      "params": {
+        "kind": "buff",
+        "hero": "H_WeiNaSi",
+        "buff_id": "30151201",
+        "expected_percent": 30,
+        "tolerance_percent": 5
+      },
+      "alternatives": [
+        "the shield is computed from a different HP base than the max HP read here",
+        "a different upgrade level than the cast id suggests"
+      ],
+      "limitations": [
+        "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
+      ]
+    },
+    "venus.morning_star_regen_share.v1": {
+      "hero": "venus",
+      "scope_dimensions": [
+        "client_build",
+        "hero_development"
+      ],
+      "coverage_dimensions": [
+        "mode"
+      ],
+      "detail_dimensions": [],
+      "guide_summary": "Each regeneration tick of Morning Star Veil was the share of max HP the skill text states at the upgrade level in the profile.",
+      "mechanic": "damage_threshold_immunity",
+      "question": "Is each uncapped regeneration tick of Morning Star Veil (heal skill 301524, heal type fix) about 12 percent of Venus's max HP, the value of upgrade level 3 and above?",
+      "eligibility": "A HEAL row from Venus to herself with skill 301524 and heal type fix whose effective amount did not reach max HP, with HP before the heal and max HP recorded, counted once per instance and millisecond.",
+      "outcome": "confirmed when the effective heal is within 5 percent (relative) of 12 percent of max HP; failed otherwise. Heals that reached max HP are not eligible because overheal cuts them.",
+      "params": {
+        "kind": "heal",
+        "hero": "H_WeiNaSi",
+        "skill": "301524",
+        "heal_type": "fix",
+        "expected_percent": 12,
+        "tolerance_percent": 5
+      },
+      "alternatives": [
+        "healing bonuses from other effects raise the tick",
+        "the regeneration is not the only heal row of this skill"
+      ],
+      "limitations": [
+        "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
+      ]
     }
   },
   "ontology_fields": [

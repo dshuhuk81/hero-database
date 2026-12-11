@@ -558,6 +558,48 @@ def inviolable_trigger(rec, rule):
     return trials
 
 
+def share_of_max_hp(rec, rule):
+    """A buff value or an effective heal of Venus, as a share of her max HP, against the share the skill text states."""
+    params = rule['params']
+    hp, maximum, trials, seen = {}, {}, [], set()
+    by_ms = {}
+    for row in rec.rows:
+        by_ms.setdefault(row.get('ms'), []).append(row)
+    expected = params['expected_percent']
+    for line, row in enumerate(rec.rows, 1):
+        track_hp(hp, maximum, row)
+        kind, target = row.get('kind'), known(row.get('dst_instance'))
+        if params['kind'] == 'buff':
+            hit = (kind == 'BUFF_ADD' and str(row.get('id')) == params['buff_id'] and row.get('src') == params['hero']
+                   and row.get('dst') == params['hero'])
+        else:
+            hit = (kind == 'HEAL' and str(row.get('skill')) == params['skill'] and row.get('src') == params['hero']
+                   and row.get('dst') == params['hero'] and row.get('heal_type') == params['heal_type'])
+        if not hit or not target or (target, row.get('ms'), kind, row.get('id')) in seen:
+            continue
+        seen.add((target, row.get('ms'), kind, row.get('id')))
+        if rec.camp_set(row, 'dst_') != {'1'} and rec.camp_set(row, 'src_') != {'1'}:
+            trials.append(rec.record(line, 'ineligible', 'not an allied Venus', actor=target))
+            continue
+        top = next((integer(r.get('max_hp')) for r in by_ms.get(row.get('ms'), [])
+                    if r.get('kind') == 'HEAL' and r.get('dst_instance') == target and integer(r.get('max_hp'))),
+                   None) or integer(row.get('max_hp')) or maximum.get(target)
+        value = integer(row.get('value')) if params['kind'] == 'buff' else integer(row.get('effective'))
+        details = dict(actor=target, value=value, max_hp=top)
+        if value is None or not top:
+            trials.append(rec.record(line, 'unobservable', 'value or max HP not recorded', **details))
+            continue
+        if params['kind'] == 'heal':
+            before = integer(row.get('before'))
+            if before is None or before + value >= top:
+                trials.append(rec.record(line, 'ineligible', 'the heal reached max HP, so its size is capped', **details))
+                continue
+        share = value * 100 / top
+        within = abs(share - expected) <= expected * params['tolerance_percent'] / 100
+        trials.append(rec.record(line, 'confirmed' if within else 'failed', share_percent=round(share, 2), **details))
+    return trials
+
+
 CLASSIFIERS = {
     'mazu.injured_callback_hp_rise.v1': mazu_heal,
     'zeus.hits_per_living_enemy.v1': zeus_hits,
@@ -569,6 +611,9 @@ CLASSIFIERS = {
     'caishen.ingot_heal_below_half_hp.v1': ingot_heal,
     'venus.inviolable_state_level4.v1': inviolable_state,
     'venus.inviolable_trigger_conditions.v1': inviolable_trigger,
+    'venus.sanctuary_shield_share.v1': share_of_max_hp,
+    'venus.morning_star_shield_share.v1': share_of_max_hp,
+    'venus.morning_star_regen_share.v1': share_of_max_hp,
 }
 
 

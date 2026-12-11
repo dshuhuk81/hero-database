@@ -778,6 +778,36 @@ class HealTargetTests(unittest.TestCase):
         trial = self.venus(lost=0, cooldown=0, hit=10)
         self.assertEqual((trial["outcome"], trial["reason"]), ("failed", "counter below threshold"))
 
+    def venus_share(self, rule, row):
+        rows = [lineup("H_WeiNaSi", "@v"), {"kind": "COMBATANT_SNAPSHOT", "hero": "H_WeiNaSi", "instance": "@v",
+                                           "camp": "1", "CurHp": "100", "Hp": "100", "ms": "500"},
+                dict(row, src="H_WeiNaSi", dst="H_WeiNaSi", src_instance="@v", dst_instance="@v",
+                     src_camp="1", dst_camp="1", ms="5000")]
+        self.runs += 1
+        root = self.root / f"run{self.runs}"
+        write_capture(root / "session_test/01_stage_5229", "venus", rows)
+        return next(iter_battles([root]))["opportunities"][rule][-1]
+
+    def buff(self, buff_id, value, via="data"):
+        return {"kind": "BUFF_ADD", "id": buff_id, "value": str(value), "via": via}
+
+    def test_sanctuary_shield_at_the_stated_share_is_confirmed(self):
+        self.assertEqual(self.venus_share("venus.sanctuary_shield_share.v1", self.buff("30153401", 11))["outcome"], "confirmed")
+
+    def test_morning_star_shield_at_another_share_fails_with_the_measured_share(self):
+        trial = self.venus_share("venus.morning_star_shield_share.v1", self.buff("30151201", 25))
+        self.assertEqual((trial["outcome"], trial["details"]["share_percent"]), ("failed", 25.0))
+
+    def test_regeneration_that_reached_max_hp_is_not_eligible(self):
+        heal = {"kind": "HEAL", "skill": "301524", "heal_type": "fix", "before": "95", "effective": "5", "after": "100",
+                "max_hp": "100"}
+        self.assertEqual(self.venus_share("venus.morning_star_regen_share.v1", heal)["outcome"], "ineligible")
+
+    def test_uncapped_regeneration_is_measured_against_the_stated_share(self):
+        heal = {"kind": "HEAL", "skill": "301524", "heal_type": "fix", "before": "50", "effective": "12", "after": "62",
+                "max_hp": "100"}
+        self.assertEqual(self.venus_share("venus.morning_star_regen_share.v1", heal)["outcome"], "confirmed")
+
 
 class DeclaredMechanicsTests(unittest.TestCase):
     """Every bound skill has reviewed properties that match its current text."""

@@ -191,6 +191,118 @@
           "hash": "ed8a6ed9a92a1488"
         }
       ]
+    },
+    {
+      "id": "venus.morning_star_regen_share.v1",
+      "title": "damage threshold immunity",
+      "statements": [
+        {
+          "id": "venus.morning_star_regen_share.v1",
+          "section": "behavior",
+          "kind": "observed",
+          "evidence": "observed",
+          "text": "Checked: Each regeneration tick of Morning Star Veil was the share of max HP the skill text states at the upgrade level in the profile. Observed: 0 of 39 eligible cases matched, 39 deviated, across 8 independent battles; cause not established.",
+          "claims": [
+            "venus.morning_star_regen_share.v1"
+          ],
+          "dependsOn": [],
+          "scope": {
+            "mode": [
+              "alliance_boss",
+              "friend_battle",
+              "stage",
+              "tower"
+            ]
+          },
+          "sample": {
+            "eligible": 39,
+            "battles": 8,
+            "confirmed": 0
+          },
+          "limitations": [
+            "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
+          ],
+          "deviation": {
+            "failed": 39,
+            "eligible": 39
+          },
+          "hash": "41717c89f69c07b1"
+        }
+      ]
+    },
+    {
+      "id": "venus.morning_star_shield_share.v1",
+      "title": "damage threshold immunity",
+      "statements": [
+        {
+          "id": "venus.morning_star_shield_share.v1",
+          "section": "behavior",
+          "kind": "observed",
+          "evidence": "observed",
+          "text": "Checked: Morning Star Veil's shield was the share of max HP the skill text states at the upgrade level in the profile. Observed: 0 of 22 eligible cases matched, 22 deviated, across 13 independent battles; cause not established.",
+          "claims": [
+            "venus.morning_star_shield_share.v1"
+          ],
+          "dependsOn": [],
+          "scope": {
+            "mode": [
+              "alliance_boss",
+              "friend_battle",
+              "stage",
+              "tower"
+            ]
+          },
+          "sample": {
+            "eligible": 22,
+            "battles": 13,
+            "confirmed": 0
+          },
+          "limitations": [
+            "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
+          ],
+          "deviation": {
+            "failed": 22,
+            "eligible": 22
+          },
+          "hash": "3ff10f66e340ac96"
+        }
+      ]
+    },
+    {
+      "id": "venus.sanctuary_shield_share.v1",
+      "title": "damage threshold immunity",
+      "statements": [
+        {
+          "id": "venus.sanctuary_shield_share.v1",
+          "section": "behavior",
+          "kind": "observed",
+          "evidence": "observed",
+          "text": "Checked: Sanctuary of Beauty's shield each second was the share of max HP the skill text states at the upgrade level in the profile. Observed: 78 of 78 eligible cases matched, across 9 independent battles.",
+          "claims": [
+            "venus.sanctuary_shield_share.v1"
+          ],
+          "dependsOn": [],
+          "scope": {
+            "mode": [
+              "alliance_boss",
+              "stage",
+              "tower"
+            ],
+            "client_build": [
+              "1.3.25 (1102719)"
+            ]
+          },
+          "sample": {
+            "eligible": 78,
+            "battles": 9,
+            "confirmed": 78
+          },
+          "limitations": [
+            "The share is the recorded value divided by Venus's max HP at that moment, with a tolerance of 5 percent of the stated share; max HP can change between the value being set and the row that carries it. Duration, timing and the number of ticks are not tested."
+          ],
+          "hash": "4a5f82cd3459afb5"
+        }
+      ]
     }
   ],
   "dependencies": {
@@ -417,7 +529,7 @@
     "sectionHashes": {
       "overview": "2b8772431aa50120",
       "mechanics": "23f4140b6d241ca7",
-      "behavior": "5e867b0d3392a293",
+      "behavior": "a02d6c644a17834b",
       "dependencies": "0195e2e4d4d63a99",
       "progression": "505b849b588d3ce0",
       "gaps": "4f53cda18c2baa0c"
