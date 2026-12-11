@@ -179,11 +179,70 @@ class CombatKnowledgePocTests(unittest.TestCase):
         trials = self.heket_trials("4", 6)
         self.assertEqual([(t["outcome"], t["details"]["living_before"]) for t in trials],
                          [("ineligible", 3), ("ineligible", 4), ("ambiguous", 5)])
-        self.assertEqual(trials[2]["reason"], "at the active frog limit: frog HP at replacement not tracked")
+        self.assertEqual(trials[2]["reason"], "removed frog not identified")
         self.assertEqual(trials[2]["details"]["active_limit"], 5)
         # tiers 1 to 3 give limit 4, tier 0 keeps the base limit 3
         self.assertEqual([t["outcome"] for t in self.heket_trials("1", 5)], ["ineligible", "ambiguous"])
         self.assertEqual([t["outcome"] for t in self.heket_trials("0", 4)], ["ambiguous"])
+
+    def replacement(self, hps, removed, extra=(), snapshot=True, maxima=None):
+        """Five frogs at the tier 4 limit, then a sixth summon that removes frog `removed`."""
+        frog = {"kind": "SUMMON_CREATE", "master": "H_HaiKuiTe", "master_instance": "@h",
+                "summon": "H_HaiKuiTe_Frog", "camp": "1", "ms": "1000"}
+        rows = [dict(lineup("H_HaiKuiTe", "@h"), relic_level="30", relic_tier="4", relic_skill="301264")]
+        for index, value in enumerate(hps):
+            rows.append(dict(frog, summon_instance=f"@f{index}"))
+            if snapshot:
+                maximum = (maxima or hps)[index] if maxima else 100
+                rows.append({"kind": "COMBATANT_SNAPSHOT", "hero": "H_HaiKuiTe_Frog", "instance": f"@f{index}",
+                             "CurHp": str(value), "Hp": str(maximum), "ms": "1000", "camp": "1"})
+        rows += list(extra)
+        rows.append({"kind": "PLAYER_DEAD", "hero": "H_HaiKuiTe_Frog", "instance": f"@f{removed}",
+                     "ms": "5000", "camp": "1"})
+        rows.append(dict(frog, summon_instance="@new", ms="5000"))
+        self.heket_runs = getattr(self, "heket_runs", 0) + 1
+        root = self.root / f"rep{self.heket_runs}"
+        write_capture(root / "session_test/01_stage_5229", "replace", rows)
+        trials = next(iter_battles([root]))["opportunities"]["heket.replacement_at_base_limit.v1"]
+        return trials[-1]
+
+    def test_heket_replacement_of_the_lowest_frog_is_confirmed(self):
+        trial = self.replacement([100, 80, 100, 100, 100], removed=1)
+        self.assertEqual((trial["outcome"], trial["reason"]), ("confirmed", None))
+        self.assertEqual(trial["details"]["lowest"], ["@f1"])
+
+    def test_heket_replacement_of_a_healthier_frog_fails(self):
+        trial = self.replacement([100, 80, 100, 100, 100], removed=0)
+        self.assertEqual((trial["outcome"], trial["reason"]), ("failed", "a frog with lower HP stayed alive"))
+
+    def test_heket_replacement_with_equal_hp_is_a_tie(self):
+        trial = self.replacement([100, 100, 100, 100, 100], removed=2)
+        self.assertEqual((trial["outcome"], trial["reason"]),
+                         ("ambiguous", "tie at the lowest HP: tie-break not known"))
+
+    def test_heket_replacement_without_known_hp_is_ambiguous(self):
+        trial = self.replacement([100, 80, 100, 100, 100], removed=1, snapshot=False)
+        self.assertEqual(trial["reason"], "frog HP not known for every living frog")
+
+    def test_heket_hp_change_in_the_same_tick_keeps_the_case_open(self):
+        hit = {"kind": "HIT_APPLIED", "dst_instance": "@f3", "before": "100", "after": "60", "ms": "5000"}
+        trial = self.replacement([100, 80, 100, 100, 100], removed=1, extra=[hit])
+        self.assertEqual(trial["reason"], "HP changed in the same tick: order of events not recorded")
+
+    def test_heket_lethal_damage_in_the_same_tick_is_not_a_replacement(self):
+        hit = {"kind": "HIT_APPLIED", "dst_instance": "@f1", "before": "80", "after": "0", "ms": "5000"}
+        trial = self.replacement([100, 80, 100, 100, 100], removed=1, extra=[hit])
+        self.assertEqual(trial["reason"], "removed frog took lethal damage in the same tick")
+
+    def test_heket_hp_updates_from_earlier_hits_and_heals(self):
+        hit = {"kind": "HIT_APPLIED", "dst_instance": "@f4", "before": "100", "after": "30", "ms": "3000"}
+        heal = {"kind": "HEAL", "dst_instance": "@f1", "before": "80", "after": "100", "ms": "4000"}
+        trial = self.replacement([100, 80, 100, 100, 100], removed=4, extra=[hit, heal])
+        self.assertEqual(trial["outcome"], "confirmed")
+
+    def test_heket_absolute_and_ratio_disagreement_keeps_the_case_open(self):
+        trial = self.replacement([100, 100, 100, 100, 100], removed=0, maxima=[120, 100, 100, 100, 100])
+        self.assertEqual(trial["reason"], "lowest absolute HP and lowest HP ratio disagree")
 
     def test_heket_unreadable_tier_leaves_the_limit_unknown(self):
         trial, = self.heket_trials("?", 4)

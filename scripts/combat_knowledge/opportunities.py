@@ -160,6 +160,77 @@ def zeus_hits(rec, rule):
     return trials
 
 
+def track_frog_hp(hp, maximum, row):
+    """Apply one row to the per-instance frog HP map (last known current and maximum HP)."""
+    kind = row.get('kind')
+    if kind == 'COMBATANT_SNAPSHOT' and row.get('hero') == FROG:
+        instance = known(row.get('instance'))
+        if instance:
+            hp[instance] = integer(row.get('CurHp'))
+            if integer(row.get('Hp')):
+                maximum[instance] = integer(row.get('Hp'))
+    elif kind in ('HIT_APPLIED', 'HEAL') and known(row.get('dst_instance')):
+        hp[row['dst_instance']] = integer(row.get('after'))
+
+
+def frog_choice(candidates, removed, hp, maximum):
+    """Which candidate frogs have the lowest value; returns (lowest set, per-frog values) or None."""
+    values = {frog: hp.get(frog) for frog in candidates}
+    if any(value is None for value in values.values()) or removed not in values:
+        return None
+    low = min(values.values())
+    return {frog for frog, value in values.items() if value == low}, values
+
+
+def frog_verdict(rows, line, ms, candidates, removed):
+    """Judge one replacement at the limit: was the removed frog the one with the lowest HP?
+
+    HP is replayed up to the start of the summon's tick and again through the end of that tick;
+    when the unordered events inside the tick could change the answer the case stays ambiguous.
+    """
+    candidates = set(candidates)
+    if len(removed) != 1:
+        return 'ambiguous', 'removed frog not identified', {}
+    removed = removed[0]
+    start = line - 1
+    while start > 0 and rows[start - 1].get('ms') == ms:
+        start -= 1
+    end = line
+    while end < len(rows) and rows[end].get('ms') == ms:
+        end += 1
+    hp, maximum = {}, {}
+    for row in rows[:start]:
+        track_frog_hp(hp, maximum, row)
+    for row in rows[start:end]:
+        # A frog created in this tick has no earlier HP: its spawn snapshot is its starting value.
+        if row.get('kind') == 'COMBATANT_SNAPSHOT' and row.get('instance') not in hp:
+            track_frog_hp(hp, maximum, row)
+    tick_hp, tick_max = dict(hp), dict(maximum)
+    for row in rows[start:end]:
+        track_frog_hp(tick_hp, tick_max, row)
+        if (row.get('kind') == 'HIT_APPLIED' and row.get('dst_instance') == removed
+                and integer(row.get('after')) == 0):
+            return 'ambiguous', 'removed frog took lethal damage in the same tick', {}
+    before = frog_choice(candidates, removed, hp, maximum)
+    after = frog_choice(candidates, removed, tick_hp, tick_max)
+    if before is None or after is None:
+        return 'ambiguous', 'frog HP not known for every living frog', {}
+    details = {'frog_hp': before[1], 'lowest': sorted(before[0])}
+    if after[0] != before[0]:
+        return 'ambiguous', 'HP changed in the same tick: order of events not recorded', details
+    ratios = {frog: hp[frog] / maximum[frog] for frog in candidates if maximum.get(frog)}
+    if len(ratios) == len(candidates):
+        low = min(ratios.values())
+        by_ratio = {frog for frog, value in ratios.items() if value == low}
+        if by_ratio != before[0]:
+            return 'ambiguous', 'lowest absolute HP and lowest HP ratio disagree', details
+    if removed not in before[0]:
+        return 'failed', 'a frog with lower HP stayed alive', details
+    if len(before[0]) > 1:
+        return 'ambiguous', 'tie at the lowest HP: tie-break not known', details
+    return 'confirmed', None, details
+
+
 def heket_replacement(rec, rule):
     params = rule['params']
     base = params['base_frog_limit']
@@ -203,15 +274,17 @@ def heket_replacement(rec, rule):
                                 if dead.get('ms') == ms and dead.get('kind') == 'PLAYER_DEAD'
                                 and dead.get('instance') in frogs and dead.get('instance') not in paired), [])
                 paired.update(removed)
+            extra = {}
             if limit is not None:
-                reason = 'at the active frog limit: frog HP at replacement not tracked'
-            elif relic_declared:
-                reason = 'active frog limit unknown: relic-to-limit mapping not reviewed'
+                candidates = set(frogs) | {item[2] for item in earlier}
+                outcome, reason, extra = frog_verdict(rec.rows, line, ms, candidates, removed)
             else:
-                reason = 'active frog limit unknown: relic state not captured'
-            trials.append(rec.record(line, 'ambiguous', reason, master=master, living_before=living,
-                                     removed_same_tick=removed, new_frog=row.get('summon_instance'), relic=measured,
-                                     active_limit=limit))
+                outcome = 'ambiguous'
+                reason = ('active frog limit unknown: relic-to-limit mapping not reviewed' if relic_declared
+                          else 'active frog limit unknown: relic state not captured')
+            trials.append(rec.record(line, outcome, reason, master=master, living_before=living,
+                                     removed_same_tick=removed, new_frog=row.get('summon_instance'),
+                                     relic=measured, active_limit=limit, **extra))
         unpaired = [item for item in unpaired if item[0] == ms]
         frogs.add(known(row.get('summon_instance')))
         frogs.discard(None)

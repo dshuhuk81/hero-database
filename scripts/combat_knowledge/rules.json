@@ -217,10 +217,11 @@
       "alternatives": [
         "ordinary death in the same tick",
         "different active relic limit",
-        "stale HP snapshot"
+        "lowest HP ratio instead of lowest absolute HP",
+        "tie-break among equal HP"
       ],
       "limitations": [
-        "The active limit follows from the measured relic tier, but the frog HP at the moment of replacement is not tracked, so cases at the limit stay ambiguous. Without a measured relic tier the limit is unknown."
+        "The active limit follows from the measured relic tier; without it the limit is unknown. Frog HP is replayed from spawn snapshots, hits and heals (HP gained or lost inside the same tick keeps a case open). Equal lowest HP is a tie with unknown tie-break, and a disagreement between lowest absolute HP and lowest HP ratio is ambiguous because the skill text does not say which one counts."
       ],
       "scope_dimensions": [
         "client_build",
