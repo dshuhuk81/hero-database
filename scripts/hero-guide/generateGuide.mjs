@@ -4,6 +4,7 @@
 // Rules: docs/audits/hero-guide-system.md (sections 4 to 6). Check the result with validateGuide.mjs.
 import { createHash } from "node:crypto";
 import { interpretHero } from "./interpret.mjs";
+import { buildVerdict } from "./verdict.mjs";
 
 const OBSERVED = new Set(["observed", "supported", "contradicted"]);
 const NOT_CITABLE = new Set(["unknown", "outdated"]);
@@ -123,7 +124,8 @@ function behaviorAndGaps(hero, snapshot) {
   return { behavior, gaps };
 }
 
-export function generateGuide({ hero, snapshot, date, effects = null, heroes = [] }) {
+export function generateGuide({ hero, snapshot, date, effects = null, heroes = [], ratings = null }) {
+  const verdict = ratings ? buildVerdict(ratings) : null;
   const { mechanics, progression } = skillStatements(hero, snapshot);
   const { behavior, gaps } = behaviorAndGaps(hero, snapshot);
   const overview = { mechanicTags: [...(hero.synergies || [])], statements: overviewStatement(hero) };
@@ -138,6 +140,7 @@ export function generateGuide({ hero, snapshot, date, effects = null, heroes = [
     heroId: hero.id, guideVersion: 1,
     knowledge: { snapshotVersion: snapshot.version ?? null, analysisVersion: 1 },
     maturity, overview, mechanics, abilityLinks: [], behavior, dependencies, progression, gaps, takeaways: [],
+    ...(verdict ? { verdict } : {}),
     ...(effects ? { interpretation: interpretHero({ hero, effects, snapshot, heroes }) } : {}),
     meta: { generatedAt: date, sectionHashes },
   };

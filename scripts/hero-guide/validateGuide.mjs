@@ -8,6 +8,7 @@ const NOT_PUBLISHABLE = new Set(["unknown", "outdated"]);
 const OBSERVED_STATUS = new Set(["observed", "supported", "contradicted"]);
 
 import { validateEffects } from "./interpret.mjs";
+import { buildVerdict } from "./verdict.mjs";
 
 // Rankings, superlatives and verdicts on a cause that is not established.
 const JUDGEMENT = /\b(best|worst|must[- ]?have|top[- ]tier|[sabcd][- ]tier|tier [sabcd]|meta|overpowered|perfect(?:ly)?|excellent|extremely|incredibly|amazing|wrong|incorrect|broken|bugged|false)\b/i;
@@ -44,7 +45,7 @@ function regularStatements(guide) {
   return out;
 }
 
-export function validateGuide(guide, { hero, snapshot, effects = null }) {
+export function validateGuide(guide, { hero, snapshot, effects = null, ratings = null }) {
   const errors = [];
   const warnings = [];
   const fail = (code, id, message) => errors.push({ code, id, message });
@@ -142,6 +143,11 @@ export function validateGuide(guide, { hero, snapshot, effects = null }) {
 
   const empty = { overview: guide.overview?.statements, mechanics: guide.mechanics, behavior: guide.behavior, progression: guide.progression, takeaways: guide.takeaways };
   for (const [name, list] of Object.entries(empty)) if (!list?.length) warnings.push({ code: "EMPTY_SECTION", id: name, message: `${name} is empty and is not rendered` });
+  // The verdict is copied from the central rating data; it must match that data exactly.
+  if (ratings) {
+    const expected = buildVerdict(ratings);
+    if (JSON.stringify(guide.verdict ?? null) !== JSON.stringify(expected)) fail("VERDICT_MISMATCH", "verdict", "verdict differs from src/data/ratings; regenerate the guide");
+  }
   return { errors, warnings };
 }
 

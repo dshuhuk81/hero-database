@@ -16,6 +16,8 @@ const heroIds = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--
 if (!heroIds.length) { console.error("usage: generate.mjs <heroId>... [--check] [--date YYYY-MM-DD]"); process.exit(2); }
 
 const snapshot = read("src/data/guides/knowledge-snapshot.json");
+const heroRatings = read("src/data/ratings/hero-ratings.json");
+const heroInvest = read("src/data/ratings/invest.json");
 const allHeroes = readdirSync(new URL("src/data/heroes/", root)).filter((f) => f.endsWith(".json")).map((f) => read(`src/data/heroes/${f}`));
 let failed = false;
 for (const id of heroIds) {
@@ -23,8 +25,9 @@ for (const id of heroIds) {
   const outPath = `src/data/guides/${id}.guide.json`;
   const effectsPath = `src/data/guides/effects/${id}.effects.json`;
   const effects = existsSync(new URL(effectsPath, root)) ? read(effectsPath) : null;
-  const guide = generateGuide({ hero, snapshot, date: today, effects, heroes: allHeroes });
-  const { errors, warnings } = validateGuide(guide, { hero, snapshot, effects });
+  const ratings = { rating: heroRatings[id] ?? null, invest: heroInvest[id] ?? null };
+  const guide = generateGuide({ hero, snapshot, date: today, effects, heroes: allHeroes, ratings });
+  const { errors, warnings } = validateGuide(guide, { hero, snapshot, effects, ratings });
   for (const w of warnings) console.log(`${id}: warning ${w.code} ${w.id}: ${w.message}`);
   if (errors.length) {
     failed = true;

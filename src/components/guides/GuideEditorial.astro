@@ -5,6 +5,7 @@ import CooldownBars from "./CooldownBars.astro";
 import Storyboard from "./Storyboard.astro";
 import ProgressionExplorer from "./ProgressionExplorer.astro";
 import TeamInteractions from "./TeamInteractions.astro";
+import GuideVerdict from "./GuideVerdict.astro";
 
 interface Props { hero: any; guide: any; icons: Record<string, string>; }
 const { hero, guide, icons } = Astro.props;
@@ -20,6 +21,7 @@ const groups = [
 ---
 <section class="guide-section gi-section gi-intro" data-nav-label="Overview">
   <h2 class="guide-section-title gi-title gi-name">{ed.title}</h2>
+  {guide.verdict && <GuideVerdict verdict={guide.verdict} />}
   <div class="gi-intro-grid">
     <p class="gi-lede">{ed.intro}</p>
     <p class="gi-contribution">{ed.contribution}</p>

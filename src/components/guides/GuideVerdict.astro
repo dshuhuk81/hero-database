@@ -1,0 +1,23 @@
+---
+// First answer of the guide: how the site rates the hero and what to invest. Values come from guide.verdict (src/data/ratings).
+interface Props { verdict: { rating: { overall: string; provisional: boolean; rated: number; total: number } | null; invest: { relicMin: number; relicRec: number; throne: number } | null }; }
+const { verdict } = Astro.props;
+const { rating, invest } = verdict;
+const items = invest ? [
+  { label: "Minimum Relic", value: invest.relicMin },
+  { label: "Relic Recommendation", value: invest.relicRec },
+  { label: "Throne Upgrade", value: invest.throne },
+] : [];
+---
+<div class="gi-verdict">
+  <div class="gi-verdict-rating">
+    <span class="gi-verdict-label">Our rating</span>
+    {rating ? <span class="rating-badge gi-verdict-tier" data-tier={rating.overall}>{rating.overall}</span> : <strong class="gi-verdict-none">No rating yet</strong>}
+    {rating?.provisional && <span class="gi-verdict-note">Provisional: {rating.rated} of {rating.total} contexts rated</span>}
+  </div>
+  {items.length > 0 && (
+    <dl class="gi-verdict-invest">
+      {items.map((i) => <div><dt>{i.label}</dt><dd>{i.value}</dd></div>)}
+    </dl>
+  )}
+</div>

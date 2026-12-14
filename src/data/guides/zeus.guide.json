@@ -390,6 +390,20 @@
     }
   ],
   "takeaways": [],
+  "verdict": {
+    "source": "src/data/ratings",
+    "rating": {
+      "overall": "A",
+      "provisional": false,
+      "rated": 6,
+      "total": 6
+    },
+    "invest": {
+      "relicMin": 10,
+      "relicRec": 30,
+      "throne": 30
+    }
+  },
   "interpretation": {
     "lanes": [
       {
@@ -1982,7 +1996,7 @@
     ]
   },
   "meta": {
-    "generatedAt": "2026-12-11",
+    "generatedAt": "2026-12-14",
     "sectionHashes": {
       "overview": "6e350b07b8fe996f",
       "mechanics": "9f86b0bccf0aa2b8",

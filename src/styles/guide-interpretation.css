@@ -17,6 +17,17 @@
 /* Seen in fights is Observed evidence: a half-filled dot, as in the evidence badge, so the status does not rely on colour. */
 .gi-tag--seen::before, .gi-tag--validated::before, .gi-tag--rel-validated::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2); border: 1.5px solid currentColor; border-radius: var(--radius-full); background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 
+/* Verdict: the site's rating and the investment it recommends, first thing under the title. */
+.gi-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-12); padding: var(--space-6) var(--space-8); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.gi-verdict-rating { display: grid; justify-items: start; gap: var(--space-2); }
+.gi-verdict-label, .gi-verdict-invest dt { color: var(--text-secondary); font-size: var(--text-label); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; }
+.gi-verdict-tier { --rating-badge-font-size: var(--text-4xl); --rating-badge-min-width: 72px; --rating-badge-min-height: 56px; --rating-badge-radius: var(--radius-sm); }
+.gi-verdict-none { color: var(--text-bright); font-size: var(--text-2xl); }
+.gi-verdict-note { color: var(--text-secondary); font-size: var(--text-sm); }
+.gi-verdict-invest { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-10); margin: 0; }
+.gi-verdict-invest div { display: grid; gap: var(--space-1); }
+.gi-verdict-invest dd { margin: 0; color: var(--text-bright); font-size: var(--text-4xl); font-weight: var(--weight-black); line-height: var(--leading-tight); font-variant-numeric: tabular-nums; }
+
 /* Intro: name and role as one headline, defining numbers as large type, insights as an open grid. */
 .gi-name { font-size: clamp(var(--text-4xl), 4vw, var(--text-5xl)); }
 .gi-intro-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-12); align-items: start; }
