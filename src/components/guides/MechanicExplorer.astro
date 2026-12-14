@@ -40,6 +40,8 @@ const payload = JSON.stringify({ data: explorer, icons: allIcons, layout });
         </div>
       </fieldset>
     )}
+    {explorer.tracks.length > 0 && (
+    <div class="mx-levels">
     {explorer.tracks.map((t: any) => (
       <fieldset>
         <legend>{t.track === "skill" ? "Skill level" : "Relic level"}</legend>
@@ -48,6 +50,8 @@ const payload = JSON.stringify({ data: explorer, icons: allIcons, layout });
         </div>
       </fieldset>
     ))}
+    </div>
+    )}
     <button type="reset" class="mx-reset" hidden>Reset</button>
   </form>
   <p class="sr-only" role="status" data-mx-status>{summarize(explorer, states)}</p>
