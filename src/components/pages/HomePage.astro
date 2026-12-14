@@ -15,6 +15,8 @@ import { globalEvents } from "../../data/eventsGlobal";
 import { buildBanners } from "../../data/banners";
 import { siteIdForGameId, getHeroRelease } from "../../data/heroReleases";
 import { upcomingHeroes } from "../../data/upcomingHeroes";
+import { guides } from "../../data/guides";
+import eventsJson from "../../data/events.json";
 import { summonSchedule } from "../../data/summonSchedule";
 import { pickRightNow, recentReleases } from "../../data/homeRightNow.js";
 import { renderRightNow } from "../../data/homeRightNowView.js";
@@ -58,6 +60,8 @@ const copy = {
   dayLeft: L("day left", "Tag übrig", "día restante", "дн. остался", "天后结束"),
   inDays: L("in {n} days", "in {n} Tagen", "en {n} días", "через {n} дн.", "{n}天后"),
   tomorrow: L("tomorrow", "morgen", "mañana", "завтра", "明天"),
+  guide: L("Guide", "Guide", "Guía", "Гайд", "攻略"),
+  timedChallenge: L("Timed Challenge", "Timed Challenge", "Desafío cronometrado", "Испытание на время", "限时挑战"),
   nextBanner: L("Next banner", "Nächstes Banner", "Próximo banner", "Следующий баннер", "下一个卡池"),
   moreRunning: L("{n} more running", "{n} weitere laufen", "{n} más en curso", "ещё {n} идут", "另有{n}个进行中"),
   nothingRunning: L("Nothing is running right now.", "Gerade läuft nichts.", "No hay nada en curso.", "Сейчас ничего не идёт.", "目前没有进行中的活动。"),
@@ -107,6 +111,11 @@ const liveItems = [
 const rightNowCtx = {
   locale, copy: copyForScript, today: buildDate,
   eventsHref: localizePath("/events", locale), bannersHref: localizePath("/banners", locale), heroPrefix: `${localizePath("/heroes", locale)}/`, upcomingIds: upcomingHeroes.map((preview) => preview.id),
+  // Optional chips on the featured hero card; guides and timed challenges are not localized routes.
+  guideIds: guides.filter((guide) => guide.heroId && !guide.localOnly).map((guide) => guide.heroId),
+  guidePrefix: "/guides/",
+  challengeIds: Object.fromEntries(eventsJson.campaigns.map((campaign) => [campaign.hero, campaign.id])),
+  challengePrefix: "/guides/timed-challenge#",
 };
 const rightNow = pickRightNow(liveItems, banners, buildDate);
 const rightNowHtml = renderRightNow(rightNow, { ...rightNowCtx, heroHref: (id: string) => (rightNowCtx.upcomingIds.includes(id) ? `/heroes/upcoming/${id}` : `${rightNowCtx.heroPrefix}${id}`) });

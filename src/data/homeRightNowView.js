@@ -37,7 +37,12 @@ function feature(state, ctx) {
   const next = state.nextBanner
     ? `<p class="hl-feature-next"><span>${esc(ctx.copy.nextBanner)}</span><strong>${esc(state.nextBanner.heroName ?? "")}</strong><em>${esc(relative(state.nextBanner.start, ctx.today, ctx.copy))}</em></p>`
     : "";
-  return `<a class="hl-feature" href="${esc(href)}"><span class="hl-feature-art">${art}</span><span class="hl-feature-body"><strong class="hl-feature-name">${esc(b.heroName)}</strong><span class="hl-feature-count">${countdown(left, ctx.copy)}</span><span class="hl-bar hl-bar--gold" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(b.heroName)}"><i style="width:${pct}%"></i></span>${next}</span></a>`;
+  const chips = [
+    ctx.guideIds?.includes(b.heroSiteId) ? `<a class="hl-chip" href="${esc(`${ctx.guidePrefix}${b.heroSiteId}`)}">${esc(ctx.copy.guide)}</a>` : "",
+    ctx.challengeIds?.[b.heroSiteId] ? `<a class="hl-chip" href="${esc(`${ctx.challengePrefix}${ctx.challengeIds[b.heroSiteId]}`)}">${esc(ctx.copy.timedChallenge)}</a>` : "",
+  ].join("");
+  const chipRow = chips ? `<span class="hl-chips">${chips}</span>` : "";
+  return `<div class="hl-feature"><span class="hl-feature-art">${art}</span><span class="hl-feature-body"><a class="hl-feature-link" href="${esc(href)}"><strong class="hl-feature-name">${esc(b.heroName)}</strong></a><span class="hl-feature-count">${countdown(left, ctx.copy)}</span><span class="hl-bar hl-bar--gold" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(b.heroName)}"><i style="width:${pct}%"></i></span>${chipRow}${next}</span></div>`;
 }
 
 /** @returns {{ feature: string, running: string, coming: string }} */
