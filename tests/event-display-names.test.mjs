@@ -16,6 +16,10 @@ test("the name replaces the base and keeps the suffix", () => {
   assert.equal(resolveEventLabel(ev({ label: "Lucky Pin" }), { treasure_hunt: { name: "X" } }), "X");
 });
 
+test("a suffix that is only the event id is dropped", () => {
+  assert.equal(resolveEventLabel(ev({ id: 201090001, label: "Event · 201090001" }), { treasure_hunt: { name: "X" } }), "X");
+});
+
 test("byEventId wins over the series name", () => {
   assert.equal(resolveEventLabel(ev({ label: "A" }), { treasure_hunt: { name: "X", byEventId: { 1: "Y" } } }), "Y");
 });

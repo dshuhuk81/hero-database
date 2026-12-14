@@ -11,7 +11,10 @@ export function resolveEventLabel(event, mapping) {
   const name = entry.byEventId?.[String(event.id)] ?? entry.name;
   if (typeof name !== "string" || !name.trim()) return event.label;
   const cut = event.label.indexOf(SEPARATOR);
-  return cut === -1 ? name : `${name}${event.label.slice(cut)}`;
+  if (cut === -1) return name;
+  const suffix = event.label.slice(cut + SEPARATOR.length);
+  // A suffix that is only the raw event id (placeholder labels like "Event · 201090001") carries no meaning.
+  return suffix === String(event.id) ? name : `${name}${SEPARATOR}${suffix}`;
 }
 
 // Returns a list of problems: series missing from the export, malformed entries.
