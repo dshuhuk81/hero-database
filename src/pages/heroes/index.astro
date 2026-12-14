@@ -16,9 +16,11 @@ const compareNewFirst = (a: { newHero?: boolean }, b: { newHero?: boolean }) => 
 
 /* Alphabetisch nach Name sortieren */
 
-// In dev (localhost) show all heroes; in production hide unreleased ones
+// In dev (localhost) show all heroes; in production hide unreleased ones, except heroes that exist
+// in the Korean client (they link to their preview page and carry a KR badge)
+const heroHref = (hero: any) => (hero.client === "kr" && hero.release === false ? `/heroes/upcoming/${hero.id}` : `/heroes/${hero.id}`);
 const sortedHeroes = [...heroes]
-  .filter(hero => import.meta.env.DEV || hero.release !== false)
+  .filter(hero => import.meta.env.DEV || hero.release !== false || hero.client === "kr")
   .sort((a, b) => compareNewFirst(a, b) || a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
 /* No need for escapeRegExp anymore */
 
@@ -153,7 +155,7 @@ const jsonLd = {
             data-new={hero.newHero ? "true" : "false"}
           >
             <td class="col-portrait">
-              <a href={`/heroes/${hero.id}`} class="list-portrait-link">
+              <a href={heroHref(hero)} class="list-portrait-link">
                 <img
                   class="list-portrait"
                   src={`${R2_BASE}/heroes/thumbs/${hero.id}-96.webp`}
@@ -167,7 +169,7 @@ const jsonLd = {
               </a>
             </td>
             <td class="col-name">
-              <a href={`/heroes/${hero.id}`} class="list-hero-name">
+              <a href={heroHref(hero)} class="list-hero-name">
                 {hero.name}
               </a>
             </td>

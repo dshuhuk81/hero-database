@@ -113,7 +113,7 @@ const clientNote = isKr ? "the Korean client" : "the Chinese client";
     <div class="uh-veil" aria-hidden="true"></div>
 
     <header class="uh-top">
-      <a class="uh-back" href="/banners" aria-label="Back to banners"><span aria-hidden="true">&larr;</span><span class="uh-back-text">Banners</span></a>
+      <a class="uh-back" href={isKr ? "/heroes" : "/banners"} aria-label={isKr ? "Back to heroes" : "Back to banners"}><span aria-hidden="true">&larr;</span><span class="uh-back-text">{isKr ? "Heroes" : "Banners"}</span></a>
       <div class="uh-title">
         <h1 class="uh-name">{hero.name}{preview.koName && <span class="uh-name-ko" lang="ko"> {preview.koName}</span>}</h1>
         <div class="uh-badges">

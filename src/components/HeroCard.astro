@@ -4,11 +4,14 @@ const { hero, showRating = true, showNewBadge = true, showFactionIcon = false, r
 const overallRating = rating ?? hero?.ratings?.overall ?? hero?.rating ?? "";
 const R2_BASE = "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev";
 const HERO_CARD_IMAGE_VERSION = "2026-10-28-cutouts";
+// Heroes that exist only in the Korean client have no hero page, only the preview page.
+const isKrOnly = hero?.client === "kr" && hero?.release === false;
+const heroHref = isKrOnly ? `/heroes/upcoming/${hero.id}` : `/heroes/${hero.id}`;
 ---
 
 <a
   class="hero-card"
-  href={`/heroes/${hero.id}`}
+  href={heroHref}
 >
   <img
     class="hero-card-image"
@@ -46,6 +49,9 @@ const HERO_CARD_IMAGE_VERSION = "2026-10-28-cutouts";
 
   <div class="name-overlay"> {showNewBadge && hero.newHero && (
     <div class="hero-flag-badge hero-flag-badge-new">NEW</div>
+  )}
+  {isKrOnly && (
+    <div class="hero-flag-badge hero-flag-badge-kr" title="Only in the Korean game client so far">KR client</div>
   )}
     <span class="hero-name">{hero.name}</span>
   </div>
@@ -140,6 +146,18 @@ const HERO_CARD_IMAGE_VERSION = "2026-10-28-cutouts";
   text-transform: uppercase;
   letter-spacing: 0.3px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-flag-badge-kr {
+  padding: 0 var(--space-2);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-bright);
+  background-color: var(--bg-overlay);
+  border: 1px solid var(--text-secondary);
+  border-radius: var(--radius-sm);
+  line-height: 1;
+  letter-spacing: 0.3px;
 }
 
 /* ================================

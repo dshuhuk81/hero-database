@@ -53,6 +53,9 @@ function adaptHero(raw) {
     name: raw.name,
     image: raw.image ?? `https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev/heroes/${raw.id}.webp`,
     release: raw.release ?? true,
+    // Source client for heroes that are not on Global yet ("kr"), with the original name
+    client: raw.client ?? null,
+    koName: raw.koName ?? null,
     faction: raw.faction,
     role: raw.role,
     class: raw.class,
