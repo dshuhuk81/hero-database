@@ -1,0 +1,14 @@
+---
+export const prerender = true;
+// Released generated guides at /guides/<id>. Add an id here once its guide.json is ready to go public and list it in
+// src/data/guides.ts. Hand-built guides (nidhogg.astro etc.) are static files and take precedence over this route.
+import GeneratedGuidePage from "../../components/guides/GeneratedGuidePage.astro";
+
+export function getStaticPaths() {
+  const released = ["venus"];
+  return released.map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+---
+<GeneratedGuidePage id={id!} />
