@@ -91,7 +91,6 @@ const copy = {
   atk: L("Boss ATK", "Boss-ATK", "ATK del jefe", "АТК босса", "Boss攻击"),
   armor: L("Armor", "Rüstung", "Armadura", "Броня", "护甲"),
   magicResist: L("Magic resist", "Magieresistenz", "Resist. mágica", "Сопр. магии", "魔抗"),
-  source: L("Global client data", "Daten des Global-Clients", "Datos del cliente global", "Данные глобального клиента", "全球服数据"),
   unreleased: L("Not released yet", "Noch nicht veröffentlicht", "Aún no disponible", "Ещё не вышел", "尚未上线"),
 };
 
@@ -116,7 +115,6 @@ const defaultIndex = Math.max(0, teamBossPhases.findIndex((phase) => (phase.end 
   <main class="page-wrapper team-boss-page page-content" data-team-boss data-labels-today={text.today} data-labels-current={text.current} data-labels-next={text.next}>
     <div class="team-boss-overview">
       <p class="team-boss-intro">{interpolate(text.intro, { n: teamBossMeta.playerCount })}</p>
-      <p class="team-boss-source">{text.source}</p>
     </div>
 
     <aside class="team-boss-help" aria-labelledby="team-boss-help-title">
