@@ -1,0 +1,25 @@
+---
+// Trigger and cooldown: how much of the time an effect can be up. Values are the listed duration and cooldown only.
+interface Props { cycles: any[]; icons: Record<string, string>; }
+const { cycles, icons } = Astro.props;
+---
+{cycles.map((c) => (
+  <div class="gi-cycle">
+    <div class="gi-cycle-head">
+      {icons[c.lane] && <img src={icons[c.lane]} alt="" width="40" height="40" />}
+      <h3>{c.skill}: how often the {c.what} can be up</h3>
+    </div>
+    <ul>
+      {c.rows.map((r: any) => (
+        <li>
+          <span class="gi-cycle-label">{r.label}</span>
+          <svg viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label={`${r.duration} s of ${r.cooldown} s`}>
+            <rect class="gi-cycle-track" x="0" y="0" width="100" height="8" rx="2" />
+            <rect class="gi-cycle-fill" x="0" y="0" width={r.share} height="8" rx="2" />
+          </svg>
+          <span class="gi-cycle-value"><strong>{r.duration} s</strong> every {r.cooldown} s <em>({r.share}%)</em></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+))}

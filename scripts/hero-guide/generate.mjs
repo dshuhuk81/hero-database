@@ -2,6 +2,7 @@
 // Writes src/data/guides/<heroId>.guide.json after the validator accepts it. With --check nothing is
 // written; the exit code is 1 when a guide is invalid or differs from the committed file.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { generateGuide } from "./generateGuide.mjs";
 import { validateGuide } from "./validateGuide.mjs";
 
@@ -15,12 +16,15 @@ const heroIds = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--
 if (!heroIds.length) { console.error("usage: generate.mjs <heroId>... [--check] [--date YYYY-MM-DD]"); process.exit(2); }
 
 const snapshot = read("src/data/guides/knowledge-snapshot.json");
+const allHeroes = readdirSync(new URL("src/data/heroes/", root)).filter((f) => f.endsWith(".json")).map((f) => read(`src/data/heroes/${f}`));
 let failed = false;
 for (const id of heroIds) {
   const hero = read(`src/data/heroes/${id}.json`);
   const outPath = `src/data/guides/${id}.guide.json`;
-  const guide = generateGuide({ hero, snapshot, date: today });
-  const { errors, warnings } = validateGuide(guide, { hero, snapshot });
+  const effectsPath = `src/data/guides/effects/${id}.effects.json`;
+  const effects = existsSync(new URL(effectsPath, root)) ? read(effectsPath) : null;
+  const guide = generateGuide({ hero, snapshot, date: today, effects, heroes: allHeroes });
+  const { errors, warnings } = validateGuide(guide, { hero, snapshot, effects });
   for (const w of warnings) console.log(`${id}: warning ${w.code} ${w.id}: ${w.message}`);
   if (errors.length) {
     failed = true;

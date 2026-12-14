@@ -1,0 +1,78 @@
+---
+// Level explorer: pick a skill or relic level, see what each value is at that level and what the level adds.
+// Pure CSS (radio + :has), so it works without script. Values come from the listed series only.
+interface Props { progression: any; icons: Record<string, string>; }
+const { progression, icons } = Astro.props;
+const UNIT: Record<string, string> = { seconds: " s", energy: " energy", percent: "%" };
+const fmt = (v: number, unit: string) => `${Number.isInteger(v) ? v : v.toFixed(1)}${UNIT[unit] ?? "%"}`;
+const TRACK = { skill: "Skill level", relic: "Relic level" } as Record<string, string>;
+const CHANGE = { numeric: "Number", functional: "New behavior", transformation: "New mechanic" } as Record<string, string>;
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const valueAt = (points: any[], level: number) => [...points].filter((p) => p.level <= level).pop();
+const tracks = progression.tracks.map((t: any) => {
+  const rows = progression.numeric.filter((r: any) => r.track === t.track);
+  const changes = progression.changes.filter((c: any) => c.track === t.track);
+  const levels = t.levels.map((level: number, i: number) => {
+    const before = i > 0 ? t.levels[i - 1] : null;
+    return {
+      level,
+      numbers: rows.map((r: any) => {
+        const now = valueAt(r.points, level);
+        const was = before ? valueAt(r.points, before) : null;
+        return now ? { label: r.label, now: fmt(now.value, r.unit), was: was && was.value !== now.value ? fmt(was.value, r.unit) : null } : null;
+      }).filter(Boolean),
+      added: changes.filter((c: any) => c.level === level),
+      active: changes.filter((c: any) => c.level < level),
+    };
+  });
+  return { ...t, levels };
+});
+const hasContent = tracks.some((t: any) => t.levels.some((l: any) => l.numbers.length || l.added.length));
+---
+{hasContent && (
+  <div class="gi-prog">
+    {tracks.map((t: any) => (
+      <fieldset class="gi-prog-track">
+        <legend>{TRACK[t.track]}</legend>
+        <div class="gi-prog-pick">
+          {t.levels.map((l: any, i: number) => (
+            <label>
+              <input type="radio" name={`gi-prog-${t.track}`} value={String(l.level)} checked={i === t.levels.length - 1} />
+              <span>{l.level}</span>
+            </label>
+          ))}
+        </div>
+        {t.levels.map((l: any) => (
+          <div class="gi-prog-panel" data-level={l.level}>
+            {l.added.length > 0 && (
+              <ul class="gi-unlocks">
+                {l.added.map((c: any) => (
+                  <li class={`gi-unlock gi-unlock--${c.change}`}>
+                    {icons[c.lane] && <img src={icons[c.lane]} alt="" width="64" height="64" loading="lazy" />}
+                    <div>
+                      <span class={`gi-tag gi-tag--${c.change}`}>{CHANGE[c.change]} at {t.track} level {l.level}</span>
+                      <strong>{cap(c.text)}</strong>
+                      {c.matters && <p>{c.matters}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {l.numbers.length > 0 && (
+              <dl class="gi-prog-nums">
+                {l.numbers.map((n: any) => <div><dt>{n.label}</dt><dd>{n.was && <s>{n.was}</s>}{n.now}</dd></div>)}
+              </dl>
+            )}
+            {l.active.length > 0 && (
+              <div class="gi-prog-active">
+                <span>Already unlocked at lower levels</span>
+                <ul>{l.active.map((c: any) => <li>{cap(c.text)}</li>)}</ul>
+              </div>
+            )}
+            {l.added.length === 0 && l.numbers.length === 0 && <p class="gi-prog-none">Nothing in the listed text changes at this level.</p>}
+          </div>
+        ))}
+      </fieldset>
+    ))}
+  </div>
+)}

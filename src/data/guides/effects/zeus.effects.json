@@ -1,0 +1,479 @@
+{
+  "heroId": "zeus",
+  "doc": "Structured reading of the declared skill and relic text; see venus.effects.json for the conventions.",
+  "needs": {
+    "ally_buff": {
+      "name": "Buffs from allies",
+      "rest": "buffs that allies give him",
+      "partners": [
+        {
+          "tag": "TEAM_ATK_SPD_UP",
+          "label": "Heroes that buff ATK SPD",
+          "why": "Overload Unleash only builds stacks when an ally gives Zeus a buff, so team buffs feed it directly. Which buff types count is not stated."
+        },
+        {
+          "tag": "TEAM_BUFF",
+          "label": "Heroes that give team buffs",
+          "why": "Each buff from an ally is one trigger of Overload Unleash, up to 10 stacks. Which buff types count is not stated."
+        }
+      ]
+    },
+    "echo": {
+      "name": "A living Echo",
+      "rest": "Echoes that are on the field",
+      "engine": "Echo engine"
+    }
+  },
+  "atoms": [
+    {
+      "id": "thunder.damage",
+      "source": "skill_1",
+      "quote": "striking all units 3 times, each dealing DMG equal to 120% of ATK",
+      "kind": "damage",
+      "target": "all units",
+      "scales": "atk",
+      "phrase": "strikes all units three times",
+      "series": [
+        {
+          "level": 1,
+          "value": 120,
+          "source": "skill_1",
+          "unit": "percent_atk"
+        },
+        {
+          "level": 2,
+          "value": 160,
+          "source": "skill_1.level2",
+          "unit": "percent_atk"
+        },
+        {
+          "level": 4,
+          "value": 200,
+          "source": "skill_1.level4",
+          "unit": "percent_atk"
+        }
+      ],
+      "metric": "damage per strike (% of ATK)"
+    },
+    {
+      "id": "thunder.energy",
+      "source": "skill_1.level3",
+      "quote": "Gains 500 Energy on entry",
+      "kind": "energy",
+      "target": "self",
+      "phrase": "starts with 500 energy",
+      "series": [
+        {
+          "level": 3,
+          "value": 500,
+          "source": "skill_1.level3",
+          "unit": "energy"
+        }
+      ],
+      "passive": true
+    },
+    {
+      "id": "judgment.damage",
+      "source": "skill_2",
+      "quote": "dealing DMG equal to 270% of ATK plus 8% of the target",
+      "kind": "damage",
+      "target": "the current target",
+      "scales": "atk",
+      "phrase": "hits the current target hard",
+      "series": [
+        {
+          "level": 1,
+          "value": 270,
+          "source": "skill_2",
+          "unit": "percent_atk"
+        },
+        {
+          "level": 2,
+          "value": 300,
+          "source": "skill_2.level2",
+          "unit": "percent_atk"
+        }
+      ],
+      "metric": "damage (% of ATK)"
+    },
+    {
+      "id": "judgment.dodge",
+      "source": "skill_2.level3",
+      "quote": "This skill ignores Dodge Rate",
+      "kind": "damage",
+      "target": "the current target",
+      "phrase": "cannot be dodged",
+      "matters": "Supreme Judgment no longer misses dodging targets."
+    },
+    {
+      "id": "advent.echo",
+      "source": "skill_3",
+      "quote": "Summons an Echo that inherits 35% of Zeus",
+      "kind": "summon",
+      "target": "self",
+      "duration": 15,
+      "provides": [
+        "echo"
+      ],
+      "phrase": "summons an Echo for 15 s",
+      "series": [
+        {
+          "level": 1,
+          "value": 35,
+          "source": "skill_3",
+          "unit": "percent"
+        },
+        {
+          "level": 2,
+          "value": 50,
+          "source": "skill_3.level2",
+          "unit": "percent"
+        }
+      ],
+      "metric": "max HP the Echo inherits"
+    },
+    {
+      "id": "advent.blink",
+      "source": "skill_3",
+      "quote": "If a single hit deals DMG exceeding 20% of his max HP, Zeus creates an Echo and blinks to the safest ally",
+      "kind": "summon",
+      "target": "self",
+      "passive": true,
+      "trigger": "a single hit deals more than 20% of his max HP",
+      "provides": [
+        "echo"
+      ],
+      "phrase": "creates an Echo and blinks to the safest ally",
+      "cooldown": {
+        "series": [
+          {
+            "level": 1,
+            "value": 20,
+            "source": "skill_3",
+            "unit": "seconds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "advent.inherit",
+      "source": "skill_3.level3",
+      "quote": "Echoes inherit the Overload Unleash effect",
+      "kind": "enhancement",
+      "enhances": "overload.stacks",
+      "phrase": "lets Echoes inherit Overload Unleash",
+      "matters": "With Almighty Advent at skill level 3, Echoes join the stacking: they also gain from ally buffs."
+    },
+    {
+      "id": "overload.stacks",
+      "source": "skill_4",
+      "quote": "Increases ATK SPD by 8% and Ultimate DMG by 2% when gaining a buff from an ally",
+      "kind": "buff",
+      "target": "self",
+      "requires": [
+        "ally_buff"
+      ],
+      "trigger": "he gains a buff from an ally",
+      "phrase": "builds ATK SPD and Ultimate DMG with every ally buff, up to 10 stacks",
+      "series": [
+        {
+          "level": 1,
+          "value": 8,
+          "source": "skill_4",
+          "unit": "percent"
+        },
+        {
+          "level": 2,
+          "value": 12,
+          "source": "skill_4.level2",
+          "unit": "percent"
+        }
+      ],
+      "metric": "ATK SPD per stack"
+    },
+    {
+      "id": "overload.crack",
+      "source": "skill_4",
+      "quote": "At max stacks, Zeus gains Thundercrack, dealing 30% increased DMG",
+      "kind": "damage",
+      "target": "self",
+      "triggered_by": "overload.stacks",
+      "scales": "atk",
+      "phrase": "turns full stacks into Thundercrack",
+      "series": [
+        {
+          "level": 1,
+          "value": 30,
+          "source": "skill_4",
+          "unit": "percent"
+        },
+        {
+          "level": 4,
+          "value": 50,
+          "source": "skill_4.level4",
+          "unit": "percent"
+        }
+      ],
+      "metric": "Thundercrack damage bonus"
+    },
+    {
+      "id": "relic.echo_cast",
+      "source": "relic",
+      "quote": "all Echoes on the field also cast it, dealing 70% of the original DMG",
+      "kind": "damage",
+      "target": "all units",
+      "requires": [
+        "echo"
+      ],
+      "enhances": "thunder.damage",
+      "phrase": "makes every Echo cast Almighty Thunderstrike too",
+      "series": [
+        {
+          "level": 1,
+          "value": 70,
+          "source": "relic",
+          "unit": "percent"
+        },
+        {
+          "level": 3,
+          "value": 100,
+          "source": "relic.level3",
+          "unit": "percent"
+        }
+      ],
+      "metric": "Echo cast damage (% of original)"
+    },
+    {
+      "id": "relic.judgment",
+      "source": "relic.level2",
+      "quote": "After each Normal Attack, the next attack triggers Supreme Judgment",
+      "kind": "damage",
+      "target": "the current target",
+      "enhances": "judgment.damage",
+      "phrase": "makes the attack after each normal attack trigger Supreme Judgment",
+      "matters": "Supreme Judgment fires more often, without being cast."
+    },
+    {
+      "id": "relic.echo_trigger",
+      "source": "relic.level4",
+      "quote": "Echoes can also trigger Divine Pulse and Supreme Judgment",
+      "kind": "damage",
+      "target": "all units",
+      "requires": [
+        "echo"
+      ],
+      "enhances": "relic.echo_cast",
+      "phrase": "lets Echoes trigger Divine Pulse and Supreme Judgment as well",
+      "matters": "Echoes stop being copies of the ultimate only: they also trigger the relic and Supreme Judgment."
+    }
+  ],
+  "relations": [
+    {
+      "from": "advent.echo",
+      "type": "enables",
+      "to": "relic.echo_cast",
+      "why": "the relic copies Almighty Thunderstrike onto every Echo that is on the field"
+    },
+    {
+      "from": "advent.blink",
+      "type": "enables",
+      "to": "relic.echo_cast",
+      "why": "the passive also creates an Echo, which the relic can then use"
+    },
+    {
+      "from": "overload.stacks",
+      "type": "triggers",
+      "to": "overload.crack",
+      "why": "full stacks of Overload Unleash grant Thundercrack"
+    },
+    {
+      "from": "advent.inherit",
+      "type": "enhances",
+      "to": "overload.stacks",
+      "why": "Echoes inherit Overload Unleash from level 3"
+    },
+    {
+      "from": "relic.echo_cast",
+      "type": "enables",
+      "to": "relic.echo_trigger",
+      "why": "relic level 4 lets Echoes trigger the relic and Supreme Judgment themselves"
+    }
+  ],
+  "editorial": {
+    "intro": "Zeus turns buffs from allies into attack speed and a Thundercrack burst, and turns his own ultimate into several casts at once through Echoes. Overload Unleash stacks up to 10 times, while Almighty Advent puts Echoes on the field that the relic makes cast Almighty Thunderstrike as well.",
+    "contribution": "For the team he is area damage that grows with Echoes: Almighty Thunderstrike strikes all units three times, and each Echo repeats it for 70% of the original damage, 100% from relic level 3.",
+    "basis": [
+      "thunder.damage",
+      "advent.echo",
+      "relic.echo_cast",
+      "overload.stacks"
+    ],
+    "title": "The Echo Striker",
+    "tagline": "Turns ally buffs into stacks and Echoes into extra casts of Almighty Thunderstrike.",
+    "highlights": [
+      {
+        "big": "200%",
+        "label": "ATK per strike",
+        "text": "Almighty Thunderstrike at skill level 4 strikes all units 3 times.",
+        "when": "Every cast of the ultimate",
+        "basis": [
+          "thunder.damage"
+        ]
+      },
+      {
+        "big": "100%",
+        "label": "Echo repeat damage",
+        "text": "With the relic at level 3 each Echo repeats Almighty Thunderstrike for the full original damage.",
+        "when": "Only while Echoes are on the field",
+        "basis": [
+          "relic.echo_cast"
+        ]
+      },
+      {
+        "big": "10",
+        "label": "Overload Unleash stacks",
+        "text": "Each buff from an ally adds one, and full stacks give Thundercrack.",
+        "when": "Only buffs from allies",
+        "basis": [
+          "overload.stacks"
+        ]
+      },
+      {
+        "big": "50%",
+        "label": "Thundercrack bonus",
+        "text": "Increased damage at max stacks, at skill level 4.",
+        "when": "Only at max stacks",
+        "basis": [
+          "overload.crack"
+        ]
+      }
+    ]
+  },
+  "story": [
+    {
+      "id": "stacks",
+      "lane": "skill_4",
+      "title": "When an ally buffs him",
+      "lead": "Each buff an ally gives Zeus adds a stack of Overload Unleash.",
+      "parallel": [
+        "overload.stacks"
+      ],
+      "conditional": [
+        {
+          "atom": "overload.crack",
+          "if": "At full stacks"
+        }
+      ]
+    },
+    {
+      "id": "ultimate",
+      "lane": "skill_1",
+      "title": "When Almighty Thunderstrike is cast",
+      "lead": "Three strikes hit all units.",
+      "parallel": [
+        "thunder.damage"
+      ],
+      "conditional": [
+        {
+          "atom": "relic.echo_cast",
+          "if": "Echoes are on the field"
+        }
+      ]
+    },
+    {
+      "id": "echo",
+      "lane": "skill_3",
+      "title": "When a single hit hurts him badly",
+      "lead": "Almighty Advent is where Echoes come from.",
+      "parallel": [
+        "advent.echo",
+        "advent.blink"
+      ],
+      "conditional": [
+        {
+          "atom": "advent.inherit",
+          "if": "Skill level 3, Echoes inherit Overload Unleash"
+        }
+      ]
+    },
+    {
+      "id": "judgment",
+      "lane": "skill_2",
+      "title": "When Supreme Judgment hits",
+      "lead": "A heavy single-target hit.",
+      "parallel": [
+        "judgment.damage"
+      ],
+      "conditional": [
+        {
+          "atom": "judgment.dodge",
+          "if": "Skill level 3"
+        },
+        {
+          "atom": "relic.judgment",
+          "if": "Relic level 2, after a normal attack"
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "ally_buffs",
+      "title": "Heroes that buff allies' ATK or ATK SPD",
+      "status": "plausible",
+      "basis": [
+        "overload.stacks"
+      ],
+      "why": "Overload Unleash stacks when an ally gives Zeus a buff. These heroes give allies ATK-type buffs; whether the game counts them as buffs for Overload Unleash is not stated.",
+      "match": [
+        "(?:increas\\w+|grant\\w*|gain\\w*)[^.]{0,50}(?:allies|ally)[^.]{0,40}(?:ATK SPD|DMG bonus|ATK by)"
+      ],
+      "conditions": [
+        "The buff has to land on Zeus",
+        "Only buffs from allies count"
+      ],
+      "relation": "complementary"
+    }
+  ],
+  "explorer": {
+    "lead": "Choose what Zeus casts and what happens to him. The effects that apply light up.",
+    "targets": [],
+    "cast": [
+      {
+        "lane": "skill_1",
+        "label": "Cast Almighty Thunderstrike"
+      },
+      {
+        "lane": "skill_2",
+        "label": "Cast Supreme Judgment"
+      },
+      {
+        "lane": "skill_3",
+        "label": "Cast Almighty Advent"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "full",
+        "label": "Overload Unleash is at full stacks",
+        "atoms": [
+          "overload.crack"
+        ]
+      },
+      {
+        "id": "hit",
+        "label": "A single hit takes more than 20% of his max HP",
+        "atoms": [
+          "advent.blink"
+        ]
+      }
+    ],
+    "need_labels": {
+      "ally_buff": "An ally gives Zeus a buff"
+    },
+    "defaults": {
+      "skill": 4,
+      "relic": 4
+    }
+  }
+}

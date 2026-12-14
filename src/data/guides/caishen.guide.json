@@ -380,6 +380,1462 @@
   ],
   "gaps": [],
   "takeaways": [],
+  "interpretation": {
+    "lanes": [
+      {
+        "key": "skill_1",
+        "name": "Golden Rejuvenation",
+        "isUltimate": true,
+        "kind": "skill"
+      },
+      {
+        "key": "skill_2",
+        "name": "Rollin' in Riches",
+        "isUltimate": false,
+        "kind": "skill"
+      },
+      {
+        "key": "skill_3",
+        "name": "Lucky Star Alight",
+        "isUltimate": false,
+        "kind": "skill"
+      },
+      {
+        "key": "skill_4",
+        "name": "Endless Fortune",
+        "isUltimate": false,
+        "kind": "skill"
+      },
+      {
+        "key": "relic",
+        "name": "Fortune Leverage",
+        "kind": "relic"
+      }
+    ],
+    "atoms": [
+      {
+        "id": "rejuv.damage",
+        "lane": "skill_1",
+        "kind": "damage",
+        "phrase": "deals single-target damage",
+        "quote": "Deals DMG equal to 270% of ATK to a target",
+        "source": "skill_1"
+      },
+      {
+        "id": "rejuv.energy",
+        "lane": "skill_1",
+        "kind": "energy",
+        "phrase": "refills his own energy",
+        "quote": "restores 200 Energy to himself",
+        "source": "skill_1"
+      },
+      {
+        "id": "riches.energy",
+        "lane": "skill_2",
+        "kind": "energy",
+        "phrase": "restores energy to nearby allies at once",
+        "quote": "restores 100 Energy to allies in a large area around him",
+        "source": "skill_2"
+      },
+      {
+        "id": "riches.regen",
+        "lane": "skill_2",
+        "kind": "energy",
+        "phrase": "keeps feeding them energy every second",
+        "quote": "restores 25 Energy per sec to them for the next 10s",
+        "source": "skill_2"
+      },
+      {
+        "id": "riches.atk",
+        "lane": "skill_2",
+        "kind": "buff",
+        "phrase": "raises the ATK of allies in range by 15% for 5 s",
+        "quote": "increases ATK of allies within range by 15% for 5s",
+        "source": "skill_2.level3"
+      },
+      {
+        "id": "star.immunity",
+        "lane": "skill_3",
+        "kind": "immunity",
+        "phrase": "makes him immune and invincible for 2 s",
+        "quote": "becomes immune to the DMG and invincible for 2s",
+        "source": "skill_3"
+      },
+      {
+        "id": "star.heal",
+        "lane": "skill_3",
+        "kind": "heal",
+        "phrase": "restores his HP when it triggers",
+        "quote": "restores HP equal to 200% ATK",
+        "source": "skill_3.level2"
+      },
+      {
+        "id": "star.twice",
+        "lane": "skill_3",
+        "kind": "extra_trigger",
+        "phrase": "lets the immunity trigger twice instead of once",
+        "quote": "The effect now trigger twice",
+        "source": "skill_3.level4"
+      },
+      {
+        "id": "fortune.heal",
+        "lane": "skill_4",
+        "kind": "heal",
+        "phrase": "restores that ally's HP",
+        "quote": "an Ingot is consumed to restore 25% max HP to that ally",
+        "source": "skill_4"
+      },
+      {
+        "id": "relic.energy",
+        "lane": "relic",
+        "kind": "energy",
+        "phrase": "gives an ally a bonus when their energy first reaches the threshold",
+        "quote": "The first time an ally reaches 700 Energy, grants them 300 Energy",
+        "source": "relic"
+      }
+    ],
+    "identity": {
+      "headline": "Caishen is a Hearts support (Arcane).",
+      "summary": "Caishen combines self-protection, team protection, energy supply, ally buffs and damage. The kit works as energy economy and survival chain."
+    },
+    "kit": [
+      {
+        "key": "skill_1",
+        "name": "Golden Rejuvenation",
+        "kinds": [
+          "damage",
+          "energy"
+        ]
+      },
+      {
+        "key": "skill_2",
+        "name": "Rollin' in Riches",
+        "kinds": [
+          "energy",
+          "buff"
+        ]
+      },
+      {
+        "key": "skill_3",
+        "name": "Lucky Star Alight",
+        "kinds": [
+          "immunity",
+          "heal",
+          "extra_trigger"
+        ]
+      },
+      {
+        "key": "skill_4",
+        "name": "Endless Fortune",
+        "kinds": [
+          "heal"
+        ]
+      },
+      {
+        "key": "relic",
+        "name": "Fortune Leverage",
+        "kinds": [
+          "energy"
+        ]
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "self_protection",
+        "label": "Self-protection",
+        "atoms": [
+          "star.immunity",
+          "star.heal"
+        ],
+        "summary": "Immunity and healing from Lucky Star Alight."
+      },
+      {
+        "id": "ally_protection",
+        "label": "Team protection",
+        "atoms": [
+          "fortune.heal"
+        ],
+        "summary": "Endless Fortune restores that ally's HP."
+      },
+      {
+        "id": "energy",
+        "label": "Energy supply",
+        "atoms": [
+          "rejuv.energy",
+          "riches.energy",
+          "riches.regen",
+          "relic.energy"
+        ],
+        "summary": "Golden Rejuvenation refills his own energy; Rollin' in Riches restores energy to nearby allies at once; Rollin' in Riches keeps feeding them energy every second; and 1 more."
+      },
+      {
+        "id": "buffs",
+        "label": "Ally buffs",
+        "atoms": [
+          "riches.atk"
+        ],
+        "summary": "Rollin' in Riches raises the ATK of allies in range by 15% for 5 s."
+      },
+      {
+        "id": "damage",
+        "label": "Damage",
+        "atoms": [
+          "rejuv.damage"
+        ],
+        "summary": "Golden Rejuvenation deals single-target damage."
+      }
+    ],
+    "engines": [
+      {
+        "id": "energy_economy",
+        "name": "Energy economy",
+        "members": [
+          "rejuv.energy",
+          "riches.energy",
+          "riches.regen",
+          "relic.energy"
+        ],
+        "summary": "Caishen moves energy around the team: Golden Rejuvenation refills his own energy, Rollin' in Riches restores energy to nearby allies at once, Rollin' in Riches keeps feeding them energy every second and Fortune Leverage gives an ally a bonus when their energy first reaches the threshold. Energy delivered by Rollin' in Riches moves allies toward the relic's energy threshold. The per-second energy keeps allies climbing toward that threshold.",
+        "graph": {
+          "nodes": [
+            {
+              "id": "rejuv.energy",
+              "column": 0,
+              "row": 0,
+              "lane": "skill_1",
+              "laneName": "Golden Rejuvenation",
+              "kind": "energy",
+              "label": "refills his own energy"
+            },
+            {
+              "id": "riches.energy",
+              "column": 0,
+              "row": 1,
+              "lane": "skill_2",
+              "laneName": "Rollin' in Riches",
+              "kind": "energy",
+              "label": "restores energy to nearby allies at once"
+            },
+            {
+              "id": "riches.regen",
+              "column": 0,
+              "row": 2,
+              "lane": "skill_2",
+              "laneName": "Rollin' in Riches",
+              "kind": "energy",
+              "label": "keeps feeding them energy every second"
+            },
+            {
+              "id": "relic.energy",
+              "column": 1,
+              "row": 0,
+              "lane": "relic",
+              "laneName": "Fortune Leverage",
+              "kind": "energy",
+              "label": "gives an ally a bonus when their energy first reaches the threshold"
+            }
+          ],
+          "edges": [
+            {
+              "from": "riches.energy",
+              "to": "relic.energy",
+              "type": "enables",
+              "why": "energy delivered by Rollin' in Riches moves allies toward the relic's energy threshold"
+            },
+            {
+              "from": "riches.regen",
+              "to": "relic.energy",
+              "type": "enables",
+              "why": "the per-second energy keeps allies climbing toward that threshold"
+            }
+          ],
+          "columns": 2
+        }
+      },
+      {
+        "id": "trigger_chain",
+        "name": "Survival chain",
+        "members": [
+          "star.immunity",
+          "star.heal",
+          "star.twice"
+        ],
+        "summary": "The healing from level 2 comes with the immunity. Level 4 lets the immunity trigger twice.",
+        "graph": {
+          "nodes": [
+            {
+              "id": "star.immunity",
+              "column": 1,
+              "row": 0,
+              "lane": "skill_3",
+              "laneName": "Lucky Star Alight",
+              "kind": "immunity",
+              "label": "makes him immune and invincible for 2 s"
+            },
+            {
+              "id": "star.heal",
+              "column": 2,
+              "row": 0,
+              "lane": "skill_3",
+              "laneName": "Lucky Star Alight",
+              "kind": "heal",
+              "label": "restores his HP when it triggers"
+            },
+            {
+              "id": "star.twice",
+              "column": 0,
+              "row": 0,
+              "lane": "skill_3",
+              "laneName": "Lucky Star Alight",
+              "kind": "extra_trigger",
+              "label": "lets the immunity trigger twice instead of once"
+            }
+          ],
+          "edges": [
+            {
+              "from": "star.immunity",
+              "to": "star.heal",
+              "type": "triggers",
+              "why": "the healing from level 2 comes with the immunity"
+            },
+            {
+              "from": "star.twice",
+              "to": "star.immunity",
+              "type": "enhances",
+              "why": "level 4 lets the immunity trigger twice"
+            }
+          ],
+          "columns": 3
+        }
+      }
+    ],
+    "dependencies": {
+      "enabling": [
+        {
+          "class": "consequence",
+          "text": "Ally energy is a precondition. Fortune Leverage (energy) only acts on allies whose energy bar is filling. Rollin' in Riches supplies it.",
+          "basis": [
+            "relic.energy",
+            "riches.energy",
+            "riches.regen"
+          ],
+          "priority": 1,
+          "short": "Fortune Leverage only acts on allies whose energy bar is filling: ally energy has to be there first."
+        }
+      ],
+      "amplifying": [],
+      "limiting": [
+        {
+          "class": "fact",
+          "text": "Endless Fortune works from Golden Ingots: each use costs an ingot, there is an 8 s cooldown per ally, at most 3 ingots can be held, and the ingots are replenished once all are used.",
+          "basis": [
+            "fortune.heal"
+          ],
+          "priority": 2
+        }
+      ]
+    },
+    "series": [
+      {
+        "atom": "rejuv.damage",
+        "label": "Golden Rejuvenation: damage (% of ATK)",
+        "unit": "percent_atk",
+        "points": [
+          {
+            "level": 1,
+            "value": 270,
+            "source": "skill_1"
+          },
+          {
+            "level": 2,
+            "value": 300,
+            "source": "skill_1.level2"
+          },
+          {
+            "level": 4,
+            "value": 330,
+            "source": "skill_1.level4"
+          }
+        ],
+        "per": null,
+        "duration": null
+      },
+      {
+        "atom": "rejuv.energy",
+        "label": "Golden Rejuvenation: energy to himself",
+        "unit": "energy",
+        "points": [
+          {
+            "level": 1,
+            "value": 200,
+            "source": "skill_1"
+          },
+          {
+            "level": 3,
+            "value": 300,
+            "source": "skill_1.level3"
+          }
+        ],
+        "per": null,
+        "duration": null
+      },
+      {
+        "atom": "riches.regen",
+        "label": "Rollin' in Riches: energy per second",
+        "unit": "energy",
+        "points": [
+          {
+            "level": 1,
+            "value": 25,
+            "source": "skill_2"
+          },
+          {
+            "level": 2,
+            "value": 30,
+            "source": "skill_2.level2"
+          },
+          {
+            "level": 4,
+            "value": 35,
+            "source": "skill_2.level4"
+          }
+        ],
+        "per": "second",
+        "duration": 10
+      },
+      {
+        "atom": "fortune.heal",
+        "label": "Endless Fortune: healing (% of max HP)",
+        "unit": "percent_max_hp",
+        "points": [
+          {
+            "level": 1,
+            "value": 25,
+            "source": "skill_4"
+          },
+          {
+            "level": 2,
+            "value": 27,
+            "source": "skill_4.level2"
+          },
+          {
+            "level": 4,
+            "value": 30,
+            "source": "skill_4.level4"
+          }
+        ],
+        "per": null,
+        "duration": null
+      },
+      {
+        "atom": "relic.energy",
+        "label": "Fortune Leverage: bonus energy",
+        "unit": "energy",
+        "points": [
+          {
+            "level": 1,
+            "value": 300,
+            "source": "relic"
+          },
+          {
+            "level": 2,
+            "value": 350,
+            "source": "relic.level2"
+          },
+          {
+            "level": 4,
+            "value": 400,
+            "source": "relic.level4"
+          }
+        ],
+        "per": null,
+        "duration": null
+      }
+    ],
+    "breakpoints": [
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Golden Rejuvenation: damage (% of ATK) 300%",
+        "atom": "rejuv.damage"
+      },
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Rollin' in Riches: energy per second 30 energy",
+        "atom": "riches.regen"
+      },
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Endless Fortune: healing (% of max HP) 27%",
+        "atom": "fortune.heal"
+      },
+      {
+        "track": "skill",
+        "level": 3,
+        "change": "functional",
+        "text": "Rollin' in Riches: raises the ATK of allies in range by 15% for 5 s",
+        "atom": "riches.atk"
+      },
+      {
+        "track": "skill",
+        "level": 3,
+        "change": "numeric",
+        "text": "Golden Rejuvenation: energy to himself 300 energy",
+        "atom": "rejuv.energy"
+      },
+      {
+        "track": "skill",
+        "level": 4,
+        "change": "functional",
+        "text": "Lucky Star Alight: lets the immunity trigger twice instead of once",
+        "atom": "star.twice"
+      },
+      {
+        "track": "skill",
+        "level": 4,
+        "change": "numeric",
+        "text": "Golden Rejuvenation: damage (% of ATK) 330%",
+        "atom": "rejuv.damage"
+      },
+      {
+        "track": "skill",
+        "level": 4,
+        "change": "numeric",
+        "text": "Rollin' in Riches: energy per second 35 energy",
+        "atom": "riches.regen"
+      },
+      {
+        "track": "skill",
+        "level": 4,
+        "change": "numeric",
+        "text": "Endless Fortune: healing (% of max HP) 30%",
+        "atom": "fortune.heal"
+      },
+      {
+        "track": "relic",
+        "level": 2,
+        "change": "numeric",
+        "text": "Fortune Leverage: bonus energy 350 energy",
+        "atom": "relic.energy"
+      },
+      {
+        "track": "relic",
+        "level": 4,
+        "change": "numeric",
+        "text": "Fortune Leverage: bonus energy 400 energy",
+        "atom": "relic.energy"
+      }
+    ],
+    "layers": [
+      {
+        "atom": "fortune.heal",
+        "label": "Endless Fortune: healing",
+        "kind": "heal",
+        "listed": {
+          "perStep": 30,
+          "per": null,
+          "duration": null,
+          "total": 30,
+          "level": 4
+        },
+        "measured": null
+      }
+    ],
+    "behavior": [
+      {
+        "class": "fact",
+        "text": "When he is about to fall, Lucky Star Alight makes him immune and invincible for 2 s.",
+        "basis": [
+          "star.immunity"
+        ],
+        "priority": 2
+      },
+      {
+        "class": "fact",
+        "text": "When a nearby ally's HP drops below 50%, Endless Fortune restores that ally's HP.",
+        "basis": [
+          "fortune.heal"
+        ],
+        "priority": 2
+      }
+    ],
+    "team": [
+      {
+        "id": "energy_overlap",
+        "relation": "shared",
+        "label": "Other heroes that give allies energy",
+        "why": "Both feed ally energy, so allies reach the relic threshold sooner. Whether the sources add up or are capped is not stated.",
+        "status": "open",
+        "conditions": [
+          "The energy has to reach the same ally"
+        ],
+        "basis": [
+          "riches.energy",
+          "riches.regen"
+        ],
+        "count": 1,
+        "heroes": [
+          {
+            "id": "chaos",
+            "name": "Chaos",
+            "skill": "Dimensional Descent",
+            "quote": "At the start of battle, restores 200 Energy to the nearest allied front-row unit and teleports them to the center of the enemy battlefield."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      {
+        "text": "Fortune Leverage only acts on allies whose energy bar is filling: ally energy has to be there first.",
+        "class": "consequence",
+        "basis": [
+          "relic.energy",
+          "riches.energy",
+          "riches.regen"
+        ]
+      },
+      {
+        "text": "Skill levels 3 and 4 add new behavior, not just values.",
+        "class": "consequence",
+        "basis": [
+          "riches.atk",
+          "star.twice"
+        ]
+      }
+    ],
+    "editorial": {
+      "title": "The Energy Supporter",
+      "tagline": "Feeds team energy with Rollin' in Riches and rescues allies with Endless Fortune.",
+      "intro": "Caishen is an energy and rescue support. Rollin' in Riches feeds energy to nearby allies at once and every second, Endless Fortune spends Golden Ingots to heal an ally who drops below 50% HP, and Lucky Star Alight keeps him alive once. The relic adds a bonus when an ally's energy first reaches a threshold.",
+      "contribution": "For the team he is energy supply: Rollin' in Riches restores 100 energy at once and 25 per second for 10 s, and Fortune Leverage pays out once an ally reaches 700 energy.",
+      "basis": [
+        "riches.energy",
+        "riches.regen",
+        "relic.energy"
+      ],
+      "highlights": [
+        {
+          "big": "100",
+          "label": "Energy at once",
+          "text": "Rollin' in Riches, to allies in a large area around him.",
+          "when": "On cast",
+          "basis": [
+            "riches.energy"
+          ]
+        },
+        {
+          "big": "35",
+          "label": "Energy per second",
+          "text": "Rollin' in Riches at skill level 4, for 10 s.",
+          "when": "After the first 100",
+          "basis": [
+            "riches.regen"
+          ]
+        },
+        {
+          "big": "400",
+          "label": "Threshold bonus",
+          "text": "Fortune Leverage at relic level 4, the first time an ally reaches 600 energy.",
+          "when": "Once per ally",
+          "basis": [
+            "relic.energy"
+          ]
+        },
+        {
+          "big": "30%",
+          "label": "Max HP healed per ingot",
+          "text": "Endless Fortune at skill level 4.",
+          "when": "Only for an ally below 50% HP",
+          "basis": [
+            "fortune.heal"
+          ]
+        }
+      ],
+      "insights": []
+    },
+    "cycles": [],
+    "explorer": {
+      "lead": "Choose what Caishen casts and what is happening to allies. The effects that apply light up.",
+      "hero": {
+        "id": "caishen",
+        "name": "Caishen"
+      },
+      "targets": [],
+      "casts": [
+        {
+          "lane": "skill_1",
+          "label": "Cast Golden Rejuvenation"
+        },
+        {
+          "lane": "skill_2",
+          "label": "Cast Rollin' in Riches"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "fall",
+          "label": "Caishen is about to fall",
+          "atoms": [
+            "star.immunity"
+          ]
+        }
+      ],
+      "needs": [
+        {
+          "id": "ally_low_hp",
+          "name": "An ally below 50% HP",
+          "label": "An ally is below 50% HP"
+        },
+        {
+          "id": "ally_energy",
+          "name": "Ally energy",
+          "label": "An ally's energy is rising"
+        }
+      ],
+      "needNames": {
+        "ally_energy": "Ally energy",
+        "ally_low_hp": "An ally below 50% HP"
+      },
+      "tracks": [
+        {
+          "track": "skill",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "track": "relic",
+          "levels": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "defaults": {
+        "skill": 4,
+        "relic": 4
+      },
+      "effects": [
+        {
+          "id": "rejuv.damage",
+          "lane": "skill_1",
+          "skill": "Golden Rejuvenation",
+          "kind": "damage",
+          "phrase": "deals single-target damage",
+          "quote": "Deals DMG equal to 270% of ATK to a target",
+          "side": "enemies",
+          "gate": null,
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent_atk",
+            "per": null,
+            "label": "damage (% of ATK)",
+            "points": [
+              {
+                "level": 1,
+                "value": 270
+              },
+              {
+                "level": 2,
+                "value": 300
+              },
+              {
+                "level": 4,
+                "value": 330
+              }
+            ]
+          }
+        },
+        {
+          "id": "rejuv.energy",
+          "lane": "skill_1",
+          "skill": "Golden Rejuvenation",
+          "kind": "energy",
+          "phrase": "refills his own energy",
+          "quote": "restores 200 Energy to himself",
+          "side": "self",
+          "gate": null,
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "energy",
+            "per": null,
+            "label": "energy to himself",
+            "points": [
+              {
+                "level": 1,
+                "value": 200
+              },
+              {
+                "level": 3,
+                "value": 300
+              }
+            ]
+          }
+        },
+        {
+          "id": "riches.energy",
+          "lane": "skill_2",
+          "skill": "Rollin' in Riches",
+          "kind": "energy",
+          "phrase": "restores energy to nearby allies at once",
+          "quote": "restores 100 Energy to allies in a large area around him",
+          "side": "allies",
+          "gate": null,
+          "requires": [],
+          "provides": [
+            "ally_energy"
+          ],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "riches.regen",
+          "lane": "skill_2",
+          "skill": "Rollin' in Riches",
+          "kind": "energy",
+          "phrase": "keeps feeding them energy every second",
+          "quote": "restores 25 Energy per sec to them for the next 10s",
+          "side": "allies",
+          "gate": null,
+          "requires": [],
+          "provides": [
+            "ally_energy"
+          ],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "energy",
+            "per": "second",
+            "label": "energy per second",
+            "points": [
+              {
+                "level": 1,
+                "value": 25
+              },
+              {
+                "level": 2,
+                "value": 30
+              },
+              {
+                "level": 4,
+                "value": 35
+              }
+            ]
+          }
+        },
+        {
+          "id": "riches.atk",
+          "lane": "skill_2",
+          "skill": "Rollin' in Riches",
+          "kind": "buff",
+          "phrase": "raises the ATK of allies in range by 15% for 5 s",
+          "quote": "increases ATK of allies within range by 15% for 5s",
+          "side": "allies",
+          "gate": {
+            "track": "skill",
+            "level": 3
+          },
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "star.immunity",
+          "lane": "skill_3",
+          "skill": "Lucky Star Alight",
+          "kind": "immunity",
+          "phrase": "makes him immune and invincible for 2 s",
+          "quote": "becomes immune to the DMG and invincible for 2s",
+          "side": "self",
+          "gate": null,
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": true,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "star.heal",
+          "lane": "skill_3",
+          "skill": "Lucky Star Alight",
+          "kind": "heal",
+          "phrase": "restores his HP when it triggers",
+          "quote": "restores HP equal to 200% ATK",
+          "side": "self",
+          "gate": {
+            "track": "skill",
+            "level": 2
+          },
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": "star.immunity",
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent_atk",
+            "per": null,
+            "label": null,
+            "points": [
+              {
+                "level": 2,
+                "value": 200
+              }
+            ]
+          }
+        },
+        {
+          "id": "star.twice",
+          "lane": "skill_3",
+          "skill": "Lucky Star Alight",
+          "kind": "extra_trigger",
+          "phrase": "lets the immunity trigger twice instead of once",
+          "quote": "The effect now trigger twice",
+          "side": "self",
+          "gate": {
+            "track": "skill",
+            "level": 4
+          },
+          "requires": [],
+          "provides": [],
+          "enhances": "star.immunity",
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "fortune.heal",
+          "lane": "skill_4",
+          "skill": "Endless Fortune",
+          "kind": "heal",
+          "phrase": "restores that ally's HP",
+          "quote": "an Ingot is consumed to restore 25% max HP to that ally",
+          "side": "allies",
+          "gate": null,
+          "requires": [
+            "ally_low_hp"
+          ],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent_max_hp",
+            "per": null,
+            "label": "healing (% of max HP)",
+            "points": [
+              {
+                "level": 1,
+                "value": 25
+              },
+              {
+                "level": 2,
+                "value": 27
+              },
+              {
+                "level": 4,
+                "value": 30
+              }
+            ]
+          }
+        },
+        {
+          "id": "relic.energy",
+          "lane": "relic",
+          "skill": "Fortune Leverage",
+          "kind": "energy",
+          "phrase": "gives an ally a bonus when their energy first reaches the threshold",
+          "quote": "The first time an ally reaches 700 Energy, grants them 300 Energy",
+          "side": "allies",
+          "gate": {
+            "track": "relic",
+            "level": 1
+          },
+          "requires": [
+            "ally_energy"
+          ],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "energy",
+            "per": null,
+            "label": "bonus energy",
+            "points": [
+              {
+                "level": 1,
+                "value": 300
+              },
+              {
+                "level": 2,
+                "value": 350
+              },
+              {
+                "level": 4,
+                "value": 400
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "story": [
+      {
+        "id": "energy",
+        "lane": "skill_2",
+        "title": "When Rollin' in Riches is cast",
+        "lead": "Rollin' in Riches is how Caishen feeds the team.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "riches.energy",
+            "text": "restores energy to nearby allies at once"
+          },
+          {
+            "atom": "riches.regen",
+            "text": "keeps feeding them energy every second"
+          }
+        ],
+        "conditional": [
+          {
+            "atom": "riches.atk",
+            "if": "Skill level 3",
+            "text": "raises the ATK of allies in range by 15% for 5 s"
+          }
+        ],
+        "notes": []
+      },
+      {
+        "id": "bonus",
+        "lane": "relic",
+        "title": "When an ally's energy reaches the threshold",
+        "lead": "Fortune Leverage grants a bonus the first time an ally reaches the threshold, so the energy from Rollin' in Riches gets them there sooner.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "relic.energy",
+            "text": "gives an ally a bonus when their energy first reaches the threshold"
+          }
+        ],
+        "conditional": [],
+        "notes": []
+      },
+      {
+        "id": "rescue",
+        "lane": "skill_4",
+        "title": "When an ally drops below half HP",
+        "lead": "Endless Fortune spends a Golden Ingot to heal that ally.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "fortune.heal",
+            "text": "restores that ally's HP"
+          }
+        ],
+        "conditional": [],
+        "notes": []
+      },
+      {
+        "id": "save",
+        "lane": "skill_3",
+        "title": "When Caishen would fall",
+        "lead": "Lucky Star Alight makes him immune and invincible for 2 s, once.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "star.immunity",
+            "text": "makes him immune and invincible for 2 s"
+          }
+        ],
+        "conditional": [
+          {
+            "atom": "star.heal",
+            "if": "Skill level 2 and above",
+            "text": "restores his HP when it triggers"
+          },
+          {
+            "atom": "star.twice",
+            "if": "Skill level 4",
+            "text": "lets the immunity trigger twice instead of once"
+          }
+        ],
+        "notes": []
+      }
+    ],
+    "brings": [
+      {
+        "id": "support",
+        "title": "Team support",
+        "lanes": [
+          "skill_2"
+        ],
+        "lines": [
+          {
+            "atom": "riches.energy",
+            "lane": "skill_2",
+            "skill": "Rollin' in Riches",
+            "text": "restores energy to nearby allies at once"
+          },
+          {
+            "atom": "riches.regen",
+            "lane": "skill_2",
+            "skill": "Rollin' in Riches",
+            "text": "keeps feeding them energy every second"
+          }
+        ],
+        "more": 2,
+        "atoms": [
+          "riches.energy",
+          "riches.regen",
+          "riches.atk",
+          "relic.energy"
+        ]
+      },
+      {
+        "id": "protection",
+        "title": "Protection",
+        "lanes": [
+          "skill_3",
+          "skill_4"
+        ],
+        "lines": [
+          {
+            "atom": "star.immunity",
+            "lane": "skill_3",
+            "skill": "Lucky Star Alight",
+            "text": "makes him immune and invincible for 2 s"
+          },
+          {
+            "atom": "fortune.heal",
+            "lane": "skill_4",
+            "skill": "Endless Fortune",
+            "text": "restores that ally's HP"
+          }
+        ],
+        "more": 0,
+        "atoms": [
+          "star.immunity",
+          "fortune.heal"
+        ]
+      },
+      {
+        "id": "offense",
+        "title": "Offense",
+        "lanes": [
+          "skill_1"
+        ],
+        "lines": [
+          {
+            "atom": "rejuv.damage",
+            "lane": "skill_1",
+            "skill": "Golden Rejuvenation",
+            "text": "deals single-target damage"
+          }
+        ],
+        "more": 0,
+        "atoms": [
+          "rejuv.damage"
+        ]
+      }
+    ],
+    "progression": {
+      "tracks": [
+        {
+          "track": "skill",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "track": "relic",
+          "levels": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "track": "skill",
+          "level": 3,
+          "lane": "skill_2",
+          "atom": "riches.atk",
+          "change": "functional",
+          "text": "raises the ATK of allies in range by 15% for 5 s",
+          "matters": null
+        },
+        {
+          "track": "skill",
+          "level": 2,
+          "lane": "skill_3",
+          "atom": "star.heal",
+          "change": "functional",
+          "text": "restores his HP when it triggers",
+          "matters": null
+        },
+        {
+          "track": "skill",
+          "level": 4,
+          "lane": "skill_3",
+          "atom": "star.twice",
+          "change": "transformation",
+          "text": "lets the immunity trigger twice instead of once",
+          "matters": null
+        }
+      ],
+      "numeric": [
+        {
+          "atom": "rejuv.damage",
+          "lane": "skill_1",
+          "track": "skill",
+          "label": "Golden Rejuvenation: damage (% of ATK)",
+          "unit": "percent_atk",
+          "points": [
+            {
+              "level": 1,
+              "value": 270
+            },
+            {
+              "level": 2,
+              "value": 300
+            },
+            {
+              "level": 4,
+              "value": 330
+            }
+          ]
+        },
+        {
+          "atom": "rejuv.energy",
+          "lane": "skill_1",
+          "track": "skill",
+          "label": "Golden Rejuvenation: energy to himself",
+          "unit": "energy",
+          "points": [
+            {
+              "level": 1,
+              "value": 200
+            },
+            {
+              "level": 3,
+              "value": 300
+            }
+          ]
+        },
+        {
+          "atom": "riches.regen",
+          "lane": "skill_2",
+          "track": "skill",
+          "label": "Rollin' in Riches: energy per second",
+          "unit": "energy",
+          "points": [
+            {
+              "level": 1,
+              "value": 25
+            },
+            {
+              "level": 2,
+              "value": 30
+            },
+            {
+              "level": 4,
+              "value": 35
+            }
+          ]
+        },
+        {
+          "atom": "fortune.heal",
+          "lane": "skill_4",
+          "track": "skill",
+          "label": "Endless Fortune: healing (% of max HP)",
+          "unit": "percent_max_hp",
+          "points": [
+            {
+              "level": 1,
+              "value": 25
+            },
+            {
+              "level": 2,
+              "value": 27
+            },
+            {
+              "level": 4,
+              "value": 30
+            }
+          ]
+        },
+        {
+          "atom": "relic.energy",
+          "lane": "relic",
+          "track": "relic",
+          "label": "Fortune Leverage: bonus energy",
+          "unit": "energy",
+          "points": [
+            {
+              "level": 1,
+              "value": 300
+            },
+            {
+              "level": 2,
+              "value": 350
+            },
+            {
+              "level": 4,
+              "value": 400
+            }
+          ]
+        }
+      ]
+    },
+    "dependencyList": {
+      "enabling": [
+        {
+          "title": "An ally below 50% HP",
+          "line": "Required for Endless Fortune (healing).",
+          "basis": [
+            "fortune.heal"
+          ]
+        },
+        {
+          "title": "Ally energy",
+          "line": "Required for Fortune Leverage (energy).",
+          "basis": [
+            "relic.energy"
+          ]
+        }
+      ],
+      "amplifying": [],
+      "limiting": [
+        {
+          "title": "Endless Fortune",
+          "line": "Endless Fortune works from Golden Ingots: each use costs an ingot, there is an 8 s cooldown per ally, at most 3 ingots can be held, and the ingots are replenished once all are used.",
+          "basis": [
+            "fortune.heal"
+          ]
+        }
+      ]
+    },
+    "statements": [
+      {
+        "id": "s1",
+        "class": "consequence",
+        "text": "Ally energy is a precondition. Fortune Leverage (energy) only acts on allies whose energy bar is filling. Rollin' in Riches supplies it.",
+        "basis": [
+          "relic.energy",
+          "riches.energy",
+          "riches.regen"
+        ],
+        "priority": 1,
+        "short": "Fortune Leverage only acts on allies whose energy bar is filling: ally energy has to be there first."
+      },
+      {
+        "id": "s2",
+        "class": "fact",
+        "text": "Endless Fortune works from Golden Ingots: each use costs an ingot, there is an 8 s cooldown per ally, at most 3 ingots can be held, and the ingots are replenished once all are used.",
+        "basis": [
+          "fortune.heal"
+        ],
+        "priority": 2
+      },
+      {
+        "id": "s3",
+        "class": "consequence",
+        "text": "Some levels change what the hero does, not only the numbers: skill level 3: rollin' in Riches: raises the ATK of allies in range by 15% for 5 s and skill level 4: lucky Star Alight: lets the immunity trigger twice instead of once.",
+        "basis": [
+          "riches.atk",
+          "star.twice"
+        ],
+        "priority": 1,
+        "short": "Skill levels 3 and 4 add new behavior, not just values."
+      },
+      {
+        "id": "s4",
+        "class": "fact",
+        "text": "When he is about to fall, Lucky Star Alight makes him immune and invincible for 2 s.",
+        "basis": [
+          "star.immunity"
+        ],
+        "priority": 2
+      },
+      {
+        "id": "s5",
+        "class": "fact",
+        "text": "When a nearby ally's HP drops below 50%, Endless Fortune restores that ally's HP.",
+        "basis": [
+          "fortune.heal"
+        ],
+        "priority": 2
+      }
+    ]
+  },
   "meta": {
     "generatedAt": "2026-12-11",
     "sectionHashes": {

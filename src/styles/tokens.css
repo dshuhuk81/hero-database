@@ -348,6 +348,7 @@
   --page-content-start: var(--space-10);      /* vertical gap after PageHero */
   --sidebar-width:     48px;                 /* desktop rail width */
   --content-gap:       var(--space-6);       /* gap between major sections */
+  --measure-reading:   64ch;                 /* max line length for running text */
 }
 
 

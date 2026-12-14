@@ -1,0 +1,30 @@
+---
+// "How it works": one panel per game situation. Effects that happen together sit in one group, conditional ones are marked.
+interface Props { states: any[]; icons: Record<string, string>; }
+const { states, icons } = Astro.props;
+---
+<ol class="gi-story">
+  {states.map((s) => (
+    <li class="gi-scene">
+      <header class="gi-scene-head">
+        {icons[s.lane] && <img src={icons[s.lane]} alt="" width="64" height="64" />}
+        <h3>{s.title}</h3>
+      </header>
+      <p class="gi-scene-lead">{s.lead}</p>
+      {s.together.length > 1 && (
+        <div class="gi-together">
+          <span class="gi-tag">At the same time</span>
+          <ul>{s.together.map((t: any) => <li>{t.text}</li>)}</ul>
+        </div>
+      )}
+      {s.conditional.length > 0 && (
+        <ul class="gi-if">
+          {s.conditional.map((c: any) => (
+            <li><span class="gi-tag gi-tag--if">If</span><div><strong>{c.if}</strong><span>{c.matters ?? c.text}</span></div></li>
+          ))}
+        </ul>
+      )}
+      {s.notes.length > 0 && <div class="gi-seen"><span class="gi-tag gi-tag--seen">Seen in fights</span>{s.notes.map((n: any) => <p>{n.text}</p>)}</div>}
+    </li>
+  ))}
+</ol>

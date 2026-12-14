@@ -3,6 +3,7 @@
 // every statement is the declared text unchanged or a fixed sentence over the store's counts.
 // Rules: docs/audits/hero-guide-system.md (sections 4 to 6). Check the result with validateGuide.mjs.
 import { createHash } from "node:crypto";
+import { interpretHero } from "./interpret.mjs";
 
 const OBSERVED = new Set(["observed", "supported", "contradicted"]);
 const NOT_CITABLE = new Set(["unknown", "outdated"]);
@@ -122,7 +123,7 @@ function behaviorAndGaps(hero, snapshot) {
   return { behavior, gaps };
 }
 
-export function generateGuide({ hero, snapshot, date }) {
+export function generateGuide({ hero, snapshot, date, effects = null, heroes = [] }) {
   const { mechanics, progression } = skillStatements(hero, snapshot);
   const { behavior, gaps } = behaviorAndGaps(hero, snapshot);
   const overview = { mechanicTags: [...(hero.synergies || [])], statements: overviewStatement(hero) };
@@ -137,6 +138,7 @@ export function generateGuide({ hero, snapshot, date }) {
     heroId: hero.id, guideVersion: 1,
     knowledge: { snapshotVersion: snapshot.version ?? null, analysisVersion: 1 },
     maturity, overview, mechanics, abilityLinks: [], behavior, dependencies, progression, gaps, takeaways: [],
+    ...(effects ? { interpretation: interpretHero({ hero, effects, snapshot, heroes }) } : {}),
     meta: { generatedAt: date, sectionHashes },
   };
 }

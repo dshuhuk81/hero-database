@@ -598,6 +598,2369 @@
   ],
   "gaps": [],
   "takeaways": [],
+  "interpretation": {
+    "lanes": [
+      {
+        "key": "skill_1",
+        "name": "Sanctuary of Beauty",
+        "isUltimate": true,
+        "kind": "skill"
+      },
+      {
+        "key": "skill_2",
+        "name": "Morning Star Veil",
+        "isUltimate": false,
+        "kind": "skill"
+      },
+      {
+        "key": "skill_3",
+        "name": "Inviolable",
+        "isUltimate": false,
+        "kind": "skill"
+      },
+      {
+        "key": "skill_4",
+        "name": "Love at First Sight",
+        "isUltimate": false,
+        "kind": "skill"
+      },
+      {
+        "key": "relic",
+        "name": "Paris's Offering",
+        "kind": "relic"
+      }
+    ],
+    "atoms": [
+      {
+        "id": "sanctuary.taunt",
+        "lane": "skill_1",
+        "kind": "taunt",
+        "phrase": "forces every enemy to attack her",
+        "quote": "Taunting all enemies",
+        "source": "skill_1"
+      },
+      {
+        "id": "sanctuary.mark",
+        "lane": "skill_1",
+        "kind": "mark",
+        "phrase": "marks every enemy with Adoration",
+        "quote": "inflicting [Adoration] for 5s",
+        "source": "skill_1"
+      },
+      {
+        "id": "sanctuary.atk_down",
+        "lane": "skill_1",
+        "kind": "atk_reduction",
+        "phrase": "cuts the ATK of enemies that already carry Adoration by 50%",
+        "quote": "If the target already has [Adoration], additionally reduces their ATK by 50% for 5s",
+        "source": "skill_1"
+      },
+      {
+        "id": "sanctuary.shield",
+        "lane": "skill_1",
+        "kind": "shield",
+        "phrase": "shields herself every second",
+        "quote": "Venus gains a Shield equal to 8% of her max HP every second",
+        "source": "skill_1"
+      },
+      {
+        "id": "star.shield",
+        "lane": "skill_2",
+        "kind": "shield",
+        "phrase": "gives herself a shield",
+        "quote": "Gains a Shield equal to 20% of max HP",
+        "source": "skill_2"
+      },
+      {
+        "id": "star.regen",
+        "lane": "skill_2",
+        "kind": "heal",
+        "phrase": "restores her HP every second",
+        "quote": "restores 8% of max HP every second for the next 8s",
+        "source": "skill_2"
+      },
+      {
+        "id": "inviolable.immunity",
+        "lane": "skill_3",
+        "kind": "immunity",
+        "phrase": "becomes immune to all damage",
+        "quote": "she becomes Immune to DMG for 3s",
+        "source": "skill_3"
+      },
+      {
+        "id": "love.mark",
+        "lane": "skill_4",
+        "kind": "mark",
+        "phrase": "marks the strongest attacker with Adoration",
+        "quote": "At the start of battle, Venus inflicts [Adoration] on the enemy unit with the highest ATK",
+        "source": "skill_4"
+      },
+      {
+        "id": "love.reduction",
+        "lane": "skill_4",
+        "kind": "damage_reduction",
+        "phrase": "reduces the damage the marked enemy deals to her",
+        "quote": "DMG dealt by the target to Venus is reduced by 20%",
+        "source": "skill_4"
+      },
+      {
+        "id": "relic.duration",
+        "lane": "relic",
+        "kind": "enhancement",
+        "phrase": "lengthens Inviolable's immunity from 3 s to 4 s",
+        "quote": "increasing the duration for which it grants immunity to DMG to 4s",
+        "source": "relic"
+      },
+      {
+        "id": "relic.second_trigger",
+        "lane": "relic",
+        "kind": "extra_trigger",
+        "phrase": "triggers Inviolable one extra time the first time her HP falls below 40%",
+        "quote": "If Venus's HP drops below 40% for the first time, triggers [Inviolable] an additional time",
+        "source": "relic.level2"
+      },
+      {
+        "id": "relic.ally_reduction",
+        "lane": "relic",
+        "kind": "damage_reduction",
+        "phrase": "extends the damage reduction from Venus to the whole team",
+        "quote": "DMG dealt by the target to all allied units is reduced by 30%",
+        "source": "relic.level3"
+      },
+      {
+        "id": "relic.taunt",
+        "lane": "relic",
+        "kind": "taunt",
+        "phrase": "taunts nearby enemies whenever Inviolable triggers",
+        "quote": "Venus Taunts enemies within 3m of herself for 3s",
+        "source": "relic.level4"
+      },
+      {
+        "id": "relic.regen",
+        "lane": "relic",
+        "kind": "heal",
+        "phrase": "restores her HP for every enemy she is currently taunting",
+        "quote": "restores 5% of her max HP every 2s",
+        "source": "relic.level4"
+      }
+    ],
+    "identity": {
+      "headline": "Venus is a Clubs tank (Hefty).",
+      "summary": "Venus combines enemy control, damage suppression, self-protection and team protection. The kit works as draw and weaken, layered self-protection and survival chain."
+    },
+    "kit": [
+      {
+        "key": "skill_1",
+        "name": "Sanctuary of Beauty",
+        "kinds": [
+          "taunt",
+          "mark",
+          "atk_reduction",
+          "shield"
+        ]
+      },
+      {
+        "key": "skill_2",
+        "name": "Morning Star Veil",
+        "kinds": [
+          "shield",
+          "heal"
+        ]
+      },
+      {
+        "key": "skill_3",
+        "name": "Inviolable",
+        "kinds": [
+          "immunity"
+        ]
+      },
+      {
+        "key": "skill_4",
+        "name": "Love at First Sight",
+        "kinds": [
+          "mark",
+          "damage_reduction"
+        ]
+      },
+      {
+        "key": "relic",
+        "name": "Paris's Offering",
+        "kinds": [
+          "enhancement",
+          "extra_trigger",
+          "damage_reduction",
+          "taunt",
+          "heal"
+        ]
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "enemy_control",
+        "label": "Enemy control",
+        "atoms": [
+          "sanctuary.taunt",
+          "relic.taunt"
+        ],
+        "summary": "Sanctuary of Beauty and Paris's Offering make enemies attack Venus instead of the team."
+      },
+      {
+        "id": "damage_suppression",
+        "label": "Damage suppression",
+        "atoms": [
+          "sanctuary.atk_down",
+          "love.reduction"
+        ],
+        "summary": "Sanctuary of Beauty cuts the ATK of enemies that already carry Adoration by 50% and Love at First Sight reduces the damage the marked enemy deals to her."
+      },
+      {
+        "id": "self_protection",
+        "label": "Self-protection",
+        "atoms": [
+          "sanctuary.shield",
+          "star.shield",
+          "star.regen",
+          "inviolable.immunity",
+          "relic.regen"
+        ],
+        "summary": "Shield, healing and immunity from Sanctuary of Beauty, Morning Star Veil, Inviolable and Paris's Offering."
+      },
+      {
+        "id": "ally_protection",
+        "label": "Team protection",
+        "atoms": [
+          "relic.ally_reduction"
+        ],
+        "summary": "Paris's Offering extends the damage reduction from Venus to the whole team."
+      }
+    ],
+    "engines": [
+      {
+        "id": "draw_and_weaken",
+        "name": "Draw and weaken",
+        "members": [
+          "sanctuary.taunt",
+          "relic.taunt",
+          "sanctuary.atk_down",
+          "love.reduction",
+          "sanctuary.mark",
+          "love.mark"
+        ],
+        "summary": "Venus controls who the enemy attacks and lowers what enemies deal: Sanctuary of Beauty forces every enemy to attack her, Paris's Offering taunts nearby enemies whenever Inviolable triggers, Sanctuary of Beauty cuts the ATK of enemies that already carry Adoration by 50% and Love at First Sight reduces the damage the marked enemy deals to her. The ATK cut only applies to enemies that already carry Adoration. Love at First Sight puts Adoration on the strongest attacker before the first Sanctuary. The damage reduction belongs to the Adoration mark.",
+        "graph": {
+          "nodes": [
+            {
+              "id": "sanctuary.taunt",
+              "column": 0,
+              "row": 0,
+              "lane": "skill_1",
+              "laneName": "Sanctuary of Beauty",
+              "kind": "taunt",
+              "label": "forces every enemy to attack her"
+            },
+            {
+              "id": "relic.taunt",
+              "column": 0,
+              "row": 1,
+              "lane": "relic",
+              "laneName": "Paris's Offering",
+              "kind": "taunt",
+              "label": "taunts nearby enemies whenever Inviolable triggers"
+            },
+            {
+              "id": "sanctuary.atk_down",
+              "column": 1,
+              "row": 0,
+              "lane": "skill_1",
+              "laneName": "Sanctuary of Beauty",
+              "kind": "atk_reduction",
+              "label": "cuts the ATK of enemies that already carry Adoration by 50%"
+            },
+            {
+              "id": "love.reduction",
+              "column": 1,
+              "row": 1,
+              "lane": "skill_4",
+              "laneName": "Love at First Sight",
+              "kind": "damage_reduction",
+              "label": "reduces the damage the marked enemy deals to her"
+            },
+            {
+              "id": "sanctuary.mark",
+              "column": 0,
+              "row": 2,
+              "lane": "skill_1",
+              "laneName": "Sanctuary of Beauty",
+              "kind": "mark",
+              "label": "marks every enemy with Adoration"
+            },
+            {
+              "id": "love.mark",
+              "column": 0,
+              "row": 3,
+              "lane": "skill_4",
+              "laneName": "Love at First Sight",
+              "kind": "mark",
+              "label": "marks the strongest attacker with Adoration"
+            }
+          ],
+          "edges": [
+            {
+              "from": "sanctuary.mark",
+              "to": "sanctuary.atk_down",
+              "type": "enables",
+              "why": "the ATK cut only applies to enemies that already carry Adoration"
+            },
+            {
+              "from": "love.mark",
+              "to": "sanctuary.atk_down",
+              "type": "enables",
+              "why": "Love at First Sight puts Adoration on the strongest attacker before the first Sanctuary"
+            },
+            {
+              "from": "love.mark",
+              "to": "love.reduction",
+              "type": "enables",
+              "why": "the damage reduction belongs to the Adoration mark"
+            }
+          ],
+          "columns": 2
+        }
+      },
+      {
+        "id": "layered_protection",
+        "name": "Layered self-protection",
+        "members": [
+          "sanctuary.shield",
+          "star.shield",
+          "star.regen",
+          "inviolable.immunity",
+          "relic.regen"
+        ],
+        "summary": "A shield absorbs damage before HP is touched, healing refills HP over time or on a trigger and immunity blocks damage completely for a short window. They are separate mechanisms in the skill text; how they combine in a fight is not stated.",
+        "graph": {
+          "nodes": [
+            {
+              "id": "sanctuary.shield",
+              "column": 0,
+              "row": 0,
+              "lane": "skill_1",
+              "laneName": "Sanctuary of Beauty",
+              "kind": "shield",
+              "label": "shields herself every second"
+            },
+            {
+              "id": "star.shield",
+              "column": 0,
+              "row": 1,
+              "lane": "skill_2",
+              "laneName": "Morning Star Veil",
+              "kind": "shield",
+              "label": "gives herself a shield"
+            },
+            {
+              "id": "star.regen",
+              "column": 0,
+              "row": 2,
+              "lane": "skill_2",
+              "laneName": "Morning Star Veil",
+              "kind": "heal",
+              "label": "restores her HP every second"
+            },
+            {
+              "id": "inviolable.immunity",
+              "column": 0,
+              "row": 3,
+              "lane": "skill_3",
+              "laneName": "Inviolable",
+              "kind": "immunity",
+              "label": "becomes immune to all damage"
+            },
+            {
+              "id": "relic.regen",
+              "column": 0,
+              "row": 4,
+              "lane": "relic",
+              "laneName": "Paris's Offering",
+              "kind": "heal",
+              "label": "restores her HP for every enemy she is currently taunting"
+            }
+          ],
+          "edges": [],
+          "columns": 1
+        }
+      },
+      {
+        "id": "trigger_chain",
+        "name": "Survival chain",
+        "members": [
+          "inviolable.immunity",
+          "relic.taunt",
+          "relic.duration",
+          "relic.second_trigger",
+          "relic.regen"
+        ],
+        "summary": "Same passive, longer immunity. One additional trigger at 40% HP. Relic level 4 fires when Inviolable triggers. Healing is counted per enemy currently taunted.",
+        "graph": {
+          "nodes": [
+            {
+              "id": "inviolable.immunity",
+              "column": 1,
+              "row": 0,
+              "lane": "skill_3",
+              "laneName": "Inviolable",
+              "kind": "immunity",
+              "label": "becomes immune to all damage"
+            },
+            {
+              "id": "relic.taunt",
+              "column": 2,
+              "row": 0,
+              "lane": "relic",
+              "laneName": "Paris's Offering",
+              "kind": "taunt",
+              "label": "taunts nearby enemies whenever Inviolable triggers"
+            },
+            {
+              "id": "relic.duration",
+              "column": 0,
+              "row": 0,
+              "lane": "relic",
+              "laneName": "Paris's Offering",
+              "kind": "enhancement",
+              "label": "lengthens Inviolable's immunity from 3 s to 4 s"
+            },
+            {
+              "id": "relic.second_trigger",
+              "column": 0,
+              "row": 1,
+              "lane": "relic",
+              "laneName": "Paris's Offering",
+              "kind": "extra_trigger",
+              "label": "triggers Inviolable one extra time the first time her HP falls below 40%"
+            },
+            {
+              "id": "relic.regen",
+              "column": 3,
+              "row": 0,
+              "lane": "relic",
+              "laneName": "Paris's Offering",
+              "kind": "heal",
+              "label": "restores her HP for every enemy she is currently taunting"
+            }
+          ],
+          "edges": [
+            {
+              "from": "relic.duration",
+              "to": "inviolable.immunity",
+              "type": "enhances",
+              "why": "same passive, longer immunity"
+            },
+            {
+              "from": "relic.second_trigger",
+              "to": "inviolable.immunity",
+              "type": "enhances",
+              "why": "one additional trigger at 40% HP"
+            },
+            {
+              "from": "inviolable.immunity",
+              "to": "relic.taunt",
+              "type": "triggers",
+              "why": "relic level 4 fires when Inviolable triggers"
+            },
+            {
+              "from": "relic.taunt",
+              "to": "relic.regen",
+              "type": "enables",
+              "why": "healing is counted per enemy currently taunted"
+            }
+          ],
+          "columns": 4
+        }
+      }
+    ],
+    "dependencies": {
+      "enabling": [
+        {
+          "class": "consequence",
+          "text": "Adoration is a precondition. Sanctuary of Beauty (atk cut), Love at First Sight (damage reduction) and Paris's Offering (damage reduction) only act on enemies that carry it. Sanctuary of Beauty and Love at First Sight supply it.",
+          "basis": [
+            "sanctuary.atk_down",
+            "love.reduction",
+            "relic.ally_reduction",
+            "sanctuary.mark",
+            "love.mark"
+          ],
+          "priority": 1,
+          "short": "Adoration is the hinge of Venus's kit: 3 effects only act on enemies that carry it."
+        },
+        {
+          "class": "consequence",
+          "text": "A running taunt is a precondition. Paris's Offering (healing) only acts on enemies she is currently taunting. Sanctuary of Beauty and Paris's Offering supply it.",
+          "basis": [
+            "relic.regen",
+            "sanctuary.taunt",
+            "relic.taunt"
+          ],
+          "priority": 1,
+          "short": "Paris's Offering only acts on enemies she is currently taunting: a running taunt has to be there first."
+        }
+      ],
+      "amplifying": [
+        {
+          "class": "consequence",
+          "text": "5 of Venus's effects scale with max HP: Sanctuary of Beauty (shield), Morning Star Veil (shield), Morning Star Veil (healing), Inviolable (immunity) and Paris's Offering (healing). Anything that raises max HP raises every one of them.",
+          "basis": [
+            "sanctuary.shield",
+            "star.shield",
+            "star.regen",
+            "inviolable.immunity",
+            "relic.regen"
+          ],
+          "priority": 1,
+          "short": "Venus's effects are built on max HP: 5 of them are percentages of it."
+        }
+      ],
+      "limiting": [
+        {
+          "class": "consequence",
+          "text": "Inviolable is limited by its cooldown. At the start it gives at most 3 s of immunity every 20 s (15% of the time). Fully upgraded it is at most 4 s every 16 s (25%).",
+          "basis": [
+            "inviolable.immunity",
+            "relic.duration"
+          ],
+          "priority": 1,
+          "short": "Inviolable is limited by its cooldown: at most 4 s of every 16 s once fully upgraded.",
+          "calc": [
+            {
+              "expr": "3 / 20",
+              "result": 15
+            },
+            {
+              "expr": "4 / 16",
+              "result": 25
+            }
+          ]
+        },
+        {
+          "class": "consequence",
+          "text": "Love at First Sight marks one target only (the enemy with the highest ATK), once, at the start of battle.",
+          "basis": [
+            "love.mark"
+          ],
+          "priority": 2
+        },
+        {
+          "class": "open",
+          "text": "The text does not say how long the mark from Love at First Sight lasts.",
+          "basis": [
+            "love.mark"
+          ]
+        },
+        {
+          "class": "consequence",
+          "text": "Paris's Offering: 5% max HP every 2 s per counted enemy, for at most 5 enemies, so at most 25% max HP every 2 s. Only enemies within 3 m count.",
+          "basis": [
+            "relic.regen",
+            "relic.taunt"
+          ],
+          "priority": 2,
+          "calc": [
+            {
+              "expr": "5 x 5",
+              "result": 25
+            }
+          ]
+        }
+      ]
+    },
+    "series": [
+      {
+        "atom": "sanctuary.shield",
+        "label": "Sanctuary of Beauty: shield per second",
+        "unit": "percent_max_hp",
+        "points": [
+          {
+            "level": 1,
+            "value": 8,
+            "source": "skill_1"
+          },
+          {
+            "level": 2,
+            "value": 9,
+            "source": "skill_1.level2"
+          },
+          {
+            "level": 3,
+            "value": 10,
+            "source": "skill_1.level3"
+          },
+          {
+            "level": 4,
+            "value": 11,
+            "source": "skill_1.level4"
+          }
+        ],
+        "per": "second",
+        "duration": 5
+      },
+      {
+        "atom": "star.shield",
+        "label": "Morning Star Veil: shield",
+        "unit": "percent_max_hp",
+        "points": [
+          {
+            "level": 1,
+            "value": 20,
+            "source": "skill_2"
+          },
+          {
+            "level": 2,
+            "value": 25,
+            "source": "skill_2.level2"
+          },
+          {
+            "level": 4,
+            "value": 30,
+            "source": "skill_2.level4"
+          }
+        ],
+        "per": null,
+        "duration": null
+      },
+      {
+        "atom": "star.regen",
+        "label": "Morning Star Veil: regeneration per second",
+        "unit": "percent_max_hp",
+        "points": [
+          {
+            "level": 1,
+            "value": 8,
+            "source": "skill_2"
+          },
+          {
+            "level": 3,
+            "value": 12,
+            "source": "skill_2.level3"
+          }
+        ],
+        "per": "second",
+        "duration": 8
+      },
+      {
+        "atom": "inviolable.immunity",
+        "label": "Inviolable: damage needed to trigger",
+        "unit": "percent_max_hp",
+        "points": [
+          {
+            "level": 1,
+            "value": 25,
+            "source": "skill_3"
+          },
+          {
+            "level": 3,
+            "value": 20,
+            "source": "skill_3.level3"
+          }
+        ],
+        "per": null,
+        "duration": 3
+      },
+      {
+        "atom": "inviolable.immunity",
+        "label": "Inviolable: cooldown",
+        "unit": "seconds",
+        "points": [
+          {
+            "level": 1,
+            "value": 20,
+            "source": "skill_3"
+          },
+          {
+            "level": 2,
+            "value": 18,
+            "source": "skill_3.level2"
+          },
+          {
+            "level": 4,
+            "value": 16,
+            "source": "skill_3.level4"
+          }
+        ]
+      },
+      {
+        "atom": "love.reduction",
+        "label": "Love at First Sight: damage reduction",
+        "unit": "percent",
+        "points": [
+          {
+            "level": 1,
+            "value": 20,
+            "source": "skill_4"
+          },
+          {
+            "level": 2,
+            "value": 23,
+            "source": "skill_4.level2"
+          },
+          {
+            "level": 3,
+            "value": 26,
+            "source": "skill_4.level3"
+          },
+          {
+            "level": 4,
+            "value": 30,
+            "source": "skill_4.level4"
+          }
+        ],
+        "per": null,
+        "duration": null
+      }
+    ],
+    "breakpoints": [
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Sanctuary of Beauty: shield per second 9%",
+        "atom": "sanctuary.shield"
+      },
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Morning Star Veil: shield 25%",
+        "atom": "star.shield"
+      },
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Inviolable: cooldown 18 s",
+        "atom": "inviolable.immunity"
+      },
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Love at First Sight: damage reduction 23%",
+        "atom": "love.reduction"
+      },
+      {
+        "track": "skill",
+        "level": 3,
+        "change": "numeric",
+        "text": "Sanctuary of Beauty: shield per second 10%",
+        "atom": "sanctuary.shield"
+      },
+      {
+        "track": "skill",
+        "level": 3,
+        "change": "numeric",
+        "text": "Morning Star Veil: regeneration per second 12%",
+        "atom": "star.regen"
+      },
+      {
+        "track": "skill",
+        "level": 3,
+        "change": "numeric",
+        "text": "Inviolable: damage needed to trigger 20%",
+        "atom": "inviolable.immunity"
+      },
+      {
+        "track": "skill",
+        "level": 3,
+        "change": "numeric",
+        "text": "Love at First Sight: damage reduction 26%",
+        "atom": "love.reduction"
+      },
+      {
+        "track": "skill",
+        "level": 4,
+        "change": "numeric",
+        "text": "Sanctuary of Beauty: shield per second 11%",
+        "atom": "sanctuary.shield"
+      },
+      {
+        "track": "skill",
+        "level": 4,
+        "change": "numeric",
+        "text": "Morning Star Veil: shield 30%",
+        "atom": "star.shield"
+      },
+      {
+        "track": "skill",
+        "level": 4,
+        "change": "numeric",
+        "text": "Inviolable: cooldown 16 s",
+        "atom": "inviolable.immunity"
+      },
+      {
+        "track": "skill",
+        "level": 4,
+        "change": "numeric",
+        "text": "Love at First Sight: damage reduction 30%",
+        "atom": "love.reduction"
+      },
+      {
+        "track": "relic",
+        "level": 1,
+        "change": "numeric",
+        "text": "lengthens Inviolable's immunity from 3 s to 4 s",
+        "atom": "relic.duration"
+      },
+      {
+        "track": "relic",
+        "level": 2,
+        "change": "functional",
+        "text": "triggers Inviolable one extra time the first time her HP falls below 40%",
+        "atom": "relic.second_trigger"
+      },
+      {
+        "track": "relic",
+        "level": 3,
+        "change": "functional",
+        "text": "extends the damage reduction from Venus to the whole team",
+        "atom": "relic.ally_reduction"
+      },
+      {
+        "track": "relic",
+        "level": 4,
+        "change": "functional",
+        "text": "taunts nearby enemies whenever Inviolable triggers",
+        "atom": "relic.taunt"
+      },
+      {
+        "track": "relic",
+        "level": 4,
+        "change": "functional",
+        "text": "restores her HP for every enemy she is currently taunting",
+        "atom": "relic.regen"
+      }
+    ],
+    "layers": [
+      {
+        "atom": "sanctuary.shield",
+        "label": "Sanctuary of Beauty: shield",
+        "kind": "shield",
+        "listed": {
+          "perStep": 11,
+          "per": "second",
+          "duration": 5,
+          "total": 55,
+          "level": 4
+        },
+        "measured": {
+          "values": [
+            {
+              "value": 10.9,
+              "count": 78
+            }
+          ],
+          "per": "second",
+          "duration": 5,
+          "battles": 9,
+          "cases": 78
+        }
+      },
+      {
+        "atom": "star.shield",
+        "label": "Morning Star Veil: shield",
+        "kind": "shield",
+        "listed": {
+          "perStep": 30,
+          "per": null,
+          "duration": null,
+          "total": 30,
+          "level": 4
+        },
+        "measured": {
+          "values": [
+            {
+              "value": 25,
+              "count": 22
+            }
+          ],
+          "per": null,
+          "duration": null,
+          "battles": 13,
+          "cases": 22
+        }
+      },
+      {
+        "atom": "star.regen",
+        "label": "Morning Star Veil: healing",
+        "kind": "heal",
+        "listed": {
+          "perStep": 12,
+          "per": "second",
+          "duration": 8,
+          "total": 96,
+          "level": 3
+        },
+        "measured": {
+          "values": [
+            {
+              "value": 13,
+              "count": 34
+            },
+            {
+              "value": 5.5,
+              "count": 5
+            }
+          ],
+          "per": "second",
+          "duration": 8,
+          "battles": 8,
+          "cases": 39
+        }
+      }
+    ],
+    "behavior": [
+      {
+        "class": "observed",
+        "text": "At the start of battle, Love at First Sight marks the strongest attacker with Adoration.",
+        "basis": [
+          "love.mark"
+        ],
+        "claims": [
+          "venus.adoration_target_highest_atk.v1"
+        ],
+        "priority": 2,
+        "evidence": {
+          "cases": 13,
+          "battles": 13,
+          "matched": 13
+        }
+      },
+      {
+        "class": "open",
+        "text": "Inviolable fires on its own once Venus has taken 25% of max HP in damage (20% from skill level 3) and its cooldown is over. It is not cast. In recorded fights 18 of 22 triggers followed that rule; 4 started while the cooldown still seemed to be running, and the cause is not established.",
+        "basis": [
+          "inviolable.immunity"
+        ],
+        "claims": [
+          "venus.inviolable_trigger_conditions.v1"
+        ],
+        "priority": 2,
+        "evidence": {
+          "cases": 22,
+          "battles": 9,
+          "matched": 18
+        }
+      },
+      {
+        "class": "open",
+        "text": "Morning Star Veil gives herself a shield: 25% of max HP (22 of 22 measurements); the skill text lists 30% at level 4. The cause is not established.",
+        "basis": [
+          "star.shield"
+        ],
+        "claims": [
+          "venus.morning_star_shield_share.v1"
+        ],
+        "priority": 2,
+        "evidence": {
+          "cases": 22,
+          "battles": 13
+        }
+      },
+      {
+        "class": "open",
+        "text": "Morning Star Veil restores her HP every second: 13% of max HP per tick (34 of 39 measurements) and 5.5% of max HP per tick (5 of 39 measurements); the skill text lists 12% at level 3. The cause is not established.",
+        "basis": [
+          "star.regen"
+        ],
+        "claims": [
+          "venus.morning_star_regen_share.v1"
+        ],
+        "priority": 2,
+        "evidence": {
+          "cases": 39,
+          "battles": 8
+        }
+      },
+      {
+        "class": "fact",
+        "text": "When Inviolable triggers, Paris's Offering taunts nearby enemies whenever Inviolable triggers.",
+        "basis": [
+          "relic.taunt"
+        ],
+        "priority": 2
+      }
+    ],
+    "team": [
+      {
+        "id": "taunt_overlap",
+        "relation": "alternative",
+        "label": "Other taunting heroes",
+        "why": "Their taunts pull enemies onto them, while the regeneration of Paris's Offering counts only enemies Venus herself is taunting. Whether two taunts on one enemy override each other is not stated.",
+        "status": "open",
+        "conditions": [
+          "Both taunts have to be active at the same time"
+        ],
+        "basis": [
+          "sanctuary.taunt",
+          "relic.taunt"
+        ],
+        "count": 5,
+        "heroes": [
+          {
+            "id": "jormungandr",
+            "name": "Jormungandr",
+            "skill": "Serpent’s Lure",
+            "quote": "Enemies hit are taunted for 3s."
+          },
+          {
+            "id": "momus",
+            "name": "Momus",
+            "skill": "Come at Me!",
+            "quote": "Momus leaps into the center of the most enemy-clustered area, taunting nearby enemies for 5s."
+          },
+          {
+            "id": "nuwa",
+            "name": "Nuwa",
+            "skill": "Children of the Clay",
+            "quote": "Leaps high and lands, taunting enemies within range for 5s and gaining 100% Armor for the duration."
+          },
+          {
+            "id": "prometheus",
+            "name": "Prometheus",
+            "skill": "Titan Unbound",
+            "quote": "The shackles taunt enemies within a 5-meter radius for 3s upon spawning."
+          },
+          {
+            "id": "taurus",
+            "name": "Taurus",
+            "skill": "Old Ox Stands!",
+            "quote": "Taunts an enemy for 3s and restores HP equal to 270% of ATK."
+          }
+        ]
+      },
+      {
+        "id": "atk_down_overlap",
+        "relation": "shared",
+        "label": "Other ATK and damage reducers",
+        "why": "Sanctuary of Beauty and Love at First Sight already lower what enemies deal. Whether another reduction stacks with them, overrides them or only the larger one applies is not stated.",
+        "status": "open",
+        "conditions": [
+          "The reductions have to affect the same enemy at the same time"
+        ],
+        "basis": [
+          "sanctuary.atk_down",
+          "love.reduction"
+        ],
+        "count": 5,
+        "heroes": [
+          {
+            "id": "amunra",
+            "name": "Amunra",
+            "skill": "Blinding Sun-Disk",
+            "quote": "Amun-Ra creates a Solar Aura near himself for 6s, dealing DMG equal to 100% of ATK per sec to enemies inside and reducing their ATK by 20%."
+          },
+          {
+            "id": "hephaestus",
+            "name": "Hephaestus",
+            "skill": "Mech Domain",
+            "quote": "If all devices are activated, decreases DMG dealt by enemies by 20%, and grants all allies 30% DMG bonus and 50% ATK SPD for 5s."
+          },
+          {
+            "id": "scorpio",
+            "name": "Scorpio",
+            "skill": "Stealthy Scorpion",
+            "quote": "Reduces nearby enemies' ATK by 20% for 6s when the shield breaks."
+          },
+          {
+            "id": "serket",
+            "name": "Serket",
+            "skill": "Venom Burst",
+            "quote": "When a summoned scorpion falls or disappears, it self-destructs, dealing DMG equal to 200% ATK to enemies within a 3-meter radius and reducing their ATK by 10% for 10s."
+          },
+          {
+            "id": "taurus",
+            "name": "Taurus",
+            "skill": "Asking For A Fight?",
+            "quote": "Casts Earthsplitter forward, dealing DMG equal to 210% of ATK to enemies and reducing their ATK by 20% for 10s."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      {
+        "text": "Venus's effects are built on max HP: 5 of them are percentages of it.",
+        "class": "consequence",
+        "basis": [
+          "sanctuary.shield",
+          "star.shield",
+          "star.regen",
+          "inviolable.immunity",
+          "relic.regen"
+        ]
+      },
+      {
+        "text": "Adoration is the hinge of Venus's kit: 3 effects only act on enemies that carry it.",
+        "class": "consequence",
+        "basis": [
+          "sanctuary.atk_down",
+          "love.reduction",
+          "relic.ally_reduction",
+          "sanctuary.mark",
+          "love.mark"
+        ]
+      },
+      {
+        "text": "Paris's Offering only acts on enemies she is currently taunting: a running taunt has to be there first.",
+        "class": "consequence",
+        "basis": [
+          "relic.regen",
+          "sanctuary.taunt",
+          "relic.taunt"
+        ]
+      },
+      {
+        "text": "Inviolable is limited by its cooldown: at most 4 s of every 16 s once fully upgraded.",
+        "class": "consequence",
+        "basis": [
+          "inviolable.immunity",
+          "relic.duration"
+        ]
+      },
+      {
+        "text": "Relic levels 2, 3 and 4 add new behavior, not just values.",
+        "class": "consequence",
+        "basis": [
+          "relic.second_trigger",
+          "relic.ally_reduction",
+          "relic.taunt",
+          "relic.regen"
+        ]
+      }
+    ],
+    "editorial": {
+      "title": "The Protective Controller",
+      "tagline": "Pulls enemy attention with Sanctuary of Beauty, marks it with Adoration and sustains herself behind layered protection.",
+      "intro": "Adoration is the hinge of Venus: it shrinks the damage a marked enemy deals to her and switches on the extra ATK cut of Sanctuary of Beauty, the ultimate that also taunts every enemy.",
+      "contribution": "For the team she is the unit enemies are forced to attack: Sanctuary of Beauty taunts every enemy, and from relic level 3 the Adoration damage reduction applies to all allies, not only to her.",
+      "basis": [
+        "sanctuary.taunt",
+        "love.reduction",
+        "relic.ally_reduction",
+        "sanctuary.atk_down"
+      ],
+      "highlights": [
+        {
+          "big": "50%",
+          "label": "Extra ATK cut",
+          "text": "Sanctuary of Beauty lowers the ATK of enemies that already carry Adoration. It is a cut to ATK, and the text does not say how much of it becomes less damage.",
+          "when": "Only on enemies that already carry Adoration",
+          "basis": [
+            "sanctuary.atk_down"
+          ]
+        },
+        {
+          "big": "11%",
+          "label": "Max HP shield every second",
+          "text": "Sanctuary of Beauty at skill level 4, for 5 s.",
+          "when": "Every cast of the ultimate",
+          "basis": [
+            "sanctuary.shield"
+          ]
+        },
+        {
+          "big": "4 s",
+          "label": "Immunity",
+          "text": "Inviolable with the relic, at most once every 16 s at skill level 4.",
+          "when": "After Venus has taken enough damage",
+          "basis": [
+            "relic.duration",
+            "inviolable.immunity"
+          ]
+        },
+        {
+          "big": "30%",
+          "label": "Less damage from the marked enemy",
+          "text": "Love at First Sight at skill level 4. From relic level 3 the same reduction covers damage dealt to all allies.",
+          "when": "Only while the enemy carries Adoration",
+          "basis": [
+            "love.reduction",
+            "relic.ally_reduction"
+          ]
+        }
+      ],
+      "insights": []
+    },
+    "cycles": [
+      {
+        "atom": "inviolable.immunity",
+        "lane": "skill_3",
+        "skill": "Inviolable",
+        "what": "immunity",
+        "rows": [
+          {
+            "label": "Skill level 1",
+            "duration": 3,
+            "cooldown": 20,
+            "share": 15
+          },
+          {
+            "label": "Skill level 4 with the relic",
+            "duration": 4,
+            "cooldown": 16,
+            "share": 25
+          }
+        ]
+      }
+    ],
+    "explorer": {
+      "lead": "Choose an enemy and what Venus does. The effects that apply to it light up.",
+      "hero": {
+        "id": "venus",
+        "name": "Venus"
+      },
+      "targets": [
+        {
+          "id": "strongest",
+          "label": "Enemy with the highest ATK"
+        },
+        {
+          "id": "other",
+          "label": "Any other enemy"
+        }
+      ],
+      "casts": [
+        {
+          "lane": "skill_1",
+          "label": "Cast Sanctuary of Beauty"
+        },
+        {
+          "lane": "skill_2",
+          "label": "Cast Morning Star Veil"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "inviolable",
+          "label": "Inviolable triggers",
+          "atoms": [
+            "inviolable.immunity"
+          ]
+        }
+      ],
+      "needs": [],
+      "needNames": {
+        "adoration": "Adoration",
+        "enemy_focus": "A running taunt"
+      },
+      "tracks": [
+        {
+          "track": "skill",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "track": "relic",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "defaults": {
+        "target": "strongest",
+        "skill": 4,
+        "relic": 4
+      },
+      "effects": [
+        {
+          "id": "sanctuary.taunt",
+          "lane": "skill_1",
+          "skill": "Sanctuary of Beauty",
+          "kind": "taunt",
+          "phrase": "forces every enemy to attack her",
+          "quote": "Taunting all enemies",
+          "side": "enemies",
+          "gate": null,
+          "requires": [],
+          "provides": [
+            "enemy_focus"
+          ],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "sanctuary.mark",
+          "lane": "skill_1",
+          "skill": "Sanctuary of Beauty",
+          "kind": "mark",
+          "phrase": "marks every enemy with Adoration",
+          "quote": "inflicting [Adoration] for 5s",
+          "side": "enemies",
+          "gate": null,
+          "requires": [],
+          "provides": [
+            "adoration"
+          ],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "sanctuary.atk_down",
+          "lane": "skill_1",
+          "skill": "Sanctuary of Beauty",
+          "kind": "atk_reduction",
+          "phrase": "cuts the ATK of enemies that already carry Adoration by 50%",
+          "quote": "If the target already has [Adoration], additionally reduces their ATK by 50% for 5s",
+          "side": "enemies",
+          "gate": null,
+          "requires": [
+            "adoration"
+          ],
+          "provides": [
+            "enemy_atk_down"
+          ],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": true,
+          "priorNote": "The text says the target must already have Adoration. Whether the mark from this same cast counts is not stated.",
+          "assumption": null,
+          "value": {
+            "unit": "percent",
+            "per": null,
+            "label": "ATK cut",
+            "points": [
+              {
+                "level": 1,
+                "value": 50
+              }
+            ]
+          }
+        },
+        {
+          "id": "sanctuary.shield",
+          "lane": "skill_1",
+          "skill": "Sanctuary of Beauty",
+          "kind": "shield",
+          "phrase": "shields herself every second",
+          "quote": "Venus gains a Shield equal to 8% of her max HP every second",
+          "side": "self",
+          "gate": null,
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent_max_hp",
+            "per": "second",
+            "label": "shield per second",
+            "points": [
+              {
+                "level": 1,
+                "value": 8
+              },
+              {
+                "level": 2,
+                "value": 9
+              },
+              {
+                "level": 3,
+                "value": 10
+              },
+              {
+                "level": 4,
+                "value": 11
+              }
+            ]
+          }
+        },
+        {
+          "id": "star.shield",
+          "lane": "skill_2",
+          "skill": "Morning Star Veil",
+          "kind": "shield",
+          "phrase": "gives herself a shield",
+          "quote": "Gains a Shield equal to 20% of max HP",
+          "side": "self",
+          "gate": null,
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent_max_hp",
+            "per": null,
+            "label": "shield",
+            "points": [
+              {
+                "level": 1,
+                "value": 20
+              },
+              {
+                "level": 2,
+                "value": 25
+              },
+              {
+                "level": 4,
+                "value": 30
+              }
+            ]
+          }
+        },
+        {
+          "id": "star.regen",
+          "lane": "skill_2",
+          "skill": "Morning Star Veil",
+          "kind": "heal",
+          "phrase": "restores her HP every second",
+          "quote": "restores 8% of max HP every second for the next 8s",
+          "side": "self",
+          "gate": null,
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent_max_hp",
+            "per": "second",
+            "label": "regeneration per second",
+            "points": [
+              {
+                "level": 1,
+                "value": 8
+              },
+              {
+                "level": 3,
+                "value": 12
+              }
+            ]
+          }
+        },
+        {
+          "id": "inviolable.immunity",
+          "lane": "skill_3",
+          "skill": "Inviolable",
+          "kind": "immunity",
+          "phrase": "becomes immune to all damage",
+          "quote": "she becomes Immune to DMG for 3s",
+          "side": "self",
+          "gate": null,
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": true,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent_max_hp",
+            "per": null,
+            "label": "damage needed to trigger",
+            "points": [
+              {
+                "level": 1,
+                "value": 25
+              },
+              {
+                "level": 3,
+                "value": 20
+              }
+            ]
+          }
+        },
+        {
+          "id": "love.mark",
+          "lane": "skill_4",
+          "skill": "Love at First Sight",
+          "kind": "mark",
+          "phrase": "marks the strongest attacker with Adoration",
+          "quote": "At the start of battle, Venus inflicts [Adoration] on the enemy unit with the highest ATK",
+          "side": "enemies",
+          "gate": null,
+          "requires": [],
+          "provides": [
+            "adoration"
+          ],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": true,
+          "onlyTarget": "strongest",
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": "The text gives no duration for this mark. The view assumes it is still on the enemy.",
+          "value": null
+        },
+        {
+          "id": "love.reduction",
+          "lane": "skill_4",
+          "skill": "Love at First Sight",
+          "kind": "damage_reduction",
+          "phrase": "reduces the damage the marked enemy deals to her",
+          "quote": "DMG dealt by the target to Venus is reduced by 20%",
+          "side": "enemies",
+          "gate": null,
+          "requires": [
+            "adoration"
+          ],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent",
+            "per": null,
+            "label": "damage reduction",
+            "points": [
+              {
+                "level": 1,
+                "value": 20
+              },
+              {
+                "level": 2,
+                "value": 23
+              },
+              {
+                "level": 3,
+                "value": 26
+              },
+              {
+                "level": 4,
+                "value": 30
+              }
+            ]
+          }
+        },
+        {
+          "id": "relic.duration",
+          "lane": "relic",
+          "skill": "Paris's Offering",
+          "kind": "enhancement",
+          "phrase": "lengthens Inviolable's immunity from 3 s to 4 s",
+          "quote": "increasing the duration for which it grants immunity to DMG to 4s",
+          "side": "self",
+          "gate": {
+            "track": "relic",
+            "level": 1
+          },
+          "requires": [],
+          "provides": [],
+          "enhances": "inviolable.immunity",
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "seconds",
+            "per": null,
+            "label": null,
+            "points": [
+              {
+                "level": 1,
+                "value": 4
+              }
+            ]
+          }
+        },
+        {
+          "id": "relic.second_trigger",
+          "lane": "relic",
+          "skill": "Paris's Offering",
+          "kind": "extra_trigger",
+          "phrase": "triggers Inviolable one extra time the first time her HP falls below 40%",
+          "quote": "If Venus's HP drops below 40% for the first time, triggers [Inviolable] an additional time",
+          "side": "self",
+          "gate": {
+            "track": "relic",
+            "level": 2
+          },
+          "requires": [],
+          "provides": [],
+          "enhances": "inviolable.immunity",
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "relic.ally_reduction",
+          "lane": "relic",
+          "skill": "Paris's Offering",
+          "kind": "damage_reduction",
+          "phrase": "extends the damage reduction from Venus to the whole team",
+          "quote": "DMG dealt by the target to all allied units is reduced by 30%",
+          "side": "allies",
+          "gate": {
+            "track": "relic",
+            "level": 3
+          },
+          "requires": [
+            "adoration"
+          ],
+          "provides": [
+            "team_damage_reduction"
+          ],
+          "enhances": "love.reduction",
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent",
+            "per": null,
+            "label": null,
+            "points": [
+              {
+                "level": 3,
+                "value": 30
+              }
+            ]
+          }
+        },
+        {
+          "id": "relic.taunt",
+          "lane": "relic",
+          "skill": "Paris's Offering",
+          "kind": "taunt",
+          "phrase": "taunts nearby enemies whenever Inviolable triggers",
+          "quote": "Venus Taunts enemies within 3m of herself for 3s",
+          "side": "enemies",
+          "gate": {
+            "track": "relic",
+            "level": 4
+          },
+          "requires": [],
+          "provides": [
+            "enemy_focus"
+          ],
+          "enhances": null,
+          "triggeredBy": "inviolable.immunity",
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "relic.regen",
+          "lane": "relic",
+          "skill": "Paris's Offering",
+          "kind": "heal",
+          "phrase": "restores her HP for every enemy she is currently taunting",
+          "quote": "restores 5% of her max HP every 2s",
+          "side": "self",
+          "gate": {
+            "track": "relic",
+            "level": 4
+          },
+          "requires": [
+            "enemy_focus"
+          ],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent_max_hp",
+            "per": "enemy",
+            "label": null,
+            "points": [
+              {
+                "level": 4,
+                "value": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "story": [
+      {
+        "id": "opening",
+        "lane": "skill_4",
+        "title": "At battle start",
+        "lead": "Love at First Sight is passive, so this happens without a cast.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "love.mark",
+            "text": "marks the strongest attacker with Adoration"
+          },
+          {
+            "atom": "love.reduction",
+            "text": "reduces the damage the marked enemy deals to her"
+          }
+        ],
+        "conditional": [],
+        "notes": []
+      },
+      {
+        "id": "sanctuary",
+        "lane": "skill_1",
+        "title": "When Sanctuary of Beauty is cast",
+        "lead": "Venus's ultimate. Enemies are forced onto her, and the Adoration on each of them switches on the ATK cut.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "sanctuary.taunt",
+            "text": "forces every enemy to attack her"
+          },
+          {
+            "atom": "sanctuary.mark",
+            "text": "marks every enemy with Adoration"
+          },
+          {
+            "atom": "sanctuary.shield",
+            "text": "shields herself every second"
+          }
+        ],
+        "conditional": [
+          {
+            "atom": "sanctuary.atk_down",
+            "if": "The enemy already carries Adoration",
+            "text": "cuts the ATK of enemies that already carry Adoration by 50%"
+          }
+        ],
+        "notes": []
+      },
+      {
+        "id": "veil",
+        "lane": "skill_2",
+        "title": "When Morning Star Veil is cast",
+        "lead": "Venus's second skill: a shield now, recovery afterwards.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "star.shield",
+            "text": "gives herself a shield"
+          },
+          {
+            "atom": "star.regen",
+            "text": "restores her HP every second"
+          }
+        ],
+        "conditional": [],
+        "notes": [
+          {
+            "id": null,
+            "class": "open",
+            "text": "Morning Star Veil gives herself a shield: 25% of max HP (22 of 22 measurements); the skill text lists 30% at level 4. The cause is not established.",
+            "claims": [
+              "venus.morning_star_shield_share.v1"
+            ]
+          },
+          {
+            "id": null,
+            "class": "open",
+            "text": "Morning Star Veil restores her HP every second: 13% of max HP per tick (34 of 39 measurements) and 5.5% of max HP per tick (5 of 39 measurements); the skill text lists 12% at level 3. The cause is not established.",
+            "claims": [
+              "venus.morning_star_regen_share.v1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reaction",
+        "lane": "skill_3",
+        "title": "When damage piles up",
+        "lead": "Inviolable is passive: once Venus has taken enough damage and its cooldown is over she becomes immune.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "inviolable.immunity",
+            "text": "becomes immune to all damage"
+          }
+        ],
+        "conditional": [
+          {
+            "atom": "relic.second_trigger",
+            "if": "Relic level 2, when her HP first drops below 40%",
+            "text": "triggers Inviolable one extra time the first time her HP falls below 40%",
+            "matters": "Paris's Offering adds a trigger that depends on her HP instead of on damage taken."
+          },
+          {
+            "atom": "relic.taunt",
+            "if": "Relic level 4, when Inviolable triggers",
+            "text": "taunts nearby enemies whenever Inviolable triggers",
+            "matters": "With Paris's Offering, Inviolable stops being purely defensive: when it triggers she pulls nearby enemies in."
+          },
+          {
+            "atom": "relic.regen",
+            "if": "Relic level 4, for each enemy she is taunting",
+            "text": "restores her HP for every enemy she is currently taunting",
+            "matters": "With Paris's Offering, every enemy she holds heals her, so the Inviolable window also becomes a recovery window."
+          }
+        ],
+        "notes": [
+          {
+            "id": null,
+            "class": "open",
+            "text": "Inviolable fires on its own once Venus has taken 25% of max HP in damage (20% from skill level 3) and its cooldown is over. It is not cast. In recorded fights 18 of 22 triggers followed that rule; 4 started while the cooldown still seemed to be running, and the cause is not established.",
+            "claims": [
+              "venus.inviolable_trigger_conditions.v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "brings": [
+      {
+        "id": "suppression",
+        "title": "Lower enemy damage",
+        "lanes": [
+          "skill_1",
+          "skill_4"
+        ],
+        "lines": [
+          {
+            "atom": "sanctuary.atk_down",
+            "lane": "skill_1",
+            "skill": "Sanctuary of Beauty",
+            "text": "cuts the ATK of enemies that already carry Adoration by 50%"
+          },
+          {
+            "atom": "love.reduction",
+            "lane": "skill_4",
+            "skill": "Love at First Sight",
+            "text": "reduces the damage the marked enemy deals to her"
+          }
+        ],
+        "more": 1,
+        "atoms": [
+          "sanctuary.atk_down",
+          "love.reduction",
+          "relic.ally_reduction"
+        ]
+      },
+      {
+        "id": "control",
+        "title": "Enemy control",
+        "lanes": [
+          "skill_1"
+        ],
+        "lines": [
+          {
+            "atom": "sanctuary.taunt",
+            "lane": "skill_1",
+            "skill": "Sanctuary of Beauty",
+            "text": "forces every enemy to attack her"
+          },
+          {
+            "atom": "sanctuary.mark",
+            "lane": "skill_1",
+            "skill": "Sanctuary of Beauty",
+            "text": "marks every enemy with Adoration"
+          }
+        ],
+        "more": 1,
+        "atoms": [
+          "sanctuary.taunt",
+          "sanctuary.mark",
+          "love.mark"
+        ]
+      },
+      {
+        "id": "protection",
+        "title": "Protection",
+        "lanes": [
+          "skill_1",
+          "skill_2"
+        ],
+        "lines": [
+          {
+            "atom": "sanctuary.shield",
+            "lane": "skill_1",
+            "skill": "Sanctuary of Beauty",
+            "text": "shields herself every second"
+          },
+          {
+            "atom": "star.shield",
+            "lane": "skill_2",
+            "skill": "Morning Star Veil",
+            "text": "gives herself a shield"
+          }
+        ],
+        "more": 2,
+        "atoms": [
+          "sanctuary.shield",
+          "star.shield",
+          "star.regen",
+          "inviolable.immunity"
+        ]
+      }
+    ],
+    "progression": {
+      "tracks": [
+        {
+          "track": "skill",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "track": "relic",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "track": "relic",
+          "level": 2,
+          "lane": "relic",
+          "atom": "relic.second_trigger",
+          "change": "transformation",
+          "text": "triggers Inviolable one extra time the first time her HP falls below 40%",
+          "matters": "Paris's Offering adds a trigger that depends on her HP instead of on damage taken."
+        },
+        {
+          "track": "relic",
+          "level": 3,
+          "lane": "relic",
+          "atom": "relic.ally_reduction",
+          "change": "functional",
+          "text": "extends the damage reduction from Venus to the whole team",
+          "matters": "With Paris's Offering the Adoration damage reduction no longer protects only Venus: it applies to damage dealt to the whole team."
+        },
+        {
+          "track": "relic",
+          "level": 4,
+          "lane": "relic",
+          "atom": "relic.taunt",
+          "change": "functional",
+          "text": "taunts nearby enemies whenever Inviolable triggers",
+          "matters": "With Paris's Offering, Inviolable stops being purely defensive: when it triggers she pulls nearby enemies in."
+        },
+        {
+          "track": "relic",
+          "level": 4,
+          "lane": "relic",
+          "atom": "relic.regen",
+          "change": "functional",
+          "text": "restores her HP for every enemy she is currently taunting",
+          "matters": "With Paris's Offering, every enemy she holds heals her, so the Inviolable window also becomes a recovery window."
+        }
+      ],
+      "numeric": [
+        {
+          "atom": "sanctuary.shield",
+          "lane": "skill_1",
+          "track": "skill",
+          "label": "Sanctuary of Beauty: shield per second",
+          "unit": "percent_max_hp",
+          "points": [
+            {
+              "level": 1,
+              "value": 8
+            },
+            {
+              "level": 2,
+              "value": 9
+            },
+            {
+              "level": 3,
+              "value": 10
+            },
+            {
+              "level": 4,
+              "value": 11
+            }
+          ]
+        },
+        {
+          "atom": "star.shield",
+          "lane": "skill_2",
+          "track": "skill",
+          "label": "Morning Star Veil: shield",
+          "unit": "percent_max_hp",
+          "points": [
+            {
+              "level": 1,
+              "value": 20
+            },
+            {
+              "level": 2,
+              "value": 25
+            },
+            {
+              "level": 4,
+              "value": 30
+            }
+          ]
+        },
+        {
+          "atom": "star.regen",
+          "lane": "skill_2",
+          "track": "skill",
+          "label": "Morning Star Veil: regeneration per second",
+          "unit": "percent_max_hp",
+          "points": [
+            {
+              "level": 1,
+              "value": 8
+            },
+            {
+              "level": 3,
+              "value": 12
+            }
+          ]
+        },
+        {
+          "atom": "inviolable.immunity",
+          "lane": "skill_3",
+          "track": "skill",
+          "label": "Inviolable: damage needed to trigger",
+          "unit": "percent_max_hp",
+          "points": [
+            {
+              "level": 1,
+              "value": 25
+            },
+            {
+              "level": 3,
+              "value": 20
+            }
+          ]
+        },
+        {
+          "atom": "inviolable.immunity",
+          "lane": "skill_3",
+          "track": "skill",
+          "label": "Inviolable: cooldown",
+          "unit": "seconds",
+          "points": [
+            {
+              "level": 1,
+              "value": 20
+            },
+            {
+              "level": 2,
+              "value": 18
+            },
+            {
+              "level": 4,
+              "value": 16
+            }
+          ]
+        },
+        {
+          "atom": "love.reduction",
+          "lane": "skill_4",
+          "track": "skill",
+          "label": "Love at First Sight: damage reduction",
+          "unit": "percent",
+          "points": [
+            {
+              "level": 1,
+              "value": 20
+            },
+            {
+              "level": 2,
+              "value": 23
+            },
+            {
+              "level": 3,
+              "value": 26
+            },
+            {
+              "level": 4,
+              "value": 30
+            }
+          ]
+        }
+      ]
+    },
+    "dependencyList": {
+      "enabling": [
+        {
+          "title": "Adoration",
+          "line": "Required for Sanctuary of Beauty (atk cut), Love at First Sight (damage reduction) and Paris's Offering (damage reduction).",
+          "basis": [
+            "sanctuary.atk_down",
+            "love.reduction",
+            "relic.ally_reduction"
+          ]
+        },
+        {
+          "title": "A running taunt",
+          "line": "Required for Paris's Offering (healing).",
+          "basis": [
+            "relic.regen"
+          ]
+        }
+      ],
+      "amplifying": [
+        {
+          "title": "Max HP",
+          "line": "5 effects are percentages of it: Sanctuary of Beauty, Morning Star Veil, Inviolable and Paris's Offering.",
+          "basis": [
+            "sanctuary.shield",
+            "star.shield",
+            "star.regen",
+            "inviolable.immunity",
+            "relic.regen"
+          ]
+        }
+      ],
+      "limiting": [
+        {
+          "title": "Inviolable cooldown",
+          "line": "At most 3 s of immunity every 16 s at the highest listed level.",
+          "basis": [
+            "inviolable.immunity"
+          ]
+        },
+        {
+          "title": "Love at First Sight mark",
+          "line": "Marks one target (the enemy with the highest ATK), once, at the start of battle.",
+          "basis": [
+            "love.mark"
+          ]
+        }
+      ]
+    },
+    "statements": [
+      {
+        "id": "s1",
+        "class": "consequence",
+        "text": "5 of Venus's effects scale with max HP: Sanctuary of Beauty (shield), Morning Star Veil (shield), Morning Star Veil (healing), Inviolable (immunity) and Paris's Offering (healing). Anything that raises max HP raises every one of them.",
+        "basis": [
+          "sanctuary.shield",
+          "star.shield",
+          "star.regen",
+          "inviolable.immunity",
+          "relic.regen"
+        ],
+        "priority": 1,
+        "short": "Venus's effects are built on max HP: 5 of them are percentages of it."
+      },
+      {
+        "id": "s2",
+        "class": "consequence",
+        "text": "Adoration is a precondition. Sanctuary of Beauty (atk cut), Love at First Sight (damage reduction) and Paris's Offering (damage reduction) only act on enemies that carry it. Sanctuary of Beauty and Love at First Sight supply it.",
+        "basis": [
+          "sanctuary.atk_down",
+          "love.reduction",
+          "relic.ally_reduction",
+          "sanctuary.mark",
+          "love.mark"
+        ],
+        "priority": 1,
+        "short": "Adoration is the hinge of Venus's kit: 3 effects only act on enemies that carry it."
+      },
+      {
+        "id": "s3",
+        "class": "consequence",
+        "text": "A running taunt is a precondition. Paris's Offering (healing) only acts on enemies she is currently taunting. Sanctuary of Beauty and Paris's Offering supply it.",
+        "basis": [
+          "relic.regen",
+          "sanctuary.taunt",
+          "relic.taunt"
+        ],
+        "priority": 1,
+        "short": "Paris's Offering only acts on enemies she is currently taunting: a running taunt has to be there first."
+      },
+      {
+        "id": "s4",
+        "class": "consequence",
+        "text": "Inviolable is limited by its cooldown. At the start it gives at most 3 s of immunity every 20 s (15% of the time). Fully upgraded it is at most 4 s every 16 s (25%).",
+        "basis": [
+          "inviolable.immunity",
+          "relic.duration"
+        ],
+        "priority": 1,
+        "short": "Inviolable is limited by its cooldown: at most 4 s of every 16 s once fully upgraded.",
+        "calc": [
+          {
+            "expr": "3 / 20",
+            "result": 15
+          },
+          {
+            "expr": "4 / 16",
+            "result": 25
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "class": "consequence",
+        "text": "Love at First Sight marks one target only (the enemy with the highest ATK), once, at the start of battle.",
+        "basis": [
+          "love.mark"
+        ],
+        "priority": 2
+      },
+      {
+        "id": "s6",
+        "class": "open",
+        "text": "The text does not say how long the mark from Love at First Sight lasts.",
+        "basis": [
+          "love.mark"
+        ]
+      },
+      {
+        "id": "s7",
+        "class": "consequence",
+        "text": "Paris's Offering: 5% max HP every 2 s per counted enemy, for at most 5 enemies, so at most 25% max HP every 2 s. Only enemies within 3 m count.",
+        "basis": [
+          "relic.regen",
+          "relic.taunt"
+        ],
+        "priority": 2,
+        "calc": [
+          {
+            "expr": "5 x 5",
+            "result": 25
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "class": "consequence",
+        "text": "Some levels change what the hero does, not only the numbers: relic level 2: triggers Inviolable one extra time the first time her HP falls below 40%, relic level 3: extends the damage reduction from Venus to the whole team, relic level 4: taunts nearby enemies whenever Inviolable triggers and relic level 4: restores her HP for every enemy she is currently taunting.",
+        "basis": [
+          "relic.second_trigger",
+          "relic.ally_reduction",
+          "relic.taunt",
+          "relic.regen"
+        ],
+        "priority": 1,
+        "short": "Relic levels 2, 3 and 4 add new behavior, not just values."
+      },
+      {
+        "id": "s9",
+        "class": "observed",
+        "text": "At the start of battle, Love at First Sight marks the strongest attacker with Adoration.",
+        "basis": [
+          "love.mark"
+        ],
+        "claims": [
+          "venus.adoration_target_highest_atk.v1"
+        ],
+        "priority": 2,
+        "evidence": {
+          "cases": 13,
+          "battles": 13,
+          "matched": 13
+        }
+      },
+      {
+        "id": "s10",
+        "class": "open",
+        "text": "Inviolable fires on its own once Venus has taken 25% of max HP in damage (20% from skill level 3) and its cooldown is over. It is not cast. In recorded fights 18 of 22 triggers followed that rule; 4 started while the cooldown still seemed to be running, and the cause is not established.",
+        "basis": [
+          "inviolable.immunity"
+        ],
+        "claims": [
+          "venus.inviolable_trigger_conditions.v1"
+        ],
+        "priority": 2,
+        "evidence": {
+          "cases": 22,
+          "battles": 9,
+          "matched": 18
+        }
+      },
+      {
+        "id": "s11",
+        "class": "open",
+        "text": "Morning Star Veil gives herself a shield: 25% of max HP (22 of 22 measurements); the skill text lists 30% at level 4. The cause is not established.",
+        "basis": [
+          "star.shield"
+        ],
+        "claims": [
+          "venus.morning_star_shield_share.v1"
+        ],
+        "priority": 2,
+        "evidence": {
+          "cases": 22,
+          "battles": 13
+        }
+      },
+      {
+        "id": "s12",
+        "class": "open",
+        "text": "Morning Star Veil restores her HP every second: 13% of max HP per tick (34 of 39 measurements) and 5.5% of max HP per tick (5 of 39 measurements); the skill text lists 12% at level 3. The cause is not established.",
+        "basis": [
+          "star.regen"
+        ],
+        "claims": [
+          "venus.morning_star_regen_share.v1"
+        ],
+        "priority": 2,
+        "evidence": {
+          "cases": 39,
+          "battles": 8
+        }
+      },
+      {
+        "id": "s13",
+        "class": "fact",
+        "text": "When Inviolable triggers, Paris's Offering taunts nearby enemies whenever Inviolable triggers.",
+        "basis": [
+          "relic.taunt"
+        ],
+        "priority": 2
+      }
+    ]
+  },
   "meta": {
     "generatedAt": "2026-12-11",
     "sectionHashes": {

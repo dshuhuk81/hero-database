@@ -7,6 +7,8 @@ const MATURITY = new Set(["static", "mechanical", "combat"]);
 const NOT_PUBLISHABLE = new Set(["unknown", "outdated"]);
 const OBSERVED_STATUS = new Set(["observed", "supported", "contradicted"]);
 
+import { validateEffects } from "./interpret.mjs";
+
 // Rankings, superlatives and verdicts on a cause that is not established.
 const JUDGEMENT = /\b(best|worst|must[- ]?have|top[- ]tier|[sabcd][- ]tier|tier [sabcd]|meta|overpowered|perfect(?:ly)?|excellent|extremely|incredibly|amazing|wrong|incorrect|broken|bugged|false)\b/i;
 
@@ -42,7 +44,7 @@ function regularStatements(guide) {
   return out;
 }
 
-export function validateGuide(guide, { hero, snapshot }) {
+export function validateGuide(guide, { hero, snapshot, effects = null }) {
   const errors = [];
   const warnings = [];
   const fail = (code, id, message) => errors.push({ code, id, message });
@@ -133,7 +135,117 @@ export function validateGuide(guide, { hero, snapshot }) {
     if (!regular.some(({ s }) => s.id === link.statement)) fail("LINK_WITHOUT_STATEMENT", link.statement, "diagram link needs a statement in the guide");
   }
 
+  if (guide.interpretation) {
+    if (!effects) fail("INTERPRETATION_NO_EFFECTS", guide.heroId, "an interpretation needs its effects file");
+    else for (const message of validateInterpretation(guide.interpretation, { hero, snapshot, effects })) fail("INTERPRETATION", guide.heroId, message);
+  }
+
   const empty = { overview: guide.overview?.statements, mechanics: guide.mechanics, behavior: guide.behavior, progression: guide.progression, takeaways: guide.takeaways };
   for (const [name, list] of Object.entries(empty)) if (!list?.length) warnings.push({ code: "EMPTY_SECTION", id: name, message: `${name} is empty and is not rendered` });
   return { errors, warnings };
+}
+
+const INTERPRETATION_CLASSES = new Set(["fact", "consequence", "implication", "potential", "observed", "open"]);
+
+/** An interpretation may connect facts, but it must cite its atoms, stay inside the numbers it can show and never judge. */
+export function validateInterpretation(interpretation, { hero, snapshot, effects }) {
+  const problems = [...validateEffects(effects, hero)];
+  const atomIds = new Set(effects.atoms.map((a) => a.id));
+  const allowed = new Set([...numbers(JSON.stringify([hero.skills, hero.relic])), ...numericLeaves(effects)]);
+  for (const s of interpretation.statements || []) {
+    const where = `statement ${s.id}`;
+    if (!INTERPRETATION_CLASSES.has(s.class)) problems.push(`${where}: unknown class ${s.class}`);
+    if (!(s.basis || []).length || s.basis.some((b) => !atomIds.has(b))) problems.push(`${where}: basis must name effect atoms`);
+    if (JUDGEMENT.test(s.text)) problems.push(`${where}: judgement wording`);
+    for (const id of s.claims || []) {
+      const claim = snapshot?.claims?.[id];
+      if (!claim) problems.push(`${where}: claim ${id} is not in the snapshot`);
+      else if (NOT_PUBLISHABLE.has(claim.status)) problems.push(`${where}: claim ${id} is ${claim.status}`);
+    }
+    if (s.class === "observed" && !(s.claims || []).length) problems.push(`${where}: observed needs a claim`);
+    const own = new Set([...allowed, ...numericLeaves(s.evidence), ...(s.calc || []).map((c) => String(c.result)),
+      ...(s.claims || []).flatMap((id) => [...numericLeaves(snapshot?.claims?.[id]?.evidence), ...numericLeaves(snapshot?.claims?.[id]?.observedValue)])]);
+    for (const n of numbers(s.text)) if (!own.has(n)) problems.push(`${where}: number ${n} is neither in the hero text, the effects, a calculation nor the evidence`);
+  }
+  problems.push(...validateEditorial(interpretation, { hero, effects, allowed }));
+  return problems;
+}
+
+// Phrases that would fit almost any hero. They carry no information and are rejected.
+const GENERIC_PHRASES = [
+  /benefits? from healing/i, /needs? sufficient survival/i, /works? well with (?:supportive|other|most) heroes/i,
+  /becomes? stronger through progression/i, /can protect the team/i, /benefits? from energy generation/i,
+  /needs? to survive/i, /scales? with (?:level|investment)/i,
+];
+const tokens = (text) => new Set(String(text).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 3));
+const similarity = (a, b) => {
+  const x = tokens(a), y = tokens(b);
+  if (!x.size || !y.size) return 0;
+  let shared = 0;
+  for (const w of x) if (y.has(w)) shared++;
+  return shared / Math.min(x.size, y.size);
+};
+
+/** Editorial text must be specific (hero substitution test), free of generic filler, not repeated across sections, and inside the numbers it may use. */
+export function validateEditorial(ip, { hero, effects, allowed }) {
+  const problems = [];
+  if (!ip.editorial) return problems;
+  const atomIds = new Set(effects.atoms.map((a) => a.id));
+  const anchors = [...(ip.lanes || []).map((l) => l.name), ...Object.values(effects.needs || {}).map((n) => n.name)].map((n) => n.toLowerCase());
+  const items = [];
+  const add = (section, text, basis) => items.push({ section, text, basis });
+  add("intro", ip.editorial.intro, ip.editorial.basis);
+  add("contribution", ip.editorial.contribution, ip.editorial.basis);
+  add("title title", ip.editorial.title, ip.editorial.basis);
+  add("tagline", ip.editorial.tagline, ip.editorial.basis);
+  for (const h of ip.editorial.highlights || []) {
+    add(`highlight ${h.label}`, `${h.big} ${h.label}. ${h.text} ${h.when}`, h.basis);
+    if (!allowed.has(String(h.big).match(/\d+(?:\.\d+)?/)?.[0])) problems.push(`editorial highlight ${h.label}: ${h.big} is not in the hero text or the effects`);
+  }
+  const ex = ip.explorer;
+  if (ex) {
+    const ids = new Set(ex.effects.map((e) => e.id));
+    const lanes = new Set(ex.effects.map((e) => e.lane));
+    add("explorer lead", ex.lead, [...ids]);
+    for (const c of ex.casts) if (!lanes.has(c.lane)) problems.push(`editorial explorer: cast lane ${c.lane} has no effects`);
+    for (const c of ex.conditions) {
+      add(`explorer condition ${c.id}`, c.label, c.atoms);
+      for (const id of c.atoms) if (!ids.has(id)) problems.push(`editorial explorer: condition ${c.id} names unknown effect ${id}`);
+    }
+    for (const n of ex.needs) add(`explorer need ${n.id}`, n.label, [...ids]);
+    for (const t of ex.targets) add(`explorer target ${t.id}`, t.label, [...ids]);
+    for (const e of ex.effects) {
+      if (e.onlyTarget && !ex.targets.some((t) => t.id === e.onlyTarget)) problems.push(`editorial explorer: ${e.id} names unknown target ${e.onlyTarget}`);
+      if (e.requiresPrior && !e.priorNote) problems.push(`editorial explorer: ${e.id} needs a priorNote`);
+      if (e.priorNote) add(`explorer note ${e.id}`, e.priorNote, [e.id]);
+      if (e.assumption) add(`explorer assumption ${e.id}`, e.assumption, [e.id]);
+    }
+  }
+  const RELATIONS = new Set(["complementary", "alternative", "shared", "redundant", "conflict", "validated"]);
+  for (const t of ip.team || []) if (!RELATIONS.has(t.relation)) problems.push(`editorial team ${t.id}: unknown relation ${t.relation}`);
+  for (const i of ip.editorial.insights || []) { add(`insight ${i.title}`, i.text, i.basis); add(`insight title ${i.title}`, i.title, i.basis); }
+  for (const st of ip.story || []) {
+    add(`story ${st.id}`, st.lead, [...st.together, ...st.conditional].map((x) => x.atom));
+    for (const c of st.conditional) add(`story ${st.id} condition`, c.if, [c.atom]);
+  }
+  for (const t of ip.team || []) add(`team ${t.id}`, t.why, t.basis);
+  for (const at of effects.atoms) if (at.matters) add(`matters ${at.id}`, at.matters, [at.id]);
+  for (const it of items) {
+    const where = `editorial ${it.section}`;
+    if (!it.text) { problems.push(`${where}: empty`); continue; }
+    if (!(it.basis || []).length || it.basis.some((b) => !atomIds.has(b))) problems.push(`${where}: basis must name effect atoms`);
+    if (JUDGEMENT.test(it.text)) problems.push(`${where}: judgement wording`);
+    for (const re of GENERIC_PHRASES) if (re.test(it.text)) problems.push(`${where}: generic phrase ${re}`);
+    for (const n of numbers(it.text)) if (!allowed.has(n)) problems.push(`${where}: number ${n} is not in the hero text or the effects`);
+    const lower = it.text.toLowerCase();
+    const specific = anchors.some((a) => lower.includes(a)) || /\d/.test(it.text);
+    if (!specific && !it.section.startsWith("story") && !it.section.startsWith("insight title") && !it.section.startsWith("title") && !it.section.startsWith("explorer") && !it.section.startsWith("highlight")) problems.push(`${where}: names no skill, mechanic or number (fails the hero substitution test)`);
+  }
+  // Redundancy: the long statements of different sections must not say the same thing.
+  const long = items.filter((i) => i.text && i.text.length > 60 && !i.section.includes("condition") && !i.section.startsWith("matters"));
+  for (let i = 0; i < long.length; i++) for (let j = i + 1; j < long.length; j++) {
+    if (long[i].section.split(" ")[0] === long[j].section.split(" ")[0] && long[i].section.startsWith("team")) continue;
+    if (similarity(long[i].text, long[j].text) > 0.8) problems.push(`editorial: "${long[i].section}" and "${long[j].section}" repeat each other`);
+  }
+  return problems;
 }

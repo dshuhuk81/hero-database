@@ -1,0 +1,79 @@
+---
+// Player-facing guide built from guide.interpretation. Order: identity and defining numbers, the mechanic explorer, needs and limits, what levels change, team possibilities.
+import MechanicExplorer from "./MechanicExplorer.astro";
+import CooldownBars from "./CooldownBars.astro";
+import Storyboard from "./Storyboard.astro";
+import ProgressionExplorer from "./ProgressionExplorer.astro";
+import TeamInteractions from "./TeamInteractions.astro";
+
+interface Props { hero: any; guide: any; icons: Record<string, string>; }
+const { hero, guide, icons } = Astro.props;
+const ip = guide.interpretation;
+const ed = ip.editorial;
+const dep = ip.dependencyList;
+const hasFullTeam = ip.team.some((t: any) => ["complementary", "validated"].includes(t.relation));
+const groups = [
+  { key: "enabling", title: "What enables this hero" },
+  { key: "amplifying", title: "What improves the mechanic" },
+  { key: "limiting", title: "What limits its effectiveness" },
+].filter((g) => dep[g.key].length > 0);
+---
+<section class="guide-section gi-section gi-intro" data-nav-label="Overview">
+  <h2 class="guide-section-title gi-title gi-name">{ed.title}</h2>
+  <div class="gi-intro-grid">
+    <p class="gi-lede">{ed.intro}</p>
+    <p class="gi-contribution">{ed.contribution}</p>
+  </div>
+  {ed.highlights.length > 0 && (
+    <ul class="gi-stats">
+      {ed.highlights.map((h: any) => (
+        <li>
+          <span class="gi-stat-big">{h.big}</span>
+          <strong>{h.label}</strong>
+          <p>{h.text}</p>
+          <span class="gi-stat-when">{h.when}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<section class="guide-section gi-section gi-works" data-nav-label="How it works">
+  <h2 class="guide-section-title gi-title">How {hero.name} works</h2>
+  {ip.explorer ? <MechanicExplorer explorer={ip.explorer} icons={icons} layout="battlefield" /> : <Storyboard states={ip.story} icons={icons} />}
+  {ip.explorer && (
+    <details class="gi-situations">
+      <summary>Situation by situation: triggers, conditions and what fights showed</summary>
+      <Storyboard states={ip.story} icons={icons} />
+    </details>
+  )}
+</section>
+
+{(groups.length > 0 || ip.cycles.length > 0) && (
+  <section class="guide-section gi-section" data-nav-label="Needs and limits">
+    <h2 class="guide-section-title gi-title">What to know before relying on {hero.name}</h2>
+    <div class="gi-needs">
+      {groups.map((g) => (
+        <div class={`gi-needs-col gi-needs-col--${g.key}`}>
+          <h3>{g.title}</h3>
+          <ul>{dep[g.key].map((d: any) => <li><strong>{d.title}</strong><span>{d.line}</span></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <CooldownBars cycles={ip.cycles} icons={icons} />
+  </section>
+)}
+
+<section class="guide-section gi-section" data-nav-label="Progression">
+  <h2 class="guide-section-title gi-title">What levels change</h2>
+  <p class="gi-deck">Pick a level: new behavior comes first, then the numbers that move. Values come from skill and relic text.</p>
+  <ProgressionExplorer progression={ip.progression} icons={icons} />
+</section>
+
+{ip.team.length > 0 && (
+  <section class="guide-section gi-section" data-nav-label={hasFullTeam ? "Team-building" : "Related heroes"}>
+    <h2 class="guide-section-title gi-title">{hasFullTeam ? "Team-building" : "Related heroes"}</h2>
+    <p class="gi-deck">{hasFullTeam ? `Heroes whose skill text feeds ${hero.name}'s mechanics. Derived from text, not tested.` : `No hero's text feeds ${hero.name}'s mechanics. These share a role or overlapping effects; none is a tested team.`}</p>
+    <TeamInteractions items={ip.team} />
+  </section>
+)}

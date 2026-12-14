@@ -6,9 +6,10 @@ import Base from "../../../layouts/Base.astro";
 import GuideSectionNav from "../../../components/guides/GuideSectionNav.astro";
 import GuideFinding from "../../../components/guides/GuideFinding.astro";
 import playerNotes from "../../../data/guides/player-notes.json";
+import GuideEditorial from "../../../components/guides/GuideEditorial.astro";
 import HeroSkills from "../../../components/HeroSkills.astro";
 import "../../../styles/guide-preview.css";
-import "../../../styles/guide-v2.css";
+import "../../../styles/guide-interpretation.css";
 
 const guideModules = import.meta.glob("../../../data/guides/*.guide.json", { eager: true }) as Record<string, { default: any }>;
 const heroModules = import.meta.glob("../../../data/heroes/*.json", { eager: true }) as Record<string, { default: any }>;
@@ -47,11 +48,16 @@ const skillGroups = (hero.skills ?? []).map((skill: any, index: number) => ({
 })).filter((g: any) => g.items.length > 0);
 const otherFindings = findings.filter((f: any) => notes[f.id] === undefined);
 const hiddenFindings = findings.filter((f: any) => notes[f.id]?.hidden);
+const interpretation = guide.interpretation;
+const iconFor = (key: string) => key === "relic"
+  ? (hero.relic?.image || `${R2}/skills/${hero.id}_relic.webp`)
+  : ((hero.skills ?? []).find((x: any) => x.id === key)?.image || `${R2}/skills/${hero.id}_${key}.webp`);
+const icons = Object.fromEntries((interpretation?.lanes ?? []).map((l: any) => [l.key, iconFor(l.key)]));
 const hasBehavior = findings.length > 0 || guide.gaps.length > 0;
 ---
 <Base title={`${hero.name} - generated guide preview | Motto Immortal`} description={`Generated knowledge guide for ${hero.name}.`} noindex={true}>
   <div class={`guide-banner guide-banner--${faction}`}>
-    <div class="guide-banner-bg" style={`background-image: url('${hero.image}'); --guide-banner-y: 15%;`}></div>
+    <div class="guide-banner-bg" style={`background-image: url('${hero.image}');`}></div>
     <div class="guide-banner-overlay"></div>
     <a class="guide-back" href="/guides">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
@@ -69,12 +75,12 @@ const hasBehavior = findings.length > 0 || guide.gaps.length > 0;
     </div>
   </div>
 
-  <div class={`guide-body guide-body--${faction}`}>
+  <div class={`guide-body guide-body--${faction}${interpretation ? " gi-body" : ""}`}>
     <GuideSectionNav />
+    {interpretation && <GuideEditorial hero={hero} guide={guide} icons={icons} />}
 
-    <section class="guide-section guide-section--detail-heading">
+    {!interpretation && <section class="guide-section guide-section--detail-heading">
       <h2 class="guide-section-title lt-h2 lt-h2-center">{hero.name} at a Glance</h2>
-      <div class="lt-flourish lt-flourish-center"></div>
       <div class="gp-glance">
         <div class="gp-glance-main">
           {ultimate?.image && <img class="gp-glance-icon" src={ultimate.image} alt="" width="88" height="88" />}
@@ -96,20 +102,18 @@ const hasBehavior = findings.length > 0 || guide.gaps.length > 0;
           </div>
         )}
       </div>
-    </section>
+    </section>}
 
-    {hero.skills?.length > 0 && (
+    {!interpretation && hero.skills?.length > 0 && (
       <section class="guide-section guide-section--detail-heading">
         <h2 class="guide-section-title lt-h2 lt-h2-center">Skills &amp; Relic</h2>
-        <div class="lt-flourish lt-flourish-center"></div>
         <HeroSkills hero={hero} />
       </section>
     )}
 
-    {hasBehavior && (
+    {!interpretation && hasBehavior && (
       <section class="guide-section guide-section--detail-heading" data-nav-label={`How ${hero.name} Works`}>
         <h2 class="guide-section-title lt-h2 lt-h2-center">How {hero.name} Works</h2>
-        <div class="lt-flourish lt-flourish-center"></div>
         {skillGroups.map((g: any) => (
           <article class="gp-skill-card">
             <div class="gp-skill-head">

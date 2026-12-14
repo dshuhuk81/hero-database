@@ -390,6 +390,1597 @@
     }
   ],
   "takeaways": [],
+  "interpretation": {
+    "lanes": [
+      {
+        "key": "skill_1",
+        "name": "Almighty Thunderstrike",
+        "isUltimate": true,
+        "kind": "skill"
+      },
+      {
+        "key": "skill_2",
+        "name": "Supreme Judgment",
+        "isUltimate": false,
+        "kind": "skill"
+      },
+      {
+        "key": "skill_3",
+        "name": "Almighty Advent",
+        "isUltimate": false,
+        "kind": "skill"
+      },
+      {
+        "key": "skill_4",
+        "name": "Overload Unleash",
+        "isUltimate": false,
+        "kind": "skill"
+      },
+      {
+        "key": "relic",
+        "name": "Divine Pulse",
+        "kind": "relic"
+      }
+    ],
+    "atoms": [
+      {
+        "id": "thunder.damage",
+        "lane": "skill_1",
+        "kind": "damage",
+        "phrase": "strikes all units three times",
+        "quote": "striking all units 3 times, each dealing DMG equal to 120% of ATK",
+        "source": "skill_1"
+      },
+      {
+        "id": "thunder.energy",
+        "lane": "skill_1",
+        "kind": "energy",
+        "phrase": "starts with 500 energy",
+        "quote": "Gains 500 Energy on entry",
+        "source": "skill_1.level3"
+      },
+      {
+        "id": "judgment.damage",
+        "lane": "skill_2",
+        "kind": "damage",
+        "phrase": "hits the current target hard",
+        "quote": "dealing DMG equal to 270% of ATK plus 8% of the target",
+        "source": "skill_2"
+      },
+      {
+        "id": "judgment.dodge",
+        "lane": "skill_2",
+        "kind": "damage",
+        "phrase": "cannot be dodged",
+        "quote": "This skill ignores Dodge Rate",
+        "source": "skill_2.level3"
+      },
+      {
+        "id": "advent.echo",
+        "lane": "skill_3",
+        "kind": "summon",
+        "phrase": "summons an Echo for 15 s",
+        "quote": "Summons an Echo that inherits 35% of Zeus",
+        "source": "skill_3"
+      },
+      {
+        "id": "advent.blink",
+        "lane": "skill_3",
+        "kind": "summon",
+        "phrase": "creates an Echo and blinks to the safest ally",
+        "quote": "If a single hit deals DMG exceeding 20% of his max HP, Zeus creates an Echo and blinks to the safest ally",
+        "source": "skill_3"
+      },
+      {
+        "id": "advent.inherit",
+        "lane": "skill_3",
+        "kind": "enhancement",
+        "phrase": "lets Echoes inherit Overload Unleash",
+        "quote": "Echoes inherit the Overload Unleash effect",
+        "source": "skill_3.level3"
+      },
+      {
+        "id": "overload.stacks",
+        "lane": "skill_4",
+        "kind": "buff",
+        "phrase": "builds ATK SPD and Ultimate DMG with every ally buff, up to 10 stacks",
+        "quote": "Increases ATK SPD by 8% and Ultimate DMG by 2% when gaining a buff from an ally",
+        "source": "skill_4"
+      },
+      {
+        "id": "overload.crack",
+        "lane": "skill_4",
+        "kind": "damage",
+        "phrase": "turns full stacks into Thundercrack",
+        "quote": "At max stacks, Zeus gains Thundercrack, dealing 30% increased DMG",
+        "source": "skill_4"
+      },
+      {
+        "id": "relic.echo_cast",
+        "lane": "relic",
+        "kind": "damage",
+        "phrase": "makes every Echo cast Almighty Thunderstrike too",
+        "quote": "all Echoes on the field also cast it, dealing 70% of the original DMG",
+        "source": "relic"
+      },
+      {
+        "id": "relic.judgment",
+        "lane": "relic",
+        "kind": "damage",
+        "phrase": "makes the attack after each normal attack trigger Supreme Judgment",
+        "quote": "After each Normal Attack, the next attack triggers Supreme Judgment",
+        "source": "relic.level2"
+      },
+      {
+        "id": "relic.echo_trigger",
+        "lane": "relic",
+        "kind": "damage",
+        "phrase": "lets Echoes trigger Divine Pulse and Supreme Judgment as well",
+        "quote": "Echoes can also trigger Divine Pulse and Supreme Judgment",
+        "source": "relic.level4"
+      }
+    ],
+    "identity": {
+      "headline": "Zeus is a Starglint mage (Arcane).",
+      "summary": "Zeus combines energy supply, ally buffs, damage and summons. The kit works as echo engine and trigger chain."
+    },
+    "kit": [
+      {
+        "key": "skill_1",
+        "name": "Almighty Thunderstrike",
+        "kinds": [
+          "damage",
+          "energy"
+        ]
+      },
+      {
+        "key": "skill_2",
+        "name": "Supreme Judgment",
+        "kinds": [
+          "damage"
+        ]
+      },
+      {
+        "key": "skill_3",
+        "name": "Almighty Advent",
+        "kinds": [
+          "summon",
+          "enhancement"
+        ]
+      },
+      {
+        "key": "skill_4",
+        "name": "Overload Unleash",
+        "kinds": [
+          "buff",
+          "damage"
+        ]
+      },
+      {
+        "key": "relic",
+        "name": "Divine Pulse",
+        "kinds": [
+          "damage"
+        ]
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "energy",
+        "label": "Energy supply",
+        "atoms": [
+          "thunder.energy"
+        ],
+        "summary": "Almighty Thunderstrike starts with 500 energy."
+      },
+      {
+        "id": "buffs",
+        "label": "Ally buffs",
+        "atoms": [
+          "overload.stacks"
+        ],
+        "summary": "Overload Unleash builds ATK SPD and Ultimate DMG with every ally buff, up to 10 stacks."
+      },
+      {
+        "id": "damage",
+        "label": "Damage",
+        "atoms": [
+          "thunder.damage",
+          "judgment.damage",
+          "judgment.dodge",
+          "overload.crack",
+          "relic.echo_cast",
+          "relic.judgment",
+          "relic.echo_trigger"
+        ],
+        "summary": "Almighty Thunderstrike strikes all units three times; Supreme Judgment hits the current target hard; Supreme Judgment cannot be dodged; and 4 more."
+      },
+      {
+        "id": "summons",
+        "label": "Summons",
+        "atoms": [
+          "advent.echo",
+          "advent.blink"
+        ],
+        "summary": "Almighty Advent summons an Echo for 15 s and Almighty Advent creates an Echo and blinks to the safest ally."
+      }
+    ],
+    "engines": [
+      {
+        "id": "need_echo",
+        "name": "Echo engine",
+        "members": [
+          "advent.echo",
+          "advent.blink",
+          "relic.echo_cast",
+          "relic.echo_trigger"
+        ],
+        "summary": "Almighty Advent summons an Echo for 15 s and Almighty Advent creates an Echo and blinks to the safest ally. The relic copies Almighty Thunderstrike onto every Echo that is on the field. The passive also creates an Echo, which the relic can then use. Relic level 4 lets Echoes trigger the relic and Supreme Judgment themselves.",
+        "graph": {
+          "nodes": [
+            {
+              "id": "advent.echo",
+              "column": 0,
+              "row": 0,
+              "lane": "skill_3",
+              "laneName": "Almighty Advent",
+              "kind": "summon",
+              "label": "summons an Echo for 15 s"
+            },
+            {
+              "id": "advent.blink",
+              "column": 0,
+              "row": 1,
+              "lane": "skill_3",
+              "laneName": "Almighty Advent",
+              "kind": "summon",
+              "label": "creates an Echo and blinks to the safest ally"
+            },
+            {
+              "id": "relic.echo_cast",
+              "column": 1,
+              "row": 0,
+              "lane": "relic",
+              "laneName": "Divine Pulse",
+              "kind": "damage",
+              "label": "makes every Echo cast Almighty Thunderstrike too"
+            },
+            {
+              "id": "relic.echo_trigger",
+              "column": 2,
+              "row": 0,
+              "lane": "relic",
+              "laneName": "Divine Pulse",
+              "kind": "damage",
+              "label": "lets Echoes trigger Divine Pulse and Supreme Judgment as well"
+            }
+          ],
+          "edges": [
+            {
+              "from": "advent.echo",
+              "to": "relic.echo_cast",
+              "type": "enables",
+              "why": "the relic copies Almighty Thunderstrike onto every Echo that is on the field"
+            },
+            {
+              "from": "advent.blink",
+              "to": "relic.echo_cast",
+              "type": "enables",
+              "why": "the passive also creates an Echo, which the relic can then use"
+            },
+            {
+              "from": "relic.echo_cast",
+              "to": "relic.echo_trigger",
+              "type": "enables",
+              "why": "relic level 4 lets Echoes trigger the relic and Supreme Judgment themselves"
+            }
+          ],
+          "columns": 3
+        }
+      },
+      {
+        "id": "trigger_chain",
+        "name": "Trigger chain",
+        "members": [
+          "overload.stacks",
+          "overload.crack",
+          "advent.inherit"
+        ],
+        "summary": "Full stacks of Overload Unleash grant Thundercrack. Echoes inherit Overload Unleash from level 3.",
+        "graph": {
+          "nodes": [
+            {
+              "id": "overload.stacks",
+              "column": 1,
+              "row": 0,
+              "lane": "skill_4",
+              "laneName": "Overload Unleash",
+              "kind": "buff",
+              "label": "builds ATK SPD and Ultimate DMG with every ally buff, up to 10 stacks"
+            },
+            {
+              "id": "overload.crack",
+              "column": 2,
+              "row": 0,
+              "lane": "skill_4",
+              "laneName": "Overload Unleash",
+              "kind": "damage",
+              "label": "turns full stacks into Thundercrack"
+            },
+            {
+              "id": "advent.inherit",
+              "column": 0,
+              "row": 0,
+              "lane": "skill_3",
+              "laneName": "Almighty Advent",
+              "kind": "enhancement",
+              "label": "lets Echoes inherit Overload Unleash"
+            }
+          ],
+          "edges": [
+            {
+              "from": "overload.stacks",
+              "to": "overload.crack",
+              "type": "triggers",
+              "why": "full stacks of Overload Unleash grant Thundercrack"
+            },
+            {
+              "from": "advent.inherit",
+              "to": "overload.stacks",
+              "type": "enhances",
+              "why": "Echoes inherit Overload Unleash from level 3"
+            }
+          ],
+          "columns": 3
+        }
+      }
+    ],
+    "dependencies": {
+      "enabling": [
+        {
+          "class": "consequence",
+          "text": "A living Echo is a precondition. Divine Pulse (damage) only acts on Echoes that are on the field. Almighty Advent supplies it.",
+          "basis": [
+            "relic.echo_cast",
+            "relic.echo_trigger",
+            "advent.echo",
+            "advent.blink"
+          ],
+          "priority": 1,
+          "short": "A living Echo is the hinge of Zeus's kit: 2 effects only act on Echoes that are on the field."
+        }
+      ],
+      "amplifying": [
+        {
+          "class": "consequence",
+          "text": "3 of Zeus's effects scale with ATK: Almighty Thunderstrike (damage), Supreme Judgment (damage) and Overload Unleash (damage). Anything that raises ATK raises every one of them.",
+          "basis": [
+            "thunder.damage",
+            "judgment.damage",
+            "overload.crack"
+          ],
+          "priority": 1,
+          "short": "Zeus's effects are built on ATK: 3 of them are percentages of it."
+        }
+      ],
+      "limiting": [
+        {
+          "class": "fact",
+          "text": "Almighty Advent can trigger at most once every 20 s.",
+          "basis": [
+            "advent.blink"
+          ],
+          "priority": 2
+        }
+      ]
+    },
+    "series": [
+      {
+        "atom": "thunder.damage",
+        "label": "Almighty Thunderstrike: damage per strike (% of ATK)",
+        "unit": "percent_atk",
+        "points": [
+          {
+            "level": 1,
+            "value": 120,
+            "source": "skill_1"
+          },
+          {
+            "level": 2,
+            "value": 160,
+            "source": "skill_1.level2"
+          },
+          {
+            "level": 4,
+            "value": 200,
+            "source": "skill_1.level4"
+          }
+        ],
+        "per": null,
+        "duration": null
+      },
+      {
+        "atom": "judgment.damage",
+        "label": "Supreme Judgment: damage (% of ATK)",
+        "unit": "percent_atk",
+        "points": [
+          {
+            "level": 1,
+            "value": 270,
+            "source": "skill_2"
+          },
+          {
+            "level": 2,
+            "value": 300,
+            "source": "skill_2.level2"
+          }
+        ],
+        "per": null,
+        "duration": null
+      },
+      {
+        "atom": "advent.echo",
+        "label": "Almighty Advent: max HP the Echo inherits",
+        "unit": "percent",
+        "points": [
+          {
+            "level": 1,
+            "value": 35,
+            "source": "skill_3"
+          },
+          {
+            "level": 2,
+            "value": 50,
+            "source": "skill_3.level2"
+          }
+        ],
+        "per": null,
+        "duration": 15
+      },
+      {
+        "atom": "overload.stacks",
+        "label": "Overload Unleash: ATK SPD per stack",
+        "unit": "percent",
+        "points": [
+          {
+            "level": 1,
+            "value": 8,
+            "source": "skill_4"
+          },
+          {
+            "level": 2,
+            "value": 12,
+            "source": "skill_4.level2"
+          }
+        ],
+        "per": null,
+        "duration": null
+      },
+      {
+        "atom": "overload.crack",
+        "label": "Overload Unleash: Thundercrack damage bonus",
+        "unit": "percent",
+        "points": [
+          {
+            "level": 1,
+            "value": 30,
+            "source": "skill_4"
+          },
+          {
+            "level": 4,
+            "value": 50,
+            "source": "skill_4.level4"
+          }
+        ],
+        "per": null,
+        "duration": null
+      },
+      {
+        "atom": "relic.echo_cast",
+        "label": "Divine Pulse: Echo cast damage (% of original)",
+        "unit": "percent",
+        "points": [
+          {
+            "level": 1,
+            "value": 70,
+            "source": "relic"
+          },
+          {
+            "level": 3,
+            "value": 100,
+            "source": "relic.level3"
+          }
+        ],
+        "per": null,
+        "duration": null
+      }
+    ],
+    "breakpoints": [
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Almighty Thunderstrike: damage per strike (% of ATK) 160%",
+        "atom": "thunder.damage"
+      },
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Supreme Judgment: damage (% of ATK) 300%",
+        "atom": "judgment.damage"
+      },
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Almighty Advent: max HP the Echo inherits 50%",
+        "atom": "advent.echo"
+      },
+      {
+        "track": "skill",
+        "level": 2,
+        "change": "numeric",
+        "text": "Overload Unleash: ATK SPD per stack 12%",
+        "atom": "overload.stacks"
+      },
+      {
+        "track": "skill",
+        "level": 3,
+        "change": "functional",
+        "text": "Supreme Judgment: cannot be dodged",
+        "atom": "judgment.dodge"
+      },
+      {
+        "track": "skill",
+        "level": 3,
+        "change": "functional",
+        "text": "Almighty Advent: lets Echoes inherit Overload Unleash",
+        "atom": "advent.inherit"
+      },
+      {
+        "track": "skill",
+        "level": 4,
+        "change": "numeric",
+        "text": "Almighty Thunderstrike: damage per strike (% of ATK) 200%",
+        "atom": "thunder.damage"
+      },
+      {
+        "track": "skill",
+        "level": 4,
+        "change": "numeric",
+        "text": "Overload Unleash: Thundercrack damage bonus 50%",
+        "atom": "overload.crack"
+      },
+      {
+        "track": "relic",
+        "level": 2,
+        "change": "functional",
+        "text": "makes the attack after each normal attack trigger Supreme Judgment",
+        "atom": "relic.judgment"
+      },
+      {
+        "track": "relic",
+        "level": 3,
+        "change": "numeric",
+        "text": "Divine Pulse: Echo cast damage (% of original) 100%",
+        "atom": "relic.echo_cast"
+      },
+      {
+        "track": "relic",
+        "level": 4,
+        "change": "functional",
+        "text": "lets Echoes trigger Divine Pulse and Supreme Judgment as well",
+        "atom": "relic.echo_trigger"
+      }
+    ],
+    "layers": [],
+    "behavior": [
+      {
+        "class": "fact",
+        "text": "When a single hit deals more than 20% of his max HP, Almighty Advent creates an Echo and blinks to the safest ally.",
+        "basis": [
+          "advent.blink"
+        ],
+        "priority": 2
+      },
+      {
+        "class": "fact",
+        "text": "When he gains a buff from an ally, Overload Unleash builds ATK SPD and Ultimate DMG with every ally buff, up to 10 stacks.",
+        "basis": [
+          "overload.stacks"
+        ],
+        "priority": 2
+      }
+    ],
+    "team": [
+      {
+        "id": "ally_buffs",
+        "relation": "complementary",
+        "label": "Heroes that buff allies' ATK or ATK SPD",
+        "why": "Overload Unleash stacks when an ally gives Zeus a buff. These heroes give allies ATK-type buffs; whether the game counts them as buffs for Overload Unleash is not stated.",
+        "status": "plausible",
+        "conditions": [
+          "The buff has to land on Zeus",
+          "Only buffs from allies count"
+        ],
+        "basis": [
+          "overload.stacks"
+        ],
+        "count": 6,
+        "heroes": [
+          {
+            "id": "dionysus",
+            "name": "Dionysus",
+            "skill": "Toast of the Gods",
+            "quote": "Grants all allies the [Frenzy] state for 5s: ATK SPD +50%, Energy Regen +30%, Skill CD -30%, Move SPD +50%, ATK +20%."
+          },
+          {
+            "id": "hephaestus",
+            "name": "Hephaestus",
+            "skill": "Mech Domain",
+            "quote": "If all devices are activated, decreases DMG dealt by enemies by 20%, and grants all allies 30% DMG bonus and 50% ATK SPD for 5s."
+          },
+          {
+            "id": "iris",
+            "name": "Iris",
+            "skill": "Rainbow Step",
+            "quote": "When taking DMG, Iris transforms into a rainbow and blinks behind a random ally, increasing nearby allies' ATK SPD by 20% for 10s."
+          },
+          {
+            "id": "nuwa",
+            "name": "Nuwa",
+            "skill": "Sky Salvation",
+            "quote": "Grants buffs based on ally position: frontline allies gain 10% Dodge Rate, backline allies gain 10% DMG bonus for 10s."
+          },
+          {
+            "id": "set",
+            "name": "Set",
+            "skill": "Dunes’ Bloodrage",
+            "quote": "Increases all allies’ ATK by 15%."
+          },
+          {
+            "id": "yuelao",
+            "name": "Yuelao",
+            "skill": "Bond of Fated Pair",
+            "quote": "Yuelao increases the ATK of the ally with the highest ATK by 15% for 8s and restores 150 Energy to them."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      {
+        "text": "Zeus's effects are built on ATK: 3 of them are percentages of it.",
+        "class": "consequence",
+        "basis": [
+          "thunder.damage",
+          "judgment.damage",
+          "overload.crack"
+        ]
+      },
+      {
+        "text": "A living Echo is the hinge of Zeus's kit: 2 effects only act on Echoes that are on the field.",
+        "class": "consequence",
+        "basis": [
+          "relic.echo_cast",
+          "relic.echo_trigger",
+          "advent.echo",
+          "advent.blink"
+        ]
+      },
+      {
+        "text": "Skill level 3 and relic levels 2 and 4 add new behavior, not just values.",
+        "class": "consequence",
+        "basis": [
+          "judgment.dodge",
+          "advent.inherit",
+          "relic.judgment",
+          "relic.echo_trigger"
+        ]
+      }
+    ],
+    "editorial": {
+      "title": "The Echo Striker",
+      "tagline": "Turns ally buffs into stacks and Echoes into extra casts of Almighty Thunderstrike.",
+      "intro": "Zeus turns buffs from allies into attack speed and a Thundercrack burst, and turns his own ultimate into several casts at once through Echoes. Overload Unleash stacks up to 10 times, while Almighty Advent puts Echoes on the field that the relic makes cast Almighty Thunderstrike as well.",
+      "contribution": "For the team he is area damage that grows with Echoes: Almighty Thunderstrike strikes all units three times, and each Echo repeats it for 70% of the original damage, 100% from relic level 3.",
+      "basis": [
+        "thunder.damage",
+        "advent.echo",
+        "relic.echo_cast",
+        "overload.stacks"
+      ],
+      "highlights": [
+        {
+          "big": "200%",
+          "label": "ATK per strike",
+          "text": "Almighty Thunderstrike at skill level 4 strikes all units 3 times.",
+          "when": "Every cast of the ultimate",
+          "basis": [
+            "thunder.damage"
+          ]
+        },
+        {
+          "big": "100%",
+          "label": "Echo repeat damage",
+          "text": "With the relic at level 3 each Echo repeats Almighty Thunderstrike for the full original damage.",
+          "when": "Only while Echoes are on the field",
+          "basis": [
+            "relic.echo_cast"
+          ]
+        },
+        {
+          "big": "10",
+          "label": "Overload Unleash stacks",
+          "text": "Each buff from an ally adds one, and full stacks give Thundercrack.",
+          "when": "Only buffs from allies",
+          "basis": [
+            "overload.stacks"
+          ]
+        },
+        {
+          "big": "50%",
+          "label": "Thundercrack bonus",
+          "text": "Increased damage at max stacks, at skill level 4.",
+          "when": "Only at max stacks",
+          "basis": [
+            "overload.crack"
+          ]
+        }
+      ],
+      "insights": []
+    },
+    "cycles": [],
+    "explorer": {
+      "lead": "Choose what Zeus casts and what happens to him. The effects that apply light up.",
+      "hero": {
+        "id": "zeus",
+        "name": "Zeus"
+      },
+      "targets": [],
+      "casts": [
+        {
+          "lane": "skill_1",
+          "label": "Cast Almighty Thunderstrike"
+        },
+        {
+          "lane": "skill_2",
+          "label": "Cast Supreme Judgment"
+        },
+        {
+          "lane": "skill_3",
+          "label": "Cast Almighty Advent"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "full",
+          "label": "Overload Unleash is at full stacks",
+          "atoms": [
+            "overload.crack"
+          ]
+        },
+        {
+          "id": "hit",
+          "label": "A single hit takes more than 20% of his max HP",
+          "atoms": [
+            "advent.blink"
+          ]
+        }
+      ],
+      "needs": [
+        {
+          "id": "ally_buff",
+          "name": "Buffs from allies",
+          "label": "An ally gives Zeus a buff"
+        }
+      ],
+      "needNames": {
+        "ally_buff": "Buffs from allies",
+        "echo": "A living Echo"
+      },
+      "tracks": [
+        {
+          "track": "skill",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "track": "relic",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "defaults": {
+        "skill": 4,
+        "relic": 4
+      },
+      "effects": [
+        {
+          "id": "thunder.damage",
+          "lane": "skill_1",
+          "skill": "Almighty Thunderstrike",
+          "kind": "damage",
+          "phrase": "strikes all units three times",
+          "quote": "striking all units 3 times, each dealing DMG equal to 120% of ATK",
+          "side": "enemies",
+          "gate": null,
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent_atk",
+            "per": null,
+            "label": "damage per strike (% of ATK)",
+            "points": [
+              {
+                "level": 1,
+                "value": 120
+              },
+              {
+                "level": 2,
+                "value": 160
+              },
+              {
+                "level": 4,
+                "value": 200
+              }
+            ]
+          }
+        },
+        {
+          "id": "thunder.energy",
+          "lane": "skill_1",
+          "skill": "Almighty Thunderstrike",
+          "kind": "energy",
+          "phrase": "starts with 500 energy",
+          "quote": "Gains 500 Energy on entry",
+          "side": "self",
+          "gate": {
+            "track": "skill",
+            "level": 3
+          },
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": true,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "energy",
+            "per": null,
+            "label": null,
+            "points": [
+              {
+                "level": 3,
+                "value": 500
+              }
+            ]
+          }
+        },
+        {
+          "id": "judgment.damage",
+          "lane": "skill_2",
+          "skill": "Supreme Judgment",
+          "kind": "damage",
+          "phrase": "hits the current target hard",
+          "quote": "dealing DMG equal to 270% of ATK plus 8% of the target",
+          "side": "enemies",
+          "gate": null,
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent_atk",
+            "per": null,
+            "label": "damage (% of ATK)",
+            "points": [
+              {
+                "level": 1,
+                "value": 270
+              },
+              {
+                "level": 2,
+                "value": 300
+              }
+            ]
+          }
+        },
+        {
+          "id": "judgment.dodge",
+          "lane": "skill_2",
+          "skill": "Supreme Judgment",
+          "kind": "damage",
+          "phrase": "cannot be dodged",
+          "quote": "This skill ignores Dodge Rate",
+          "side": "enemies",
+          "gate": {
+            "track": "skill",
+            "level": 3
+          },
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "advent.echo",
+          "lane": "skill_3",
+          "skill": "Almighty Advent",
+          "kind": "summon",
+          "phrase": "summons an Echo for 15 s",
+          "quote": "Summons an Echo that inherits 35% of Zeus",
+          "side": "self",
+          "gate": null,
+          "requires": [],
+          "provides": [
+            "echo"
+          ],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent",
+            "per": null,
+            "label": "max HP the Echo inherits",
+            "points": [
+              {
+                "level": 1,
+                "value": 35
+              },
+              {
+                "level": 2,
+                "value": 50
+              }
+            ]
+          }
+        },
+        {
+          "id": "advent.blink",
+          "lane": "skill_3",
+          "skill": "Almighty Advent",
+          "kind": "summon",
+          "phrase": "creates an Echo and blinks to the safest ally",
+          "quote": "If a single hit deals DMG exceeding 20% of his max HP, Zeus creates an Echo and blinks to the safest ally",
+          "side": "self",
+          "gate": null,
+          "requires": [],
+          "provides": [
+            "echo"
+          ],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": true,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "advent.inherit",
+          "lane": "skill_3",
+          "skill": "Almighty Advent",
+          "kind": "enhancement",
+          "phrase": "lets Echoes inherit Overload Unleash",
+          "quote": "Echoes inherit the Overload Unleash effect",
+          "side": "self",
+          "gate": {
+            "track": "skill",
+            "level": 3
+          },
+          "requires": [],
+          "provides": [],
+          "enhances": "overload.stacks",
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "overload.stacks",
+          "lane": "skill_4",
+          "skill": "Overload Unleash",
+          "kind": "buff",
+          "phrase": "builds ATK SPD and Ultimate DMG with every ally buff, up to 10 stacks",
+          "quote": "Increases ATK SPD by 8% and Ultimate DMG by 2% when gaining a buff from an ally",
+          "side": "self",
+          "gate": null,
+          "requires": [
+            "ally_buff"
+          ],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent",
+            "per": null,
+            "label": "ATK SPD per stack",
+            "points": [
+              {
+                "level": 1,
+                "value": 8
+              },
+              {
+                "level": 2,
+                "value": 12
+              }
+            ]
+          }
+        },
+        {
+          "id": "overload.crack",
+          "lane": "skill_4",
+          "skill": "Overload Unleash",
+          "kind": "damage",
+          "phrase": "turns full stacks into Thundercrack",
+          "quote": "At max stacks, Zeus gains Thundercrack, dealing 30% increased DMG",
+          "side": "self",
+          "gate": null,
+          "requires": [],
+          "provides": [],
+          "enhances": null,
+          "triggeredBy": "overload.stacks",
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent",
+            "per": null,
+            "label": "Thundercrack damage bonus",
+            "points": [
+              {
+                "level": 1,
+                "value": 30
+              },
+              {
+                "level": 4,
+                "value": 50
+              }
+            ]
+          }
+        },
+        {
+          "id": "relic.echo_cast",
+          "lane": "relic",
+          "skill": "Divine Pulse",
+          "kind": "damage",
+          "phrase": "makes every Echo cast Almighty Thunderstrike too",
+          "quote": "all Echoes on the field also cast it, dealing 70% of the original DMG",
+          "side": "enemies",
+          "gate": {
+            "track": "relic",
+            "level": 1
+          },
+          "requires": [
+            "echo"
+          ],
+          "provides": [],
+          "enhances": "thunder.damage",
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": {
+            "unit": "percent",
+            "per": null,
+            "label": "Echo cast damage (% of original)",
+            "points": [
+              {
+                "level": 1,
+                "value": 70
+              },
+              {
+                "level": 3,
+                "value": 100
+              }
+            ]
+          }
+        },
+        {
+          "id": "relic.judgment",
+          "lane": "relic",
+          "skill": "Divine Pulse",
+          "kind": "damage",
+          "phrase": "makes the attack after each normal attack trigger Supreme Judgment",
+          "quote": "After each Normal Attack, the next attack triggers Supreme Judgment",
+          "side": "enemies",
+          "gate": {
+            "track": "relic",
+            "level": 2
+          },
+          "requires": [],
+          "provides": [],
+          "enhances": "judgment.damage",
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        },
+        {
+          "id": "relic.echo_trigger",
+          "lane": "relic",
+          "skill": "Divine Pulse",
+          "kind": "damage",
+          "phrase": "lets Echoes trigger Divine Pulse and Supreme Judgment as well",
+          "quote": "Echoes can also trigger Divine Pulse and Supreme Judgment",
+          "side": "enemies",
+          "gate": {
+            "track": "relic",
+            "level": 4
+          },
+          "requires": [
+            "echo"
+          ],
+          "provides": [],
+          "enhances": "relic.echo_cast",
+          "triggeredBy": null,
+          "passive": false,
+          "onlyTarget": null,
+          "requiresPrior": false,
+          "priorNote": null,
+          "assumption": null,
+          "value": null
+        }
+      ]
+    },
+    "story": [
+      {
+        "id": "stacks",
+        "lane": "skill_4",
+        "title": "When an ally buffs him",
+        "lead": "Each buff an ally gives Zeus adds a stack of Overload Unleash.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "overload.stacks",
+            "text": "builds ATK SPD and Ultimate DMG with every ally buff, up to 10 stacks"
+          }
+        ],
+        "conditional": [
+          {
+            "atom": "overload.crack",
+            "if": "At full stacks",
+            "text": "turns full stacks into Thundercrack"
+          }
+        ],
+        "notes": []
+      },
+      {
+        "id": "ultimate",
+        "lane": "skill_1",
+        "title": "When Almighty Thunderstrike is cast",
+        "lead": "Three strikes hit all units.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "thunder.damage",
+            "text": "strikes all units three times"
+          }
+        ],
+        "conditional": [
+          {
+            "atom": "relic.echo_cast",
+            "if": "Echoes are on the field",
+            "text": "makes every Echo cast Almighty Thunderstrike too"
+          }
+        ],
+        "notes": []
+      },
+      {
+        "id": "echo",
+        "lane": "skill_3",
+        "title": "When a single hit hurts him badly",
+        "lead": "Almighty Advent is where Echoes come from.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "advent.echo",
+            "text": "summons an Echo for 15 s"
+          },
+          {
+            "atom": "advent.blink",
+            "text": "creates an Echo and blinks to the safest ally"
+          }
+        ],
+        "conditional": [
+          {
+            "atom": "advent.inherit",
+            "if": "Skill level 3, Echoes inherit Overload Unleash",
+            "text": "lets Echoes inherit Overload Unleash",
+            "matters": "With Almighty Advent at skill level 3, Echoes join the stacking: they also gain from ally buffs."
+          }
+        ],
+        "notes": []
+      },
+      {
+        "id": "judgment",
+        "lane": "skill_2",
+        "title": "When Supreme Judgment hits",
+        "lead": "A heavy single-target hit.",
+        "tier": "primary",
+        "together": [
+          {
+            "atom": "judgment.damage",
+            "text": "hits the current target hard"
+          }
+        ],
+        "conditional": [
+          {
+            "atom": "judgment.dodge",
+            "if": "Skill level 3",
+            "text": "cannot be dodged",
+            "matters": "Supreme Judgment no longer misses dodging targets."
+          },
+          {
+            "atom": "relic.judgment",
+            "if": "Relic level 2, after a normal attack",
+            "text": "makes the attack after each normal attack trigger Supreme Judgment",
+            "matters": "Supreme Judgment fires more often, without being cast."
+          }
+        ],
+        "notes": []
+      }
+    ],
+    "brings": [
+      {
+        "id": "offense",
+        "title": "Offense",
+        "lanes": [
+          "skill_1",
+          "skill_2"
+        ],
+        "lines": [
+          {
+            "atom": "thunder.damage",
+            "lane": "skill_1",
+            "skill": "Almighty Thunderstrike",
+            "text": "strikes all units three times"
+          },
+          {
+            "atom": "judgment.damage",
+            "lane": "skill_2",
+            "skill": "Supreme Judgment",
+            "text": "hits the current target hard"
+          }
+        ],
+        "more": 6,
+        "atoms": [
+          "thunder.damage",
+          "judgment.damage",
+          "judgment.dodge",
+          "advent.echo",
+          "advent.blink",
+          "relic.echo_cast",
+          "relic.judgment",
+          "relic.echo_trigger"
+        ]
+      }
+    ],
+    "progression": {
+      "tracks": [
+        {
+          "track": "skill",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "track": "relic",
+          "levels": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "track": "skill",
+          "level": 3,
+          "lane": "skill_1",
+          "atom": "thunder.energy",
+          "change": "functional",
+          "text": "starts with 500 energy",
+          "matters": null
+        },
+        {
+          "track": "skill",
+          "level": 3,
+          "lane": "skill_2",
+          "atom": "judgment.dodge",
+          "change": "functional",
+          "text": "cannot be dodged",
+          "matters": "Supreme Judgment no longer misses dodging targets."
+        },
+        {
+          "track": "skill",
+          "level": 3,
+          "lane": "skill_3",
+          "atom": "advent.inherit",
+          "change": "functional",
+          "text": "lets Echoes inherit Overload Unleash",
+          "matters": "With Almighty Advent at skill level 3, Echoes join the stacking: they also gain from ally buffs."
+        },
+        {
+          "track": "relic",
+          "level": 2,
+          "lane": "relic",
+          "atom": "relic.judgment",
+          "change": "functional",
+          "text": "makes the attack after each normal attack trigger Supreme Judgment",
+          "matters": "Supreme Judgment fires more often, without being cast."
+        },
+        {
+          "track": "relic",
+          "level": 4,
+          "lane": "relic",
+          "atom": "relic.echo_trigger",
+          "change": "functional",
+          "text": "lets Echoes trigger Divine Pulse and Supreme Judgment as well",
+          "matters": "Echoes stop being copies of the ultimate only: they also trigger the relic and Supreme Judgment."
+        }
+      ],
+      "numeric": [
+        {
+          "atom": "thunder.damage",
+          "lane": "skill_1",
+          "track": "skill",
+          "label": "Almighty Thunderstrike: damage per strike (% of ATK)",
+          "unit": "percent_atk",
+          "points": [
+            {
+              "level": 1,
+              "value": 120
+            },
+            {
+              "level": 2,
+              "value": 160
+            },
+            {
+              "level": 4,
+              "value": 200
+            }
+          ]
+        },
+        {
+          "atom": "judgment.damage",
+          "lane": "skill_2",
+          "track": "skill",
+          "label": "Supreme Judgment: damage (% of ATK)",
+          "unit": "percent_atk",
+          "points": [
+            {
+              "level": 1,
+              "value": 270
+            },
+            {
+              "level": 2,
+              "value": 300
+            }
+          ]
+        },
+        {
+          "atom": "advent.echo",
+          "lane": "skill_3",
+          "track": "skill",
+          "label": "Almighty Advent: max HP the Echo inherits",
+          "unit": "percent",
+          "points": [
+            {
+              "level": 1,
+              "value": 35
+            },
+            {
+              "level": 2,
+              "value": 50
+            }
+          ]
+        },
+        {
+          "atom": "overload.stacks",
+          "lane": "skill_4",
+          "track": "skill",
+          "label": "Overload Unleash: ATK SPD per stack",
+          "unit": "percent",
+          "points": [
+            {
+              "level": 1,
+              "value": 8
+            },
+            {
+              "level": 2,
+              "value": 12
+            }
+          ]
+        },
+        {
+          "atom": "overload.crack",
+          "lane": "skill_4",
+          "track": "skill",
+          "label": "Overload Unleash: Thundercrack damage bonus",
+          "unit": "percent",
+          "points": [
+            {
+              "level": 1,
+              "value": 30
+            },
+            {
+              "level": 4,
+              "value": 50
+            }
+          ]
+        },
+        {
+          "atom": "relic.echo_cast",
+          "lane": "relic",
+          "track": "relic",
+          "label": "Divine Pulse: Echo cast damage (% of original)",
+          "unit": "percent",
+          "points": [
+            {
+              "level": 1,
+              "value": 70
+            },
+            {
+              "level": 3,
+              "value": 100
+            }
+          ]
+        }
+      ]
+    },
+    "dependencyList": {
+      "enabling": [
+        {
+          "title": "Buffs from allies",
+          "line": "Required for Overload Unleash (buff).",
+          "basis": [
+            "overload.stacks"
+          ]
+        },
+        {
+          "title": "A living Echo",
+          "line": "Required for Divine Pulse (damage).",
+          "basis": [
+            "relic.echo_cast",
+            "relic.echo_trigger"
+          ]
+        }
+      ],
+      "amplifying": [
+        {
+          "title": "ATK",
+          "line": "3 effects are percentages of it: Almighty Thunderstrike, Supreme Judgment and Overload Unleash.",
+          "basis": [
+            "thunder.damage",
+            "judgment.damage",
+            "overload.crack"
+          ]
+        }
+      ],
+      "limiting": []
+    },
+    "statements": [
+      {
+        "id": "s1",
+        "class": "consequence",
+        "text": "3 of Zeus's effects scale with ATK: Almighty Thunderstrike (damage), Supreme Judgment (damage) and Overload Unleash (damage). Anything that raises ATK raises every one of them.",
+        "basis": [
+          "thunder.damage",
+          "judgment.damage",
+          "overload.crack"
+        ],
+        "priority": 1,
+        "short": "Zeus's effects are built on ATK: 3 of them are percentages of it."
+      },
+      {
+        "id": "s2",
+        "class": "consequence",
+        "text": "A living Echo is a precondition. Divine Pulse (damage) only acts on Echoes that are on the field. Almighty Advent supplies it.",
+        "basis": [
+          "relic.echo_cast",
+          "relic.echo_trigger",
+          "advent.echo",
+          "advent.blink"
+        ],
+        "priority": 1,
+        "short": "A living Echo is the hinge of Zeus's kit: 2 effects only act on Echoes that are on the field."
+      },
+      {
+        "id": "s3",
+        "class": "fact",
+        "text": "Almighty Advent can trigger at most once every 20 s.",
+        "basis": [
+          "advent.blink"
+        ],
+        "priority": 2
+      },
+      {
+        "id": "s4",
+        "class": "consequence",
+        "text": "Some levels change what the hero does, not only the numbers: skill level 3: supreme Judgment: cannot be dodged, skill level 3: almighty Advent: lets Echoes inherit Overload Unleash, relic level 2: makes the attack after each normal attack trigger Supreme Judgment and relic level 4: lets Echoes trigger Divine Pulse and Supreme Judgment as well.",
+        "basis": [
+          "judgment.dodge",
+          "advent.inherit",
+          "relic.judgment",
+          "relic.echo_trigger"
+        ],
+        "priority": 1,
+        "short": "Skill level 3 and relic levels 2 and 4 add new behavior, not just values."
+      },
+      {
+        "id": "s5",
+        "class": "fact",
+        "text": "When a single hit deals more than 20% of his max HP, Almighty Advent creates an Echo and blinks to the safest ally.",
+        "basis": [
+          "advent.blink"
+        ],
+        "priority": 2
+      },
+      {
+        "id": "s6",
+        "class": "fact",
+        "text": "When he gains a buff from an ally, Overload Unleash builds ATK SPD and Ultimate DMG with every ally buff, up to 10 stacks.",
+        "basis": [
+          "overload.stacks"
+        ],
+        "priority": 2
+      }
+    ]
+  },
   "meta": {
     "generatedAt": "2026-12-11",
     "sectionHashes": {

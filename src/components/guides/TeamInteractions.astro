@@ -1,0 +1,73 @@
+---
+// Related heroes. Complementary and validated interactions get full entries with the matching skill text. Alternatives are
+// a compact portrait row. Shared or possibly redundant mechanics stay collapsed: they are not a recommendation.
+interface Props { items: any[]; }
+const { items } = Astro.props;
+const R2 = "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev";
+const STATUS: Record<string, string> = { plausible: "Derived from the skill text, not tested", open: "The game text does not settle this", validated: "Seen in recorded fights" };
+const RELATION: Record<string, string> = { complementary: "Complementary mechanics", validated: "Validated interaction", alternative: "Comparable role", shared: "Shared mechanic", redundant: "Possibly redundant", conflict: "Possible conflict" };
+const full = items.filter((i) => ["complementary", "validated"].includes(i.relation));
+const alternatives = items.filter((i) => i.relation === "alternative");
+const overlaps = items.filter((i) => ["shared", "redundant", "conflict"].includes(i.relation));
+const thumb = (id: string) => `${R2}/heroes/thumbs/${id}-96.webp`;
+---
+<div class="gi-team">
+  {full.map((t) => (
+    <article class="gi-interaction">
+      <div class="gi-interaction-text">
+        <span class={`gi-tag gi-tag--rel-${t.relation}`}>{RELATION[t.relation]}</span>
+        <h3>{t.label}</h3>
+        <p>{t.why}</p>
+        <span class="gi-interaction-status">{STATUS[t.status] ?? t.status}</span>
+        {t.conditions.length > 0 && <ul class="gi-conditions">{t.conditions.map((c: string) => <li>{c}</li>)}</ul>}
+      </div>
+      <ul class="gi-portraits">
+        {t.heroes.map((h: any) => (
+          <li><a href={`/heroes/${h.id}`}>
+            <img src={thumb(h.id)} alt="" width="56" height="56" loading="lazy" />
+            <span><strong>{h.name}</strong><em>{h.skill}</em><small>{h.quote}</small></span>
+          </a></li>
+        ))}
+      </ul>
+    </article>
+  ))}
+  {alternatives.map((t) => (
+    <div class="gi-related">
+      <div class="gi-interaction-text">
+        <span class="gi-tag gi-tag--rel-alternative">{RELATION[t.relation]}</span>
+        <h3>{t.label}</h3>
+        <p>{t.why}</p>
+      </div>
+      <ul class="gi-chips">
+        {t.heroes.map((h: any) => (
+          <li><a href={`/heroes/${h.id}`} title={h.quote}>
+            <img src={thumb(h.id)} alt="" width="48" height="48" loading="lazy" />
+            <span><strong>{h.name}</strong><em>{h.skill}</em></span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  {overlaps.length > 0 && (
+    <details class="gi-overlaps">
+      <summary>Overlapping effects with unclear interaction</summary>
+      {overlaps.map((t) => (
+        <div class="gi-related">
+          <div class="gi-interaction-text">
+            <span class={`gi-tag gi-tag--rel-${t.relation}`}>{RELATION[t.relation]}</span>
+            <h3>{t.label}</h3>
+            <p>{t.why}</p>
+          </div>
+          <ul class="gi-chips">
+            {t.heroes.map((h: any) => (
+              <li><a href={`/heroes/${h.id}`} title={h.quote}>
+                <img src={thumb(h.id)} alt="" width="48" height="48" loading="lazy" />
+                <span><strong>{h.name}</strong><em>{h.skill}</em></span>
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </details>
+  )}
+</div>

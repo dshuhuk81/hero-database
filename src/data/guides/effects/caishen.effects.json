@@ -1,0 +1,414 @@
+{
+  "heroId": "caishen",
+  "doc": "Structured reading of the declared skill and relic text; see venus.effects.json for the conventions.",
+  "needs": {
+    "ally_energy": {
+      "name": "Ally energy",
+      "rest": "allies whose energy bar is filling"
+    },
+    "ally_low_hp": {
+      "name": "An ally below 50% HP",
+      "rest": "allies below 50% HP"
+    }
+  },
+  "atoms": [
+    {
+      "id": "rejuv.damage",
+      "source": "skill_1",
+      "quote": "Deals DMG equal to 270% of ATK to a target",
+      "kind": "damage",
+      "target": "a target",
+      "scales": "atk",
+      "phrase": "deals single-target damage",
+      "series": [
+        {
+          "level": 1,
+          "value": 270,
+          "source": "skill_1",
+          "unit": "percent_atk"
+        },
+        {
+          "level": 2,
+          "value": 300,
+          "source": "skill_1.level2",
+          "unit": "percent_atk"
+        },
+        {
+          "level": 4,
+          "value": 330,
+          "source": "skill_1.level4",
+          "unit": "percent_atk"
+        }
+      ],
+      "metric": "damage (% of ATK)"
+    },
+    {
+      "id": "rejuv.energy",
+      "source": "skill_1",
+      "quote": "restores 200 Energy to himself",
+      "kind": "energy",
+      "target": "self",
+      "phrase": "refills his own energy",
+      "series": [
+        {
+          "level": 1,
+          "value": 200,
+          "source": "skill_1",
+          "unit": "energy"
+        },
+        {
+          "level": 3,
+          "value": 300,
+          "source": "skill_1.level3",
+          "unit": "energy"
+        }
+      ],
+      "metric": "energy to himself"
+    },
+    {
+      "id": "riches.energy",
+      "source": "skill_2",
+      "quote": "restores 100 Energy to allies in a large area around him",
+      "kind": "energy",
+      "target": "allies in a large area",
+      "phrase": "restores energy to nearby allies at once",
+      "provides": [
+        "ally_energy"
+      ]
+    },
+    {
+      "id": "riches.regen",
+      "source": "skill_2",
+      "quote": "restores 25 Energy per sec to them for the next 10s",
+      "kind": "energy",
+      "target": "allies in a large area",
+      "per": "second",
+      "duration": 10,
+      "phrase": "keeps feeding them energy every second",
+      "provides": [
+        "ally_energy"
+      ],
+      "series": [
+        {
+          "level": 1,
+          "value": 25,
+          "source": "skill_2",
+          "unit": "energy"
+        },
+        {
+          "level": 2,
+          "value": 30,
+          "source": "skill_2.level2",
+          "unit": "energy"
+        },
+        {
+          "level": 4,
+          "value": 35,
+          "source": "skill_2.level4",
+          "unit": "energy"
+        }
+      ],
+      "metric": "energy per second"
+    },
+    {
+      "id": "riches.atk",
+      "source": "skill_2.level3",
+      "quote": "increases ATK of allies within range by 15% for 5s",
+      "kind": "buff",
+      "target": "allies within range",
+      "duration": 5,
+      "phrase": "raises the ATK of allies in range by 15% for 5 s"
+    },
+    {
+      "id": "star.immunity",
+      "source": "skill_3",
+      "quote": "becomes immune to the DMG and invincible for 2s",
+      "kind": "immunity",
+      "target": "self",
+      "duration": 2,
+      "passive": true,
+      "trigger": "he is about to fall",
+      "phrase": "makes him immune and invincible for 2 s"
+    },
+    {
+      "id": "star.heal",
+      "source": "skill_3.level2",
+      "quote": "restores HP equal to 200% ATK",
+      "kind": "heal",
+      "target": "self",
+      "scales": "atk",
+      "triggered_by": "star.immunity",
+      "phrase": "restores his HP when it triggers",
+      "series": [
+        {
+          "level": 2,
+          "value": 200,
+          "source": "skill_3.level2",
+          "unit": "percent_atk"
+        }
+      ]
+    },
+    {
+      "id": "star.twice",
+      "source": "skill_3.level4",
+      "quote": "The effect now trigger twice",
+      "kind": "extra_trigger",
+      "enhances": "star.immunity",
+      "phrase": "lets the immunity trigger twice instead of once"
+    },
+    {
+      "id": "fortune.heal",
+      "source": "skill_4",
+      "quote": "an Ingot is consumed to restore 25% max HP to that ally",
+      "kind": "heal",
+      "target": "a nearby ally",
+      "scales": "max_hp",
+      "trigger": "a nearby ally's HP drops below 50%",
+      "requires": [
+        "ally_low_hp"
+      ],
+      "phrase": "restores that ally's HP",
+      "series": [
+        {
+          "level": 1,
+          "value": 25,
+          "source": "skill_4",
+          "unit": "percent_max_hp"
+        },
+        {
+          "level": 2,
+          "value": 27,
+          "source": "skill_4.level2",
+          "unit": "percent_max_hp"
+        },
+        {
+          "level": 4,
+          "value": 30,
+          "source": "skill_4.level4",
+          "unit": "percent_max_hp"
+        }
+      ],
+      "metric": "healing (% of max HP)",
+      "limit_text": "Endless Fortune works from Golden Ingots: each use costs an ingot, there is an 8 s cooldown per ally, at most 3 ingots can be held, and the ingots are replenished once all are used."
+    },
+    {
+      "id": "relic.energy",
+      "source": "relic",
+      "quote": "The first time an ally reaches 700 Energy, grants them 300 Energy",
+      "kind": "energy",
+      "target": "the first ally to reach 700 energy",
+      "requires": [
+        "ally_energy"
+      ],
+      "condition": "an ally reaches 700 energy",
+      "phrase": "gives an ally a bonus when their energy first reaches the threshold",
+      "series": [
+        {
+          "level": 1,
+          "value": 300,
+          "source": "relic",
+          "unit": "energy"
+        },
+        {
+          "level": 2,
+          "value": 350,
+          "source": "relic.level2",
+          "unit": "energy"
+        },
+        {
+          "level": 4,
+          "value": 400,
+          "source": "relic.level4",
+          "unit": "energy"
+        }
+      ],
+      "metric": "bonus energy"
+    }
+  ],
+  "relations": [
+    {
+      "from": "riches.energy",
+      "type": "enables",
+      "to": "relic.energy",
+      "why": "energy delivered by Rollin' in Riches moves allies toward the relic's energy threshold"
+    },
+    {
+      "from": "riches.regen",
+      "type": "enables",
+      "to": "relic.energy",
+      "why": "the per-second energy keeps allies climbing toward that threshold"
+    },
+    {
+      "from": "star.immunity",
+      "type": "triggers",
+      "to": "star.heal",
+      "why": "the healing from level 2 comes with the immunity"
+    },
+    {
+      "from": "star.twice",
+      "type": "enhances",
+      "to": "star.immunity",
+      "why": "level 4 lets the immunity trigger twice"
+    }
+  ],
+  "editorial": {
+    "intro": "Caishen is an energy and rescue support. Rollin' in Riches feeds energy to nearby allies at once and every second, Endless Fortune spends Golden Ingots to heal an ally who drops below 50% HP, and Lucky Star Alight keeps him alive once. The relic adds a bonus when an ally's energy first reaches a threshold.",
+    "contribution": "For the team he is energy supply: Rollin' in Riches restores 100 energy at once and 25 per second for 10 s, and Fortune Leverage pays out once an ally reaches 700 energy.",
+    "basis": [
+      "riches.energy",
+      "riches.regen",
+      "relic.energy"
+    ],
+    "title": "The Energy Supporter",
+    "tagline": "Feeds team energy with Rollin' in Riches and rescues allies with Endless Fortune.",
+    "highlights": [
+      {
+        "big": "100",
+        "label": "Energy at once",
+        "text": "Rollin' in Riches, to allies in a large area around him.",
+        "when": "On cast",
+        "basis": [
+          "riches.energy"
+        ]
+      },
+      {
+        "big": "35",
+        "label": "Energy per second",
+        "text": "Rollin' in Riches at skill level 4, for 10 s.",
+        "when": "After the first 100",
+        "basis": [
+          "riches.regen"
+        ]
+      },
+      {
+        "big": "400",
+        "label": "Threshold bonus",
+        "text": "Fortune Leverage at relic level 4, the first time an ally reaches 600 energy.",
+        "when": "Once per ally",
+        "basis": [
+          "relic.energy"
+        ]
+      },
+      {
+        "big": "30%",
+        "label": "Max HP healed per ingot",
+        "text": "Endless Fortune at skill level 4.",
+        "when": "Only for an ally below 50% HP",
+        "basis": [
+          "fortune.heal"
+        ]
+      }
+    ]
+  },
+  "story": [
+    {
+      "id": "energy",
+      "lane": "skill_2",
+      "title": "When Rollin' in Riches is cast",
+      "lead": "Rollin' in Riches is how Caishen feeds the team.",
+      "parallel": [
+        "riches.energy",
+        "riches.regen"
+      ],
+      "conditional": [
+        {
+          "atom": "riches.atk",
+          "if": "Skill level 3"
+        }
+      ]
+    },
+    {
+      "id": "bonus",
+      "lane": "relic",
+      "title": "When an ally's energy reaches the threshold",
+      "lead": "Fortune Leverage grants a bonus the first time an ally reaches the threshold, so the energy from Rollin' in Riches gets them there sooner.",
+      "parallel": [
+        "relic.energy"
+      ],
+      "conditional": []
+    },
+    {
+      "id": "rescue",
+      "lane": "skill_4",
+      "title": "When an ally drops below half HP",
+      "lead": "Endless Fortune spends a Golden Ingot to heal that ally.",
+      "parallel": [
+        "fortune.heal"
+      ],
+      "conditional": []
+    },
+    {
+      "id": "save",
+      "lane": "skill_3",
+      "title": "When Caishen would fall",
+      "lead": "Lucky Star Alight makes him immune and invincible for 2 s, once.",
+      "parallel": [
+        "star.immunity"
+      ],
+      "conditional": [
+        {
+          "atom": "star.heal",
+          "if": "Skill level 2 and above"
+        },
+        {
+          "atom": "star.twice",
+          "if": "Skill level 4"
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "energy_overlap",
+      "title": "Other heroes that give allies energy",
+      "status": "open",
+      "basis": [
+        "riches.energy",
+        "riches.regen"
+      ],
+      "why": "Both feed ally energy, so allies reach the relic threshold sooner. Whether the sources add up or are capped is not stated.",
+      "match": [
+        "restores? \\d+ Energy to (?:the )?(?:an? )?(?:ally|allies|affected|nearest)",
+        "Energy (?:to|for) (?:all )?(?:allies|an ally)"
+      ],
+      "conditions": [
+        "The energy has to reach the same ally"
+      ],
+      "relation": "shared"
+    }
+  ],
+  "explorer": {
+    "lead": "Choose what Caishen casts and what is happening to allies. The effects that apply light up.",
+    "targets": [],
+    "cast": [
+      {
+        "lane": "skill_1",
+        "label": "Cast Golden Rejuvenation"
+      },
+      {
+        "lane": "skill_2",
+        "label": "Cast Rollin' in Riches"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "fall",
+        "label": "Caishen is about to fall",
+        "atoms": [
+          "star.immunity"
+        ]
+      }
+    ],
+    "manual_needs": [
+      "ally_energy"
+    ],
+    "need_labels": {
+      "ally_energy": "An ally's energy is rising",
+      "ally_low_hp": "An ally is below 50% HP"
+    },
+    "defaults": {
+      "skill": 4,
+      "relic": 4
+    }
+  }
+}
