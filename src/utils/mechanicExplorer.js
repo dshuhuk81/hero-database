@@ -85,7 +85,7 @@ function row(e, st, sel, icons, selectedId) {
     (v ? `<b class="mx-val">${esc(v)}</b>` : "") + `</button></li>`;
 }
 
-export function renderEffects(data, states, sel, icons, layout, selectedId) {
+export function renderEffects(data, states, sel, icons, layout, selectedId, showOff = false) {
   const order = { active: 0, unknown: 1, off: 2, locked: 3 };
   const list = (items) => items.map((e) => row(e, states.get(e.id), sel, icons, selectedId)).join("");
   const sorted = (items) => [...items].sort((a, b) => order[states.get(a.id).state] - order[states.get(b.id).state]);
@@ -94,8 +94,13 @@ export function renderEffects(data, states, sel, icons, layout, selectedId) {
     const items = data.effects.filter((e) => e.side === side);
     if (!items.length) return "";
     const head = side === "self" ? `<img class="mx-actor-art" src="${esc(icons.__hero ?? "")}" alt="" width="72" height="72">` : "";
+    const isLive = (e) => ["active", "unknown"].includes(states.get(e.id).state);
     const live = items.filter((e) => states.get(e.id).state === "active").length;
-    return `<section class="mx-actor mx-actor--${side}"><header>${head}<h3>${esc(sides[side])}</h3><span>${live} of ${items.length} apply</span></header><ul>${list(sorted(items))}</ul></section>`;
+    const shown = sorted(items).filter((e) => showOff || isLive(e));
+    const hidden = items.length - items.filter(isLive).length;
+    const toggle = hidden > 0 ? `<button type="button" class="mx-more" data-mx-more aria-pressed="${showOff}">${showOff ? "Hide" : "Show"} ${hidden} inactive</button>` : "";
+    const body = shown.length ? `<ul>${list(shown)}</ul>` : `<p class="mx-none">Nothing applies under these conditions.</p>`;
+    return `<section class="mx-actor mx-actor--${side}"><header>${head}<h3>${esc(sides[side])}</h3><span>${live} of ${items.length} apply</span></header>${body}${toggle}</section>`;
   }).join("");
 }
 

@@ -17,7 +17,7 @@ const payload = JSON.stringify({ data: explorer, icons: allIcons, layout });
   <form class="mx-controls" aria-label="Conditions" onsubmit="return false">
     {explorer.targets.length > 0 && (
       <fieldset>
-        <legend>Target</legend>
+        <legend>Target <small>pick one</small></legend>
         <div class="mx-seg">
           {explorer.targets.map((t: any) => <label><input type="radio" name="target" value={t.id} checked={t.id === sel.target} /><span>{t.label}</span></label>)}
         </div>
@@ -25,7 +25,7 @@ const payload = JSON.stringify({ data: explorer, icons: allIcons, layout });
     )}
     {explorer.casts.length > 0 && (
       <fieldset>
-        <legend>{explorer.hero.name} does</legend>
+        <legend>{explorer.hero.name} does <small>any</small></legend>
         <div class="mx-tog">
           {explorer.casts.map((c: any) => <label><input type="checkbox" data-kind="casts" name={c.lane} /><span>{c.label}</span></label>)}
         </div>
@@ -33,7 +33,7 @@ const payload = JSON.stringify({ data: explorer, icons: allIcons, layout });
     )}
     {(explorer.conditions.length > 0 || explorer.needs.length > 0) && (
       <fieldset>
-        <legend>Situation</legend>
+        <legend>Situation <small>any</small></legend>
         <div class="mx-tog">
           {explorer.conditions.map((c: any) => <label><input type="checkbox" data-kind="conditions" name={c.id} /><span>{c.label}</span></label>)}
           {explorer.needs.map((n: any) => <label><input type="checkbox" data-kind="needs" name={n.id} /><span>{n.label}</span></label>)}
@@ -69,6 +69,7 @@ const payload = JSON.stringify({ data: explorer, icons: allIcons, layout });
     const status = root.querySelector<HTMLElement>("[data-mx-status]")!;
     const resetBtn = root.querySelector<HTMLButtonElement>(".mx-reset")!;
     let selected: string | null = null;
+    let showOff = false;
     const read = () => {
       const sel: any = { target: null, casts: {}, conditions: {}, needs: {}, levels: {} };
       root.querySelectorAll<HTMLInputElement>("input").forEach((i) => {
@@ -81,21 +82,42 @@ const payload = JSON.stringify({ data: explorer, icons: allIcons, layout });
     const draw = () => {
       const sel = read();
       const states = computeStates(data, sel);
-      out.innerHTML = renderEffects(data, states, sel, icons, layout, selected);
+      out.innerHTML = renderEffects(data, states, sel, icons, layout, selected, showOff);
       detail.innerHTML = renderDetail(data, states, selected);
       status.textContent = summarize(data, states);
       resetBtn.hidden = selected === null && JSON.stringify(sel) === base;
     };
     const base = JSON.stringify(read());
     root.addEventListener("change", draw);
+    // The level pickers of the progression section follow the ones here, and the other way round.
+    const mirror = (track: string, value: string, from: HTMLInputElement) => {
+      document.querySelectorAll<HTMLInputElement>(`input[name="level-${track}"], input[name="gi-prog-${track}"]`).forEach((i) => {
+        if (i === from || i.value !== value || i.checked) return;
+        i.checked = true;
+        if (i.name.startsWith("level-")) i.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    };
+    document.addEventListener("change", (ev) => {
+      const i = ev.target as HTMLInputElement;
+      const m = i?.name?.match(/^(?:level-|gi-prog-)(skill|relic)$/);
+      if (m && i.checked) mirror(m[1], i.value, i);
+    });
     root.querySelector("form")!.addEventListener("reset", () => {
       selected = null;
+      showOff = false;
       setTimeout(() => {
         draw();
         root.querySelector<HTMLInputElement>("form input")?.focus();
       });
     });
     out.addEventListener("click", (ev) => {
+      const more = (ev.target as HTMLElement).closest<HTMLElement>("[data-mx-more]");
+      if (more) {
+        showOff = !showOff;
+        draw();
+        out.querySelector<HTMLElement>(`.${more.closest("section")!.className.split(" ").join(".")} [data-mx-more]`)?.focus();
+        return;
+      }
       const b = (ev.target as HTMLElement).closest<HTMLElement>("[data-fx]");
       if (!b) return;
       selected = b.dataset.fx || null;

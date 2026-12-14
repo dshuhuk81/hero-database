@@ -9,12 +9,14 @@ const items = invest ? [
   { label: "Throne Upgrade", value: invest.throne },
 ] : [];
 ---
-<div class="gi-verdict">
-  <div class="gi-verdict-rating">
-    <span class="gi-verdict-label">Our rating</span>
-    {rating ? <span class="rating-badge gi-verdict-tier" data-tier={rating.overall}>{rating.overall}</span> : <strong class="gi-verdict-none">No rating yet</strong>}
-    {rating?.provisional && <span class="gi-verdict-note">Provisional: {rating.rated} of {rating.total} contexts rated</span>}
-  </div>
+<div class={`gi-verdict${rating ? "" : " gi-verdict--unrated"}`}>
+  {rating ? (
+    <div class="gi-verdict-rating">
+      <span class="gi-verdict-label">Our rating</span>
+      <span class="rating-badge gi-verdict-tier" data-tier={rating.overall}>{rating.overall}</span>
+      {rating.provisional && <span class="gi-verdict-note">Provisional: {rating.rated} of {rating.total} contexts rated</span>}
+    </div>
+  ) : null}
   {rating && (
     <ul class="gi-verdict-contexts" aria-label="Rating by context">
       {rating.contexts.map((c) => (
@@ -27,4 +29,5 @@ const items = invest ? [
       {items.map((i) => <div><dt>{i.label}</dt><dd>{i.value}</dd></div>)}
     </dl>
   )}
+  {!rating && <span class="gi-tag gi-verdict-pending">Rating pending</span>}
 </div>
