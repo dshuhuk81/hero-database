@@ -1,11 +1,11 @@
 // Imports the game data the Android agent exports and validates it.
 //   npm run import:game-data [-- --from <dir>]
 // Reads hero_releases.json and events.global.json from <dir> (default: the android repo's
-// out/site_data) and writes them to src/data/generated/. events.kr.json (KR client) is optional. Exits 1 without writing on errors.
+// out/site_data) and writes them to src/data/generated/. events.kr.json (KR client) and team_boss.global.json are optional. Exits 1 without writing on errors.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { applyFirstSeen, validateBosses, validateEventRewards, validateEvents, validateHeroReleases, validateOdyssey } from "./lib/game-data.mjs";
+import { applyFirstSeen, validateBosses, validateEventRewards, validateEvents, validateHeroReleases, validateOdyssey, validateTeamBoss } from "./lib/game-data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fromIndex = process.argv.indexOf("--from");
@@ -34,6 +34,9 @@ const odyssey = existsSync(join(FROM, ODYSSEY)) ? read(ODYSSEY) : null;
 // Optional: bosses.global.json (boss rewards) from export_bosses.py.
 const BOSSES = "bosses.global.json";
 const bosses = existsSync(join(FROM, BOSSES)) ? read(BOSSES) : null;
+// Optional: team_boss.global.json (Team Boss rotation, daily effects, berserk ladder) from export_team_boss.py.
+const TEAM_BOSS = "team_boss.global.json";
+const teamBoss = existsSync(join(FROM, TEAM_BOSS)) ? read(TEAM_BOSS) : null;
 // Optional: event_rewards.global.json (leaderboard rewards) from export_event_rewards.py.
 const EVENT_REWARDS = "event_rewards.global.json";
 const eventRewards = existsSync(join(FROM, EVENT_REWARDS)) ? read(EVENT_REWARDS) : null;
@@ -44,14 +47,18 @@ const heroErrors = validateHeroReleases(heroes);
 const { errors: eventErrors, warnings } = validateEvents(events, knownGameIds);
 const odysseyResult = odyssey ? validateOdyssey(odyssey) : { errors: [], warnings: [] };
 const bossResult = bosses ? validateBosses(bosses) : { errors: [], warnings: [] };
+const teamBossResult = teamBoss
+  ? validateTeamBoss(teamBoss, knownGameIds, new Set(events.events.map((event) => event.id)))
+  : { errors: [], warnings: [] };
 const rewardResult = eventRewards
   ? validateEventRewards(eventRewards, new Set(events.events.map((event) => event.id)))
   : { errors: [], warnings: [] };
 const krResult = krEvents ? validateEvents(krEvents, knownGameIds) : { errors: [], warnings: [] };
-const errors = [...heroErrors, ...eventErrors, ...rewardResult.errors, ...odysseyResult.errors, ...bossResult.errors, ...krResult.errors.map((error) => `kr ${error}`)];
+const errors = [...heroErrors, ...eventErrors, ...rewardResult.errors, ...odysseyResult.errors, ...bossResult.errors, ...teamBossResult.errors, ...krResult.errors.map((error) => `kr ${error}`)];
 // Per-quest/per-reward warnings would flood the log; the summary line from the validator is enough.
 warnings.push(...odysseyResult.warnings.filter((warning) => warning.startsWith("odyssey:")));
 warnings.push(...bossResult.warnings);
+warnings.push(...teamBossResult.warnings);
 warnings.push(...krResult.warnings.map((warning) => `kr ${warning}`));
 warnings.push(...rewardResult.warnings.filter((warning) => !warning.endsWith("no matching event")));
 
@@ -92,6 +99,11 @@ if (odyssey) {
 if (bosses) {
   writeFileSync(join(OUT, BOSSES), JSON.stringify(bosses, null, 2) + "\n");
   console.log(`Imported rewards for ${bosses.bosses.length} boss entries and ${Object.keys(bosses.items).length} items`);
+}
+if (teamBoss) {
+  // Compact: the berserk ladders are number arrays and would blow up when pretty-printed.
+  writeFileSync(join(OUT, TEAM_BOSS), JSON.stringify(teamBoss) + "\n");
+  console.log(`Imported ${teamBoss.phases.length} team boss phases`);
 }
 if (eventRewards) {
   writeFileSync(join(OUT, EVENT_REWARDS), JSON.stringify(eventRewards, null, 2) + "\n");

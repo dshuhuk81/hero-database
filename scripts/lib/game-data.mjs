@@ -156,6 +156,76 @@ export function validateBosses(data) {
   return { errors, warnings };
 }
 
+const TEAM_BOSS_DAYS = 5;
+const TEAM_BOSS_COLUMNS = ["damage", "atkAdd", "armorAdd", "antimagAdd", "damageCounter"];
+const isCount = (value) => Number.isInteger(value) && value >= 0;
+
+// team_boss.global.json from export_team_boss.py: per phase 5 days (boss, daily effect, boss base values,
+// berserk ladder). Placeholder phases (identical boss lists, as the client pre-fills later phases) must not arrive.
+export function validateTeamBoss(data, knownGameIds = null, eventIds = null) {
+  const errors = [];
+  const warnings = [];
+  if (!Array.isArray(data?.phases) || !data.phases.length) {
+    return { errors: ["team boss: phases must be a non-empty array"], warnings };
+  }
+  const seenIds = new Set();
+  let previous = null;
+  for (const [index, phase] of data.phases.entries()) {
+    const where = `team boss phase ${phase.phase ?? index + 1}`;
+    if (phase.phase !== index + 1) errors.push(`${where}: phase numbers must run 1..n in order`);
+    if (seenIds.has(phase.activeId)) errors.push(`${where}: duplicate activeId ${phase.activeId}`);
+    seenIds.add(phase.activeId);
+    if (eventIds && !eventIds.has(phase.activeId)) warnings.push(`${where}: activeId ${phase.activeId} has no matching event`);
+    for (const field of ["start", "end"]) {
+      const value = phase[field];
+      if (value === null || value === undefined) continue;
+      if (!ISO_DATE.test(value)) errors.push(`${where}: ${field} "${value}" is not YYYY-MM-DD`);
+      else if (isPlaceholderDate(value)) errors.push(`${where}: ${field} "${value}" is a placeholder, expected null`);
+    }
+    if (phase.start && phase.end && phase.start > phase.end) errors.push(`${where}: ends before it starts`);
+    if (!Array.isArray(phase.days) || phase.days.length !== TEAM_BOSS_DAYS) {
+      errors.push(`${where}: expected ${TEAM_BOSS_DAYS} days`);
+      continue;
+    }
+    const bossList = phase.days.map((day) => day.bossGameId).join(",");
+    if (previous === bossList) errors.push(`${where}: same boss list as the previous phase (client placeholder?)`);
+    previous = bossList;
+    for (const [dayIndex, day] of phase.days.entries()) {
+      const dayWhere = `${where} day ${day.day}`;
+      if (day.day !== dayIndex + 1) errors.push(`${dayWhere}: days must run 1..${TEAM_BOSS_DAYS} in order`);
+      if (!isCount(day.bossGameId) || !isCount(day.battleId)) errors.push(`${dayWhere}: bossGameId and battleId must be numbers`);
+      else if (knownGameIds && !knownGameIds.has(day.bossGameId)) warnings.push(`${dayWhere}: boss ${day.bossGameId} is not in the hero id mapping`);
+      if (!day.effect?.text || !Array.isArray(day.effect.raceIds) || !day.effect.raceIds.length) {
+        errors.push(`${dayWhere}: effect needs text and raceIds`);
+      }
+      if (day.boss === null || day.boss === undefined) warnings.push(`${dayWhere}: no boss base values`);
+      else if (![day.boss.level, day.boss.evolution, day.boss.hpCoef].every(isCount)) {
+        errors.push(`${dayWhere}: boss level, evolution and hpCoef must be numbers`);
+      }
+      if (JSON.stringify(day.berserkColumns) !== JSON.stringify(TEAM_BOSS_COLUMNS)) {
+        errors.push(`${dayWhere}: berserkColumns must be ${TEAM_BOSS_COLUMNS.join(", ")}`);
+      }
+      if (!Array.isArray(day.berserk) || !day.berserk.length) {
+        errors.push(`${dayWhere}: no berserk levels`);
+        continue;
+      }
+      let last = -1;
+      for (const [levelIndex, row] of day.berserk.entries()) {
+        if (!Array.isArray(row) || row.length !== TEAM_BOSS_COLUMNS.length || !row.every(isCount)) {
+          errors.push(`${dayWhere}: berserk level ${levelIndex + 1} is not ${TEAM_BOSS_COLUMNS.length} non-negative integers`);
+          break;
+        }
+        if (row[0] <= last) {
+          errors.push(`${dayWhere}: berserk level ${levelIndex + 1} threshold does not increase`);
+          break;
+        }
+        last = row[0];
+      }
+    }
+  }
+  return { errors, warnings };
+}
+
 // event_rewards.global.json: rewards per event id (currently leaderboards), item names/icons shared in "items".
 export function validateEventRewards(data, eventIds = null) {
   const errors = [];
