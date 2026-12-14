@@ -33,7 +33,10 @@
   },
   "carnival_sign": {
     "name": "Festival Gift",
-    "textKey": "normal_active_sign"
+    "textKey": "normal_active_sign",
+    "byEventId": {
+      "201501001": "7-Day Radiance"
+    }
   },
   "charge_activity": {
     "name": "Top-Up Event",
@@ -60,7 +63,10 @@
   },
   "mystery_shop": {
     "name": "Mystery Sales",
-    "textKey": "tid#OpenConditionName_20081"
+    "textKey": "tid#OpenConditionName_20081",
+    "byEventId": {
+      "200811001": "Boon of Obsidian"
+    }
   },
   "new_card_push": {
     "name": "New Deity Event",
