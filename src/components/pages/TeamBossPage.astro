@@ -1,0 +1,301 @@
+---
+export const prerender = true;
+
+import Base from "../../layouts/Base.astro";
+import PageHero from "../PageHero.astro";
+import { defaultLocale, type Locale } from "../../i18n/config";
+import { interpolate, pickLang } from "../../i18n/helpers";
+import { teamBossMeta, teamBossPhases } from "../../data/teamBoss";
+import { formatCompact } from "../../utils/bossRewards.js";
+import "../../styles/team-boss.css";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const L = (en: string, de: string, es: string, ru: string, zh: string) => ({ en, de, es, ru, zh });
+
+const copy = {
+  metaTitle: L("Team Boss Schedule and Daily Effects | Motto Immortal", "Team-Boss-Zeitplan und Tageseffekte | Motto Immortal", "Calendario y efectos diarios de Team Boss | Motto Immortal", "Расписание Team Boss и ежедневные эффекты | Motto Immortal", "组队Boss日程与每日效果｜Motto Immortal"),
+  metaDescription: L(
+    "Which boss appears on which day of every Team Boss phase, which factions get the daily Theocracy bonus and how the Berserk ladder scales.",
+    "Welcher Boss an welchem Tag jeder Team-Boss-Phase erscheint, welche Fraktionen den täglichen Theocracy-Bonus erhalten und wie die Berserk-Stufen skalieren.",
+    "Qué jefe aparece cada día de cada fase de Team Boss, qué facciones reciben la bonificación diaria de Theocracy y cómo escala la escalera Berserk.",
+    "Какой босс появляется в какой день каждой фазы Team Boss, какие фракции получают ежедневный бонус Theocracy и как растут уровни Berserk.",
+    "每个组队Boss阶段每天出现的Boss、获得每日神权加成的阵营，以及狂暴阶梯的成长。",
+  ),
+  tag: L("Global schedule", "Globaler Zeitplan", "Calendario global", "Расписание Global", "全球服日程"),
+  headline: L("Team Boss", "Team Boss", "Team Boss", "Team Boss", "组队Boss"),
+  subtitle: L(
+    "Daily boss, daily faction bonus and Berserk ladder for every phase",
+    "Tages-Boss, Fraktionsbonus und Berserk-Stufen für jede Phase",
+    "Jefe diario, bonificación de facción y escalera Berserk de cada fase",
+    "Ежедневный босс, бонус фракции и уровни Berserk для каждой фазы",
+    "每个阶段的每日Boss、阵营加成与狂暴阶梯",
+  ),
+  intro: L(
+    "Up to {n} players fight one boss together and their damage adds up. The boss changes every day of a phase.",
+    "Bis zu {n} Spieler kämpfen gemeinsam gegen einen Boss, ihr Schaden wird summiert. Der Boss wechselt jeden Tag einer Phase.",
+    "Hasta {n} jugadores combaten juntos contra un jefe y sus daños se suman. El jefe cambia cada día de la fase.",
+    "До {n} игроков сражаются с одним боссом вместе, их урон суммируется. Босс меняется каждый день фазы.",
+    "最多{n}名玩家共同挑战一个Boss，伤害会累加。Boss每天更换。",
+  ),
+  helpTitle: L("What is the daily effect?", "Was ist der Tageseffekt?", "¿Qué es el efecto diario?", "Что такое ежедневный эффект?", "什么是每日效果？"),
+  helpEffect: L(
+    "Each day of a phase gives your heroes of the listed factions a bonus in this boss fight, for example Theocracy +300. Heroes of other factions get nothing.",
+    "Jeder Tag einer Phase gibt deinen Helden der genannten Fraktionen in diesem Bosskampf einen Bonus, zum Beispiel Theocracy +300. Helden anderer Fraktionen erhalten nichts.",
+    "Cada día de una fase da a tus héroes de las facciones indicadas una bonificación en este combate, por ejemplo Theocracy +300. Los héroes de otras facciones no reciben nada.",
+    "Каждый день фазы даёт вашим героям указанных фракций бонус в этом бою с боссом, например Theocracy +300. Герои других фракций ничего не получают.",
+    "每个阶段的每一天，会为你所列阵营的英雄在本次Boss战中提供加成，例如神权 +300。其他阵营的英雄没有加成。",
+  ),
+  helpTheocracy: L(
+    "Theocracy: when yours is higher than the target's, the damage you deal to it rises and the damage you take from it falls. The bigger the difference, the stronger the effect.",
+    "Theocracy: Ist dein Wert höher als der des Ziels, steigt dein Schaden gegen es und sinkt der Schaden, den du von ihm erleidest. Je größer der Unterschied, desto stärker der Effekt.",
+    "Theocracy: si el tuyo es mayor que el del objetivo, aumenta el daño que le infliges y disminuye el que recibes de él. Cuanto mayor la diferencia, más fuerte el efecto.",
+    "Theocracy: если ваш показатель выше, чем у цели, ваш урон по ней растёт, а получаемый от неё урон падает. Чем больше разница, тем сильнее эффект.",
+    "神权：当你的神权高于目标时，你对其造成的伤害提高，受到其造成的伤害降低。差值越大，效果越强。",
+  ),
+  phase: L("Phase {n}", "Phase {n}", "Fase {n}", "Фаза {n}", "第{n}阶段"),
+  phasesLabel: L("Phases", "Phasen", "Fases", "Фазы", "阶段"),
+  day: L("Day {n}", "Tag {n}", "Día {n}", "День {n}", "第{n}天"),
+  today: L("Today", "Heute", "Hoy", "Сегодня", "今天"),
+  current: L("Running", "Läuft", "En curso", "Идёт", "进行中"),
+  next: L("Next", "Als Nächstes", "Próxima", "Следующая", "即将开始"),
+  dailyEffect: L("Daily effect", "Tageseffekt", "Efecto diario", "Ежедневный эффект", "每日效果"),
+  effectLine: L(
+    "Allied {factions}: Theocracy +{n}",
+    "Verbündete {factions}: Theocracy +{n}",
+    "{factions} aliados: Theocracy +{n}",
+    "Союзники {factions}: Theocracy +{n}",
+    "己方{factions}：神权 +{n}",
+  ),
+  and: L("and", "und", "y", "и", "和"),
+  boosted: L("Heroes with the bonus", "Helden mit dem Bonus", "Héroes con la bonificación", "Герои с бонусом", "获得加成的英雄"),
+  boss: L("Boss", "Boss", "Jefe", "Босс", "Boss"),
+  bossValues: L("Boss values", "Boss-Werte", "Valores del jefe", "Параметры босса", "Boss数值"),
+  level: L("Level", "Level", "Nivel", "Уровень", "等级"),
+  evolution: L("Evolution", "Evolution", "Evolución", "Эволюция", "进化"),
+  exclusive: L("Exclusive gear", "Exklusiv-Ausrüstung", "Equipo exclusivo", "Экс. снаряжение", "专属装备"),
+  cannotDie: L("Cannot die", "Kann nicht sterben", "No puede morir", "Не может умереть", "无法被击败"),
+  noShield: L("No shields", "Keine Schilde", "Sin escudos", "Без щитов", "无法获得护盾"),
+  berserk: L("Berserk ladder", "Berserk-Stufen", "Escalera Berserk", "Уровни Berserk", "狂暴阶梯"),
+  berserkNote: L(
+    "{levels} levels. The boss gains ATK and defense as the damage bar passes each threshold.",
+    "{levels} Stufen. Der Boss gewinnt ATK und Verteidigung, sobald die Schadensleiste jede Schwelle überschreitet.",
+    "{levels} niveles. El jefe gana ATK y defensa cuando la barra de daño supera cada umbral.",
+    "{levels} уровней. Босс получает АТК и защиту, когда шкала урона проходит каждый порог.",
+    "共{levels}级。伤害条每越过一个阈值，Boss便获得攻击与防御。",
+  ),
+  threshold: L("Damage threshold", "Schadensschwelle", "Umbral de daño", "Порог урона", "伤害阈值"),
+  atk: L("Boss ATK", "Boss-ATK", "ATK del jefe", "АТК босса", "Boss攻击"),
+  armor: L("Armor", "Rüstung", "Armadura", "Броня", "护甲"),
+  magicResist: L("Magic resist", "Magieresistenz", "Resist. mágica", "Сопр. магии", "魔抗"),
+  source: L("Global client data", "Daten des Global-Clients", "Datos del cliente global", "Данные глобального клиента", "全球服数据"),
+  unreleased: L("Not released yet", "Noch nicht veröffentlicht", "Aún no disponible", "Ещё не вышел", "尚未上线"),
+};
+
+const text = Object.fromEntries(Object.entries(copy).map(([key, value]) => [key, pickLang(value, locale)])) as Record<keyof typeof copy, string>;
+const dateFormat = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" });
+const dayFormat = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const formatDate = (iso: string | null, format = dateFormat) => (iso ? format.format(new Date(`${iso}T00:00:00Z`)) : "");
+const formatRange = (start: string | null, end: string | null) => (start && end ? `${formatDate(start)} - ${formatDate(end)}` : "");
+const heroHref = (siteId: string) => (locale === defaultLocale ? `/heroes/${siteId}` : `/${locale}/heroes/${siteId}`);
+const factionClass = (faction: string) => `faction-${faction.toLowerCase()}`;
+const effectLine = (factions: string[], bonus: number | null) =>
+  interpolate(text.effectLine, { factions: factions.join(` ${text.and} `), n: bonus ?? "" });
+
+// Build-time default; the script below switches to the phase that is running when the visitor opens the page.
+const buildDay = new Date().toISOString().slice(0, 10);
+const defaultIndex = Math.max(0, teamBossPhases.findIndex((phase) => (phase.end ?? "") >= buildDay));
+---
+
+<Base title={text.metaTitle} description={text.metaDescription} locale={locale}>
+  <PageHero tag={text.tag} headline={text.headline} subtitle={text.subtitle} locale={locale} />
+
+  <main class="page-wrapper team-boss-page page-content" data-team-boss data-labels-today={text.today} data-labels-current={text.current} data-labels-next={text.next}>
+    <div class="team-boss-overview">
+      <p class="team-boss-intro">{interpolate(text.intro, { n: teamBossMeta.playerCount })}</p>
+      <p class="team-boss-source">{text.source}</p>
+    </div>
+
+    <aside class="team-boss-help" aria-labelledby="team-boss-help-title">
+      <h2 class="team-boss-help-title" id="team-boss-help-title">{text.helpTitle}</h2>
+      <p>{text.helpEffect}</p>
+      <p>{text.helpTheocracy}</p>
+    </aside>
+
+    <div class="team-boss-tabs" role="tablist" aria-label={text.phasesLabel}>
+      {teamBossPhases.map((phase, index) => (
+        <button
+          type="button"
+          role="tab"
+          class:list={["team-boss-tab", { "is-active": index === defaultIndex }]}
+          id={`team-boss-tab-${phase.phase}`}
+          aria-controls={`team-boss-phase-${phase.phase}`}
+          aria-selected={index === defaultIndex ? "true" : "false"}
+          data-phase-tab={phase.phase}
+          data-start={phase.start ?? ""}
+          data-end={phase.end ?? ""}
+        >
+          <span class="team-boss-tab-name">{interpolate(text.phase, { n: phase.phase })}</span>
+          <span class="team-boss-tab-range">{formatRange(phase.start, phase.end)}</span>
+          <span class="team-boss-tab-state" data-phase-state></span>
+        </button>
+      ))}
+    </div>
+
+    {teamBossPhases.map((phase, index) => (
+      <section
+        class="team-boss-phase"
+        id={`team-boss-phase-${phase.phase}`}
+        role="tabpanel"
+        aria-labelledby={`team-boss-tab-${phase.phase}`}
+        data-phase-panel={phase.phase}
+        hidden={index !== defaultIndex}
+      >
+        <div class="team-boss-days">
+          {phase.days.map((day) => (
+            <details class="team-boss-day" data-date={day.date ?? ""}>
+              <summary class="team-boss-day-summary">
+                <span class="team-boss-day-head">
+                  <span class="team-boss-day-num">{interpolate(text.day, { n: day.day })}</span>
+                  <span class="team-boss-day-date">{formatDate(day.date, dayFormat)}</span>
+                  <span class="team-boss-day-flag" data-today-flag></span>
+                </span>
+                <span class="team-boss-boss">
+                  {day.boss?.thumb && <img class="team-boss-portrait" src={day.boss.thumb} alt="" width="64" height="64" loading="lazy" decoding="async" />}
+                  <span class="team-boss-boss-text">
+                    <strong class="team-boss-boss-name">{day.boss?.name ?? `#${day.bossGameId}`}</strong>
+                    {day.boss && <span class:list={["team-boss-boss-meta", factionClass(day.boss.faction)]}>{day.boss.faction} - {day.boss.role}</span>}
+                  </span>
+                </span>
+                <span class="team-boss-effect">
+                  <span class="team-boss-label">{text.dailyEffect}</span>
+                  <span class="team-boss-effect-chips">
+                    {day.factions.map((faction) => <span class:list={["team-boss-chip", factionClass(faction)]}>{faction}</span>)}
+                  </span>
+                  <span class="team-boss-effect-bonus">{day.bonus !== null ? `Theocracy +${day.bonus}` : day.effectText}</span>
+                </span>
+              </summary>
+
+              <div class="team-boss-day-body">
+                <p class="team-boss-effect-line">{effectLine(day.factions, day.bonus)}</p>
+
+                <div class="team-boss-columns">
+                  {day.base && (
+                    <div class="team-boss-block">
+                      <h3 class="team-boss-block-title">{text.bossValues}</h3>
+                      <dl class="team-boss-values">
+                        <div><dt>{text.level}</dt><dd>{day.base.level}</dd></div>
+                        <div><dt>{text.evolution}</dt><dd>{day.base.evolution}</dd></div>
+                        <div><dt>{text.exclusive}</dt><dd>{day.base.exclusiveEquipLevel}</dd></div>
+                      </dl>
+                      {(day.cannotDie || day.noShield) && (
+                        <ul class="team-boss-traits">
+                          {day.cannotDie && <li>{text.cannotDie}</li>}
+                          {day.noShield && <li>{text.noShield}</li>}
+                        </ul>
+                      )}
+                      {day.boss && !day.boss.linked && <p class="team-boss-muted">{text.unreleased}</p>}
+                    </div>
+                  )}
+
+                  <div class="team-boss-block team-boss-block-wide">
+                    <h3 class="team-boss-block-title">{text.berserk}</h3>
+                    <p class="team-boss-muted">{interpolate(text.berserkNote, { levels: day.berserkLevels })}</p>
+                    <div class="team-boss-table-wrap">
+                      <table class="team-boss-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">{text.level}</th>
+                            <th scope="col">{text.threshold}</th>
+                            <th scope="col">{text.atk}</th>
+                            <th scope="col">{text.armor}</th>
+                            <th scope="col">{text.magicResist}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {day.berserk.map((row) => (
+                            <tr>
+                              <th scope="row">{row.level}</th>
+                              <td>{formatCompact(row.damage, 10000)}</td>
+                              <td>+{formatCompact(row.atk, 10000)}</td>
+                              <td>+{formatCompact(row.armor, 10000)}</td>
+                              <td>+{formatCompact(row.magicResist, 10000)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                {day.boosted.length > 0 && (
+                  <div class="team-boss-block">
+                    <h3 class="team-boss-block-title">{text.boosted}</h3>
+                    <ul class="team-boss-heroes">
+                      {day.boosted.map((hero) => (
+                        <li>
+                          <a class="team-boss-hero" href={heroHref(hero.siteId)} title={`${hero.name} (${hero.faction})`}>
+                            {hero.thumb ? <img src={hero.thumb} alt={hero.name} width="48" height="48" loading="lazy" decoding="async" /> : <span>{hero.name}</span>}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>
+
+<script>
+  // Game days change at 08:00 UTC. Pick the phase that is running (or the next one), mark today's day and open it.
+  const root = document.querySelector<HTMLElement>("[data-team-boss]");
+  if (root) {
+    const labels = { today: root.dataset.labelsToday ?? "", current: root.dataset.labelsCurrent ?? "", next: root.dataset.labelsNext ?? "" };
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-phase-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-phase-panel]"));
+    const gameDay = new Date(Date.now() - 8 * 3600 * 1000).toISOString().slice(0, 10);
+
+    const show = (phase: string) => {
+      for (const tab of tabs) {
+        const active = tab.dataset.phaseTab === phase;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      }
+      for (const panel of panels) panel.hidden = panel.dataset.phasePanel !== phase;
+    };
+
+    let running: HTMLButtonElement | undefined;
+    let upcoming: HTMLButtonElement | undefined;
+    for (const tab of tabs) {
+      const { start = "", end = "" } = tab.dataset;
+      const state = tab.querySelector<HTMLElement>("[data-phase-state]");
+      if (start && end && start <= gameDay && gameDay <= end) {
+        running = tab;
+        if (state) state.textContent = labels.current;
+      } else if (start > gameDay && !upcoming) {
+        upcoming = tab;
+        if (state) state.textContent = labels.next;
+      }
+      tab.addEventListener("click", () => show(tab.dataset.phaseTab ?? ""));
+    }
+
+    const initial = running ?? upcoming ?? tabs[tabs.length - 1];
+    if (initial) show(initial.dataset.phaseTab ?? "");
+
+    for (const day of root.querySelectorAll<HTMLDetailsElement>(".team-boss-day")) {
+      if (day.dataset.date !== gameDay) continue;
+      day.classList.add("is-today");
+      day.open = true;
+      const flag = day.querySelector<HTMLElement>("[data-today-flag]");
+      if (flag) flag.textContent = labels.today;
+    }
+  }
+</script>

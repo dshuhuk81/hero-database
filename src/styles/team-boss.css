@@ -1,0 +1,196 @@
+/* Team Boss schedule (/team-boss) */
+
+.team-boss-page { padding-bottom: var(--space-20); }
+
+.team-boss-overview {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.team-boss-intro {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: var(--leading-loose);
+}
+
+.team-boss-source {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+/* Explanation of the daily effect */
+.team-boss-help {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 72ch;
+  margin-bottom: var(--space-8);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--accent-gold-line);
+  border-radius: var(--radius-lg);
+  background: var(--accent-gold-dim);
+}
+
+.team-boss-help-title { margin: 0; color: var(--text-bright); font-size: var(--text-md); }
+.team-boss-help p { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); line-height: var(--leading-normal); }
+
+/* Phase selector */
+.team-boss-tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.team-boss-tabs::-webkit-scrollbar { display: none; }
+
+.team-boss-tab {
+  display: grid;
+  gap: 2px;
+  flex: 0 0 auto;
+  min-width: 128px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.team-boss-tab:hover:not(.is-active) { background: var(--bg-overlay); color: var(--text-bright); }
+
+.team-boss-tab.is-active {
+  border-color: var(--accent-gold-line);
+  background: var(--accent-gold-dim);
+  color: var(--text-bright);
+}
+
+.team-boss-tab-name { font-size: var(--text-sm); font-weight: var(--weight-bold); }
+.team-boss-tab-range { font-size: var(--text-xs); color: var(--text-muted); }
+.team-boss-tab-state { min-height: 1em; font-size: var(--text-2xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--accent-gold); }
+
+/* Days */
+.team-boss-days { display: grid; gap: var(--space-3); }
+
+.team-boss-day {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+}
+
+.team-boss-day.is-today {
+  border-color: var(--accent-gold-line);
+  background: color-mix(in srgb, var(--accent-gold) 5%, var(--bg-surface));
+}
+
+.team-boss-day-summary {
+  display: grid;
+  grid-template-columns: 150px minmax(180px, 1fr) minmax(220px, 1.2fr);
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  cursor: pointer;
+  list-style: none;
+}
+
+.team-boss-day-summary::-webkit-details-marker { display: none; }
+
+.team-boss-day-head { display: grid; gap: 2px; }
+.team-boss-day-num { color: var(--text-bright); font-weight: var(--weight-bold); }
+.team-boss-day-date { color: var(--text-muted); font-size: var(--text-xs); }
+.team-boss-day-flag { min-height: 1em; color: var(--accent-gold); font-size: var(--text-2xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; }
+
+.team-boss-boss { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+
+.team-boss-portrait {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  object-fit: cover;
+}
+
+.team-boss-boss-text { display: grid; gap: 2px; min-width: 0; }
+.team-boss-boss-name { color: var(--text-bright); font-size: var(--text-xl); line-height: var(--leading-tight); }
+.team-boss-boss-meta { font-size: var(--text-xs); color: var(--text-secondary); }
+
+.team-boss-effect { display: grid; gap: var(--space-2); justify-items: start; }
+.team-boss-label { color: var(--text-muted); font-size: var(--text-2xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; }
+.team-boss-effect-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.team-boss-effect-bonus { color: var(--text-bright); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+
+.team-boss-chip {
+  padding: 2px var(--space-3);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+}
+
+/* Faction colors (shared tokens) */
+.faction-hearts { color: var(--guide-accent-hearts); }
+.faction-diamonds { color: var(--guide-accent-diamonds); }
+.faction-clubs { color: var(--guide-accent-clubs); }
+.faction-spades { color: var(--guide-accent-spades); }
+.faction-starglint { color: var(--guide-accent-starglint); }
+
+/* Day details */
+.team-boss-day-body {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  border-top: 1px solid var(--border-faint);
+}
+
+.team-boss-effect-line { margin: 0; color: var(--text-bright); font-weight: var(--weight-semibold); }
+
+.team-boss-columns { display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: var(--space-8); align-items: start; }
+.team-boss-block { display: grid; gap: var(--space-3); min-width: 0; }
+.team-boss-block-title { margin: 0; font-size: var(--text-md); color: var(--text-bright); }
+.team-boss-muted { margin: 0; color: var(--text-muted); font-size: var(--text-sm); line-height: var(--leading-normal); }
+
+.team-boss-values { display: grid; gap: var(--space-2); margin: 0; }
+.team-boss-values div { display: flex; justify-content: space-between; gap: var(--space-4); }
+.team-boss-values dt { color: var(--text-secondary); }
+.team-boss-values dd { margin: 0; color: var(--text-bright); font-weight: var(--weight-bold); }
+
+.team-boss-traits { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.team-boss-traits li {
+  padding: 2px var(--space-3);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.team-boss-table-wrap { overflow-x: auto; }
+.team-boss-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.team-boss-table th,
+.team-boss-table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border-faint); text-align: right; white-space: nowrap; }
+.team-boss-table thead th { color: var(--text-muted); font-size: var(--text-2xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; }
+.team-boss-table tbody th { color: var(--text-bright); font-weight: var(--weight-bold); }
+.team-boss-table th:first-child,
+.team-boss-table td:first-child { text-align: left; }
+
+.team-boss-heroes { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.team-boss-hero { display: block; width: 48px; height: 48px; overflow: hidden; border-radius: var(--radius-md); background: var(--bg-raised); }
+.team-boss-hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 900px) {
+  .team-boss-overview { flex-direction: column; align-items: flex-start; }
+  .team-boss-day-summary { grid-template-columns: 1fr; gap: var(--space-3); }
+  .team-boss-day-head { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: var(--space-3); }
+  .team-boss-columns { grid-template-columns: 1fr; gap: var(--space-5); }
+}
