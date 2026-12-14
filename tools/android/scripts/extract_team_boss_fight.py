@@ -10,7 +10,8 @@ emulator (adb pull from /data/data).
 
 Per fight it writes, below <out>/session_teamboss_<YYYYMMDD>/fight_<HHMMSS>/ (UTC time of the log entry):
   battle_data.json   settlement params, account name, uid and avatar removed
-  summary.json       phase/day/boss, duration, damage per hero (atk = dealt, defense = taken, cure = healed)
+  summary.json       phase/day/boss, duration, damage per hero (atk = dealt, defense = taken, cure = healed);
+                     raw values are x1024, the "...Displayed" fields are what the game shows
 Fights that already exist are skipped, so the script can be run repeatedly. Only the player's own fight is
 in the log (not the teammates').
 
@@ -31,6 +32,9 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+# Battle numbers in the log are fixed point (x1024), e.g. Theocracy 51200 = 50. The game shows value / 1024,
+# and the berserk thresholds in the config are in those displayed units.
+SCALE = 1024
 ADB = str(Path.home() / "Library/Android/sdk/platform-tools/adb")
 DEFAULT_PKG = "com.goatgames.mot.gb.gp"
 REPO = Path(__file__).resolve().parents[3]
@@ -115,6 +119,7 @@ def summarize(timestamp: str, params: dict) -> dict:
             "skills": hero.get("skill", {}),
             "maxHp": stat["curMaxHp"],
             "damageDealt": stat["atk"],
+            "damageDealtDisplayed": stat["atk"] // SCALE,
             "damageShare": round(stat["atk"] / total, 4) if total else 0,
             "damageTaken": stat["defense"],
             "healed": stat["cure"],
@@ -139,6 +144,7 @@ def summarize(timestamp: str, params: dict) -> dict:
             "buffs": boss.get("buffs", []),
         },
         "totalDamage": total,
+        "totalDamageDisplayed": total // SCALE,
         "team": team,
     }
 
@@ -178,9 +184,19 @@ def main() -> None:
     ap.add_argument("--file", type=Path, help="use a local breadcrumbs.json instead of pulling from the emulator")
     ap.add_argument("--out", type=Path, default=REPO / "fights")
     ap.add_argument("--pkg", default=DEFAULT_PKG)
+    ap.add_argument("--resummarize", action="store_true", help="rebuild summary.json of all saved fights from their battle_data.json")
     ap.add_argument("--watch", action="store_true", help="poll the emulator until Ctrl-C and save fights as they appear")
     ap.add_argument("--interval", type=float, default=3.0, help="seconds between polls in --watch mode")
     args = ap.parse_args()
+
+    if args.resummarize:
+        for data_file in sorted(args.out.glob("session_teamboss_*/fight_*/battle_data.json")):
+            params = json.loads(data_file.read_text(encoding="utf-8"))
+            old = data_file.with_name("summary.json")
+            timestamp = json.loads(old.read_text(encoding="utf-8"))["timestamp"] if old.exists() else ""
+            old.write_text(json.dumps(summarize(timestamp, params), indent=1), encoding="utf-8")
+            print(f"rebuilt {old}")
+        return
 
     if args.watch:
         if args.file:

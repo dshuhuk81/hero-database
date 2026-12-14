@@ -67,6 +67,7 @@ class TeamBossFightTests(unittest.TestCase):
             self.assertNotIn(NAME, text)
             summary = json.loads((folder / "summary.json").read_text())
             self.assertEqual(summary["totalDamage"], 1000)
+            self.assertEqual(summary["totalDamageDisplayed"], 0)  # 1000 // 1024
             self.assertEqual(summary["team"][0]["damageShare"], 0.9)
             self.assertEqual(summary["boss"]["heroGameId"], 2005)
             self.assertEqual((summary["activeId"], summary["day"]), (201300004, 4))
