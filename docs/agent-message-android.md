@@ -14,3 +14,13 @@ Danach bitte:
 5. In `events.global.json` bei jedem Event, dessen `label` aus einer Schablone abgeleitet ist (siehe `events.global.report.json`), zusätzlich `"derivedLabel": true` setzen. Die Event-Seite zeigt dafür einen Hinweis.
 
 Stand der Seite: Der Import hat 76 Helden und 156 Events fehlerfrei übernommen (`node --test tests/game-data.test.mjs` prüft das Schema).
+6. **Ingame-Eventnamen (Anzeige im Frontend).** Viele Event-Labels sind abgeleitet (`derivedLabel: true`, z. B. `treasure_hunt`, `team_boss`, `rerun_card_push`, `lucky_pin`, `skin_discount`, `splendor`; `active_20109` heisst nur "Event · 201090001"). Die Seite soll die Namen zeigen, wie sie im Global-Client heissen. Die Erhebung (`label`, `series`, `family` in `events.global.json`) bleibt unveraendert, sie braucht weiter die bisherigen Bezeichnungen.
+   Bitte die englischen UI-Titel (`tid#ActiveName...` o. ae.) aus den Global-Client-Texten ziehen (die Kopfzeile von `export_events.py` sagt, sie seien offline nicht verfuegbar; bitte pruefen, ob sie in den gepullten Paketen / der Text-Config von EN-Global liegen). Ergebnis: `out/site_data/event_names.global.json`, ein Eintrag pro `series` (alle 23 aus dem aktuellen Export):
+   ```json
+   { "treasure_hunt": { "name": "<Ingame-Name>", "textKey": "<Schluessel im Client>" } }
+   ```
+   - Nur Namen aufnehmen, die der Client wirklich liefert. Wo kein Text gefunden wird: `"name": null` und kurz im Report vermerken, nichts raten oder uebersetzen.
+   - Wo der Name pro Event variiert (z. B. `carnival_sign`: "Login Carnival" vs "7-Day Radiance", `active_20109`, `active_gem_creation`, `black_friday_chain_gift`, `seawar`), zusaetzlich `"byEventId": { "<id>": "<Name>" }`.
+   - Hero- und Phasen-Zusaetze ("· Phase 2", "· Nuwa") bitte NICHT in den Namen schreiben; die haengt die Seite selbst an.
+   - Optional, falls der Client sie hat: Namen in DE/ES/RU/ZH als `"names": { "de": "...", ... }`.
+   Das Repo liest die Datei danach ueber den Import (`src/data/eventDisplayNames.json`).

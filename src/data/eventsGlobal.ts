@@ -2,12 +2,17 @@
 // imported with `npm run import:game-data`; do not edit src/data/generated/ by hand.
 import eventData from "./generated/events.global.json";
 import heroData from "./generated/hero_releases.json";
+import displayNames from "./eventDisplayNames.json";
+import { resolveEventLabel } from "../utils/eventDisplayName.js";
 
 export type GlobalEventCategory = "banners" | "events" | "leaderboards" | "recurring" | "offers";
 
 export interface GlobalEvent {
   id: number;
+  /** Name shown in the frontend: the ingame name from eventDisplayNames.json, else the collected label. */
   label: string;
+  /** Label as collected from the client export; internal, used for matching. */
+  sourceLabel: string;
   family: string;
   series: string;
   start: string;
@@ -31,7 +36,9 @@ export const globalEventsMeta = {
 
 const heroNames = new Map(heroData.heroes.map((hero) => [hero.gameId, hero.name]));
 
-export const globalEvents: GlobalEvent[] = (eventData.events as GlobalEvent[]).map((event) => ({
+export const globalEvents: GlobalEvent[] = (eventData.events as Omit<GlobalEvent, "sourceLabel">[]).map((event) => ({
   ...event,
+  sourceLabel: event.label,
+  label: resolveEventLabel(event, displayNames),
   hero: event.heroGameId === undefined ? undefined : (heroNames.get(event.heroGameId) ?? undefined),
 }));
