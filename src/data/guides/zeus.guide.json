@@ -396,7 +396,45 @@
       "overall": "A",
       "provisional": false,
       "rated": 6,
-      "total": 6
+      "total": 6,
+      "contexts": [
+        {
+          "key": "pveearly",
+          "group": "PvE",
+          "label": "Early",
+          "tier": "C"
+        },
+        {
+          "key": "pvemidgame",
+          "group": "PvE",
+          "label": "Midgame",
+          "tier": "S"
+        },
+        {
+          "key": "pveendgame",
+          "group": "PvE",
+          "label": "Endgame",
+          "tier": "S"
+        },
+        {
+          "key": "pvpearly",
+          "group": "PvP",
+          "label": "Early",
+          "tier": "C"
+        },
+        {
+          "key": "pvpmidgame",
+          "group": "PvP",
+          "label": "Midgame",
+          "tier": "A"
+        },
+        {
+          "key": "pvpendgame",
+          "group": "PvP",
+          "label": "Endgame",
+          "tier": "S"
+        }
+      ]
     },
     "invest": {
       "relicMin": 10,

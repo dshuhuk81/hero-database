@@ -1,6 +1,9 @@
 // Verdict block of a guide: the site's own rating and investment advice for one hero, copied from the central
 // rating data. Nothing is written or judged here; missing data stays missing (null), never a guess.
-import { calculateOverall } from "../../src/data/ratings/ratingSystem.js";
+import { calculateOverall, RATING_FACTORS } from "../../src/data/ratings/ratingSystem.js";
+
+// A tier is copied only when it is a known one; anything else stays empty.
+const knownTier = (t) => (["D", "C", "B", "A", "S", "S+"].includes(t) ? t : null);
 
 const count = (value) => {
   const n = Number(value);
@@ -19,6 +22,7 @@ export function buildVerdict({ rating = null, invest = null } = {}) {
       provisional: !overall.complete,
       rated: overall.ratedFields,
       total: overall.totalFields,
+      contexts: RATING_FACTORS.map(({ key, group, label }) => ({ key, group, label, tier: knownTier(rating[key]) })),
       ...(overall.adjustment ? { adjustment: overall.adjustment, reason: overall.reason } : {}),
     } : null,
     invest: invest ? { relicMin: count(invest.relicMin), relicRec: count(invest.relicRec), throne: count(invest.throne) } : null,

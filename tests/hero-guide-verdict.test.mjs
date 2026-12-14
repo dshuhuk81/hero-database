@@ -23,10 +23,13 @@ test("investment without a rating keeps the rating empty instead of guessing", (
 });
 
 test("a complete rating is final, a partial one is marked provisional with its counts", () => {
-  assert.deepEqual(buildVerdict({ rating: SIX }).rating, { overall: "S", provisional: false, rated: 6, total: 6 });
+  const full = buildVerdict({ rating: SIX }).rating;
+  assert.deepEqual([full.overall, full.provisional, full.rated, full.total], ["S", false, 6, 6]);
+  assert.deepEqual(full.contexts.map((c) => c.tier), ["S", "S", "S", "S", "S", "S"]);
   const partial = buildVerdict({ rating: { pveearly: "A", pvemidgame: "A" } }).rating;
   assert.equal(partial.provisional, true);
   assert.deepEqual([partial.rated, partial.total], [2, 6]);
+  assert.deepEqual(partial.contexts.map((c) => c.tier), ["A", "A", null, null, null, null]);
 });
 
 test("an overall adjustment carries its reason", () => {
