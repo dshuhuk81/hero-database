@@ -79,18 +79,26 @@ const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const highlight = (text: string) => escapeHtml(text).replace(/(\d+(?:[.,]\d+)?%?)/g, '<span class="num">$1</span>');
 const plainZh = (text: string) => text.replace(/<\/?color[^>]*>/g, "");
+// Original text of the source client: Korean for KR-only heroes, Chinese for CN previews.
+const isKr = preview.source.client === "kr";
+const originalLang = isKr ? "ko" : "zh-CN";
+const originalLabel = isKr ? "Korean original" : "Chinese original";
+const orig = <T extends { zh?: any; ko?: any }>(item: T) => (isKr ? item.ko : item.zh);
 
 const relic = preview.relic?.en ? preview.relic : null;
 const relicIcon = `${R2}/skills/${encodeURIComponent(hero.id)}_relic.webp?v=${IMG_VERSION}`;
 
 const sourceNote = preview.enSource === "global-client"
   ? "English text from the Global client."
-  : "English text translated from the CN original.";
+  : preview.enSource === "translated-from-kr"
+    ? "English text translated from the KR original."
+    : "English text translated from the CN original.";
+const clientNote = isKr ? "the Korean client" : "the Chinese client";
 ---
 
 <Base
-  title={`${hero.name} (Preview) | Motto Immortal Hero Database`}
-  description={`Preview of ${hero.name}: attributes and skills from the Chinese client. Not final, Global values can differ.`}
+  title={`${hero.name} (${isKr ? "KR client" : "Preview"}) | Motto Immortal Hero Database`}
+  description={`Preview of ${hero.name}: attributes and skills from ${clientNote}. Not final, Global values can differ.`}
   image={portrait}
 >
   <main class="uh-stage" data-uh-stage>
@@ -107,12 +115,13 @@ const sourceNote = preview.enSource === "global-client"
     <header class="uh-top">
       <a class="uh-back" href="/banners" aria-label="Back to banners"><span aria-hidden="true">&larr;</span><span class="uh-back-text">Banners</span></a>
       <div class="uh-title">
-        <h1 class="uh-name">{hero.name}</h1>
+        <h1 class="uh-name">{hero.name}{preview.koName && <span class="uh-name-ko" lang="ko"> {preview.koName}</span>}</h1>
         <div class="uh-badges">
           {[["factions", hero.faction], ["classes", hero.class], ["roles", hero.role]].filter(([, value]) => value).map(([type, value]) => (
             <span class="uh-hex"><img src={icon(type, value)!} alt={value} title={value} width="26" height="26" /></span>
           ))}
           <span class="uh-preview-pill">Preview</span>
+          {isKr && <span class="uh-client-pill" title="This hero exists only in the Korean game client so far">KR client</span>}
         </div>
       </div>
     </header>
@@ -137,10 +146,10 @@ const sourceNote = preview.enSource === "global-client"
               ))}
             </ul>
             <details class="uh-original">
-              <summary>Chinese original</summary>
-              <p lang="zh-CN"><strong>{skill.zh.name}</strong></p>
-              <p lang="zh-CN">{plainZh(skill.zh.description)}</p>
-              {skill.upgrades.map((upgrade) => <p lang="zh-CN">{plainZh(upgrade.zh)}</p>)}
+              <summary>{originalLabel}</summary>
+              <p lang={originalLang}><strong>{orig(skill).name}</strong></p>
+              <p lang={originalLang}>{plainZh(orig(skill).description)}</p>
+              {skill.upgrades.map((upgrade) => <p lang={originalLang}>{plainZh(orig(upgrade))}</p>)}
             </details>
             <p class="uh-panel-note">{sourceNote} Preview, not final.</p>
           </article>
@@ -159,9 +168,9 @@ const sourceNote = preview.enSource === "global-client"
               ))}
             </ul>
             <details class="uh-original">
-              <summary>Chinese original</summary>
-              <p lang="zh-CN"><strong>{relic.zh.name}</strong> · {relic.zh.skillName}</p>
-              {relic.levels.map((level) => <p lang="zh-CN">{level.level}: {plainZh(level.zh)}</p>)}
+              <summary>{originalLabel}</summary>
+              <p lang={originalLang}><strong>{orig(relic).name}</strong> · {orig(relic).skillName}</p>
+              {relic.levels.map((level) => <p lang={originalLang}>{level.level}: {plainZh(orig(level))}</p>)}
             </details>
             <p class="uh-panel-note">{sourceNote} Each level unlocks its own effect. Preview, not final.</p>
           </article>

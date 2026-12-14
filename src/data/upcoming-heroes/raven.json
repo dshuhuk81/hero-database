@@ -1,0 +1,203 @@
+{
+  "id": "raven",
+  "gameId": 3016,
+  "source": {
+    "client": "kr",
+    "pull": "20261214_kr"
+  },
+  "koName": "레이븐",
+  "attrBase": {
+    "901": 106.6,
+    "902": 1040,
+    "904": 0.1,
+    "905": 0,
+    "906": 0.06,
+    "907": 0,
+    "914": 260,
+    "921": 0.4,
+    "928": 0,
+    "941": 22.8,
+    "942": 22.8
+  },
+  "stats": {
+    "atk": 205071,
+    "hp": 2000696,
+    "armor": 43861,
+    "magicRes": 43861,
+    "dodgeRate": 10.0,
+    "hitBonus": 0,
+    "critRate": 6.0,
+    "critRes": 0,
+    "healEff": 0
+  },
+  "skills": [
+    {
+      "slot": 1,
+      "kind": "ultimate",
+      "ko": {
+        "name": "파멸의 까마귀들",
+        "description": "까마귀 떼로 변해 가장 허약한 적을 <color=#02ff00>5</color>초 동안 뒤덮어, 매초 공격력의 <color=#02ff00>80%</color>만큼 피해를 주고, 매회 대상의 공격력, 방어력 및 마법 저항력의 <color=#02ff00>5%</color>를 흡수합니다(매회 흡수 한도는 자신의 공격력, 방어력 및 마법 저항력의 <color=#02ff00>20%</color>를 초과하지 않음). 흡수한 능력치는 <color=#02ff00>8</color>초 동안 유지되며, 이후 적의 뒤에서 공격력의 <color=#02ff00>400%</color>만큼 피해를 주고, 입힌 피해의 <color=#02ff00>100%</color>만큼 자신의 생명력을 회복합니다."
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "ko": "레벨 2: 적을 뒤덮는 동안 매회 피해가 공격력의 <color=#02ff00>100%</color>로 증가",
+          "en": "While engulfing, each hit deals 100% ATK as DMG."
+        },
+        {
+          "level": 3,
+          "ko": "레벨 3: 적의 뒤에서 입히는 피해가 공격력의 <color=#02ff00>500%</color>로 증가",
+          "en": "The strike from behind deals 500% ATK as DMG."
+        },
+        {
+          "level": 4,
+          "ko": "레벨 4: 적을 뒤덮는 동안 피해를 줄 때마다 대상의 공격력, 방어력 및 마법 저항력의 <color=#02ff00>6%</color>를 흡수하며, 1회 흡수 한도는 자신의 공격력, 방어력 및 마법 저항력의 <color=#02ff00>25%</color>를 초과하지 않음",
+          "en": "While engulfing, each hit absorbs 6% of the target's ATK, Armor and Magic Res; each absorption is capped at 25% of her own ATK, Armor and Magic Res."
+        }
+      ],
+      "en": {
+        "name": "Ravens of Ruin",
+        "description": "Turns into a flock of ravens and engulfs the weakest enemy for 5s, dealing 80% ATK as DMG every second and absorbing 5% of the target's ATK, Armor and Magic Res with each hit (each absorption is capped at 20% of her own ATK, Armor and Magic Res). Absorbed stats last 8s, after which she strikes from behind the enemy for 400% ATK as DMG and heals herself for 100% of the damage dealt."
+      }
+    },
+    {
+      "slot": 2,
+      "kind": "skill",
+      "ko": {
+        "name": "혼을 쫓는 까마귀 떼",
+        "description": "공격력이 가장 높은 적을 지정한 뒤 까마귀 떼로 변해 전장을 가로질러 해당 적의 뒤로 이동합니다. 경로상의 적에게 공격력의 <color=#02ff00>120%</color>만큼 피해를 주고, 지정한 적에게는 공격력의 <color=#02ff00>250%</color>만큼 추가 피해를 주며 <color=#02ff00>2</color>초 동안 기절시킵니다. 동시에 대상 공격력의 <color=#02ff00>20%</color>(최대 자신의 공격력의 <color=#02ff00>50%</color>)와 에너지 <color=#02ff00>100</color>을 흡수하며, <color=#02ff00>8</color>초 동안 유지됩니다."
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "ko": "레벨 2: 경로에 있는 적에게 입히는 피해가 공격력의 <color=#02ff00>150%</color>로 증가하고, 잠금한 적에게 입히는 피해가 공격력의 <color=#02ff00>300%</color>로 증가",
+          "en": "Enemies on the path take 150% ATK as DMG; the targeted enemy takes 300% ATK as DMG."
+        },
+        {
+          "level": 3,
+          "ko": "레벨 3: 대상 공격력의 <color=#02ff00>30%</color>를 흡수하며(최대 자신의 공격력의 <color=#02ff00>80%</color>를 초과하지 않음), <color=#02ff00>8</color>초 동안 유지",
+          "en": "Absorbs 30% of the target's ATK (up to 80% of her own ATK), lasting 8s."
+        },
+        {
+          "level": 4,
+          "ko": "레벨 4: 대상의 에너지를 <color=#02ff00>200</color> 흡수합니다.",
+          "en": "Absorbs 200 Energy from the target."
+        }
+      ],
+      "en": {
+        "name": "Soul-Chasing Ravens",
+        "description": "Targets the enemy with the highest ATK, then turns into a flock of ravens, crosses the battlefield and moves behind that enemy. Enemies on the path take 120% ATK as DMG; the targeted enemy takes an additional 250% ATK as DMG and is stunned for 2s. At the same time absorbs 20% of the target's ATK (up to 50% of her own ATK) and 100 Energy, lasting 8s."
+      }
+    },
+    {
+      "slot": 3,
+      "kind": "skill",
+      "ko": {
+        "name": "검은 깃털의 대리 희생",
+        "description": "최대 생명력을 <color=#02ff00>40%</color> 잃을 때마다 까마귀 떼로 변해 타겟 불가 상태에 진입하며, 이후 가장 허약한 적의 뒤에 나타나 공격력의 <color=#02ff00>220%</color>에 해당하는 피해를 주고, 입힌 피해의 <color=#02ff00>100%</color>를 자신의 생명력으로 전환, 해당 효과는 <color=#02ff00>18</color>초 내에 최대 1회만 발동 가능"
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "ko": "레벨 2: 입히는 피해가 공격력의 <color=#02ff00>270%</color>로 증가",
+          "en": "Damage dealt increases to 270% ATK."
+        },
+        {
+          "level": 3,
+          "ko": "레벨 3: 목표의 생명력이 <color=#02ff00>50%</color> 미만일 경우, 입히는 피해가 <color=#02ff00>40%</color> 증가",
+          "en": "If the target's HP is below 50%, damage dealt increases by 40%."
+        },
+        {
+          "level": 4,
+          "ko": "레벨 4: 해당 효과는 <color=#02ff00>14</color>초 내에 최대 1회만 발동 가능",
+          "en": "Can trigger at most once every 14s."
+        }
+      ],
+      "en": {
+        "name": "Vicarious Sacrifice of Black Feathers",
+        "description": "Each time she loses 40% of Max HP, she turns into a flock of ravens and becomes untargetable, then appears behind the weakest enemy and deals 220% ATK as DMG, converting 100% of the damage dealt into her own HP. Can trigger at most once every 18s."
+      }
+    },
+    {
+      "slot": 4,
+      "kind": "skill",
+      "ko": {
+        "name": "검은 깃털의 침식 지대",
+        "description": "까마귀 떼를 소환하여 <color=#02ff00>8</color>초 동안 자신을 감싸고, 매초 주변 적에게 공격력의 <color=#02ff00>60%</color>만큼 피해를 주며, 입힌 피해의 <color=#02ff00>50%</color>를 자신의 생명력으로 전환합니다. 적이 까마귀 떼 안에 <color=#02ff00>1</color>초 머물 때마다 받는 피해가 <color=#02ff00>5%</color> 증가하며, 최대 <color=#02ff00>5</color>중첩됩니다."
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "ko": "레벨 2: 매초 피해가 공격력의 <color=#02ff00>70%</color>로 증가",
+          "en": "Damage per second increases to 70% ATK."
+        },
+        {
+          "level": 3,
+          "ko": "레벨 3: 적이 까마귀 떼에 <color=#02ff00>1</color>초 머무를 때마다 받는 피해가 <color=#02ff00>6%</color> 증가",
+          "en": "Each 1s an enemy stays within the flock increases the damage it takes by 6%."
+        },
+        {
+          "level": 4,
+          "ko": "레벨 4: 매초 피해가 공격력의 <color=#02ff00>80%</color>로 증가",
+          "en": "Damage per second increases to 80% ATK."
+        }
+      ],
+      "en": {
+        "name": "Black Feather Erosion Zone",
+        "description": "Summons a flock of ravens that surrounds her for 8s, dealing 60% ATK as DMG to nearby enemies every second and converting 50% of the damage dealt into her own HP. For every 1s an enemy stays within the flock, it takes 5% more damage, stacking up to 5 times."
+      }
+    },
+    {
+      "slot": 5,
+      "kind": "basic",
+      "ko": {
+        "name": "레이븐 일반 공격",
+        "description": "일반 공격"
+      },
+      "upgrades": []
+    }
+  ],
+  "art": {
+    "skillIcons": {
+      "1": "A_UI_Hero_YaNv_Skill03",
+      "2": "A_UI_Hero_YaNv_Skill01",
+      "3": "A_UI_Hero_YaNv_Skill02",
+      "4": "A_UI_Hero_YaNv_Skill04"
+    },
+    "detailBackground": "A_UI_HeroDevelop_CharacterBase_Bg",
+    "relicIcon": "A_UI_Hero_YaNv_Skill06"
+  },
+  "relic": {
+    "ko": {
+      "name": "까마귀의 그림자",
+      "skillName": "생명 강탈"
+    },
+    "levels": [
+      {
+        "level": 1,
+        "ko": "레이븐이 흡수한 공격력, 방어력 및 마법 저항력이 유지되는 동안 대상이 사망하면, 흡수한 능력치가 영구 효과로 전환되며, 최대 자신의 공격력, 방어력 및 마법 저항력의 <color=#02ff00>125%</color>까지 흡수합니다.",
+        "en": "While the ATK, Armor and Magic Res absorbed by Raven last, if the target dies, the absorbed stats become permanent, up to 125% of her own ATK, Armor and Magic Res."
+      },
+      {
+        "level": 2,
+        "ko": "처치 관여 시 즉시 가장 허약한 적에게 [혼을 쫓는 까마귀 떼] 1회 발동",
+        "en": "When she takes part in a kill, immediately casts [Soul-Chasing Ravens] once on the weakest enemy."
+      },
+      {
+        "level": 3,
+        "ko": "최대 자신의 공격력, 방어력 및 마법 저항력의 <color=#02ff00>200%</color>까지 영구적으로 흡수합니다.",
+        "en": "Permanently absorbs up to 200% of her own ATK, Armor and Magic Res."
+      },
+      {
+        "level": 4,
+        "ko": "적의 능력치를 영구적으로 흡수할 때마다 자신의 에너지를 <color=#02ff00>200</color> 회복합니다.",
+        "en": "Each time she permanently absorbs enemy stats, she restores 200 Energy."
+      }
+    ],
+    "en": {
+      "name": "Shadow of the Raven",
+      "skillName": "Life Plunder"
+    }
+  },
+  "enSource": "translated-from-kr"
+}
