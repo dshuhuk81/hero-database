@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T07:19:11Z",
+  "generatedAt": "2026-12-15T08:42:10Z",
   "client": "GLOBAL",
   "events": [
     {
@@ -985,17 +985,6 @@
       "category": "leaderboards"
     },
     {
-      "id": 201110003,
-      "label": "Totem Rank · Phase 3",
-      "family": "Leaderboard",
-      "series": "active_rank3",
-      "start": "2026-11-04",
-      "end": "2026-11-10",
-      "category": "leaderboards",
-      "derivedLabel": true,
-      "firstSeen": "2026-11-25"
-    },
-    {
       "id": 201250002,
       "label": "Choice Gift Pack · Phase 2",
       "family": "Gift",
@@ -1108,6 +1097,17 @@
       "category": "banners",
       "derivedLabel": true,
       "heroGameId": 3007
+    },
+    {
+      "id": 201110003,
+      "label": "Totem Rank · Phase 3",
+      "family": "Leaderboard",
+      "series": "active_rank3",
+      "start": "2026-11-25",
+      "end": "2026-12-01",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-11-25"
     },
     {
       "id": 201250003,
@@ -1424,6 +1424,83 @@
       "firstSeen": "2026-11-25"
     },
     {
+      "id": 200790005,
+      "label": "Obsidian Festival",
+      "family": "Featured Event",
+      "series": "black_friday",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
+      "id": 200891003,
+      "label": "Recharge Event · Phase 1003",
+      "family": "Recharge",
+      "series": "charge_activity",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "category": "offers",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
+      "id": 201130003,
+      "label": "Relic Awakening Rank · Phase 3",
+      "family": "Leaderboard",
+      "series": "active_rank5",
+      "start": "2026-12-23",
+      "end": "2026-12-29",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
+      "id": 201491001,
+      "label": "Event · 201491001",
+      "family": "GetPriceCutSystemTag",
+      "series": "active_20149",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
+      "id": 201521001,
+      "label": "Event · 201521001",
+      "family": "Event",
+      "series": "active_20152",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
+      "id": 201571002,
+      "label": "Monthly Treasure Hunt",
+      "family": "Treasure Hunt",
+      "series": "monthly_treasure_hunt",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "category": "recurring",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
+      "id": 201501002,
+      "label": "Login Carnival",
+      "family": "Login",
+      "series": "carnival_sign",
+      "start": "2026-12-24",
+      "end": "2026-12-30",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
       "id": 200560036,
       "label": "Treasure Hunt · Phase 36",
       "family": "Treasure Hunt",
@@ -1500,6 +1577,17 @@
       "firstSeen": "2026-11-25"
     },
     {
+      "id": 201501003,
+      "label": "Login Carnival",
+      "family": "Login",
+      "series": "carnival_sign",
+      "start": "2026-12-31",
+      "end": "2027-01-06",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
       "id": 200560037,
       "label": "Treasure Hunt · Phase 37",
       "family": "Treasure Hunt",
@@ -1573,6 +1661,17 @@
       "derivedLabel": true,
       "heroGameId": 1013,
       "firstSeen": "2026-11-25"
+    },
+    {
+      "id": 201130004,
+      "label": "Relic Awakening Rank · Phase 4",
+      "family": "Leaderboard",
+      "series": "active_rank5",
+      "start": "2027-01-13",
+      "end": "2027-01-19",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
     },
     {
       "id": 200560039,
@@ -1726,6 +1825,17 @@
       "firstSeen": "2026-11-25"
     },
     {
+      "id": 201130005,
+      "label": "Relic Awakening Rank · Phase 5",
+      "family": "Leaderboard",
+      "series": "active_rank5",
+      "start": "2027-02-03",
+      "end": "2027-02-09",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
       "id": 200390030,
       "label": "New Card Push · Hero 4016",
       "family": "Hero Banner",
@@ -1864,6 +1974,17 @@
       "firstSeen": "2026-11-23"
     },
     {
+      "id": 201130006,
+      "label": "Relic Awakening Rank · Phase 6",
+      "family": "Leaderboard",
+      "series": "active_rank5",
+      "start": "2027-02-24",
+      "end": "2027-03-02",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
       "id": 200560045,
       "label": "Treasure Hunt · Phase 45",
       "family": "Treasure Hunt",
@@ -1943,6 +2064,28 @@
       "start": "2027-03-12",
       "end": "2027-03-16",
       "category": "recurring"
+    },
+    {
+      "id": 201500001,
+      "label": "Login Carnival",
+      "family": "Login",
+      "series": "carnival_sign",
+      "start": "2027-03-14",
+      "end": "2027-03-20",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
+      "id": 201130007,
+      "label": "Relic Awakening Rank · Phase 7",
+      "family": "Leaderboard",
+      "series": "active_rank5",
+      "start": "2027-03-17",
+      "end": "2027-03-23",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
     },
     {
       "id": 200560048,
@@ -2031,6 +2174,17 @@
       "derivedLabel": true
     },
     {
+      "id": 201130008,
+      "label": "Relic Awakening Rank · Phase 8",
+      "family": "Leaderboard",
+      "series": "active_rank5",
+      "start": "2027-04-07",
+      "end": "2027-04-13",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
       "id": 201120011,
       "label": "Virtue Collection Rank · Phase 11",
       "family": "Leaderboard",
@@ -2086,6 +2240,17 @@
       "firstSeen": "2026-11-25"
     },
     {
+      "id": 201130009,
+      "label": "Relic Awakening Rank · Phase 9",
+      "family": "Leaderboard",
+      "series": "active_rank5",
+      "start": "2027-04-28",
+      "end": "2027-05-04",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
       "id": 201300014,
       "label": "Team Boss · Phase 14",
       "family": "Team Boss",
@@ -2128,6 +2293,17 @@
       "derivedLabel": true
     },
     {
+      "id": 201130010,
+      "label": "Relic Awakening Rank · Phase 10",
+      "family": "Leaderboard",
+      "series": "active_rank5",
+      "start": "2027-05-19",
+      "end": "2027-05-25",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
       "id": 201120013,
       "label": "Virtue Collection Rank · Phase 13",
       "family": "Leaderboard",
@@ -2158,6 +2334,17 @@
       "category": "leaderboards",
       "derivedLabel": true,
       "firstSeen": "2026-11-25"
+    },
+    {
+      "id": 201130011,
+      "label": "Relic Awakening Rank · Phase 11",
+      "family": "Leaderboard",
+      "series": "active_rank5",
+      "start": "2027-06-09",
+      "end": "2027-06-15",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
     },
     {
       "id": 201300017,
@@ -2200,6 +2387,17 @@
       "end": "2027-06-29",
       "category": "events",
       "derivedLabel": true
+    },
+    {
+      "id": 201130012,
+      "label": "Relic Awakening Rank · Phase 12",
+      "family": "Leaderboard",
+      "series": "active_rank5",
+      "start": "2027-06-30",
+      "end": "2027-07-06",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
     },
     {
       "id": 201300019,
