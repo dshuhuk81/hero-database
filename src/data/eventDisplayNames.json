@@ -3,6 +3,14 @@
     "name": "Might Leaderboard",
     "textKey": "active_rank_name_1"
   },
+  "active_20149": {
+    "name": "Gratitude Giveaway",
+    "textKey": "GetPriceCut_Title"
+  },
+  "active_20152": {
+    "name": "Jack Frost",
+    "textKey": "jack_boss_rank_title"
+  },
   "active_gem_creation": {
     "name": "Clash of the Creators",
     "textKey": "GEM_CREATION_TITLE"
@@ -21,7 +29,10 @@
   },
   "black_friday": {
     "name": "Obsidian Festival",
-    "textKey": "BLACK_FRIDAY_TITLE"
+    "textKey": "BLACK_FRIDAY_TITLE",
+    "byEventId": {
+      "200790005": "Holy Night Feast"
+    }
   },
   "black_friday_chain_gift": {
     "name": "Covenant Chronicles",
@@ -42,7 +53,8 @@
     "name": "Top-Up Event",
     "textKey": "tid#OpenConditionName_20089",
     "byEventId": {
-      "200891002": "Ritual Echoes"
+      "200891002": "Ritual Echoes",
+      "200891003": "Spending Gift Box"
     }
   },
   "choose_gift": {
@@ -60,6 +72,10 @@
   "lucky_pin": {
     "name": "Lucky Roulette",
     "textKey": "LUCKYPIN_ACTIVE_TITLE"
+  },
+  "monthly_treasure_hunt": {
+    "name": "Magic Mirror Wishes",
+    "textKey": "gacha_monthlyhunt_title"
   },
   "mystery_shop": {
     "name": "Mystery Sales",
