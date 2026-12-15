@@ -123,6 +123,7 @@ const scriptCopyData = json(scriptCopy);
     <span class="event-dialog-category" data-dialog-category></span>
     <h2 data-dialog-title></h2>
     <p class="event-dialog-family" data-dialog-family></p>
+    <p class="event-dialog-description" data-dialog-description hidden></p>
     <dl>
       <div><dt>{scriptCopy.starts}</dt><dd data-dialog-start></dd></div>
       <div><dt>{scriptCopy.ends}</dt><dd data-dialog-end></dd></div>
@@ -132,6 +133,10 @@ const scriptCopyData = json(scriptCopy);
       <h3 data-dialog-rewards-title>{scriptCopy.rewardsTitle}</h3>
       <ol class="event-reward-ranks" data-dialog-reward-list></ol>
       <div class="event-reward-tiles event-reward-pool" data-dialog-reward-pool hidden></div>
+    </section>
+    <section class="event-dialog-rewards" data-dialog-milestones hidden>
+      <h3 data-dialog-milestones-title></h3>
+      <ol class="event-reward-ranks" data-dialog-milestones-list></ol>
     </section>
   </dialog>
 
@@ -170,7 +175,7 @@ const scriptCopyData = json(scriptCopy);
     const copy: Record<string, string> | null = readJson("event-copy-data");
     type RewardTile = { name: string; icon: string; rarity: string; amount: number; short: string };
     type RewardTier = { from: number; to: number; rewards: RewardTile[] };
-    type EventRewards = { kind: "leaderboard"; ranks: RewardTier[] } | { kind: "wishlist"; tiles: RewardTile[] } | { kind: "daily"; days: { day: number; rewards: RewardTile[] }[] };
+    type EventRewards = { kind: "leaderboard"; ranks: RewardTier[] } | { kind: "wishlist"; tiles: RewardTile[] } | { kind: "daily"; days: { day: number; rewards: RewardTile[] }[] } | { kind: "milestones"; metric: "damage" | "points"; description?: string; tiers: { threshold: number; rewards: RewardTile[] }[]; ranks: RewardTier[] };
     const rewardsByEvent: Record<string, EventRewards> = readJson("event-reward-data") || {};
 
     if (root && canvas && agenda && scroll && rangeLabel && empty && runningList && upcomingList && events && categories && copy) {
@@ -250,6 +255,20 @@ const scriptCopyData = json(scriptCopy);
         const heading = dialog.querySelector<HTMLElement>("[data-dialog-rewards-title]");
         if (!section || !list || !pool || !heading) return;
         const entry = rewardsByEvent[String(item.id)];
+        const description = dialog.querySelector<HTMLElement>("[data-dialog-description]");
+        const milestones = dialog.querySelector<HTMLElement>("[data-dialog-milestones]");
+        const milestonesList = dialog.querySelector<HTMLElement>("[data-dialog-milestones-list]");
+        const milestonesTitle = dialog.querySelector<HTMLElement>("[data-dialog-milestones-title]");
+        const text = entry?.kind === "milestones" ? entry.description : undefined;
+        if (description) {
+          description.textContent = text || "";
+          description.hidden = !text;
+        }
+        if (milestones && milestonesList) {
+          milestones.hidden = true;
+          milestonesList.innerHTML = "";
+        }
+        heading.hidden = false;
         section.hidden = !entry;
         list.innerHTML = "";
         list.hidden = true;
@@ -262,6 +281,28 @@ const scriptCopyData = json(scriptCopy);
           const amount = reward.short ? `<span class="event-reward-amount">${escapeHtml(reward.short)}</span>` : "";
           return `<span class="event-reward" data-rarity="${escapeHtml(reward.rarity)}" title="${escapeHtml(title)}">${icon}${amount}<span class="sr-only">${escapeHtml(title)}</span></span>`;
         };
+        if (entry.kind === "milestones") {
+          if (milestones && milestonesList && milestonesTitle && entry.tiers.length) {
+            milestonesTitle.textContent = entry.metric === "points" ? copy.pointsTitle : copy.damageTitle;
+            const at = entry.metric === "points" ? copy.pointsAt : copy.damageAt;
+            milestonesList.innerHTML = entry.tiers
+              .map((tier) => `<li><span class="event-reward-rank">${escapeHtml(at.replace("{n}", new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 2 }).format(tier.threshold)))}</span><span class="event-reward-tiles">${tier.rewards.map(tile).join("")}</span></li>`)
+              .join("");
+            milestones.hidden = false;
+          }
+          if (!entry.ranks.length) {
+            section.hidden = true;
+            return;
+          }
+          heading.textContent = copy.rewardsTitle;
+          const label = (tier: RewardTier) =>
+            tier.from === tier.to ? copy.rankSingle.replace("{n}", String(tier.from)) : copy.rankRange.replace("{a}", String(tier.from)).replace("{b}", String(tier.to));
+          list.innerHTML = entry.ranks
+            .map((tier) => `<li><span class="event-reward-rank">${escapeHtml(label(tier))}</span><span class="event-reward-tiles">${tier.rewards.map(tile).join("")}</span></li>`)
+            .join("");
+          list.hidden = false;
+          return;
+        }
         if (entry.kind === "wishlist") {
           heading.textContent = copy.wishTitle;
           pool.innerHTML = entry.tiles.map(tile).join("");

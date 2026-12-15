@@ -263,6 +263,22 @@ export function validateEventRewards(data, eventIds = null) {
         if (!Number.isInteger(day.day) || day.day < 1) errors.push(`${where}: bad day ${day.day}`);
         checkRewards(day.rewards);
       }
+    } else if (entry.kind === "milestones") {
+      if (!["damage", "points"].includes(entry.metric)) errors.push(`${where}: unknown metric ${entry.metric}`);
+      if (!entry.tiers?.length && !entry.ranks?.length) errors.push(`${where}: no tiers and no ranks`);
+      for (const tier of entry.tiers ?? []) {
+        if (!Number.isInteger(tier.threshold) || tier.threshold < 1) errors.push(`${where}: bad threshold ${tier.threshold}`);
+        checkRewards(tier.rewards);
+      }
+      for (const tier of entry.ranks ?? []) {
+        if (!Number.isInteger(tier.from) || !Number.isInteger(tier.to) || tier.from > tier.to) {
+          errors.push(`${where}: bad rank range ${tier.from}-${tier.to}`);
+        }
+        checkRewards(tier.rewards);
+      }
+      if (entry.description !== undefined && (typeof entry.description !== "string" || !entry.description.trim())) {
+        errors.push(`${where}: description must be a non-empty string`);
+      }
     } else {
       errors.push(`${where}: unknown kind ${entry.kind}`);
     }

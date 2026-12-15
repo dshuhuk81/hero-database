@@ -121,6 +121,13 @@ test("event rewards: a daily list needs valid days and known rewards", () => {
   assert.equal(validateEventRewards(bad).errors.length, 2);
 });
 
+test("event rewards: milestones need a metric, valid thresholds and known rewards", () => {
+  const ok = rewardData({ events: { 11: { kind: "milestones", metric: "damage", description: "Boss", tiers: [{ threshold: 1250000, rewards: [[103, 1013, 1]] }], ranks: [{ from: 1, to: 1, rewards: [[103, 1013, 5]] }] } } });
+  assert.deepEqual(validateEventRewards(ok), { errors: [], warnings: [] });
+  const bad = rewardData({ events: { 11: { kind: "milestones", metric: "gold", tiers: [{ threshold: 0, rewards: [[103, 77, 1]] }] }, 12: { kind: "milestones", metric: "damage", tiers: [], ranks: [] } } });
+  assert.equal(validateEventRewards(bad).errors.length, 4);
+});
+
 test("applyFirstSeen keeps known dates and flags new events with the export date", () => {
   const data = { generatedAt: "2026-12-11T08:00:00Z", events: [event({ id: 1 }), event({ id: 2 }), event({ id: 3 })] };
   const previous = [event({ id: 1, firstSeen: "2026-11-01" }), event({ id: 2 })];

@@ -11,10 +11,16 @@ Output: event_rewards.global.json with
   events["<event id>"] = {"kind": "leaderboard", "rankType": 3, "ranks": [{"from": 1, "to": 1, "rewards": [[type, id, num]]}]}
   events["<event id>"] = {"kind": "wishlist", "rewards": [[type, id, num]]}      (Mystery Shop, ordered by "sort")
   events["<event id>"] = {"kind": "daily", "days": [{"day": 1, "rewards": [[type, id, num]]}]}   (login events)
+  events["<event id>"] = {"kind": "milestones", "metric": "damage", "description": "...",
+                          "tiers": [{"threshold": 1250000, "rewards": [[type, id, num]]}],
+                          "ranks": [{"from": 1, "to": 1, "rewards": [[type, id, num]]}]}   (boss events, active/active_boss/)
   items["type/id"]     = {name, icon, quality, ...}   (shared by all events)
+Only exact event ids are exported: a new run of an event gets details once the client ships a config row for that id
+(never copied from an older run). --events FILE limits the output to ids present in events.global.json.
 """
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -54,6 +60,37 @@ def mystery_shops(ex):
     return out
 
 
+def plain(text):
+    """Client text without colour tags and line breaks."""
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", text or "")).strip() or None
+
+
+def boss_events(ex):
+    base = ex.cfg / "active/active_boss"
+    bosses = rows(load(base / "active_boss.json"))
+    damage = rows(load(base / "active_boss_damage_reward.json"))
+    person = rows(load(base / "active_boss_person_damage_reward.json"))
+    daily = rows(load(base / "active_boss_daily_rank.json"))
+    cycle = rows(load(base / "active_boss_rank.json"))
+    out = {}
+    for event_id, raw in sorted(bosses.items()):
+        cfg = raw if "boss_des" in raw else next(iter(rows(raw).values()), {})
+        ctx = f"boss {event_id}"
+        table = rows((person if cfg.get("is_person_rewards") else damage).get(event_id, {}))
+        tiers = [{"threshold": r["damage"], "rewards": ex.rewards(r["reward"], ctx)}
+                 for r in sorted(table.values(), key=lambda r: r["damage"])]
+        rank_rows = rows((daily if cfg.get("rank_daliy") else cycle).get(event_id, {}))
+        ranks = ex.ranks(rank_rows, ctx) if rank_rows else []
+        if not tiers and not ranks:
+            continue
+        entry = {"kind": "milestones", "metric": "damage", "tiers": tiers, "ranks": ranks}
+        description = plain(ex.tr(cfg.get("boss_des"), ctx))
+        if description:
+            entry["description"] = description
+        out[event_id] = entry
+    return out
+
+
 LOGIN_DAYS = 83  # carnival quest target_type: login day count
 
 
@@ -80,11 +117,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--global", dest="glob", type=Path, required=True)
     ap.add_argument("--out", type=Path, default=Path("out/site_data"))
+    ap.add_argument("--events", type=Path, help="events.global.json; only export rewards for the event ids in it")
     ap.add_argument("--icons", type=Path, help="write 96px WebP reward icons here")
     ap.add_argument("--art", type=Path, default=DEFAULT_ART, help="extracted ui_item PNGs")
     args = ap.parse_args()
     ex = Exporter(args.glob)
-    events = {**leaderboards(ex), **mystery_shops(ex), **login_days(ex)}
+    events = {**leaderboards(ex), **mystery_shops(ex), **login_days(ex), **boss_events(ex)}
+    if args.events:
+        known = {str(e["id"]) for e in json.loads(args.events.read_text())["events"]}
+        events = {k: v for k, v in events.items() if k in known}
     data = {
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "client": "global",
