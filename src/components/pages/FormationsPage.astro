@@ -1,0 +1,134 @@
+---
+export const prerender = true;
+
+import Base from "../../layouts/Base.astro";
+import SupportStrip from "../SupportStrip.astro";
+import PageHero from "../PageHero.astro";
+import FormationCard from "../FormationCard.astro";
+import "../../styles/components.css";
+import { defaultLocale, type Locale } from "../../i18n/config";
+import { pickLang } from "../../i18n/helpers";
+import { formationTabs, type FormationMode } from "../../data/formations";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = defaultLocale } = Astro.props;
+
+const copy = {
+  metaTitle: { en: "Formations - Totem and 5 Heroes per Mode | Motto Immortal Database", de: "Aufstellungen - Totem und 5 Helden pro Modus | Motto Immortal Database", es: "Formaciones - tótem y 5 héroes por modo | Motto Immortal Database", ru: "Составы - тотем и 5 героев по режимам | Motto Immortal Database", zh: "阵容 - 各模式图腾与5名英雄 | Motto Immortal Database" },
+  metaDescription: { en: "Proven lineups for Odyssey, Tower, Faction Tower and PVP: one Totem and five heroes each.", de: "Bewährte Aufstellungen für Odyssey, Tower, Fraktions-Tower und PVP: je ein Totem und fünf Helden.", es: "Formaciones probadas para Odyssey, Torre, Torre de facción y PVP: un tótem y cinco héroes.", ru: "Проверенные составы для Odyssey, Башни, Башни фракций и PVP: тотем и пять героев.", zh: "奥德赛、塔、阵营塔与PVP的实战阵容：每队一个图腾和五名英雄。" },
+  tag: { en: "Lineups", de: "Aufstellungen", es: "Formaciones", ru: "Составы", zh: "阵容" },
+  headline: { en: "Formations", de: "Aufstellungen", es: "Formaciones", ru: "Составы", zh: "阵容" },
+  subtitle: { en: "One Totem and five heroes for every mode.", de: "Ein Totem und fünf Helden für jeden Modus.", es: "Un tótem y cinco héroes para cada modo.", ru: "Тотем и пять героев для каждого режима.", zh: "每个模式一个图腾加五名英雄。" },
+  stage: { en: "Stage", de: "Stage", es: "Etapa", ru: "Этап", zh: "关卡" },
+  empty: { en: "No formations yet.", de: "Noch keine Aufstellungen.", es: "Aún no hay formaciones.", ru: "Составов пока нет.", zh: "暂无阵容。" },
+  modes: {
+    odyssey: { en: "Odyssey", de: "Odyssey", es: "Odyssey", ru: "Odyssey", zh: "奥德赛" },
+    tower: { en: "Tower", de: "Tower", es: "Torre", ru: "Башня", zh: "塔" },
+    "faction-tower": { en: "Faction Tower", de: "Fraktions-Tower", es: "Torre de facción", ru: "Башня фракций", zh: "阵营塔" },
+    pvp: { en: "PVP", de: "PVP", es: "PVP", ru: "PVP", zh: "PVP" },
+  } as Record<FormationMode, Record<string, string>>,
+};
+
+const tr = (value: Record<string, string>) => pickLang(value, locale);
+const slug = (value: string) => value.toLowerCase();
+---
+
+<Base title={tr(copy.metaTitle)} description={tr(copy.metaDescription)} locale={locale}>
+<PageHero tag={tr(copy.tag)} headline={tr(copy.headline)} subtitle={tr(copy.subtitle)} locale={locale} />
+
+<div class="page-wrapper page-content formation-page" data-formations>
+  {formationTabs.length === 0 ? (
+    <p class="formation-empty">{tr(copy.empty)}</p>
+  ) : (
+    <>
+      <div class="tab-strip" role="tablist">
+        {formationTabs.map((tab, index) => (
+          <a
+            class={`tab-strip-item${index === 0 ? " is-active" : ""}`}
+            role="tab"
+            href={`#${tab.mode}`}
+            data-tab={tab.mode}
+            aria-selected={index === 0 ? "true" : "false"}
+          >
+            {tr(copy.modes[tab.mode])}
+          </a>
+        ))}
+      </div>
+
+      {formationTabs.map((tab) => (
+        <section class="formation-panel" id={tab.mode} data-panel={tab.mode}>
+          {tab.factions ? (
+            <>
+              <div class="formation-subtabs" role="tablist">
+                {tab.factions.map((group, index) => (
+                  <a
+                    class="formation-subtab"
+                    role="tab"
+                    href={`#faction-tower-${slug(group.faction)}`}
+                    data-subtab={`faction-tower-${slug(group.faction)}`}
+                    aria-selected={index === 0 ? "true" : "false"}
+                  >
+                    {group.faction}
+                  </a>
+                ))}
+              </div>
+              {tab.factions.map((group) => (
+                <div class="formation-group" id={`faction-tower-${slug(group.faction)}`} data-group={`faction-tower-${slug(group.faction)}`}>
+                  <div class="formation-list">
+                    {group.items.map((item) => <FormationCard item={item} locale={locale} stageLabel={tr(copy.stage)} />)}
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : (
+            <div class="formation-list">
+              {tab.items.map((item) => <FormationCard item={item} locale={locale} stageLabel={tr(copy.stage)} />)}
+            </div>
+          )}
+        </section>
+      ))}
+    </>
+  )}
+</div>
+
+<SupportStrip />
+</Base>
+
+<script>
+  // Progressive enhancement: without JS every panel stays visible.
+  const root = document.querySelector<HTMLElement>("[data-formations]");
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLElement>("[data-tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
+    const subtabs = [...root.querySelectorAll<HTMLElement>("[data-subtab]")];
+    const groups = [...root.querySelectorAll<HTMLElement>("[data-group]")];
+
+    const show = (id: string) => {
+      const group = groups.find((el) => el.dataset.group === id);
+      const mode = group ? "faction-tower" : tabs.some((el) => el.dataset.tab === id) ? id : tabs[0]?.dataset.tab;
+      for (const el of tabs) {
+        const on = el.dataset.tab === mode;
+        el.classList.toggle("is-active", on);
+        el.setAttribute("aria-selected", String(on));
+      }
+      for (const el of panels) el.hidden = el.dataset.panel !== mode;
+      const activeGroup = group?.dataset.group ?? groups[0]?.dataset.group;
+      for (const el of groups) el.hidden = el.dataset.group !== activeGroup;
+      for (const el of subtabs) el.setAttribute("aria-selected", String(el.dataset.subtab === activeGroup));
+    };
+
+    root.addEventListener("click", (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("[data-tab], [data-subtab]");
+      if (!link) return;
+      event.preventDefault();
+      const id = link.dataset.tab ?? link.dataset.subtab ?? "";
+      history.replaceState(null, "", `#${id}`);
+      show(id);
+    });
+    window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+    show(location.hash.slice(1));
+  }
+</script>

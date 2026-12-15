@@ -1,0 +1,33 @@
+---
+// One formation: Totem, optional stage chip (tower modes), 5 hero portraits, optional note.
+import { localizePath, type Locale } from "../i18n/config";
+import { pickLang } from "../i18n/helpers";
+import type { ResolvedFormation } from "../data/formations";
+
+interface Props {
+  item: ResolvedFormation;
+  locale: Locale;
+  stageLabel: string;
+}
+
+const { item, locale, stageLabel } = Astro.props;
+---
+
+<article class="formation-card">
+  <div class="formation-meta">
+    <img class="formation-totem-image" src={item.totem.image} alt="" width="56" height="56" loading="lazy" />
+    <p class="formation-totem-name">{pickLang(item.totem.name, locale)}</p>
+    {item.stage && <span class="formation-stage">{stageLabel} {item.stage}</span>}
+  </div>
+  <ul class="formation-heroes">
+    {item.heroes.map((hero) => (
+      <li>
+        <a class="formation-hero" href={localizePath(`/heroes/${hero.id}`, locale)}>
+          <img class="formation-hero-image" src={hero.image} alt="" width="120" height="120" loading="lazy" />
+          <span>{hero.name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  {item.note && <p class="formation-note">{pickLang(item.note, locale)}</p>}
+</article>

@@ -61,7 +61,7 @@ const sorted = (formationsData.formations as RawFormation[])
   .filter((item): item is ResolvedFormation => item !== null);
 
 /** Only modes with entries, in display order. */
-export const formationTabs: FormationTab[] = MODE_ORDER.flatMap((mode) => {
+export const formationTabs: FormationTab[] = MODE_ORDER.flatMap((mode): FormationTab[] => {
   const items = sorted.filter((item) => item.mode === mode);
   if (!items.length) return [];
   if (mode !== "faction-tower") return [{ mode, items }];

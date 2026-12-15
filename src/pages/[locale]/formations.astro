@@ -1,7 +1,7 @@
 ---
 export const prerender = true;
 
-import TeamBossPage from "../../components/pages/TeamBossPage.astro";
+import FormationsPage from "../../components/pages/FormationsPage.astro";
 import { defaultLocale, locales, type Locale } from "../../i18n/config";
 
 export function getStaticPaths() {
@@ -20,4 +20,4 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<TeamBossPage locale={locale} />
+<FormationsPage locale={locale} />
