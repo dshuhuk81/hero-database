@@ -7929,43 +7929,75 @@ a.hero-frame-card:focus-visible .hero-frame-card__img {
 .formation-panel[hidden], .formation-group[hidden] { display: none; }
 
 .formation-list {
-  display: grid;
-  gap: var(--space-4);
   margin-top: var(--space-6);
-}
-
-.formation-card {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-4);
+  padding: var(--space-2) var(--space-3);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
 }
 
-.formation-meta {
-  display: flex;
+/* One lineup per row: number, totem icon, five portraits. Rows are separated by a dashed line. */
+.formation-card {
+  display: grid;
+  grid-template-columns: 20px 44px minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-3);
-  min-width: 0;
+  gap: var(--space-2) var(--space-2);
+  padding: var(--space-4) 0;
+}
+
+.formation-card + .formation-card { border-top: 1px dashed var(--border-medium); }
+
+.formation-index {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  text-align: center;
 }
 
 .formation-totem-image {
-  width: 56px;
-  height: 56px;
-  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
 }
 
-.formation-totem-name {
+.formation-heroes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
   margin: 0;
-  color: var(--text-bright);
-  font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
+  padding: 0;
+  list-style: none;
+}
+
+.formation-hero {
+  display: block;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-opacity);
+}
+
+.formation-hero:hover { opacity: 0.85; }
+.formation-hero:focus-visible { outline: 2px solid var(--accent-purple); outline-offset: 2px; }
+
+.formation-hero-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.formation-extra {
+  grid-column: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
 }
 
 .formation-stage {
-  margin-left: auto;
   padding: var(--space-1) var(--space-3);
   border: 1px solid var(--accent-gold-line);
   border-radius: var(--radius-full);
@@ -7978,40 +8010,6 @@ a.hero-frame-card:focus-visible .hero-frame-card__img {
   white-space: nowrap;
 }
 
-.formation-heroes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.formation-hero {
-  display: grid;
-  gap: var(--space-2);
-  justify-items: center;
-  min-height: 44px;
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
-  text-align: center;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  transition: var(--transition-colors);
-}
-
-.formation-hero:hover { color: var(--text-bright); }
-.formation-hero:focus-visible { outline: 2px solid var(--accent-purple); outline-offset: 2px; border-radius: var(--radius-md); }
-
-.formation-hero-image {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center top;
-  background: var(--bg-raised);
-  border-radius: var(--radius-md);
-}
-
 .formation-note {
   margin: 0;
   color: var(--text-secondary);
@@ -8022,9 +8020,10 @@ a.hero-frame-card:focus-visible .hero-frame-card__img {
 .formation-empty { margin: var(--space-8) 0 0; color: var(--text-muted); }
 
 @media (min-width: 720px) {
-  .formation-card { grid-template-columns: 220px minmax(0, 1fr); align-items: center; padding: var(--space-5); }
-  .formation-meta { flex-direction: column; align-items: flex-start; }
-  .formation-stage { margin-left: 0; }
-  .formation-heroes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .formation-note { grid-column: 1 / -1; }
+  .formation-list { padding: var(--space-3) var(--space-6); }
+  .formation-card { grid-template-columns: 32px 64px minmax(0, 560px); gap: var(--space-3) var(--space-5); }
+  .formation-totem-image { width: 64px; height: 64px; }
+  .formation-extra { grid-column: 3; }
+  .formation-heroes { gap: var(--space-2); }
 }
+

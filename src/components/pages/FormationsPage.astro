@@ -78,14 +78,14 @@ const slug = (value: string) => value.toLowerCase();
               {tab.factions.map((group) => (
                 <div class="formation-group" id={`faction-tower-${slug(group.faction)}`} data-group={`faction-tower-${slug(group.faction)}`}>
                   <div class="formation-list">
-                    {group.items.map((item) => <FormationCard item={item} locale={locale} stageLabel={tr(copy.stage)} />)}
+                    {group.items.map((item, i) => <FormationCard index={i + 1} item={item} locale={locale} stageLabel={tr(copy.stage)} />)}
                   </div>
                 </div>
               ))}
             </>
           ) : (
             <div class="formation-list">
-              {tab.items.map((item) => <FormationCard item={item} locale={locale} stageLabel={tr(copy.stage)} />)}
+              {tab.items.map((item, i) => <FormationCard index={i + 1} item={item} locale={locale} stageLabel={tr(copy.stage)} />)}
             </div>
           )}
         </section>
