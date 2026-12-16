@@ -13,7 +13,7 @@ const chapters = [
     number: 1,
     name: "Cold Weather",
     waves: "5",
-    image: "A_UI_BagBattle_Chapter_Role10_Img.png",
+    image: "A_UI_BagBattle_Chapter_Role10_Img.webp",
     status: "Observed",
     note: "The short opening chapter and the best place to learn the merge board.",
   },
@@ -21,7 +21,7 @@ const chapters = [
     number: 2,
     name: "Four Seasons",
     waves: "8",
-    image: "A_UI_BagBattle_Chapter_Role03_Img.png",
+    image: "A_UI_BagBattle_Chapter_Role03_Img.webp",
     status: "Observed",
     note: "A longer run in which early economy relics have more time to pay off.",
   },
@@ -29,7 +29,7 @@ const chapters = [
     number: 3,
     name: "Heart of Frost",
     waves: "5",
-    image: "A_UI_BagBattle_Chapter_Role06_Img.png",
+    image: "A_UI_BagBattle_Chapter_Role06_Img.webp",
     status: "Current rotation",
     note: "The chapter is time-gated in the current event schedule.",
   },
@@ -37,7 +37,7 @@ const chapters = [
     number: 4,
     name: "Snow-Covered Path",
     waves: "8",
-    image: "A_UI_BagBattle_Chapter_Role11_Img.png",
+    image: "A_UI_BagBattle_Chapter_Role11_Img.webp",
     status: "Current rotation",
     note: "The final chapter in the current four-part chain.",
   },
@@ -202,7 +202,7 @@ const priorities = [
               <div class="labyrinth-relic-grid">
                 {group.items.map(([asset, name, effect, values]) => (
                   <article class="labyrinth-relic-card">
-                    <img src={`${LABYRINTH_ASSETS}/${asset.startsWith("Equipment") ? `A_UI_${asset}` : `A_UI_BagBattle_${asset}`}.png`} alt="" loading="lazy" />
+                    <img src={`${LABYRINTH_ASSETS}/${asset.startsWith("Equipment") ? `A_UI_${asset}` : `A_UI_BagBattle_${asset}`}.webp`} alt="" loading="lazy" />
                     <div>
                       <strong>{name}</strong>
                       <span>{effect}</span>
@@ -215,7 +215,7 @@ const priorities = [
           ))}
         </div>
         <aside class="labyrinth-frost-card">
-          <img src={`${LABYRINTH_ASSETS}/A_UI_BagBattle_Frost1.png`} alt="Heart of Frost" loading="lazy" />
+          <img src={`${LABYRINTH_ASSETS}/A_UI_BagBattle_Frost1.webp`} alt="Heart of Frost" loading="lazy" />
           <div><strong>Heart of Frost</strong><p>This special frost engine freezes nearby items at the end of each wave. It cannot be moved, upgraded or destroyed, so every placement around it matters.</p></div>
         </aside>
         <p class="labyrinth-footnote">Values are listed as Common / Rare / Elite / Epic. Item availability depends on the active chapter and its Refresh pool.</p>
@@ -261,7 +261,7 @@ const priorities = [
       <h2 class="guide-section-title">Rewards and Currencies</h2>
       <div class="labyrinth-currency-grid">
         <article class="guide-card labyrinth-currency-card">
-          <span class="labyrinth-currency-icon labyrinth-currency-icon--stone"><img src={`${LABYRINTH_ASSETS}/A_UI_Props_BagBattleCoin.png`} alt="Eternal Stones" loading="lazy" /></span>
+          <span class="labyrinth-currency-icon labyrinth-currency-icon--stone"><img src={`${LABYRINTH_ASSETS}/A_UI_Props_BagBattleCoin.webp`} alt="Eternal Stones" loading="lazy" /></span>
           <div>
             <h3>Eternal Stones</h3>
             <strong>Run currency</strong>
@@ -269,7 +269,7 @@ const priorities = [
           </div>
         </article>
         <article class="guide-card labyrinth-currency-card">
-          <span class="labyrinth-currency-icon labyrinth-currency-icon--gem"><img src={`${LABYRINTH_ASSETS}/A_UI_Props_Active_BagBattle_Coin.png`} alt="Labyrinth Particles" loading="lazy" /></span>
+          <span class="labyrinth-currency-icon labyrinth-currency-icon--gem"><img src={`${LABYRINTH_ASSETS}/A_UI_Props_Active_BagBattle_Coin.webp`} alt="Labyrinth Particles" loading="lazy" /></span>
           <div>
             <h3>Labyrinth Particles</h3>
             <strong>Event currency</strong>

@@ -40,7 +40,7 @@ function virtueAssetBaseName(name: string) {
 function virtueAssetUrl(name: string, rarity?: string) {
   const baseName = virtueAssetBaseName(name);
   const suffix = raritySuffixMap[rarity ?? "gold"] ?? raritySuffixMap.gold;
-  return baseName ? `${R2_BASE}/images/virtues/${baseName}${suffix}.png` : "";
+  return baseName ? `${R2_BASE}/images/virtues/${baseName}${suffix}.webp` : "";
 }
 ---
 

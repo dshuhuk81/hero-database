@@ -12,7 +12,7 @@ const heroCardImage = (id: string, width = 240) => (
   `${R2_BASE}/heroes/cards/${encodeURIComponent(id)}-${width}.webp?v=${HERO_IMAGE_VERSION}`
 );
 const skillImage = (id: string) => `${R2_BASE}/skills/idunn_${id}.webp`;
-const virtueImage = (id: string, suffix: string) => `${R2_BASE}/images/virtues/${id}${suffix}.png`;
+const virtueImage = (id: string, suffix: string) => `${R2_BASE}/images/virtues/${id}${suffix}.webp`;
 
 const skills = [
   {

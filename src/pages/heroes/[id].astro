@@ -140,7 +140,7 @@ function virtueAssetUrl(name: string, rarity?: string): string {
   const compact = name.replace(/\s+[IVX]+$/, "").toLowerCase().replace(/[^a-z0-9]/g, "");
   if (!compact) return "";
   // Set-level tablet from the client archive (not a single puzzle piece).
-  return `${R2}/images/virtues/sets/${compact}_${rarity ?? "gold"}.png`;
+  return `${R2}/images/virtues/sets/${compact}_${rarity ?? "gold"}.webp`;
 }
 // Dedupe: TEAM_HEAL and SELF_HEAL both flatten to "Heal", so the raw list
 // renders the same chip twice.

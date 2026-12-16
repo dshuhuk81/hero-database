@@ -22,7 +22,7 @@ const builds = playerBuilds as Record<string, Build>;
 function virtueImage(icon: { name: string; rarity: string } | null): string {
   if (!icon) return "";
   // Set-level tablet from the client archive (not a single puzzle piece).
-  return `${R2}/images/virtues/sets/${icon.name.replace(/\s+[IVX]+$/, "").toLowerCase().replace(/[^a-z0-9]/g, "")}_${icon.rarity}.png`;
+  return `${R2}/images/virtues/sets/${icon.name.replace(/\s+[IVX]+$/, "").toLowerCase().replace(/[^a-z0-9]/g, "")}_${icon.rarity}.webp`;
 }
 
 // Heroes with usable player data only: fewer than 8 artifact effect entries means too little was read.
