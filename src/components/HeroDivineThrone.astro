@@ -34,7 +34,7 @@ const { entry, heroName, locale, cnPreview = null } = Astro.props as Props;
 const seatName = pickLang(entry.seatName, locale);
 const subtitle = pickLang(entry.subtitle, locale);
 const R2_BASE = "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev";
-const throneAssetSrc = entry.throneAssetId ? `${R2_BASE}/features/divine-throne/thrones/${entry.throneAssetId}.png` : null;
+const throneAssetSrc = entry.throneAssetId ? `${R2_BASE}/features/divine-throne/thrones/${entry.throneAssetId}.webp` : null;
 const formatDate = (iso?: string | null) =>
   iso
     ? new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale === "zh" ? "zh-CN" : locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })

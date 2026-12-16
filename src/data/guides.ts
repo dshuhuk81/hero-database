@@ -76,7 +76,7 @@ export const guides: GuideEntry[] = [
   },
   {
     href: "/guides/infinite-labyrinth",
-    image: "/images/guides/infinite-labyrinth/A_UI_BagBattle_Background_Chapter_Bg.png",
+    image: "/images/guides/infinite-labyrinth/A_UI_BagBattle_Background_Chapter_Bg.webp",
     title: "Infinite Labyrinth - System Guide",
     updated: "2026-09-18",
   },
