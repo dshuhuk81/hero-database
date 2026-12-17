@@ -445,7 +445,8 @@
           "damage-formula"
         ]
       },
-      "updated": "2026-12-17"
+      "updated": "2026-12-17",
+      "onHeroPages": true
     },
     {
       "id": "ultimate-and-energy",
@@ -489,6 +490,39 @@
       },
       "updated": "2026-12-17",
       "onHeroPages": true
+    },
+    {
+      "id": "chaos-void-banishment",
+      "question": "What happens to an enemy hit by Chaos's Void Banishment?",
+      "short": "The enemy is imprisoned for 2 seconds. If it is still alive after that, it is banished: removed from the battlefield with no kill reactions, no revive and no kill Energy for Chaos.",
+      "body": [
+        "The skill triggers when an enemy Deity's HP drops to the threshold: 10% at skill level 1, 14% at level 2, 18% at level 3 and 22% at level 4.",
+        "If the target dies during the 2 seconds, it counts as a normal kill. A normal kill during the delay gives Chaos 200 Energy, banished targets give none.",
+        "A heal during the delay does not save the target: it is banished when the 2 seconds are over as long as it is alive."
+      ],
+      "formula": null,
+      "example": "A level 4 Chaos imprisons an enemy that drops below 22% HP. Dead within 2s: normal kill and 200 Energy. Alive after 2s: banished and removed.",
+      "limits": [
+        "The skill text says it triggers once per battle. It has triggered up to three times in a single fight, so do not count on exactly one use."
+      ],
+      "related": [],
+      "sources": [
+        {
+          "file": "chaos_imprison_vs_banishment.md",
+          "ref": "17 applications in 8 fights"
+        }
+      ],
+      "confidence": "tested",
+      "tags": {
+        "heroes": [
+          "chaos"
+        ],
+        "attributes": [],
+        "systems": [
+          "banish"
+        ]
+      },
+      "updated": "2026-12-17"
     }
   ]
 }

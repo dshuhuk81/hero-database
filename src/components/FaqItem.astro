@@ -16,7 +16,7 @@ const topics = topicsOf(entry);
 <article class="faq-item" id={entry.id} data-topics={topics.join(" ")}>
   <header class="faq-item-head">
     <h2 class="faq-question">{entry.question}</h2>
-    {entry.confidence !== "code" && (
+    {entry.confidence === "unclear" && (
       <span class={`faq-badge faq-badge--${entry.confidence}`} title={confidenceLabels[entry.confidence].hint}>
         {confidenceLabels[entry.confidence].label}
       </span>

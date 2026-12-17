@@ -179,8 +179,8 @@ const guideIds = new Set(
 );
 const guideHref = guideIds.has(hero.id) && hero.id !== "index" ? `/guides/${hero.id}` : null;
 
-const heroQuestions = entriesForHero(hero.id);
 const heroStats = relevantAttributes(getHeroById(routeId) as any);
+const heroQuestions = entriesForHero(hero.id, heroStats.map((stat) => stat.slug));
 const heroNameMap: Record<string, string> = { [hero.id]: hero.name };
 
 const tabs = [

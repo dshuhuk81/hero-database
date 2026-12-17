@@ -53,10 +53,17 @@ export const topicsOf = (entry: FaqEntry) => [
   ...entry.tags.systems,
 ];
 
-export const entriesForHero = (heroId: string) => [
-  ...faqEntries.filter((entry) => entry.tags.heroes.includes(heroId)),
-  ...faqEntries.filter((entry) => entry.onHeroPages && !entry.tags.heroes.includes(heroId)),
-];
+/**
+ * Questions for a hero page, in this order: the hero's own, those tagged with an attribute the
+ * hero's skills use (`attributeSlugs`), then the ones marked for every hero page.
+ */
+export const entriesForHero = (heroId: string, attributeSlugs: string[] = []) => {
+  const own = faqEntries.filter((entry) => entry.tags.heroes.includes(heroId));
+  const rest = faqEntries.filter((entry) => !own.includes(entry));
+  const related = rest.filter((entry) => !entry.onHeroPages && entry.tags.attributes.some((slug) => attributeSlugs.includes(slug)));
+  const general = rest.filter((entry) => entry.onHeroPages);
+  return [...own, ...related, ...general];
+};
 export const entriesForAttribute = (slug: string) => faqEntries.filter((entry) => entry.tags.attributes.includes(slug));
 
 export interface RelevantAttribute {
