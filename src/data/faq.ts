@@ -12,6 +12,8 @@ export interface FaqEntry {
   example: string | null;
   limits: string[];
   related?: { href: string; label: string }[];
+  /** Show on every hero page, after the hero's own questions. */
+  onHeroPages?: boolean;
   sources: { file: string; ref: string }[];
   confidence: "code" | "tested" | "unclear";
   tags: { heroes: string[]; attributes: string[]; systems: string[] };
@@ -51,7 +53,10 @@ export const topicsOf = (entry: FaqEntry) => [
   ...entry.tags.systems,
 ];
 
-export const entriesForHero = (heroId: string) => faqEntries.filter((entry) => entry.tags.heroes.includes(heroId));
+export const entriesForHero = (heroId: string) => [
+  ...faqEntries.filter((entry) => entry.tags.heroes.includes(heroId)),
+  ...faqEntries.filter((entry) => entry.onHeroPages && !entry.tags.heroes.includes(heroId)),
+];
 export const entriesForAttribute = (slug: string) => faqEntries.filter((entry) => entry.tags.attributes.includes(slug));
 
 export interface RelevantAttribute {

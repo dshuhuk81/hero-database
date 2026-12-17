@@ -143,11 +143,11 @@
       "group": "Offense",
       "ingame": null,
       "short": "Increases the extra damage of critical hits. It is compared with the target's CRIT DMG RED.",
-      "formula": "Crit multiplier = 2.0 + CRIT DMG Bonus - CRIT DMG RED, limited to 1.1x-2.9x",
+      "formula": "Crit multiplier = 2.0 + CRIT DMG Bonus - CRIT DMG RED, limited to 1x-3x",
       "example": "+50% CRIT DMG Bonus against 20% CRIT DMG RED: 2.0 + 0.50 - 0.20 = 2.3x.",
       "cap": null,
       "notes": [
-        "The crit multiplier is limited to 1.1x-2.9x no matter how high the difference gets."
+        "The crit multiplier is limited to 1x-3x no matter how high the difference gets."
       ]
     },
     {
@@ -156,11 +156,11 @@
       "group": "Defense",
       "ingame": null,
       "short": "Reduces the extra damage a hero takes from critical hits. It is compared with the attacker's CRIT DMG Bonus.",
-      "formula": "Crit multiplier = 2.0 + CRIT DMG Bonus - CRIT DMG RED, limited to 1.1x-2.9x",
+      "formula": "Crit multiplier = 2.0 + CRIT DMG Bonus - CRIT DMG RED, limited to 1x-3x",
       "example": "Against 40% CRIT DMG RED an attacker with +50% CRIT DMG Bonus crits for 2.0 + 0.50 - 0.40 = 2.1x.",
       "cap": null,
       "notes": [
-        "The crit multiplier never drops below 1.1x."
+        "The crit multiplier never drops below 1x."
       ]
     },
     {
@@ -242,6 +242,58 @@
       "notes": [
         "Does not affect normal attacks or normal skills. That is Normal Skill Power.",
         "Applied after the attacker's and defender's damage modifiers have been combined."
+      ]
+    },
+    {
+      "slug": "crit-rate",
+      "name": "CRIT Rate",
+      "group": "Offense",
+      "ingame": null,
+      "short": "Chance that an attack is a critical hit. It is compared with the target's CRIT RES.",
+      "formula": "Final chance = Attacker's stat - Defender's stat, limited to 0%-100%. Each attack is then one of three outcomes: normal, dodged or crit.",
+      "example": "CRIT Rate 30% against 0% CRIT RES and 20% Dodge Rate against 0% Hit Bonus: normal 56%, dodged 17.6%, crit 26.4%.",
+      "cap": null,
+      "notes": [
+        "Dodge and crit are rolled together in one roll, so a dodge takes away part of the crit chance: normal = (1 - crit) x (1 - dodge), and the rest is split between dodge and crit in proportion to their chances."
+      ]
+    },
+    {
+      "slug": "crit-res",
+      "name": "CRIT RES",
+      "group": "Defense",
+      "ingame": null,
+      "short": "Lowers the chance that attacks against a hero are critical hits. It is compared with the attacker's CRIT Rate.",
+      "formula": "Final chance = Attacker's stat - Defender's stat, limited to 0%-100%. Each attack is then one of three outcomes: normal, dodged or crit.",
+      "example": "CRIT Rate 30% against 0% CRIT RES and 20% Dodge Rate against 0% Hit Bonus: normal 56%, dodged 17.6%, crit 26.4%.",
+      "cap": null,
+      "notes": [
+        "Dodge and crit are rolled together in one roll, so a dodge takes away part of the crit chance: normal = (1 - crit) x (1 - dodge), and the rest is split between dodge and crit in proportion to their chances."
+      ]
+    },
+    {
+      "slug": "dodge-rate",
+      "name": "Dodge Rate",
+      "group": "Defense",
+      "ingame": null,
+      "short": "Chance that an attack against a hero is dodged and deals no damage. It is compared with the attacker's Hit Bonus.",
+      "formula": "Final chance = Attacker's stat - Defender's stat, limited to 0%-100%. Each attack is then one of three outcomes: normal, dodged or crit.",
+      "example": "CRIT Rate 30% against 0% CRIT RES and 20% Dodge Rate against 0% Hit Bonus: normal 56%, dodged 17.6%, crit 26.4%.",
+      "cap": null,
+      "notes": [
+        "Dodge and crit are rolled together in one roll, so a dodge takes away part of the crit chance: normal = (1 - crit) x (1 - dodge), and the rest is split between dodge and crit in proportion to their chances."
+      ]
+    },
+    {
+      "slug": "hit-bonus",
+      "name": "Hit Bonus",
+      "group": "Offense",
+      "ingame": null,
+      "short": "Lowers the chance that the target dodges your attacks. It is compared with the target's Dodge Rate.",
+      "formula": "Final chance = Attacker's stat - Defender's stat, limited to 0%-100%. Each attack is then one of three outcomes: normal, dodged or crit.",
+      "example": "CRIT Rate 30% against 0% CRIT RES and 20% Dodge Rate against 0% Hit Bonus: normal 56%, dodged 17.6%, crit 26.4%.",
+      "cap": null,
+      "notes": [
+        "Dodge and crit are rolled together in one roll, so a dodge takes away part of the crit chance: normal = (1 - crit) x (1 - dodge), and the rest is split between dodge and crit in proportion to their chances."
       ]
     }
   ]

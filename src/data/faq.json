@@ -271,11 +271,12 @@
       "body": [
         "1. Power: ATK x the skill's coefficient + the skill's fixed damage. The numbers in the skill text are the coefficient and the fixed value.",
         "2. Defense: the target's DEF plus Armor (physical) or M-RES (magical) cuts the power. The more defense compared with the power of the hit, the bigger the cut, limited to 95%. Ignore DEF lowers the defense that counts.",
-        "3. Crit: a critical hit multiplies the damage by 2.0 + the attacker's CRIT DMG Bonus - the target's CRIT DMG RED, limited to 1.1x-2.9x.",
-        "4. Damage type: P-DMG or M-DMG Bonus of the attacker and Reduction of the target are subtracted from each other in one factor.",
-        "5. General damage bonus and reduction of both heroes apply as further factors.",
-        "6. Skill power: Normal Skill Power for normal attacks and normal skills, Ultimate Power for ultimates.",
-        "7. In modes with level pressure, a level difference raises or lowers the final damage."
+        "3. Crit: a critical hit multiplies the damage by 2.0 + the attacker's CRIT DMG Bonus - the target's CRIT DMG RED, limited to 1x-3x.",
+        "4. Faction advantage: a hero deals 20% more damage to the faction it counters.",
+        "5. Damage type: P-DMG or M-DMG Bonus of the attacker and Reduction of the target are subtracted from each other in one factor.",
+        "6. General damage bonus and reduction of both heroes apply as further factors.",
+        "7. Skill power: Normal Skill Power for normal attacks and normal skills, Ultimate Power for ultimates.",
+        "8. In modes with level pressure, a level difference raises or lowers the final damage."
       ],
       "formula": "Power = ATK x Skill coefficient + Fixed damage. Cut = 5 x Defense / (5 x Defense + Power), limited to 95%",
       "example": "Power 200,000 against 40,000 combined DEF and Armor: cut = 200,000 / (200,000 + 200,000) = 50%, leaving 100,000. A crit at the default 2.0x makes it 200,000.",
@@ -313,7 +314,8 @@
           "skills"
         ]
       },
-      "updated": "2026-12-17"
+      "updated": "2026-12-17",
+      "onHeroPages": true
     },
     {
       "id": "boost-a-hero",
@@ -360,7 +362,133 @@
           "skills"
         ]
       },
+      "updated": "2026-12-17",
+      "onHeroPages": true
+    },
+    {
+      "id": "crit-and-dodge-chance",
+      "question": "How are crit and dodge chances calculated?",
+      "short": "Crit chance is CRIT Rate minus the target's CRIT RES, dodge chance is Dodge Rate minus the attacker's Hit Bonus, and both are rolled together in a single roll.",
+      "body": [
+        "Each attack ends as exactly one of three outcomes: normal, dodged or crit. A dodged attack deals no damage, so it cannot crit.",
+        "Normal = (1 - crit chance) x (1 - dodge chance). The remaining probability is split between dodge and crit in proportion to their chances.",
+        "Both chances are limited to 0%-100% after the subtraction."
+      ],
+      "formula": "Crit chance = CRIT Rate - CRIT RES. Dodge chance = Dodge Rate - Hit Bonus",
+      "example": "CRIT Rate 30%, 0% CRIT RES, 20% Dodge Rate, 0% Hit Bonus: normal 56%, dodged 17.6%, crit 26.4%. Without the dodge the crit chance would be the full 30%.",
+      "limits": [],
+      "related": [
+        {
+          "href": "/attributes/crit-rate",
+          "label": "CRIT Rate"
+        },
+        {
+          "href": "/attributes/dodge-rate",
+          "label": "Dodge Rate"
+        }
+      ],
+      "sources": [
+        {
+          "file": "DamageUtil.lua",
+          "ref": "calHitType"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [],
+        "attributes": [
+          "crit-rate",
+          "crit-res",
+          "dodge-rate",
+          "hit-bonus"
+        ],
+        "systems": [
+          "damage-formula"
+        ]
+      },
       "updated": "2026-12-17"
+    },
+    {
+      "id": "faction-advantage",
+      "question": "Which factions counter each other, and how much does it add?",
+      "short": "Hearts counter Spades, Spades counter Diamonds, Diamonds counter Clubs and Clubs counter Hearts. A hero deals 20% more damage to the faction it counters. Starglint is outside the cycle.",
+      "body": [
+        "The advantage applies to damage only and is one factor in the damage calculation.",
+        "Being countered has no penalty: the countered faction deals normal damage.",
+        "Heroes of the same faction have no advantage over each other, and Starglint neither counters nor is countered."
+      ],
+      "formula": "Hearts > Spades > Diamonds > Clubs > Hearts",
+      "example": "A Hearts hero deals 1.2x damage to a Spades hero, and a Spades hero deals 1.0x to a Hearts hero.",
+      "limits": [],
+      "related": [
+        {
+          "href": "/faq#skill-damage-in-combat",
+          "label": "Skill damage in combat"
+        }
+      ],
+      "sources": [
+        {
+          "file": "GlobalTools.lua",
+          "ref": "checkRace"
+        },
+        {
+          "file": "battle_common.json",
+          "ref": "ids 6 and 7"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [],
+        "attributes": [],
+        "systems": [
+          "factions",
+          "damage-formula"
+        ]
+      },
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "ultimate-and-energy",
+      "question": "When does an ultimate fire, and how does Energy fill up?",
+      "short": "A hero can cast its ultimate once its Energy is full. Energy comes from the Energy the hero starts with, from time passing, from taking damage and from kills.",
+      "body": [
+        "Taking damage gives 2 Energy for every 1% of max HP lost, before bonuses.",
+        "Kills give Energy, and time passing gives a steady trickle. Energy Regen When Hit Bonus, Energy Regen on Kill Bonus and Energy Regen Over Time Bonus scale these sources.",
+        "Some skills also give or drain Energy directly, for example Mazu's Moon Blocks grant 100 Energy on success.",
+        "Ultimates also use the normal cooldown check before they can be cast."
+      ],
+      "formula": null,
+      "example": null,
+      "limits": [
+        "Ultimates that are cast at battle start or by other triggers are described in the hero's own skill text."
+      ],
+      "related": [
+        {
+          "href": "/attributes/ultimate-power",
+          "label": "Ultimate Power"
+        }
+      ],
+      "sources": [
+        {
+          "file": "Player_Model.lua",
+          "ref": "useSkill"
+        },
+        {
+          "file": "DamageUtil.lua",
+          "ref": "calHurtEnergy, calKillEnergy, calTimeEnergy"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [],
+        "attributes": [],
+        "systems": [
+          "energy",
+          "skills"
+        ]
+      },
+      "updated": "2026-12-17",
+      "onHeroPages": true
     }
   ]
 }
