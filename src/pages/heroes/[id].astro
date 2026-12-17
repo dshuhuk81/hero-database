@@ -187,11 +187,11 @@ const tabs = [
   { id: "sec-overview", label: "Ratings" },
   { id: "sec-stats", label: "Stats" },
   { id: "sec-skills", label: "Skills" },
-  ...(heroQuestions.length ? [{ id: "sec-questions", label: "Questions" }] : []),
   ...(divineThroneEntry ? [{ id: "sec-divine-throne", label: "Divine Throne" }] : []),
   ...(playerVirtues.length ? [{ id: "sec-virtues", label: "Virtues" }] : []),
   ...(playerArtifactSlots.length ? [{ id: "sec-artifacts", label: "Artifacts" }] : []),
   ...(heroInvest ? [{ id: "sec-invest", label: "Investment" }] : []),
+  { id: "sec-questions", label: "Questions" },
 ];
 ---
 
@@ -362,20 +362,7 @@ const tabs = [
               </div>
             </div>
           )}
-          <div class="lt-ask">
-            <AskQuestion context={hero.name} label={`Ask about ${hero.name}`} />
-          </div>
         </section>
-
-        {heroQuestions.length > 0 && (
-          <section class="lt-section" id="sec-questions">
-            <h2 class="lt-h2 lt-h2-center">Questions</h2>
-            <div class="lt-flourish lt-flourish-center"></div>
-            <div class="faq-list">
-              {heroQuestions.map((entry) => <FaqItem entry={entry} heroNames={heroNameMap} hideTags />)}
-            </div>
-          </section>
-        )}
 
         <!-- ===================================================== DIVINE THRONE -->
         {divineThroneEntry && (
@@ -477,6 +464,21 @@ const tabs = [
             </div>
           </section>
         )}
+
+        <!-- =========================================================== QUESTIONS -->
+        <section class="lt-section" id="sec-questions">
+          <h2 class="lt-h2 lt-h2-center">Questions</h2>
+          <div class="lt-flourish lt-flourish-center"></div>
+          {heroQuestions.length > 0 && (
+            <div class="faq-list">
+              {heroQuestions.map((entry) => <FaqItem entry={entry} heroNames={heroNameMap} hideTags />)}
+            </div>
+          )}
+          <div class="ask-callout">
+            <p class="ask-callout-text">Something unclear about {hero.name}?</p>
+            <AskQuestion context={hero.name} label="Ask a question" />
+          </div>
+        </section>
 
         <SupportStrip />
       </main>
