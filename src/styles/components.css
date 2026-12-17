@@ -6685,22 +6685,23 @@ button.content-list-item:hover .content-list-item-action {
   border-color: rgba(255,255,255,0.3);
 }
 
-/* Piece palette: categorical data colours (12 hues that must stay distinct),
-   intentionally not site accents. Single source for grid cells and legend chips. */
-.vwz-pc0 { --vwz-piece-color: #60a5fa; --vwz-piece-border: #bfdbfe; }
-.vwz-pc1 { --vwz-piece-color: #f87171; --vwz-piece-border: #fecaca; }
-.vwz-pc2 { --vwz-piece-color: #a78bfa; --vwz-piece-border: #ddd6fe; }
-.vwz-pc3 { --vwz-piece-color: #eab308; --vwz-piece-border: #fef08a; }
-.vwz-pc4 { --vwz-piece-color: #2dd4bf; --vwz-piece-border: #99f6e4; }
-.vwz-pc5 { --vwz-piece-color: #fb923c; --vwz-piece-border: #fed7aa; }
-.vwz-pc6 { --vwz-piece-color: #f472b6; --vwz-piece-border: #fbcfe8; }
-.vwz-pc7 { --vwz-piece-color: #a3e635; --vwz-piece-border: #d9f99d; }
-.vwz-pc8 { --vwz-piece-color: #38bdf8; --vwz-piece-border: #bae6fd; }
-.vwz-pc9 { --vwz-piece-color: #e879f9; --vwz-piece-border: #f5d0fe; }
-.vwz-pc10 { --vwz-piece-color: #94a3b8; --vwz-piece-border: #e2e8f0; }
-.vwz-pc11 { --vwz-piece-color: #4ade80; --vwz-piece-border: #bbf7d0; }
+/* Piece colours follow the virtue's rarity, the same colours as the set cards on hero pages
+   (blue / purple / gold / red). Sets of one rarity differ in lightness (.vps-0 .. .vps-3).
+   Shared by the wizard grid, its legend chips and the hero page grids. */
+.vpc-blue { --vpc: #60a5fa; }
+.vpc-purple { --vpc: #a78bfa; }
+.vpc-gold { --vpc: #eab308; }
+.vpc-red { --vpc: #ef4444; }
+.vps-0 { --vps: 0%; }
+.vps-1 { --vps: 32%; }
+.vps-2 { --vps: 56%; }
+.vps-3 { --vps: 74%; }
+.vpc-blue, .vpc-purple, .vpc-gold, .vpc-red {
+  --vwz-piece-color: color-mix(in srgb, var(--vpc) calc(100% - var(--vps, 0%)), #fff var(--vps, 0%));
+  --vwz-piece-border: color-mix(in srgb, var(--vwz-piece-color) 55%, #fff);
+}
 
-.vwz-cell[class*="vwz-pc"] {
+.vwz-cell[class*="vpc-"] {
   background: var(--vwz-piece-color);
   border-color: var(--vwz-piece-border);
   z-index: 1;

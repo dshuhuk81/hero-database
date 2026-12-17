@@ -134,7 +134,6 @@ const heroOptions = (heroes as any[])
   const ROWS = 5;
   const COLS = 8;
   const SLOTS = 3;
-  const PIECE_COLORS = 12;
 
   const setsByName: Record<string, any[]> = {};
   for (const v of all) {
@@ -333,6 +332,14 @@ const heroOptions = (heroes as any[])
     return solveGroups(groups, openCells, { rows: ROWS, cols: COLS }) as Placement[];
   }
 
+  // Rarity colour of a set; sets of the same rarity get lighter shades in slot order.
+  function setColorClass(groups: Group[], g: number) {
+    const rarityOf = (i: number) => groups[i].pieces[0]?.rarity ?? "gold";
+    const rarity = rarityOf(g);
+    const shade = groups.slice(0, g).filter((_, i) => rarityOf(i) === rarity).length;
+    return `vpc-${rarity} vps-${Math.min(shade, 3)}`;
+  }
+
   function render() {
     for (const cell of cells) {
       const k = cell.dataset.k as string;
@@ -342,7 +349,7 @@ const heroOptions = (heroes as any[])
       const [r, c] = k.split(",").map(Number);
       cell.setAttribute("aria-label", `Cell row ${r + 1}, column ${c + 1}`);
       cell.classList.remove("vwz-join-up", "vwz-join-right", "vwz-join-down", "vwz-join-left");
-      for (let i = 0; i < PIECE_COLORS; i++) cell.classList.remove(`vwz-pc${i}`);
+      cell.classList.remove(...Array.from(cell.classList).filter((cls) => cls.startsWith("vpc-") || cls.startsWith("vps-")));
     }
 
     const { groups, duplicates } = selectedGroups();
@@ -352,16 +359,16 @@ const heroOptions = (heroes as any[])
 
     legendEl.innerHTML = "";
     placements.forEach((pl) => {
-      // Color communicates the set. Individual virtues are distinguished by their
-      // connected silhouette and direct label, just as they are in the game.
-      const colorClass = `vwz-pc${pl.g % PIECE_COLORS}`;
+      // Color communicates the set's rarity (as on the hero pages). Individual virtues are
+      // distinguished by their connected silhouette and direct label, just as in the game.
+      const colorClass = setColorClass(groups, pl.g);
       const pieceCells = new Set(pl.cells);
       const labelCell = labelCellFor(pl.cells);
       const name = pieceNameParts(pl.piece);
       for (const k of pl.cells) {
         const cell = cells.find((c) => c.dataset.k === k);
         if (cell) {
-          cell.classList.add(colorClass);
+          cell.classList.add(...colorClass.split(" "));
           const [r, c] = k.split(",").map(Number);
           cell.classList.toggle("vwz-join-up", pieceCells.has(`${r - 1},${c}`));
           cell.classList.toggle("vwz-join-right", pieceCells.has(`${r},${c + 1}`));
