@@ -16,6 +16,9 @@ import invest from "../../data/ratings/invest.json";
 import divineThroneData from "../../data/divine-throne.json";
 import throneCnPreviews from "../../data/divinethrone/throne-previews.json";
 import playerBuilds from "../../data/generated/player-builds.json";
+import virtueGrids from "../../data/virtueGrids.json";
+import virtuesData from "../../data/virtues.json";
+import { buildSetInfo, fitBuild, gridToOpenCells, layoutPlacements } from "../../utils/virtueSolver.js";
 import db from "../../data/all_heroes_db.json";
 import { HERO_RATING_FIELDS } from "../../data/ratings/heroRatingFields.js";
 
@@ -155,6 +158,12 @@ const playerBuild = ((playerBuilds as Record<string, any>)[hero.id] ?? null) as 
   virtueSample?: number;
   artifacts: Record<string, { id: number; name: string; pct: number }[]>;
   virtues: { name: string; pieces: number; pct: number; icon: { name: string; rarity: string } | null }[];
+  buildSample?: number;
+  virtueBuilds?: {
+    players: number;
+    pct: number;
+    sets: { name: string; pieces: number; icon?: { name: string; rarity: string } | null; items: { name: string; shape: number[][] }[] }[];
+  }[];
 };
 const playerArtifactSlots = playerBuild
   ? ["1", "2", "3", "4"]
@@ -172,6 +181,49 @@ const playerVirtues = (playerBuild?.virtues ?? []).map((v) => ({
   image: v.icon ? virtueAssetUrl(v.icon.name, v.icon.rarity) : "",
   rarity: v.icon?.rarity ?? "gold",
 }));
+
+/* The most common top-player build, laid out on the hero's Divine V grid and fitted to the smaller grids
+   (single virtues go first, then lone set pieces, then 4-piece bonuses, then the least used sets). */
+const VIRTUE_STAGES = [
+  { key: "divine5", label: "Divine V" },
+  { key: "divine3", label: "Divine III" },
+  { key: "divine1", label: "Divine I" },
+];
+const topVirtueBuild = playerBuild?.virtueBuilds?.[0] ?? null;
+const heroVirtueGrids = (virtueGrids as Record<string, Record<string, string[]>>)[hero.id] ?? null;
+const virtueFit = (() => {
+  if (!topVirtueBuild || !heroVirtueGrids) return null;
+  const setInfo = buildSetInfo(virtuesData as any[]);
+  const popularity = Object.fromEntries((playerBuild?.virtues ?? []).map((v) => [v.name, v.pct]));
+  const total = topVirtueBuild.sets.reduce((sum, s) => sum + s.items.length, 0);
+  const tierOf = (name: string) => name.split(" ").pop()!.match(/^(I|II|III|IV)$/)?.[0] ?? "";
+  const cards = VIRTUE_STAGES.filter((stage) => heroVirtueGrids[stage.key]).map((stage) => {
+    const open = gridToOpenCells(heroVirtueGrids[stage.key]);
+    const fit = fitBuild(topVirtueBuild, open, setInfo, { popularity });
+    // Same colour as the set's card above (its rarity); sets of one rarity differ in lightness.
+    const colorOf = (setName: string) => {
+      const index = topVirtueBuild.sets.findIndex((s) => s.name === setName);
+      const rarityOf = (i: number) => topVirtueBuild.sets[i].icon?.rarity ?? "gold";
+      const rarity = rarityOf(index);
+      const shade = topVirtueBuild.sets.slice(0, index).filter((_, i) => rarityOf(i) === rarity).length;
+      return `lt-vr-${rarity} lt-vs-${Math.min(shade, 3)}`;
+    };
+    const rows = layoutPlacements(fit.placements, open).map((row) =>
+      row.map((cell) => {
+        const placed = cell.piece >= 0 ? fit.placements[cell.piece] : null;
+        const classes = ["lt-vcell"];
+        if (cell.open) classes.push("is-open");
+        if (placed) classes.push(colorOf(placed.set));
+        for (const side of ["up", "right", "down", "left"] as const) if (cell.join[side]) classes.push(`vwz-join-${side}`);
+        return { cls: classes.join(" "), title: placed?.name ?? "", tier: placed && cell.label ? tierOf(placed.name) : "" };
+      }),
+    );
+    const legend = fit.sets.filter((s) => s.kept > 0).map((s) => ({ name: s.name, color: colorOf(s.name) }));
+    const placedNames = fit.placements.map((pl) => pl.name).join(", ");
+    return { ...stage, rows, legend, kept: fit.placements.length, total, label2: `${stage.label}: ${placedNames}` };
+  });
+  return cards.length ? { cards, players: topVirtueBuild.players, sample: playerBuild?.buildSample ?? 0 } : null;
+})();
 
 // Hero guide pages live in src/pages/guides/<hero-id>.astro; link only where one exists.
 const guideIds = new Set(
@@ -402,6 +454,35 @@ const tabs = [
                       </div>
                     ))}
                   </div>
+                  {virtueFit && (
+                    <div class="lt-virtue-fit">
+                      <p class="lt-virtue-fit-caption">
+                        Most common build of {virtueFit.sample} Divine V top players ({virtueFit.players} run it or one very close)
+                      </p>
+                      <div class="lt-virtue-fit-cards">
+                        {virtueFit.cards.map((card) => (
+                          <div class="lt-virtue-fit-card">
+                            <div class="lt-virtue-fit-head">
+                              <h3 class="lt-virtue-fit-stage">{card.label}</h3>
+                              <span class="lt-virtue-fit-count" title="Pieces placed">{card.kept}/{card.total}</span>
+                            </div>
+                            <div class="lt-vgrid" role="img" aria-label={card.label2}>
+                              {card.rows.flat().map((cell) => (
+                                <span class={cell.cls} title={cell.title || undefined}>
+                                  {cell.tier && <span class="lt-vcell-tier">{cell.tier}</span>}
+                                </span>
+                              ))}
+                            </div>
+                            <ul class="lt-virtue-fit-legend">
+                              {card.legend.map((item) => (
+                                <li class="lt-virtue-fit-key"><span class={`lt-virtue-fit-chip ${item.color}`}></span>{item.name}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
               </div>
             </div>
           </section>
@@ -1111,6 +1192,133 @@ const tabs = [
         color: var(--text-muted);
         font-size: var(--text-xs);
         font-variant-numeric: tabular-nums;
+      }
+      /* Top-player build laid out on the hero's grids (Divine V as played, smaller grids fitted). */
+      .lt-virtue-fit {
+        margin-top: var(--space-5);
+        padding-top: var(--space-4);
+        border-top: 1px solid var(--border-subtle);
+      }
+      .lt-virtue-fit-caption {
+        margin: 0 0 var(--space-4);
+        color: var(--text-muted);
+        font-size: var(--text-xs);
+        text-align: center;
+      }
+      .lt-virtue-fit-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-4);
+      }
+      .lt-virtue-fit-card {
+        min-width: 0;
+        padding: var(--space-3);
+        border: 1px solid var(--border-faint);
+        border-radius: var(--radius-md);
+        background: var(--bg-surface);
+      }
+      .lt-virtue-fit-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: var(--space-3);
+      }
+      .lt-virtue-fit-stage {
+        margin: 0;
+        color: var(--accent-gold-light);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-bold);
+      }
+      .lt-virtue-fit-count {
+        color: var(--text-muted);
+        font-size: var(--text-xs);
+        font-variant-numeric: tabular-nums;
+      }
+      .lt-vgrid {
+        --lt-vgap: 3px;
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: var(--lt-vgap);
+      }
+      .lt-vcell {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        background: rgba(255, 255, 255, 0.015);
+      }
+      /* Piece colours follow the set card's rarity; same-rarity sets get lighter shades. */
+      .lt-vr-blue { --lt-vc: #60a5fa; }
+      .lt-vr-purple { --lt-vc: #a78bfa; }
+      .lt-vr-gold { --lt-vc: #eab308; }
+      .lt-vr-red { --lt-vc: #ef4444; }
+      .lt-vs-0 { --lt-vmix: 0%; }
+      .lt-vs-1 { --lt-vmix: 32%; }
+      .lt-vs-2 { --lt-vmix: 56%; }
+      .lt-vs-3 { --lt-vmix: 74%; }
+      .lt-vcell[class*="lt-vr-"],
+      .lt-virtue-fit-chip {
+        --vwz-piece-color: color-mix(in srgb, var(--lt-vc) calc(100% - var(--lt-vmix)), #fff var(--lt-vmix));
+        --vwz-piece-border: color-mix(in srgb, var(--vwz-piece-color) 55%, #fff);
+      }
+      .lt-vcell.is-open {
+        border-color: rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .lt-vcell[class*="lt-vr-"] {
+        z-index: 1;
+        border-color: var(--vwz-piece-border);
+        background: var(--vwz-piece-color);
+      }
+      /* bridge the gap between cells of the same piece */
+      .lt-vcell.vwz-join-right::before,
+      .lt-vcell.vwz-join-down::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        background: var(--vwz-piece-color);
+        pointer-events: none;
+      }
+      .lt-vcell.vwz-join-right::before { top: -1px; right: calc(-1 * var(--lt-vgap) - 1px); bottom: -1px; width: calc(var(--lt-vgap) + 1px); }
+      .lt-vcell.vwz-join-down::after { right: -1px; bottom: calc(-1 * var(--lt-vgap) - 1px); left: -1px; height: calc(var(--lt-vgap) + 1px); }
+      .lt-vcell.vwz-join-up { border-top-color: var(--vwz-piece-color); border-top-left-radius: 2px; border-top-right-radius: 2px; }
+      .lt-vcell.vwz-join-right { border-right-color: var(--vwz-piece-color); border-top-right-radius: 2px; border-bottom-right-radius: 2px; }
+      .lt-vcell.vwz-join-down { border-bottom-color: var(--vwz-piece-color); border-bottom-right-radius: 2px; border-bottom-left-radius: 2px; }
+      .lt-vcell.vwz-join-left { border-left-color: var(--vwz-piece-color); border-top-left-radius: 2px; border-bottom-left-radius: 2px; }
+      .lt-vcell-tier {
+        position: relative;
+        z-index: 2;
+        color: rgba(18, 16, 25, 0.78);
+        font-size: var(--text-2xs);
+        font-weight: var(--weight-bold);
+        line-height: 1;
+      }
+      .lt-virtue-fit-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-3);
+        margin: var(--space-3) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .lt-virtue-fit-key {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        color: var(--text-secondary);
+        font-size: var(--text-2xs);
+      }
+      .lt-virtue-fit-chip {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--vwz-piece-color);
+      }
+      @media (max-width: 720px) {
+        .lt-virtue-fit-cards { grid-template-columns: minmax(0, 1fr); }
       }
       .lt-virtue-noimg {
         display: block;

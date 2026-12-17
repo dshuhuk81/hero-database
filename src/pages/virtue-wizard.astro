@@ -128,6 +128,7 @@ const heroOptions = (heroes as any[])
 
 <script>
   import virtuesJson from "../data/virtues.json";
+  import { gridToOpenCells, solveGroups } from "../utils/virtueSolver.js";
 
   const all = virtuesJson as any[];
   const ROWS = 5;
@@ -244,13 +245,7 @@ const heroOptions = (heroes as any[])
   function applyGrid(hero: any, evo: string) {
     const rows = hero?.grids?.[evo];
     if (!rows) return;
-    open = new Set();
-    for (let r = 0; r < rows.length && r < ROWS; r++) {
-      const line = rows[r];
-      for (let c = 0; c < line.length && c < COLS; c++) {
-        if (line[c] === "#") open.add(`${r},${c}`);
-      }
-    }
+    open = gridToOpenCells(rows, ROWS, COLS);
   }
 
   const DEFAULT_EVO = "divine5";
@@ -287,10 +282,6 @@ const heroOptions = (heroes as any[])
 
   // Grid is derived from hero + Ascension; manual edits are transient (no persistence).
   let open = new Set<string>();
-
-  function cellCount(shape: number[][]) {
-    return shape.reduce((sum, row) => sum + row.reduce((a, b) => a + b, 0), 0);
-  }
 
   function pieceNameParts(piece: any) {
     const parts = String(piece.name).split(" ");
@@ -339,59 +330,7 @@ const heroOptions = (heroes as any[])
   }
 
   function solve(groups: Group[], openCells: Set<string>): Placement[] {
-    const order: { piece: any; g: number }[] = [];
-    groups.forEach((grp, g) => grp.pieces.forEach((p) => order.push({ piece: p, g })));
-    order.sort((a, b) => cellCount(b.piece.shape) - cellCount(a.piece.shape));
-    const quotas = groups.map((grp) => grp.quota);
-    const target = quotas.reduce((a, b) => a + b, 0);
-    const counts = new Array(groups.length).fill(0);
-    const occ = new Set<string>();
-    const current: Placement[] = [];
-    let best: Placement[] = [];
-    let nodes = 0;
-
-    function rec(i: number) {
-      if (nodes++ > 400000 || best.length === target) return;
-      if (i === order.length) {
-        if (current.length > best.length) {
-          best = current.map((p) => ({ piece: p.piece, g: p.g, cells: [...p.cells] }));
-        }
-        return;
-      }
-      const { piece, g } = order[i];
-      if (counts[g] < quotas[g]) {
-        const sh = piece.shape as number[][];
-        for (let r = 0; r <= ROWS - sh.length; r++) {
-          for (let c = 0; c <= COLS - sh[0].length; c++) {
-            const taken: string[] = [];
-            let fits = true;
-            for (let y = 0; y < sh.length && fits; y++) {
-              for (let x = 0; x < sh[y].length; x++) {
-                if (!sh[y][x]) continue;
-                const k = `${r + y},${c + x}`;
-                if (!openCells.has(k) || occ.has(k)) {
-                  fits = false;
-                  break;
-                }
-                taken.push(k);
-              }
-            }
-            if (!fits) continue;
-            taken.forEach((k) => occ.add(k));
-            counts[g]++;
-            current.push({ piece, g, cells: taken });
-            rec(i + 1);
-            current.pop();
-            counts[g]--;
-            taken.forEach((k) => occ.delete(k));
-            if (best.length === target) return;
-          }
-        }
-      }
-      rec(i + 1);
-    }
-    rec(0);
-    return best;
+    return solveGroups(groups, openCells, { rows: ROWS, cols: COLS }) as Placement[];
   }
 
   function render() {

@@ -22,6 +22,7 @@
     "ratings:report": "node scripts/rating-report.mjs",
     "test:event-names": "node --test tests/event-display-names.test.mjs",
     "test:ratings": "node --test tests/rating-system.test.mjs",
+    "test:virtue-solver": "node --test tests/virtue-solver.test.mjs",
     "test:hero-guide": "node --test tests/hero-guide.test.mjs tests/hero-guide-generate.test.mjs",
     "guide:generate": "node scripts/hero-guide/generate.mjs",
     "test:artifact-recipe": "node --test tests/artifact-recipe.test.mjs",
