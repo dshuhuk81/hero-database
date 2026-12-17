@@ -263,6 +263,104 @@
         ]
       },
       "updated": "2026-12-17"
+    },
+    {
+      "id": "skill-damage-in-combat",
+      "question": "How does a skill's damage work in combat?",
+      "short": "Damage starts as ATK times the skill's coefficient, then the target's defense cuts it down, and crit, damage-type stats and skill power adjust the result.",
+      "body": [
+        "1. Power: ATK x the skill's coefficient + the skill's fixed damage. The numbers in the skill text are the coefficient and the fixed value.",
+        "2. Defense: the target's DEF plus Armor (physical) or M-RES (magical) cuts the power. The more defense compared with the power of the hit, the bigger the cut, limited to 95%. Ignore DEF lowers the defense that counts.",
+        "3. Crit: a critical hit multiplies the damage by 2.0 + the attacker's CRIT DMG Bonus - the target's CRIT DMG RED, limited to 1.1x-2.9x.",
+        "4. Damage type: P-DMG or M-DMG Bonus of the attacker and Reduction of the target are subtracted from each other in one factor.",
+        "5. General damage bonus and reduction of both heroes apply as further factors.",
+        "6. Skill power: Normal Skill Power for normal attacks and normal skills, Ultimate Power for ultimates.",
+        "7. In modes with level pressure, a level difference raises or lowers the final damage."
+      ],
+      "formula": "Power = ATK x Skill coefficient + Fixed damage. Cut = 5 x Defense / (5 x Defense + Power), limited to 95%",
+      "example": "Power 200,000 against 40,000 combined DEF and Armor: cut = 200,000 / (200,000 + 200,000) = 50%, leaving 100,000. A crit at the default 2.0x makes it 200,000.",
+      "limits": [
+        "Healing and shields use their own formulas, see the attribute pages for Healing Effectiveness and Shield Effectiveness."
+      ],
+      "related": [
+        {
+          "href": "/attributes",
+          "label": "All attributes"
+        },
+        {
+          "href": "/glossary",
+          "label": "Glossary"
+        }
+      ],
+      "sources": [
+        {
+          "file": "DamageUtil.lua",
+          "ref": "calDamageByPower"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [],
+        "attributes": [
+          "crit-dmg-bonus",
+          "m-dmg-bonus",
+          "p-dmg-bonus",
+          "normal-skill-power",
+          "ultimate-power"
+        ],
+        "systems": [
+          "damage-formula",
+          "skills"
+        ]
+      },
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "boost-a-hero",
+      "question": "Which attributes boost a hero's skills?",
+      "short": "It depends on what the skills do: damage, healing, shields and effects each scale with different attributes. The skill text tells you which ones matter for a hero.",
+      "body": [
+        "Damage: ATK sets the power of every hit. Physical heroes add from P-DMG Bonus, magical heroes from M-DMG Bonus. CRIT DMG Bonus raises crits, and Normal Skill Power or Ultimate Power raise normal skills or ultimates.",
+        "Casting more often: Cooldown Haste shortens normal skill cooldowns and ATK SPD Bonus speeds up normal attacks.",
+        "Healing: Healing Effectiveness on the healer and Recharge Effectiveness on the receiver both multiply the healing. The base value comes from ATK or HP, depending on the skill.",
+        "Shields: Shield Effectiveness on the caster multiplies the shield. The base value is a share of ATK, a share of max HP or a fixed number, as the skill text says.",
+        "Debuffs and control: Effect Hit helps debuffs land against Effect RES. Control Bonus lengthens crowd control.",
+        "Staying alive: HP, Armor and M-RES, plus P-DMG and M-DMG Reduction, decide how much damage gets through."
+      ],
+      "formula": null,
+      "example": "A hero whose skills only shield and heal gains little from P-DMG Bonus, but Shield Effectiveness and Healing Effectiveness make every cast stronger.",
+      "limits": [
+        "Every attribute has its own cap, listed on its attribute page."
+      ],
+      "related": [
+        {
+          "href": "/attributes",
+          "label": "All attributes"
+        }
+      ],
+      "sources": [
+        {
+          "file": "DamageUtil.lua",
+          "ref": "damage, healing and shield calculations"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [],
+        "attributes": [
+          "healing-effectiveness",
+          "recharge-effectiveness",
+          "shield-effectiveness",
+          "effect-hit",
+          "control-bonus",
+          "cooldown-haste",
+          "atk-spd-bonus"
+        ],
+        "systems": [
+          "skills"
+        ]
+      },
+      "updated": "2026-12-17"
     }
   ]
 }
