@@ -22,7 +22,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Ratings.** `src/data/ratings/` (`ratingSystem.js`, `heroRatingFields.js`, `hero-ratings.json`, `invest.json`, see its `README.md`) plus `src/utils/ratingScale.ts` drive tier lists and scores. `import-ratings` / `import-investment` populate them; `tests/rating-system.test.mjs` covers the logic.
 
-**Local-only tooling vs. deployed site.** `api-server.js` is a local Express utility. Only the Cloudflare Pages Function `functions/api/hero-submission.js` runs server-side in production.
+**Local-only tooling vs. deployed site.** `api-server.js` is a local Express utility. Only the Cloudflare Pages Functions in `functions/` (`api/question.js`, `heroes/cards/[file].js`) run server-side in production.
 
 **i18n.** Locales `en/de/es/ru/zh` (`src/i18n/`). Only some routes are duplicated under `src/pages/[locale]/`; UI strings in `src/i18n/ui.ts`, tag labels in `tags.ts`. Keep public URLs stable, including the `wishlisht` typo.
 

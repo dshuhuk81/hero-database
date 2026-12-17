@@ -17,7 +17,7 @@ Several root-level markdown files are design docs and working memory, not code: 
 - Astro 7, static output, sitemap integration, strict TypeScript (`tsconfig.json` extends `astro/tsconfigs/strict`).
 - Node >= 22.12 (see `package.json` engines and `.nvmrc`). The repo is ESM (`"type": "module"`); most scripts are `.mjs`/`.js`, a few are `.cjs` or Python (3.14).
 - Runtime dependencies are intentionally small: `astro`, `express`, `cookie`, `dotenv`. Express powers the local utility server `api-server.js` — it is not part of the deployed site.
-- One **Cloudflare Pages Function** lives in `functions/api/hero-submission.js` (POST endpoint forwarding a community hero form to a Discord webhook via the `DISCORD_HERO_WEBHOOK` secret).
+- Two **Cloudflare Pages Functions** run server-side: `functions/api/question.js` (POST endpoint for the Ask dialog, forwards a question to a Discord webhook via the `DISCORD_QUESTION_WEBHOOK` secret) and `functions/heroes/cards/[file].js` (same-origin proxy for hero card images from R2). The old `hero-submission.js` left with the tower defense game.
 - `api-server.js` uses Supabase (`@supabase/supabase-js`), but that package is not declared in `package.json` — it resolves from `node_modules`. Treat this as technical debt; do not extend it without flagging it.
 - i18n: locales `en`, `de`, `es`, `ru`, `zh` (`src/i18n/config.ts`). Only a subset of routes is localized under `src/pages/[locale]/` (note the existing typo: the wishlist page and its route are spelled `wishlisht` — keep URLs stable, do not "fix" the public path).
 
@@ -32,7 +32,7 @@ Several root-level markdown files are design docs and working memory, not code: 
 - `public/` — static assets served as-is (`heroes/`, `skills/`, banners, ...).
 - `scripts/` — ~80 Node/Python tools: data merge and validation, imports, R2 upload/download, and image variant generation.
 - `tests/` — `rating-system.test.mjs` (node:test) and `test_combat_analysis.py` (unittest; imports `combat_analysis.py` from the repo root).
-- `functions/api/` — the Cloudflare Pages Function.
+- `functions/` — the Cloudflare Pages Functions (`api/question.js`, `heroes/cards/[file].js`).
 - `extracted/`, `artifacts/`, `assets/`, `data-mine/`, `outputs/`, `design-system/` — extracted game assets, generated art, research notes, and design-system docs. Mostly inputs/outputs of asset pipelines, not application code.
 
 ## Build and run commands
@@ -53,6 +53,7 @@ The rule: after changing hero source data, regenerate the derived files and vali
 - Edit `src/data/tags.json` → `npm run after:tags`.
 - Import boss data (`npm run import-attack-rates`) → `npm run after:boss-import`.
 - Broader checks: `npm run validate:all`.
+- FAQ, attributes, glossary: edit `src/data/faq.json` (answers, tagged by hero, attribute and system), `src/data/attributes.json` (one `/attributes/<slug>` page each) or `src/data/glossary.json` by hand, no regeneration step. `src/data/faq.ts` resolves tags for the FAQ page, hero pages and attribute pages. Public text states facts plainly: no notes about the game client, no source or "untested" disclaimers (provenance stays in the `sources` field of the JSON, which is not rendered).
 - Gift codes: edit `src/data/giftCodes.json` by hand (no regeneration step). Template and field rules are in the header comment of `src/data/giftCodes.ts`. Codes disappear from the site on their own after `expires`.
 - Supporters: `src/data/supporters.json`, only with the donor's consent (display name of their choice). See the header comment of `src/data/supporters.ts`.
 
