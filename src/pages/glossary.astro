@@ -1,0 +1,36 @@
+---
+export const prerender = true;
+
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import glossary from "../data/glossary.json";
+import "../styles/components.css";
+
+const terms = glossary.terms;
+---
+
+<Base
+  title="Glossary | Motto Immortal Database"
+  description="Short explanations of the terms the skill texts use: debuff, control, shield, immunity and more."
+>
+  <PageHero headline="Glossary" />
+  <main class="page-wrapper page-content attr-page">
+    <div class="faq-toolbar">
+      <a class="attr-back" href="/faq">FAQ</a>
+    </div>
+    <div class="faq-list">
+      {terms.map((term) => (
+        <article class="faq-item" id={term.slug}>
+          <h2 class="faq-question">{term.name}</h2>
+          <p class="faq-short">{term.short}</p>
+          <p class="faq-example">{term.details}</p>
+          {term.links.length > 0 && (
+            <p class="faq-related">
+              {term.links.map((link) => <a href={link.href}>{link.label}</a>)}
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+  </main>
+</Base>

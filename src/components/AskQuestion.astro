@@ -1,0 +1,86 @@
+---
+// "Ask" button with a small dialog. Posts to /api/question (Cloudflare Pages Function), which
+// forwards the question to a private Discord channel. `context` names what the question is about
+// (a hero, an attribute or the FAQ in general) so it arrives pre-filled.
+interface Props {
+  context: string;
+  label?: string;
+}
+
+const { context, label = "Ask a question" } = Astro.props;
+---
+
+<div class="ask" data-ask>
+  <button type="button" class="ask-open" data-ask-open>{label}</button>
+
+  <dialog class="ask-dialog" data-ask-dialog aria-labelledby="ask-title">
+    <form class="ask-form" data-ask-form method="post" action="/api/question">
+      <h2 class="ask-title" id="ask-title">Ask about {context}</h2>
+      <p class="ask-hint">Questions that come up often get a public answer on the FAQ page.</p>
+
+      <label class="ask-label" for="ask-question">Your question</label>
+      <textarea class="ask-input" id="ask-question" name="question" rows="5" maxlength="800" required minlength="10"></textarea>
+
+      <label class="ask-label" for="ask-contact">Contact <span class="ask-optional">(optional, if you want a reply)</span></label>
+      <input class="ask-input" id="ask-contact" name="contact" type="text" maxlength="120" autocomplete="off" />
+
+      <input type="hidden" name="context" value={context} />
+      <input type="hidden" name="page" value="" data-ask-page />
+      <input type="hidden" name="startedAt" value="" data-ask-started />
+      <input class="ask-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <p class="ask-status" data-ask-status role="status" aria-live="polite"></p>
+
+      <div class="ask-actions">
+        <button type="button" class="ask-cancel" data-ask-close>Cancel</button>
+        <button type="submit" class="ask-send" data-ask-send>Send</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-ask]").forEach((root) => {
+    const dialog = root.querySelector<HTMLDialogElement>("[data-ask-dialog]")!;
+    const form = root.querySelector<HTMLFormElement>("[data-ask-form]")!;
+    const status = root.querySelector<HTMLElement>("[data-ask-status]")!;
+    const send = root.querySelector<HTMLButtonElement>("[data-ask-send]")!;
+    const started = root.querySelector<HTMLInputElement>("[data-ask-started]")!;
+    const page = root.querySelector<HTMLInputElement>("[data-ask-page]")!;
+
+    root.querySelector("[data-ask-open]")!.addEventListener("click", () => {
+      started.value = String(Date.now());
+      page.value = location.pathname;
+      status.textContent = "";
+      send.disabled = false;
+      dialog.showModal();
+    });
+    root.querySelector("[data-ask-close]")!.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      send.disabled = true;
+      status.textContent = "Sending...";
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+        const result = await res.json().catch(() => ({ ok: false }));
+        if (result.ok) {
+          status.textContent = "Thank you, your question was sent.";
+          form.reset();
+          setTimeout(() => dialog.close(), 1600);
+        } else {
+          status.textContent = result.error === "missing"
+            ? "Please write at least a short question."
+            : "Sending did not work. Please try again later.";
+          send.disabled = false;
+        }
+      } catch {
+        status.textContent = "Sending did not work. Please try again later.";
+        send.disabled = false;
+      }
+    });
+  });
+</script>

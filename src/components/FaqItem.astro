@@ -1,0 +1,62 @@
+---
+// One FAQ answer card. Used by /faq, hero pages and attribute pages.
+import { confidenceLabels, topicsOf, topicLabel, getAttribute, type FaqEntry } from "../data/faq";
+
+interface Props {
+  entry: FaqEntry;
+  heroNames?: Record<string, string>;
+  /** Hide the topic chips (the surrounding page already is the topic). */
+  hideTags?: boolean;
+}
+
+const { entry, heroNames = {}, hideTags = false } = Astro.props;
+const topics = topicsOf(entry);
+---
+
+<article class="faq-item" id={entry.id} data-topics={topics.join(" ")}>
+  <header class="faq-item-head">
+    <h2 class="faq-question">{entry.question}</h2>
+    {entry.confidence !== "code" && (
+      <span class={`faq-badge faq-badge--${entry.confidence}`} title={confidenceLabels[entry.confidence].hint}>
+        {confidenceLabels[entry.confidence].label}
+      </span>
+    )}
+  </header>
+
+  <p class="faq-short">{entry.short}</p>
+
+  {entry.formula && <p class="faq-formula">{entry.formula}</p>}
+  {entry.example && <p class="faq-example"><strong>Example:</strong> {entry.example}</p>}
+
+  {entry.related && entry.related.length > 0 && (
+    <p class="faq-related">
+      {entry.related.map((link) => <a href={link.href}>{link.label}</a>)}
+    </p>
+  )}
+
+  <details class="faq-details">
+    <summary>Details</summary>
+    <div class="faq-details-body">
+      {entry.body.map((paragraph) => <p>{paragraph}</p>)}
+      {entry.limits.length > 0 && (
+        <>
+          <h3 class="faq-subheading">Does not cover</h3>
+          <ul class="faq-list-plain">
+            {entry.limits.map((limit) => <li>{limit}</li>)}
+          </ul>
+        </>
+      )}
+      <p class="faq-updated">Updated {entry.updated}</p>
+    </div>
+  </details>
+
+  {!hideTags && (
+    <div class="faq-tags">
+      {topics.map((topic) =>
+        getAttribute(topic)
+          ? <a class="faq-tag faq-tag--link" href={`/attributes/${topic}`}>{topicLabel(topic, heroNames)}</a>
+          : <span class="faq-tag">{topicLabel(topic, heroNames)}</span>
+      )}
+    </div>
+  )}
+</article>

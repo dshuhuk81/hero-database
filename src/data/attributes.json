@@ -1,0 +1,248 @@
+{
+  "attributes": [
+    {
+      "slug": "healing-effectiveness",
+      "name": "Healing Effectiveness",
+      "group": "Support",
+      "ingame": null,
+      "short": "Increases the healing a hero provides. It belongs to the one who heals, not to the one who is healed.",
+      "formula": "Healing = (Base x Skill coefficient + Fixed value) x (1 + Healing Effectiveness) x (1 + Recharge Effectiveness)",
+      "example": "Base heal 10,000 with +20% Healing Effectiveness and +30% Recharge Effectiveness: 10,000 x 1.20 x 1.30 = 15,600.",
+      "cap": "Capped at +100%.",
+      "notes": [
+        "Recharge Effectiveness is the matching stat on the receiving hero. Both multiply.",
+        "When a hero heals themselves, both of their own stats apply.",
+        "Shields are not healing and use Shield Effectiveness instead."
+      ]
+    },
+    {
+      "slug": "recharge-effectiveness",
+      "name": "Recharge Effectiveness",
+      "group": "Support",
+      "ingame": null,
+      "short": "Increases the healing a hero receives. Despite the name it has nothing to do with energy: it is the received-healing counterpart of Healing Effectiveness.",
+      "formula": "Healing = (Base x Skill coefficient + Fixed value) x (1 + Healing Effectiveness) x (1 + Recharge Effectiveness)",
+      "example": "A hero with +30% Recharge Effectiveness receives 13,000 from a 10,000 heal from a source without Healing Effectiveness.",
+      "cap": "Capped at +100%.",
+      "notes": [
+        "The healer's Healing Effectiveness and the receiver's Recharge Effectiveness multiply with each other.",
+        "On self-heals both stats belong to the same hero and both apply."
+      ]
+    },
+    {
+      "slug": "m-dmg-bonus",
+      "name": "M-DMG Bonus",
+      "group": "Offense",
+      "ingame": "M-DMG Bonus",
+      "short": "Increases the magical damage a hero deals. The target's M-DMG Reduction is subtracted from it in the same step.",
+      "formula": "Damage-type multiplier = 1 + Attacker's M-DMG Bonus - Defender's M-DMG Reduction (limited to 0%-200%)",
+      "example": "+60% bonus against 40% reduction: 1 + 0.60 - 0.40 = 1.20x.",
+      "cap": "Capped at +100%.",
+      "notes": [
+        "Only applies to magical damage. Physical damage uses P-DMG Bonus.",
+        "Extra bonus above the cap does not add anything."
+      ]
+    },
+    {
+      "slug": "m-dmg-reduction",
+      "name": "M-DMG Reduction",
+      "group": "Defense",
+      "ingame": "M-DMG RED Rate",
+      "short": "Reduces the magical damage a hero takes. It is subtracted from the attacker's M-DMG Bonus, so a high bonus can undo it.",
+      "formula": "Damage-type multiplier = 1 + Attacker's M-DMG Bonus - Defender's M-DMG Reduction (limited to 0%-200%)",
+      "example": "Against 100% M-DMG Reduction an attacker with 40% M-DMG Bonus still deals 0.40x at this step.",
+      "cap": "Capped at 100%.",
+      "notes": [
+        "Reaching the cap completes this one stat, not your magical defense. M-RES and general damage reduction work separately.",
+        "Only applies to magical damage."
+      ]
+    },
+    {
+      "slug": "p-dmg-bonus",
+      "name": "P-DMG Bonus",
+      "group": "Offense",
+      "ingame": "P-DMG Bonus",
+      "short": "Increases the physical damage a hero deals. The target's P-DMG Reduction is subtracted from it in the same step.",
+      "formula": "Damage-type multiplier = 1 + Attacker's P-DMG Bonus - Defender's P-DMG Reduction (limited to 0%-200%)",
+      "example": "+50% bonus against 20% reduction: 1 + 0.50 - 0.20 = 1.30x.",
+      "cap": "Capped at +100%.",
+      "notes": [
+        "Only applies to physical damage. Magical damage uses M-DMG Bonus."
+      ]
+    },
+    {
+      "slug": "p-dmg-reduction",
+      "name": "P-DMG Reduction",
+      "group": "Defense",
+      "ingame": "P-DMG RED Rate",
+      "short": "Reduces the physical damage a hero takes. It is subtracted from the attacker's P-DMG Bonus, so a high bonus can undo it.",
+      "formula": "Damage-type multiplier = 1 + Attacker's P-DMG Bonus - Defender's P-DMG Reduction (limited to 0%-200%)",
+      "example": "Against 100% P-DMG Reduction an attacker with 40% P-DMG Bonus still deals 0.40x at this step.",
+      "cap": "Capped at 100%.",
+      "notes": [
+        "Reaching the cap completes this one stat, not your physical defense. Armor and general damage reduction work separately."
+      ]
+    },
+    {
+      "slug": "effect-hit",
+      "name": "Effect Hit",
+      "group": "Offense",
+      "ingame": null,
+      "short": "Raises the chance that a debuff you apply lands. It is compared with the target's Effect RES.",
+      "formula": "Chance to land = Base chance x (1 + Effect Hit - Effect RES - level pressure bonus), limited to 0%-100%",
+      "example": "Base chance 100%, Effect Hit 30%, target Effect RES 50%: 1 + 0.30 - 0.50 = 80% chance to land.",
+      "cap": null,
+      "notes": [
+        "Only effects tagged as debuffs roll against it. Effects without that tag skip this roll.",
+        "Control effects also have their duration scaled by Control Bonus and Control RES."
+      ]
+    },
+    {
+      "slug": "effect-res",
+      "name": "Effect RES",
+      "group": "Defense",
+      "ingame": null,
+      "short": "Lowers the chance that a debuff applied to a hero lands. It is compared with the attacker's Effect Hit.",
+      "formula": "Chance to land = Base chance x (1 + Effect Hit - Effect RES - level pressure bonus), limited to 0%-100%",
+      "example": "Base chance 100%, attacker Effect Hit 30%, Effect RES 50%: 1 + 0.30 - 0.50 = 80% chance to land. A successful resist shows as Resistance.",
+      "cap": null,
+      "notes": [
+        "Only effects tagged as debuffs roll against it. Effects without that tag skip this roll.",
+        "Higher-level enemies can add extra resistance on top in modes with level pressure."
+      ]
+    },
+    {
+      "slug": "control-bonus",
+      "name": "Control Bonus",
+      "group": "Offense",
+      "ingame": null,
+      "short": "Lengthens the crowd control effects a hero inflicts. It is compared with the target's Control RES.",
+      "formula": "Duration = Base duration x (1 + Control Bonus - Control RES), the difference limited to -100% to +100%",
+      "example": "A 3s stun with 40% Control Bonus against 10% Control RES lasts 3 x 1.30 = 3.9s.",
+      "cap": null,
+      "notes": [
+        "Changes how long a control lasts, not whether it lands. Landing is decided by Effect Hit and Effect RES."
+      ]
+    },
+    {
+      "slug": "control-res",
+      "name": "Control RES",
+      "group": "Defense",
+      "ingame": null,
+      "short": "Shortens crowd control effects inflicted on a hero. It is compared with the attacker's Control Bonus.",
+      "formula": "Duration = Base duration x (1 + Control Bonus - Control RES), the difference limited to -100% to +100%",
+      "example": "A 3s stun from an attacker with 0% Control Bonus against 50% Control RES lasts 3 x 0.50 = 1.5s.",
+      "cap": null,
+      "notes": [
+        "Changes how long a control lasts, not whether it lands. Landing is decided by Effect Hit and Effect RES."
+      ]
+    },
+    {
+      "slug": "crit-dmg-bonus",
+      "name": "CRIT DMG Bonus",
+      "group": "Offense",
+      "ingame": null,
+      "short": "Increases the extra damage of critical hits. It is compared with the target's CRIT DMG RED.",
+      "formula": "Crit multiplier = 2.0 + CRIT DMG Bonus - CRIT DMG RED, limited to 1.1x-2.9x",
+      "example": "+50% CRIT DMG Bonus against 20% CRIT DMG RED: 2.0 + 0.50 - 0.20 = 2.3x.",
+      "cap": null,
+      "notes": [
+        "The crit multiplier is limited to 1.1x-2.9x no matter how high the difference gets."
+      ]
+    },
+    {
+      "slug": "crit-dmg-reduction",
+      "name": "CRIT DMG RED",
+      "group": "Defense",
+      "ingame": null,
+      "short": "Reduces the extra damage a hero takes from critical hits. It is compared with the attacker's CRIT DMG Bonus.",
+      "formula": "Crit multiplier = 2.0 + CRIT DMG Bonus - CRIT DMG RED, limited to 1.1x-2.9x",
+      "example": "Against 40% CRIT DMG RED an attacker with +50% CRIT DMG Bonus crits for 2.0 + 0.50 - 0.40 = 2.1x.",
+      "cap": null,
+      "notes": [
+        "The crit multiplier never drops below 1.1x."
+      ]
+    },
+    {
+      "slug": "shield-effectiveness",
+      "name": "Shield Effectiveness",
+      "group": "Support",
+      "ingame": null,
+      "short": "Increases the size of shields a hero creates. It belongs to the one who casts the shield.",
+      "formula": "Shield = Base value x (1 + Shield Effectiveness)",
+      "example": "A shield of 20% max HP on a 1,000,000 HP hero is 200,000. With +25% Shield Effectiveness it is 250,000.",
+      "cap": "Capped at +100%.",
+      "notes": [
+        "The base value comes from the skill: a share of ATK, a share of max HP or a fixed number.",
+        "Healing Effectiveness and Recharge Effectiveness do not affect shields."
+      ]
+    },
+    {
+      "slug": "lifesteal-effectiveness",
+      "name": "Lifesteal Effectiveness",
+      "group": "Offense",
+      "ingame": null,
+      "short": "Restores HP to the attacker based on the damage they actually deal.",
+      "formula": "Lifesteal = HP actually lost by the target x Lifesteal Effectiveness",
+      "example": "A hit of 100,000 where a shield absorbs 40,000 removes 60,000 HP. With 10% Lifesteal the attacker restores 6,000.",
+      "cap": null,
+      "notes": [
+        "Damage absorbed by a shield and damage beyond the target's remaining HP do not count."
+      ]
+    },
+    {
+      "slug": "cooldown-haste",
+      "name": "Cooldown Haste",
+      "group": "Offense",
+      "ingame": null,
+      "short": "Shortens the cooldown of a hero's normal skills.",
+      "formula": "Skill cooldown = Base cooldown x (1 - Cooldown Haste)",
+      "example": "A 10s cooldown with 30% Cooldown Haste becomes 7s.",
+      "cap": "Capped at 80%.",
+      "notes": [
+        "Does not affect the speed of normal attacks. That is ATK SPD Bonus."
+      ]
+    },
+    {
+      "slug": "atk-spd-bonus",
+      "name": "ATK SPD Bonus",
+      "group": "Offense",
+      "ingame": null,
+      "short": "Speeds up normal attacks and the animations of normal attacks and normal skills.",
+      "formula": "Normal attack cooldown = Base cooldown / (1 + ATK SPD Bonus)",
+      "example": "A 2.0s attack cooldown with +50% ATK SPD Bonus becomes 2.0 / 1.5 = about 1.33s.",
+      "cap": "Capped at +300%.",
+      "notes": [
+        "Does not shorten skill cooldowns. That is Cooldown Haste."
+      ]
+    },
+    {
+      "slug": "normal-skill-power",
+      "name": "Normal Skill Power",
+      "group": "Offense",
+      "ingame": null,
+      "short": "Increases the damage of normal attacks and normal skills.",
+      "formula": "Damage = Damage x (1 + Normal Skill Power)",
+      "example": "+20% Normal Skill Power turns a 100,000 normal skill hit into 120,000.",
+      "cap": "Capped at +100%.",
+      "notes": [
+        "Does not affect ultimates. That is Ultimate Power.",
+        "Applied after the attacker's and defender's damage modifiers have been combined."
+      ]
+    },
+    {
+      "slug": "ultimate-power",
+      "name": "Ultimate Power",
+      "group": "Offense",
+      "ingame": null,
+      "short": "Increases the damage of ultimates.",
+      "formula": "Damage = Damage x (1 + Ultimate Power)",
+      "example": "+30% Ultimate Power turns a 200,000 ultimate hit into 260,000.",
+      "cap": "Capped at +100%.",
+      "notes": [
+        "Does not affect normal attacks or normal skills. That is Normal Skill Power.",
+        "Applied after the attacker's and defender's damage modifiers have been combined."
+      ]
+    }
+  ]
+}

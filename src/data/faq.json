@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "client": "Global client, Dec 14 2026 dump",
+    "confidence": {
+      "code": {
+        "label": "Read from client code",
+        "hint": "Taken from the game's combat code and configuration. Not yet confirmed with controlled in-game tests."
+      },
+      "tested": {
+        "label": "Tested",
+        "hint": "Confirmed with battle logs or in-game tests."
+      },
+      "unclear": {
+        "label": "Unclear",
+        "hint": "Evidence is incomplete or contradictory."
+      }
+    }
+  },
+  "entries": [
+    {
+      "id": "venus-adoration-debuff",
+      "question": "Is Venus's [Adoration] a debuff, and can it be resisted?",
+      "short": "Adoration itself does not carry the debuff tag, so Effect RES gives it no resistance roll. Her Taunt and ATK reduction are separate effects.",
+      "body": [
+        "The buff system checks the classification tags of every effect when it is applied. Effects tagged debuff go through a resistance roll. Adoration's configuration does not carry that tag, so it skips that check.",
+        "Venus's ultimate applies several separate effects: Taunt, Adoration, and an extra ATK reduction against enemies already marked. Do not treat them as one package. The finding applies to Adoration itself only.",
+        "For effects that are tagged debuff, the chance to land is: base chance x (1 + attacker's Effect Hit - target's Effect RES - level pressure bonus), limited to 0-100%. The game then rolls against that value."
+      ],
+      "example": null,
+      "limits": [
+        "Resistance, removal and expiration are separate questions. This does not show that Adoration can never be removed.",
+        "Venus's Taunt and ATK reduction carry the debuff tag in the configuration and are not covered by this answer."
+      ],
+      "sources": [
+        {
+          "file": "buff.lua (datacenter NewConfig)",
+          "ref": "Adoration entry"
+        },
+        {
+          "file": "BufManager_Model.lua",
+          "ref": "addBuf"
+        },
+        {
+          "file": "DamageUtil.lua",
+          "ref": "calIsResistDeBuff"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "venus"
+        ],
+        "attributes": [
+          "effect-res",
+          "effect-hit"
+        ],
+        "systems": [
+          "debuffs"
+        ]
+      },
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "self-heal-modifiers",
+      "question": "Do Healing Effectiveness and Recharge Effectiveness apply when a hero heals themselves?",
+      "short": "Both apply. Healing Effectiveness scales healing the hero gives, Recharge Effectiveness scales healing the hero receives, and a self-heal uses both.",
+      "body": [
+        "Despite its name, Recharge Effectiveness is a received-healing modifier in this calculation. A character that heals itself is both source and recipient, so both of its modifiers are used.",
+        "The two modifiers multiply instead of adding together.",
+        "This applies to Hades (soul absorption, Soul Storm damage-to-healing conversion) and Venus (periodic self-healing, relic healing tied to taunted enemies). All of them use the normal healing calculation."
+      ],
+      "formula": "Healing = Base healing x (1 + Healing Effectiveness) x (1 + Recharge Effectiveness)",
+      "example": "Base heal 10,000 with +20% Healing Effectiveness and +30% Recharge Effectiveness: 10,000 x 1.20 x 1.30 = 15,600.",
+      "limits": [
+        "This is the calculated healing amount. Actual HP restored can be lower near full health or if another mechanic interferes.",
+        "Shields are separate effects. Do not extend this to shield amounts."
+      ],
+      "sources": [
+        {
+          "file": "DamageUtil.lua",
+          "ref": "calCure"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "hades",
+          "venus"
+        ],
+        "attributes": [
+          "healing-effectiveness",
+          "recharge-effectiveness"
+        ],
+        "systems": [
+          "healing"
+        ]
+      },
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "yuelao-red-thread-overlap",
+      "question": "How does Yuelao's Red Thread work if the ally with the highest ATK also has the highest HP?",
+      "short": "He links the highest-ATK ally to the highest-HP ally among the others. The first pick is excluded from the second, so the thread goes to the second-highest HP.",
+      "body": [
+        "The highest-ATK ally becomes one endpoint. When the HP-based endpoint is chosen, that ally is explicitly excluded and the highest-HP ally among the remaining candidates is picked.",
+        "The selection uses the heroes' initial ATK and HP values, not the HP they currently have after taking damage."
+      ],
+      "example": "Ally A has the highest ATK and the highest HP. Ally B has the second-highest HP. Yuelao links A and B. The overlap does not make the skill fail.",
+      "limits": [
+        "Exact ties are a separate edge case. The exclusion rule is clear, but no particular formation-slot priority can be promised when two eligible allies have identical values."
+      ],
+      "sources": [
+        {
+          "file": "H_YueLao_cx_evt.lua",
+          "ref": "target selection"
+        },
+        {
+          "file": "AnimEvtFrame_Model.lua",
+          "ref": "exclusion of the first endpoint"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "yuelao"
+        ],
+        "attributes": [],
+        "systems": [
+          "targeting"
+        ]
+      },
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "mazu-moon-blocks",
+      "question": "What are Mazu's \"moon blocks\" mechanically? Is it a coin flip?",
+      "short": "It is a separate random roll for each allied deity with three possible outcomes, so roughly a one in three chance per hero. It is not a 50/50 flip.",
+      "body": [
+        "Mazu's skill goes through the allied deity units and makes a separate random selection for each one. Each unit receives one of three outcome effects. Only the Sacred Blocks outcome grants the Energy and ATK rewards.",
+        "No outcome is weighted, so the chance is about 33.3% per hero. Because every ally rolls on its own, some heroes can get the reward while others do not. Mazu herself is eligible.",
+        "On success the skill grants 100 Energy and an ATK increase that starts at 45% and rises to 60% at skill level 4. Upgrades raise the reward, not the odds."
+      ],
+      "example": null,
+      "limits": [],
+      "sources": [
+        {
+          "file": "H_MaZu_skill1_Model.lua",
+          "ref": "per-character random selection"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "mazu"
+        ],
+        "attributes": [],
+        "systems": [
+          "random-effects"
+        ]
+      },
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "keystone-starglint-suit",
+      "question": "Does Keystone of Wonders count Starglint as its own suit?",
+      "short": "Yes. Starglint counts as its own distinct suit, and extra Starglint heroes do not add more suits.",
+      "body": [
+        "Keystone builds a collection of the faction identifiers present among allied units. Every different identifier raises the suit count once. There is no rule that turns Starglint into whichever suit is most common."
+      ],
+      "example": "3 Clubs + 2 Starglint = 2 suits. 2 Clubs + 1 Hearts + 2 Starglint = 3 suits. 5 Starglint = 1 suit.",
+      "limits": [
+        "This is specific to Keystone's counting logic. Other faction bonuses may count differently."
+      ],
+      "sources": [
+        {
+          "file": "H_MainPlayer_skill1020005_1_Model.lua",
+          "ref": "distinct-faction counting"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [],
+        "attributes": [],
+        "systems": [
+          "totems",
+          "factions"
+        ]
+      },
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "mdmg-reduction-vs-bonus",
+      "question": "Does M-DMG Reduction cancel M-DMG Bonus, and can I just reach the 100% cap and forget about it?",
+      "short": "Yes, they are subtracted from each other. 100% is only the cap of this one stat, so it does not make you immune to magical damage.",
+      "body": [
+        "In the damage calculation the attacker's M-DMG Bonus and the defender's M-DMG Reduction sit in the same multiplier and are subtracted. They are not two separate multipliers.",
+        "The value is capped before it enters the formula: stacking a nominal 140% reduction uses only 100% of it, and the enemy's bonus still counts against it. M-DMG Bonus is capped at 100% as well.",
+        "100% completes this one defensive stat, not your magical defenses. M-RES, general damage reduction and skill-specific effects still matter on their own."
+      ],
+      "formula": "Damage-type multiplier = 1 + Attacker's M-DMG Bonus - Defender's M-DMG Reduction",
+      "example": "+60% bonus against 40% reduction: 1 + 0.60 - 0.40 = 1.20x. At 60% each the factor is 1.00x. Against 100% reduction the multiplier equals the attacker's bonus: 0% = 0.00x, 40% = 0.40x, 60% = 0.60x, 100% = 1.00x.",
+      "limits": [
+        "These numbers describe this calculation stage, not the final damage received.",
+        "Extra investment above the cap does not raise the effective value. It can only act as a buffer against effects that reduce the attribute itself, depending on how that effect is implemented."
+      ],
+      "sources": [
+        {
+          "file": "DamageUtil.lua",
+          "ref": "calDamageByPower"
+        },
+        {
+          "file": "hero_enumeration.json",
+          "ref": "Global attribute limits"
+        },
+        {
+          "file": "AttributeInstance.lua",
+          "ref": "cap enforcement"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [],
+        "attributes": [
+          "m-dmg-bonus",
+          "m-dmg-reduction"
+        ],
+        "systems": [
+          "damage-formula"
+        ]
+      },
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "artifact-enhancement-chance",
+      "question": "Why does an artifact enhancement fail when the chance shows 80%?",
+      "short": "The percentage is the chance of one single attempt, so an 80% enhancement still fails about once in every five tries. A failure also lowers the effect by one level.",
+      "body": [
+        "Each attempt is rolled on its own. A success raises the selected effect by one level, a failure lowers it by one level, and level 1 is the floor.",
+        "The game shows a rounded percentage. The exact probability is slightly different, and the enhancement tool shows both.",
+        "Adding more stones improves the chance of a single attempt: chance = 1 - (1 - base chance) ^ stones."
+      ],
+      "formula": null,
+      "example": "At 80% an attempt succeeds four times out of five on average. Three attempts in a row all succeeding happens about half of the time (0.8 x 0.8 x 0.8 = 51%).",
+      "limits": [],
+      "related": [
+        {
+          "href": "/artifact-enhancement",
+          "label": "Artifact Enhancement Tool"
+        }
+      ],
+      "sources": [
+        {
+          "file": "artifact-enhancement.astro",
+          "ref": "enhancement rules"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [],
+        "attributes": [],
+        "systems": [
+          "artifact-enhancement"
+        ]
+      },
+      "updated": "2026-12-17"
+    }
+  ]
+}

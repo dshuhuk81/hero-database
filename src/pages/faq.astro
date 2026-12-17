@@ -1,0 +1,56 @@
+---
+export const prerender = true;
+
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import FaqItem from "../components/FaqItem.astro";
+import AskQuestion from "../components/AskQuestion.astro";
+import { faqEntries, topicsOf, topicLabel } from "../data/faq";
+import { heroes } from "../data/heroes/withRatings";
+import "../styles/components.css";
+
+const heroNames = Object.fromEntries(heroes.map((hero: any) => [hero.id, hero.name]));
+const allTopics = [...new Set(faqEntries.flatMap(topicsOf))].sort();
+---
+
+<Base
+  title="FAQ | Motto Immortal Database"
+  description="Clear answers to the mechanics questions players ask most about heroes, skills and attributes."
+>
+  <PageHero
+    headline="FAQ"
+  />
+  <main class="page-wrapper page-content faq-page">
+    <div class="faq-toolbar">
+      <span class="faq-related"><a href="/attributes">Attributes</a><a href="/glossary">Glossary</a></span>
+      <AskQuestion context="the game mechanics" />
+    </div>
+
+    <div class="faq-filter" role="group" aria-label="Filter by topic">
+      <button type="button" class="faq-chip is-active" data-topic="all">All</button>
+      {allTopics.map((topic) => (
+        <button type="button" class="faq-chip" data-topic={topic}>{topicLabel(topic, heroNames)}</button>
+      ))}
+    </div>
+
+    <div class="faq-list">
+      {faqEntries.map((entry) => <FaqItem entry={entry} heroNames={heroNames} />)}
+    </div>
+  </main>
+</Base>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>(".faq-chip");
+  const items = document.querySelectorAll<HTMLElement>(".faq-item");
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const topic = chip.dataset.topic ?? "all";
+      chips.forEach((other) => other.classList.toggle("is-active", other === chip));
+      items.forEach((item) => {
+        const topics = (item.dataset.topics ?? "").split(" ");
+        item.hidden = topic !== "all" && !topics.includes(topic);
+      });
+    });
+  });
+</script>

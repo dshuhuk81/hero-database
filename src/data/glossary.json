@@ -1,0 +1,49 @@
+{
+  "terms": [
+    {
+      "slug": "debuff",
+      "name": "Debuff",
+      "short": "An effect that carries the debuff tag. Only effects with this tag roll against Effect RES when they are applied.",
+      "details": "Not every harmful effect is tagged as a debuff, and a debuff does not have to be harmful in an obvious way. Whether an effect rolls for resistance depends on the tag, not on how the skill text describes it.",
+      "links": [
+        { "href": "/attributes/effect-hit", "label": "Effect Hit" },
+        { "href": "/attributes/effect-res", "label": "Effect RES" }
+      ]
+    },
+    {
+      "slug": "control",
+      "name": "Control",
+      "short": "An effect that carries the control tag, such as Taunt. Its duration is changed by the attacker's Control Bonus and the target's Control RES.",
+      "details": "Control effects are usually also tagged as debuffs, so they roll against Effect RES first and have their duration adjusted afterwards. Some effects can make a hero immune to control for a while.",
+      "links": [
+        { "href": "/attributes/control-bonus", "label": "Control Bonus" },
+        { "href": "/attributes/control-res", "label": "Control RES" }
+      ]
+    },
+    {
+      "slug": "shield",
+      "name": "Shield",
+      "short": "Extra protection that takes damage before HP does. A shield is not healing.",
+      "details": "The size of a shield is its base value times (1 + the caster's Shield Effectiveness). Healing Effectiveness and Recharge Effectiveness do not change it, and damage absorbed by a shield does not count for Lifesteal.",
+      "links": [
+        { "href": "/attributes/shield-effectiveness", "label": "Shield Effectiveness" }
+      ]
+    },
+    {
+      "slug": "immunity",
+      "name": "Immunity",
+      "short": "An effect that blocks incoming effects with certain tags, for example control, while it lasts.",
+      "details": "An immunity only blocks the tags it names. Immunity to damage, like Venus's Inviolable, is a separate kind of effect.",
+      "links": []
+    },
+    {
+      "slug": "level-pressure",
+      "name": "Level pressure",
+      "short": "In some game modes the heroes' levels are compared with the enemy's. A level disadvantage lowers the damage you deal and raises the enemy's resistance to your debuffs.",
+      "details": "A higher-level enemy also deals more damage to you. Modes without level pressure ignore level differences.",
+      "links": [
+        { "href": "/attributes/effect-res", "label": "Effect RES" }
+      ]
+    }
+  ]
+}

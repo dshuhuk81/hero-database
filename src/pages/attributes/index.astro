@@ -1,0 +1,40 @@
+---
+export const prerender = true;
+
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import AskQuestion from "../../components/AskQuestion.astro";
+import { attributes } from "../../data/faq";
+import "../../styles/components.css";
+
+const groups = ["Offense", "Defense", "Support"].map((group) => ({
+  group,
+  entries: attributes.filter((entry) => entry.group === group),
+}));
+---
+
+<Base
+  title="Attributes | Motto Immortal Database"
+  description="What each combat attribute does, how it is calculated and where it is capped."
+>
+  <PageHero headline="Attributes" />
+  <main class="page-wrapper page-content attr-page">
+    <div class="faq-toolbar">
+      <span></span>
+      <AskQuestion context="Attributes" label="Ask about an attribute" />
+    </div>
+    {groups.map(({ group, entries }) => (
+      <section>
+        <h2 class="attr-group-title">{group}</h2>
+        <div class="attr-grid">
+          {entries.map((entry) => (
+            <a class="attr-card" href={`/attributes/${entry.slug}`}>
+              <h3 class="attr-card-name">{entry.name}</h3>
+              <p class="attr-card-text">{entry.short}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>

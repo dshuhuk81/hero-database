@@ -1,0 +1,53 @@
+---
+export const prerender = true;
+
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import FaqItem from "../../components/FaqItem.astro";
+import AskQuestion from "../../components/AskQuestion.astro";
+import { attributes, entriesForAttribute } from "../../data/faq";
+import { heroes } from "../../data/heroes/withRatings";
+import "../../styles/components.css";
+
+export function getStaticPaths() {
+  return attributes.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const questions = entriesForAttribute(entry.slug);
+const heroNames = Object.fromEntries(heroes.map((hero: any) => [hero.id, hero.name]));
+---
+
+<Base
+  title={`${entry.name} | Motto Immortal Database`}
+  description={`${entry.name}: ${entry.short}`}
+>
+  <PageHero headline={entry.name} />
+  <main class="page-wrapper page-content attr-page">
+    <div class="faq-toolbar">
+      <a class="attr-back" href="/attributes">All attributes</a>
+      <AskQuestion context={entry.name} />
+    </div>
+
+    {entry.ingame && entry.ingame !== entry.name && <p class="attr-ingame">Shown in game as "{entry.ingame}"</p>}
+    <p class="attr-short">{entry.short}</p>
+    {entry.cap && <p class="attr-cap">{entry.cap}</p>}
+    {entry.formula && <p class="faq-formula">{entry.formula}</p>}
+    {entry.example && <p class="faq-example"><strong>Example:</strong> {entry.example}</p>}
+
+    {entry.notes.length > 0 && (
+      <ul class="attr-notes">
+        {entry.notes.map((note) => <li>{note}</li>)}
+      </ul>
+    )}
+
+    {questions.length > 0 && (
+      <section>
+        <h2 class="attr-section-title">Questions</h2>
+        <div class="faq-list">
+          {questions.map((question) => <FaqItem entry={question} heroNames={heroNames} />)}
+        </div>
+      </section>
+    )}
+  </main>
+</Base>

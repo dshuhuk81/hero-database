@@ -6,6 +6,9 @@ import SupportStrip from "../../components/SupportStrip.astro";
 import SectionTabs from "../../components/SectionTabs.astro";
 import HeroDivineThrone from "../../components/HeroDivineThrone.astro";
 import HeroSkills from "../../components/HeroSkills.astro";
+import FaqItem from "../../components/FaqItem.astro";
+import AskQuestion from "../../components/AskQuestion.astro";
+import { entriesForHero, relevantAttributes, getAttribute } from "../../data/faq";
 import { heroes, getHeroById } from "../../data/heroes/withRatings";
 import { localizeHeroData } from "../../data/heroes/localize";
 import { getLocaleFromPathname, localizePath, type Locale } from "../../i18n/config";
@@ -176,10 +179,15 @@ const guideIds = new Set(
 );
 const guideHref = guideIds.has(hero.id) && hero.id !== "index" ? `/guides/${hero.id}` : null;
 
+const heroQuestions = entriesForHero(hero.id);
+const heroStats = relevantAttributes(getHeroById(routeId) as any);
+const heroNameMap: Record<string, string> = { [hero.id]: hero.name };
+
 const tabs = [
   { id: "sec-overview", label: "Ratings" },
   { id: "sec-stats", label: "Stats" },
   { id: "sec-skills", label: "Skills" },
+  ...(heroQuestions.length ? [{ id: "sec-questions", label: "Questions" }] : []),
   ...(divineThroneEntry ? [{ id: "sec-divine-throne", label: "Divine Throne" }] : []),
   ...(playerVirtues.length ? [{ id: "sec-virtues", label: "Virtues" }] : []),
   ...(playerArtifactSlots.length ? [{ id: "sec-artifacts", label: "Artifacts" }] : []),
@@ -342,7 +350,32 @@ const tabs = [
           <div class="lt-flourish lt-flourish-center"></div>
 
           <HeroSkills hero={hero} />
+          {heroStats.length > 0 && (
+            <div class="lt-stats-note">
+              <h3 class="lt-stats-title">Stats that affect these skills</h3>
+              <div class="faq-tags">
+                {heroStats.map((stat) => (
+                  <a class="faq-tag faq-tag--link" href={`/attributes/${stat.slug}`}>
+                    {getAttribute(stat.slug)?.name} <span class="faq-tag-reason">{stat.reason}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+          <div class="lt-ask">
+            <AskQuestion context={hero.name} label={`Ask about ${hero.name}`} />
+          </div>
         </section>
+
+        {heroQuestions.length > 0 && (
+          <section class="lt-section" id="sec-questions">
+            <h2 class="lt-h2 lt-h2-center">Questions</h2>
+            <div class="lt-flourish lt-flourish-center"></div>
+            <div class="faq-list">
+              {heroQuestions.map((entry) => <FaqItem entry={entry} heroNames={heroNameMap} hideTags />)}
+            </div>
+          </section>
+        )}
 
         <!-- ===================================================== DIVINE THRONE -->
         {divineThroneEntry && (
