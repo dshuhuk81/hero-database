@@ -1,6 +1,8 @@
 ---
 // Skill panel of the hero detail page: skills and relic with upgrade levels, as a master-detail list.
 // Used by /heroes/[id] and by the generated guide preview, so both show the skills the same way.
+import skillFacts from "../data/generated/skill-facts.json";
+
 interface Props {
   hero: any;
 }
@@ -17,6 +19,12 @@ function highlightNumbers(text: string): string {
   return escapeHtml(text).replace(/(\d+(?:[.,]\d+)?%?)/g, '<span class="num">$1</span>');
 }
 
+const FACT_LABELS: Record<string, { label: string; title: string }> = {
+  debuff: { label: "Debuff", title: "Effect RES can resist it" },
+  control: { label: "Control", title: "Duration changes with Control Bonus and Control RES" },
+};
+const heroFacts = ((skillFacts as Record<string, Record<string, string[]>>)[hero.id] ?? {}) as Record<string, string[]>;
+
 const skillCards = [
   ...(hero.skills ?? [])
     .map((s: any, i: number) => ({
@@ -28,6 +36,7 @@ const skillCards = [
       icon: s.image || `${R2}/skills/${hero.id}_${s.id ?? `skill_${i + 1}`}.webp`,
       originalIndex: i,
       isUltimate: Boolean(s.isUltimate),
+      facts: heroFacts[s.id ?? `skill_${i + 1}`] ?? [],
     }))
     .sort((a: any, b: any) => Number(b.isUltimate) - Number(a.isUltimate) || a.originalIndex - b.originalIndex),
   ...(hero.relic
@@ -38,6 +47,7 @@ const skillCards = [
         description: hero.relic.description ?? "",
         upgrades: Object.entries(hero.relic.upgrades ?? {}) as Array<[string, string]>,
         icon: hero.relic.image || `${R2}/skills/${hero.id}_relic.webp`,
+        facts: [] as string[],
       }]
     : []),
 ];
@@ -50,9 +60,12 @@ const skillCards = [
         <header class="lt-skill-head">
           <div>
             <h3 class="lt-skill-name">{s.name}</h3>
-            {s.kind && (
+            {(s.kind || s.facts.length > 0) && (
               <div class="lt-skill-tags">
-                <span class={`lt-tag lt-tag-${s.kind.toLowerCase()}`}>{s.kind}</span>
+                {s.kind && <span class={`lt-tag lt-tag-${s.kind.toLowerCase()}`}>{s.kind}</span>}
+                {s.facts.map((fact: string) => (
+                  <a class={`lt-tag lt-tag-${fact}`} href={`/glossary#${fact}`} title={FACT_LABELS[fact].title}>{FACT_LABELS[fact].label}</a>
+                ))}
               </div>
             )}
           </div>
@@ -157,6 +170,9 @@ const skillCards = [
       .lt-tag-passive { color: #9fe6c0; background: rgba(159, 230, 192, 0.12); border-color: rgba(159, 230, 192, 0.3); }
       .lt-tag-ultimate { color: #ffbe6b; background: rgba(255, 190, 107, 0.14); border-color: rgba(255, 190, 107, 0.34); }
       .lt-tag-relic { color: var(--accent-gold-light); background: rgba(217, 178, 95, 0.14); border-color: var(--accent-gold-dim); }
+      .lt-tag-debuff, .lt-tag-control { text-decoration: none; }
+      .lt-tag-debuff { color: var(--accent-red); background: var(--accent-red-dim); border-color: var(--accent-red-line); }
+      .lt-tag-control { color: var(--accent-sky); background: var(--accent-sky-dim); border-color: var(--accent-sky-line); }
       .lt-tag-dmg { color: var(--text-secondary); background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
 
       .lt-skill-text {
