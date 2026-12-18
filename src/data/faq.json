@@ -132,13 +132,52 @@
       "updated": "2026-12-17"
     },
     {
+      "id": "yuelao-red-thread-timing",
+      "question": "When does Yuelao's Red Thread activate, and does it have an opening cooldown?",
+      "short": "There is no opening cooldown, so Yuelao starts the cast as soon as the fight begins. The thread itself only appears about 2 seconds into the cast animation, and the shared stats start then.",
+      "body": [
+        "Red Thread has no wait before its first use. Yuelao casts it at the start of the battle, but the link between the two allies is created partway through the cast animation, roughly 2.2 seconds after the cast begins. The stat sharing only starts once the thread exists.",
+        "After the cast the skill goes on a 999 second cooldown, so in practice it is used once per fight. It needs at least two living allies. If there are fewer, it does not go on cooldown and tries again later."
+      ],
+      "example": null,
+      "limits": [
+        "Other skills that trigger at the start of the battle may delay the cast further. Exact timing in a live fight has not been measured."
+      ],
+      "sources": [
+        {
+          "file": "skill_detail.lua",
+          "ref": "Yuelao skill 2 cooldowns (no opening cooldown, 999s after use)"
+        },
+        {
+          "file": "H_YueLao_cx_evt.lua",
+          "ref": "LineLinker event timing"
+        },
+        {
+          "file": "H_YueLao_skill1_1_Model.lua",
+          "ref": "cooldown set on the cast event, two living allies required"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "yuelao"
+        ],
+        "attributes": [],
+        "systems": [
+          "targeting"
+        ]
+      },
+      "updated": "2026-12-18"
+    },
+    {
       "id": "mazu-moon-blocks",
       "question": "What are Mazu's \"moon blocks\" mechanically? Is it a coin flip?",
       "short": "It is a separate random roll for each allied deity with three possible outcomes, so roughly a one in three chance per hero. It is not a 50/50 flip.",
       "body": [
         "Mazu's skill goes through the allied deity units and makes a separate random selection for each one. Each unit receives one of three outcome effects. Only the Sacred Blocks outcome grants the Energy and ATK rewards.",
         "No outcome is weighted, so the chance is about 33.3% per hero. Because every ally rolls on its own, some heroes can get the reward while others do not. Mazu herself is eligible.",
-        "On success the skill grants 100 Energy and an ATK increase that starts at 45% and rises to 60% at skill level 4. Upgrades raise the reward, not the odds."
+        "On success the skill grants 100 Energy and an ATK increase that starts at 45% and rises to 60% at skill level 4. Upgrades raise the reward, not the odds.",
+        "Energy and ATK are not rolled separately. Both come from the same Sacred Blocks outcome, so the 33.3% applies once per hero. If a unit received the 100 Energy, it also received the ATK bonus."
       ],
       "example": null,
       "limits": [],
@@ -158,7 +197,7 @@
           "random-effects"
         ]
       },
-      "updated": "2026-12-17"
+      "updated": "2026-12-18"
     },
     {
       "id": "keystone-starglint-suit",
