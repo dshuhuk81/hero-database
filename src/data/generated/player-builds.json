@@ -454,39 +454,33 @@
   ],
   "virtueBuilds": [
    {
-    "players": 7,
-    "pct": 21,
+    "players": 5,
+    "pct": 15,
     "sets": [
      {
       "name": "Desire",
       "pieces": 2,
       "items": [
        {
-        "name": "Desire III",
+        "name": "Desire I",
         "shape": [
          [
           1,
-          1
-         ],
-         [
           1,
           1
          ]
         ]
        },
        {
-        "name": "Desire IV",
+        "name": "Desire II",
         "shape": [
          [
-          0,
           1
          ],
          [
-          0,
           1
          ],
          [
-          1,
           1
          ]
         ]
@@ -535,6 +529,16 @@
       "pieces": 2,
       "items": [
        {
+        "name": "Insight I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
         "name": "Insight II",
         "shape": [
          [
@@ -543,23 +547,6 @@
          ],
          [
           1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Insight IV",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          0,
-          1
-         ],
-         [
-          0,
           1
          ]
         ]
@@ -592,6 +579,29 @@
       }
      },
      {
+      "name": "Sacrifice",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Sacrifice II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Sacrifice II",
+       "rarity": "gold"
+      }
+     },
+     {
       "name": "Valor",
       "pieces": 1,
       "items": [
@@ -612,8 +622,8 @@
     ]
    },
    {
-    "players": 3,
-    "pct": 9,
+    "players": 4,
+    "pct": 12,
     "sets": [
      {
       "name": "Desire",
@@ -776,11 +786,11 @@
     "pct": 6,
     "sets": [
      {
-      "name": "Insight",
+      "name": "Gnosis",
       "pieces": 4,
       "items": [
        {
-        "name": "Insight I",
+        "name": "Gnosis I",
         "shape": [
          [
           1,
@@ -790,51 +800,47 @@
         ]
        },
        {
-        "name": "Insight II",
+        "name": "Gnosis II",
         "shape": [
          [
-          0,
+          1,
           1
          ],
          [
+          0,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Gnosis III",
+        "shape": [
+         [
+          1,
+          1,
           1,
           1
          ]
         ]
        },
        {
-        "name": "Insight III",
+        "name": "Gnosis IV",
         "shape": [
          [
           1,
-          1
-         ],
-         [
           1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Insight IV",
-        "shape": [
-         [
-          1,
-          1
+          0
          ],
          [
           0,
-          1
-         ],
-         [
-          0,
+          1,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Insight II",
+       "name": "Gnosis II",
        "rarity": "gold"
       }
      },
@@ -873,27 +879,6 @@
       "icon": {
        "name": "Desire II",
        "rarity": "gold"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
       }
      }
     ]
@@ -1417,8 +1402,8 @@
   ],
   "virtueBuilds": [
    {
-    "players": 8,
-    "pct": 35,
+    "players": 5,
+    "pct": 22,
     "sets": [
      {
       "name": "Stoic",
@@ -1501,7 +1486,7 @@
         ]
        },
        {
-        "name": "Sacrifice IV",
+        "name": "Sacrifice II",
         "shape": [
          [
           0,
@@ -1510,10 +1495,6 @@
          [
           1,
           1
-         ],
-         [
-          1,
-          0
          ]
         ]
        }
@@ -1522,51 +1503,12 @@
        "name": "Sacrifice II",
        "rarity": "gold"
       }
-     },
-     {
-      "name": "Hope",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Hope II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Hope II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
-       "rarity": "gold"
-      }
      }
     ]
    },
    {
-    "players": 2,
-    "pct": 9,
+    "players": 5,
+    "pct": 22,
     "sets": [
      {
       "name": "Stoic",
@@ -1627,6 +1569,79 @@
       ],
       "icon": {
        "name": "Stoic II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Faith",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Faith I",
+        "shape": [
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Faith I",
+        "shape": [
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Faith II",
+       "rarity": "blue"
+      }
+     },
+     {
+      "name": "Defiance",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Defiance III",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Defiance II",
+       "rarity": "red"
+      }
+     },
+     {
+      "name": "Wisdom",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Wisdom",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wisdom",
        "rarity": "gold"
       }
      }
@@ -1938,50 +1953,19 @@
   ],
   "virtueBuilds": [
    {
-    "players": 13,
-    "pct": 33,
+    "players": 7,
+    "pct": 18,
     "sets": [
      {
-      "name": "Desire",
+      "name": "Fervor",
       "pieces": 2,
       "items": [
        {
-        "name": "Desire I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Desire II",
+        "name": "Fervor I",
         "shape": [
          [
           1
          ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Desire II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Faith II",
-        "shape": [
          [
           1
          ],
@@ -1991,20 +1975,22 @@
         ]
        },
        {
-        "name": "Faith II",
+        "name": "Fervor II",
         "shape": [
          [
+          1,
           1
          ],
          [
+          0,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
+       "name": "Fervor II",
+       "rarity": "red"
       }
      },
      {
@@ -2030,115 +2016,6 @@
          ],
          [
           0,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Gnosis II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Insight",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Insight I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Insight II",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Insight II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Valor",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Valor",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Valor",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
-       "rarity": "gold"
-      }
-     }
-    ]
-   },
-   {
-    "players": 6,
-    "pct": 15,
-    "sets": [
-     {
-      "name": "Gnosis",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Gnosis II",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          0,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Gnosis III",
-        "shape": [
-         [
-          1,
-          1,
-          1,
           1
          ]
         ]
@@ -2214,18 +2091,122 @@
        "name": "Wildness II",
        "rarity": "red"
       }
+     }
+    ]
+   },
+   {
+    "players": 6,
+    "pct": 15,
+    "sets": [
+     {
+      "name": "Desire",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Desire I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Gnosis",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Gnosis I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Gnosis II",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Gnosis II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Insight",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Insight I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Insight II",
+       "rarity": "gold"
+      }
      },
      {
       "name": "Faith",
       "pieces": 1,
       "items": [
        {
-        "name": "Faith II",
+        "name": "Faith I",
         "shape": [
          [
-          1
-         ],
-         [
+          1,
           1
          ]
         ]
@@ -2237,39 +2218,26 @@
       }
      },
      {
-      "name": "Justice",
+      "name": "Oblivion",
       "pieces": 1,
       "items": [
        {
-        "name": "Justice",
+        "name": "Oblivion II",
         "shape": [
          [
+          0,
+          1
+         ],
+         [
+          1,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Justice",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Temperance",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Temperance",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Temperance",
-       "rarity": "gold"
+       "name": "Oblivion II",
+       "rarity": "red"
       }
      },
      {
@@ -2293,8 +2261,8 @@
     ]
    },
    {
-    "players": 6,
-    "pct": 15,
+    "players": 5,
+    "pct": 13,
     "sets": [
      {
       "name": "Gnosis",
@@ -2390,6 +2358,32 @@
       }
      },
      {
+      "name": "Valor",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Valor",
+       "rarity": "gold"
+      }
+     },
+     {
       "name": "Faith",
       "pieces": 1,
       "items": [
@@ -2408,24 +2402,6 @@
       "icon": {
        "name": "Faith II",
        "rarity": "blue"
-      }
-     },
-     {
-      "name": "Justice",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Justice",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Justice",
-       "rarity": "gold"
       }
      }
     ]
@@ -2584,339 +2560,8 @@
   ],
   "virtueBuilds": [
    {
-    "players": 5,
-    "pct": 14,
-    "sets": [
-     {
-      "name": "Stoic",
-      "pieces": 4,
-      "items": [
-       {
-        "name": "Stoic I",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Stoic II",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Stoic III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Stoic IV",
-        "shape": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Stoic II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Sacrifice",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Sacrifice II",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Sacrifice IV",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          0
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Sacrifice II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Justice",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Justice",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Justice",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Temperance",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Temperance",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Temperance",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
-       "rarity": "gold"
-      }
-     }
-    ]
-   },
-   {
     "players": 4,
     "pct": 11,
-    "sets": [
-     {
-      "name": "Grace",
-      "pieces": 4,
-      "items": [
-       {
-        "name": "Grace I",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Grace II",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          0,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Grace III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          0,
-          1
-         ],
-         [
-          0,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Grace IV",
-        "shape": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Grace II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith I",
-        "shape": [
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
-      }
-     },
-     {
-      "name": "Hope",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Hope II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Hope II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Justice",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Justice",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Justice",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Temperance",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Temperance",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Temperance",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
-       "rarity": "gold"
-      }
-     }
-    ]
-   },
-   {
-    "players": 3,
-    "pct": 8,
     "sets": [
      {
       "name": "Stoic",
@@ -3051,6 +2696,320 @@
       ],
       "icon": {
        "name": "Temperance",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Wisdom",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Wisdom",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wisdom",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 4,
+    "pct": 11,
+    "sets": [
+     {
+      "name": "Stoic",
+      "pieces": 4,
+      "items": [
+       {
+        "name": "Stoic I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Stoic II",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Stoic III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Stoic IV",
+        "shape": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Stoic II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Sacrifice",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Sacrifice II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Sacrifice IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Sacrifice II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Wisdom",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Wisdom",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Wisdom",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wisdom",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Justice",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Justice",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Justice",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 3,
+    "pct": 8,
+    "sets": [
+     {
+      "name": "Stoic",
+      "pieces": 4,
+      "items": [
+       {
+        "name": "Stoic I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Stoic II",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Stoic III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Stoic IV",
+        "shape": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Stoic II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Grace",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Grace I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Grace II",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Grace II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Hope",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Hope II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Hope II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Justice",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Justice",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Justice",
        "rarity": "gold"
       }
      },
@@ -3815,11 +3774,21 @@
     "pct": 14,
     "sets": [
      {
-      "name": "Stoic",
+      "name": "Desire",
       "pieces": 4,
       "items": [
        {
-        "name": "Stoic I",
+        "name": "Desire I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire II",
         "shape": [
          [
           1
@@ -3833,17 +3802,7 @@
         ]
        },
        {
-        "name": "Stoic II",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Stoic III",
+        "name": "Desire III",
         "shape": [
          [
           1,
@@ -3856,15 +3815,17 @@
         ]
        },
        {
-        "name": "Stoic IV",
+        "name": "Desire IV",
         "shape": [
          [
-          1,
           0,
-          0
+          1
          ],
          [
-          1,
+          0,
+          1
+         ],
+         [
           1,
           1
          ]
@@ -3872,46 +3833,30 @@
        }
       ],
       "icon": {
-       "name": "Stoic II",
+       "name": "Desire II",
        "rarity": "gold"
       }
      },
      {
-      "name": "Hope",
+      "name": "Oblivion",
       "pieces": 2,
       "items": [
        {
-        "name": "Hope I",
+        "name": "Oblivion I",
         "shape": [
          [
-          1,
+          1
+         ],
+         [
+          1
+         ],
+         [
           1
          ]
         ]
        },
        {
-        "name": "Hope II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Hope II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Fervor",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Fervor IV",
+        "name": "Oblivion IV",
         "shape": [
          [
           1,
@@ -3919,27 +3864,30 @@
          ],
          [
           1,
-          0
+          1
          ],
          [
           1,
-          1
+          0
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Fervor II",
+       "name": "Oblivion II",
        "rarity": "red"
       }
      },
      {
-      "name": "Temperance",
+      "name": "Faith",
       "pieces": 1,
       "items": [
        {
-        "name": "Temperance",
+        "name": "Faith II",
         "shape": [
+         [
+          1
+         ],
          [
           1
          ]
@@ -3947,8 +3895,8 @@
        }
       ],
       "icon": {
-       "name": "Temperance",
-       "rarity": "gold"
+       "name": "Faith II",
+       "rarity": "blue"
       }
      },
      {
@@ -4277,15 +4225,15 @@
   ],
   "virtueBuilds": [
    {
-    "players": 1,
-    "pct": 12,
+    "players": 2,
+    "pct": 25,
     "sets": [
      {
-      "name": "Insight",
-      "pieces": 3,
+      "name": "Desire",
+      "pieces": 4,
       "items": [
        {
-        "name": "Insight I",
+        "name": "Desire I",
         "shape": [
          [
           1,
@@ -4295,13 +4243,64 @@
         ]
        },
        {
-        "name": "Insight II",
+        "name": "Desire II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire IV",
         "shape": [
          [
           0,
           1
          ],
          [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Insight",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Insight I",
+        "shape": [
+         [
+          1,
           1,
           1
          ]
@@ -4327,11 +4326,66 @@
       }
      },
      {
-      "name": "Stoic",
-      "pieces": 2,
+      "name": "Faith",
+      "pieces": 1,
       "items": [
        {
-        "name": "Stoic I",
+        "name": "Faith II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Faith II",
+       "rarity": "blue"
+      }
+     },
+     {
+      "name": "Valor",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Valor",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 25,
+    "sets": [
+     {
+      "name": "Desire",
+      "pieces": 4,
+      "items": [
+       {
+        "name": "Desire I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire II",
         "shape": [
          [
           1
@@ -4345,65 +4399,59 @@
         ]
        },
        {
-        "name": "Stoic II",
+        "name": "Desire III",
         "shape": [
          [
           1,
+          1
+         ],
+         [
           1,
           1
          ]
         ]
-       }
-      ],
-      "icon": {
-       "name": "Stoic II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Gnosis",
-      "pieces": 1,
-      "items": [
+       },
        {
-        "name": "Gnosis II",
+        "name": "Desire IV",
         "shape": [
          [
-          1,
+          0,
           1
          ],
          [
           0,
           1
+         ],
+         [
+          1,
+          1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Gnosis II",
+       "name": "Desire II",
        "rarity": "gold"
       }
      },
      {
-      "name": "Grace",
+      "name": "Hope",
       "pieces": 1,
       "items": [
        {
-        "name": "Grace I",
+        "name": "Hope II",
         "shape": [
          [
           1
          ],
          [
           1
-         ],
-         [
-          1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Grace II",
+       "name": "Hope II",
        "rarity": "gold"
       }
      },
@@ -4426,11 +4474,11 @@
       }
      },
      {
-      "name": "Wisdom",
+      "name": "Temperance",
       "pieces": 1,
       "items": [
        {
-        "name": "Wisdom",
+        "name": "Temperance",
         "shape": [
          [
           1
@@ -4439,7 +4487,7 @@
        }
       ],
       "icon": {
-       "name": "Wisdom",
+       "name": "Temperance",
        "rarity": "gold"
       }
      }
@@ -4604,6 +4652,76 @@
     "sets": [
      {
       "name": "Desire",
+      "pieces": 4,
+      "items": [
+       {
+        "name": "Desire I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 20,
+    "sets": [
+     {
+      "name": "Desire",
       "pieces": 2,
       "items": [
        {
@@ -4710,11 +4828,11 @@
     "pct": 20,
     "sets": [
      {
-      "name": "Desire",
+      "name": "Insight",
       "pieces": 4,
       "items": [
        {
-        "name": "Desire I",
+        "name": "Insight I",
         "shape": [
          [
           1,
@@ -4724,52 +4842,99 @@
         ]
        },
        {
-        "name": "Desire II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Desire III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Desire IV",
+        "name": "Insight II",
         "shape": [
          [
           0,
           1
          ],
          [
-          0,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight III",
+        "shape": [
+         [
+          1,
           1
          ],
          [
           1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight IV",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Desire II",
+       "name": "Insight II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Faith",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Faith I",
+        "shape": [
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Faith II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Faith II",
+       "rarity": "blue"
+      }
+     },
+     {
+      "name": "Justice",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Justice",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Justice",
        "rarity": "gold"
       }
      }
@@ -4929,8 +5094,8 @@
   ],
   "virtueBuilds": [
    {
-    "players": 1,
-    "pct": 20,
+    "players": 2,
+    "pct": 40,
     "sets": [
      {
       "name": "Grace",
@@ -4998,82 +5163,6 @@
       ],
       "icon": {
        "name": "Grace II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith I",
-        "shape": [
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
-      }
-     },
-     {
-      "name": "Hope",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Hope II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Hope II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Justice",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Justice",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Justice",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
        "rarity": "gold"
       }
      }
@@ -6327,29 +6416,15 @@
   ],
   "virtueBuilds": [
    {
-    "players": 2,
-    "pct": 22,
+    "players": 1,
+    "pct": 11,
     "sets": [
      {
-      "name": "Stoic",
+      "name": "Desire",
       "pieces": 4,
       "items": [
        {
-        "name": "Stoic I",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Stoic II",
+        "name": "Desire I",
         "shape": [
          [
           1,
@@ -6358,44 +6433,6 @@
          ]
         ]
        },
-       {
-        "name": "Stoic III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Stoic IV",
-        "shape": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Stoic II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Desire",
-      "pieces": 1,
-      "items": [
        {
         "name": "Desire II",
         "shape": [
@@ -6409,6 +6446,36 @@
           1
          ]
         ]
+       },
+       {
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
        }
       ],
       "icon": {
@@ -6417,32 +6484,66 @@
       }
      },
      {
-      "name": "Hope",
-      "pieces": 1,
+      "name": "Insight",
+      "pieces": 2,
       "items": [
        {
-        "name": "Hope II",
+        "name": "Insight II",
         "shape": [
          [
+          0,
           1
          ],
          [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Hope II",
+       "name": "Insight II",
        "rarity": "gold"
       }
      },
      {
-      "name": "Temperance",
+      "name": "Faith",
       "pieces": 1,
       "items": [
        {
-        "name": "Temperance",
+        "name": "Faith I",
+        "shape": [
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Faith II",
+       "rarity": "blue"
+      }
+     },
+     {
+      "name": "Valor",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Valor",
         "shape": [
          [
           1
@@ -6451,7 +6552,7 @@
        }
       ],
       "icon": {
-       "name": "Temperance",
+       "name": "Valor",
        "rarity": "gold"
       }
      }
@@ -6708,8 +6809,173 @@
   ],
   "virtueBuilds": [
    {
-    "players": 3,
-    "pct": 18,
+    "players": 2,
+    "pct": 12,
+    "sets": [
+     {
+      "name": "Sacrifice",
+      "pieces": 4,
+      "items": [
+       {
+        "name": "Sacrifice I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Sacrifice II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Sacrifice III",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Sacrifice IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Sacrifice II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Defiance",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Defiance I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Defiance II",
+        "shape": [
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Defiance II",
+       "rarity": "red"
+      }
+     },
+     {
+      "name": "Faith",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Faith I",
+        "shape": [
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Faith II",
+       "rarity": "blue"
+      }
+     },
+     {
+      "name": "Valor",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Valor",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Wisdom",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Wisdom",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wisdom",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 12,
     "sets": [
      {
       "name": "Oblivion",
@@ -6852,322 +7118,6 @@
       ],
       "icon": {
        "name": "Temperance",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
-       "rarity": "gold"
-      }
-     }
-    ]
-   },
-   {
-    "players": 3,
-    "pct": 18,
-    "sets": [
-     {
-      "name": "Sacrifice",
-      "pieces": 4,
-      "items": [
-       {
-        "name": "Sacrifice I",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Sacrifice II",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Sacrifice III",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Sacrifice IV",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          0
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Sacrifice II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Stoic",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Stoic I",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Stoic III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Stoic II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith I",
-        "shape": [
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
-       "rarity": "gold"
-      }
-     }
-    ]
-   },
-   {
-    "players": 2,
-    "pct": 12,
-    "sets": [
-     {
-      "name": "Sacrifice",
-      "pieces": 4,
-      "items": [
-       {
-        "name": "Sacrifice I",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Sacrifice II",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Sacrifice III",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Sacrifice IV",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          0
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Sacrifice II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Defiance",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Defiance I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Defiance II",
-        "shape": [
-         [
-          1,
-          0
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Defiance II",
-       "rarity": "red"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith I",
-        "shape": [
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
-      }
-     },
-     {
-      "name": "Valor",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Valor",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Valor",
        "rarity": "gold"
       }
      },
@@ -7345,8 +7295,8 @@
   ],
   "virtueBuilds": [
    {
-    "players": 1,
-    "pct": 8,
+    "players": 2,
+    "pct": 17,
     "sets": [
      {
       "name": "Sacrifice",
@@ -7888,11 +7838,11 @@
       }
      },
      {
-      "name": "Sacrifice",
+      "name": "Grace",
       "pieces": 2,
       "items": [
        {
-        "name": "Sacrifice I",
+        "name": "Grace I",
         "shape": [
          [
           1
@@ -7906,21 +7856,21 @@
         ]
        },
        {
-        "name": "Sacrifice II",
+        "name": "Grace II",
         "shape": [
          [
-          0,
+          1,
           1
          ],
          [
-          1,
+          0,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Sacrifice II",
+       "name": "Grace II",
        "rarity": "gold"
       }
      },
@@ -7929,12 +7879,17 @@
       "pieces": 2,
       "items": [
        {
-        "name": "Wildness I",
+        "name": "Wildness III",
         "shape": [
+         [
+          0,
+          1,
+          1
+         ],
          [
           1,
           1,
-          1
+          0
          ]
         ]
        },
@@ -7960,34 +7915,30 @@
       }
      },
      {
-      "name": "Grace",
+      "name": "Faith",
       "pieces": 1,
       "items": [
        {
-        "name": "Grace II",
+        "name": "Faith I",
         "shape": [
          [
           1,
           1
-         ],
-         [
-          0,
-          1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Grace II",
-       "rarity": "gold"
+       "name": "Faith II",
+       "rarity": "blue"
       }
      },
      {
-      "name": "Justice",
+      "name": "Wisdom",
       "pieces": 1,
       "items": [
        {
-        "name": "Justice",
+        "name": "Wisdom",
         "shape": [
          [
           1
@@ -7996,25 +7947,7 @@
        }
       ],
       "icon": {
-       "name": "Justice",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Valor",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Valor",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Valor",
+       "name": "Wisdom",
        "rarity": "gold"
       }
      }
@@ -8326,159 +8259,8 @@
   ],
   "virtueBuilds": [
    {
-    "players": 2,
-    "pct": 15,
-    "sets": [
-     {
-      "name": "Insight",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Insight I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Insight III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Insight II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Sacrifice",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Sacrifice I",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Sacrifice II",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Sacrifice II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Stoic",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Stoic II",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Stoic III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Stoic II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
-      }
-     },
-     {
-      "name": "Hope",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Hope II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Hope II",
-       "rarity": "gold"
-      }
-     }
-    ]
-   },
-   {
-    "players": 2,
-    "pct": 15,
+    "players": 3,
+    "pct": 23,
     "sets": [
      {
       "name": "Desire",
@@ -8546,7 +8328,7 @@
      },
      {
       "name": "Faith",
-      "pieces": 1,
+      "pieces": 3,
       "items": [
        {
         "name": "Faith I",
@@ -8556,11 +8338,355 @@
           1
          ]
         ]
+       },
+       {
+        "name": "Faith II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Faith II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
        }
       ],
       "icon": {
        "name": "Faith II",
        "rarity": "blue"
+      }
+     },
+     {
+      "name": "Valor",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Valor",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 15,
+    "sets": [
+     {
+      "name": "Stoic",
+      "pieces": 3,
+      "items": [
+       {
+        "name": "Stoic I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Stoic II",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Stoic III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Stoic II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Insight",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Insight II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Insight II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Sacrifice",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Sacrifice I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Sacrifice II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Sacrifice II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Justice",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Justice",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Justice",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 15,
+    "sets": [
+     {
+      "name": "Insight",
+      "pieces": 3,
+      "items": [
+       {
+        "name": "Insight II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight IV",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Insight II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Desire",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Desire I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Faith",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Faith II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Faith II",
+       "rarity": "blue"
+      }
+     },
+     {
+      "name": "Hope",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Hope II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Hope II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Temperance",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Temperance",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Temperance",
+       "rarity": "gold"
       }
      },
      {
@@ -8579,26 +8705,6 @@
       "icon": {
        "name": "Valor",
        "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wildness",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wildness I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wildness II",
-       "rarity": "red"
       }
      }
     ]
@@ -8757,8 +8863,8 @@
   ],
   "virtueBuilds": [
    {
-    "players": 7,
-    "pct": 28,
+    "players": 5,
+    "pct": 20,
     "sets": [
      {
       "name": "Desire",
@@ -8839,10 +8945,10 @@
         ]
        },
        {
-        "name": "Insight III",
+        "name": "Insight II",
         "shape": [
          [
-          1,
+          0,
           1
          ],
          [
@@ -8858,9 +8964,106 @@
       }
      },
      {
-      "name": "Faith",
+      "name": "Valor",
       "pieces": 1,
       "items": [
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Valor",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 3,
+    "pct": 12,
+    "sets": [
+     {
+      "name": "Desire",
+      "pieces": 4,
+      "items": [
+       {
+        "name": "Desire I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Faith",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Faith I",
+        "shape": [
+         [
+          1,
+          1
+         ]
+        ]
+       },
        {
         "name": "Faith II",
         "shape": [
@@ -9223,122 +9426,31 @@
   ],
   "virtueBuilds": [
    {
-    "players": 4,
-    "pct": 33,
+    "players": 2,
+    "pct": 17,
     "sets": [
      {
-      "name": "Desire",
-      "pieces": 4,
-      "items": [
-       {
-        "name": "Desire I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Desire II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Desire III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Desire IV",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Desire II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Fervor",
+      "name": "Faith",
       "pieces": 2,
       "items": [
        {
-        "name": "Fervor II",
+        "name": "Faith II",
         "shape": [
          [
-          1,
           1
          ],
          [
-          0,
           1
          ]
         ]
        },
        {
-        "name": "Fervor III",
+        "name": "Faith II",
         "shape": [
          [
-          1,
-          0
-         ],
-         [
-          1,
           1
          ],
          [
-          0,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Fervor II",
-       "rarity": "red"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith I",
-        "shape": [
-         [
-          1,
           1
          ]
         ]
@@ -9349,30 +9461,6 @@
        "rarity": "blue"
       }
      },
-     {
-      "name": "Valor",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Valor",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Valor",
-       "rarity": "gold"
-      }
-     }
-    ]
-   },
-   {
-    "players": 3,
-    "pct": 25,
-    "sets": [
      {
       "name": "Insight",
       "pieces": 2,
@@ -9479,63 +9567,6 @@
       "icon": {
        "name": "Wildness II",
        "rarity": "red"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
-      }
-     },
-     {
-      "name": "Justice",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Justice",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Justice",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Valor",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Valor",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Valor",
-       "rarity": "gold"
       }
      },
      {
@@ -10937,6 +10968,24 @@
        "name": "Justice",
        "rarity": "gold"
       }
+     },
+     {
+      "name": "Wisdom",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Wisdom",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wisdom",
+       "rarity": "gold"
+      }
      }
     ]
    },
@@ -11012,49 +11061,78 @@
        "name": "Grace II",
        "rarity": "gold"
       }
-     },
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 18,
+    "sets": [
      {
-      "name": "Gnosis",
-      "pieces": 2,
+      "name": "Faith",
+      "pieces": 3,
       "items": [
        {
-        "name": "Gnosis II",
+        "name": "Faith I",
         "shape": [
          [
           1,
-          1
-         ],
-         [
-          0,
           1
          ]
         ]
        },
        {
-        "name": "Gnosis IV",
+        "name": "Faith II",
         "shape": [
          [
-          1,
-          1,
-          0
+          1
          ],
          [
-          0,
-          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Faith II",
+        "shape": [
+         [
+          1
+         ],
+         [
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Gnosis II",
-       "rarity": "gold"
+       "name": "Faith II",
+       "rarity": "blue"
       }
      },
      {
       "name": "Hope",
-      "pieces": 1,
+      "pieces": 3,
       "items": [
+       {
+        "name": "Hope I",
+        "shape": [
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Hope II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
        {
         "name": "Hope II",
         "shape": [
@@ -11073,11 +11151,71 @@
       }
      },
      {
-      "name": "Justice",
+      "name": "Oblivion",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Oblivion I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Oblivion II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Oblivion II",
+       "rarity": "red"
+      }
+     },
+     {
+      "name": "Desire",
       "pieces": 1,
       "items": [
        {
-        "name": "Justice",
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Wisdom",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Wisdom",
         "shape": [
          [
           1
@@ -11086,7 +11224,7 @@
        }
       ],
       "icon": {
-       "name": "Justice",
+       "name": "Wisdom",
        "rarity": "gold"
       }
      }
@@ -11246,8 +11384,8 @@
   ],
   "virtueBuilds": [
    {
-    "players": 2,
-    "pct": 29,
+    "players": 3,
+    "pct": 43,
     "sets": [
      {
       "name": "Sacrifice",
@@ -11321,37 +11459,110 @@
       }
      },
      {
-      "name": "Stoic",
+      "name": "Hope",
       "pieces": 2,
       "items": [
        {
-        "name": "Stoic I",
+        "name": "Hope I",
         "shape": [
          [
-          1
-         ],
-         [
-          1
-         ],
-         [
+          1,
           1
          ]
         ]
        },
        {
-        "name": "Stoic II",
+        "name": "Hope II",
         "shape": [
          [
-          1,
-          1,
+          1
+         ],
+         [
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Stoic II",
+       "name": "Hope II",
        "rarity": "gold"
+      }
+     },
+     {
+      "name": "Justice",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Justice",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Justice",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Temperance",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Temperance",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Temperance",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Valor",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Valor",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Wildness",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Wildness II",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wildness II",
+       "rarity": "red"
       }
      }
     ]
@@ -11667,8 +11878,8 @@
     ]
    },
    {
-    "players": 3,
-    "pct": 9,
+    "players": 4,
+    "pct": 12,
     "sets": [
      {
       "name": "Gnosis",
@@ -11730,21 +11941,15 @@
       }
      },
      {
-      "name": "Hope",
-      "pieces": 2,
+      "name": "Oblivion",
+      "pieces": 1,
       "items": [
        {
-        "name": "Hope I",
+        "name": "Oblivion I",
         "shape": [
          [
-          1,
           1
-         ]
-        ]
-       },
-       {
-        "name": "Hope II",
-        "shape": [
+         ],
          [
           1
          ],
@@ -11755,45 +11960,8 @@
        }
       ],
       "icon": {
-       "name": "Hope II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith I",
-        "shape": [
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
-      }
-     },
-     {
-      "name": "Justice",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Justice",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Justice",
-       "rarity": "gold"
+       "name": "Oblivion II",
+       "rarity": "red"
       }
      },
      {
@@ -11833,28 +12001,30 @@
       }
      },
      {
-      "name": "Wisdom",
+      "name": "Wildness",
       "pieces": 1,
       "items": [
        {
-        "name": "Wisdom",
+        "name": "Wildness I",
         "shape": [
          [
+          1,
+          1,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Wisdom",
-       "rarity": "gold"
+       "name": "Wildness II",
+       "rarity": "red"
       }
      }
     ]
    },
    {
-    "players": 2,
-    "pct": 6,
+    "players": 3,
+    "pct": 9,
     "sets": [
      {
       "name": "Desire",
@@ -11921,25 +12091,30 @@
       }
      },
      {
-      "name": "Gnosis",
+      "name": "Insight",
       "pieces": 2,
       "items": [
        {
-        "name": "Gnosis I",
+        "name": "Insight II",
         "shape": [
          [
-          1,
+          0,
+          1
+         ],
+         [
           1,
           1
          ]
         ]
        },
        {
-        "name": "Gnosis III",
+        "name": "Insight III",
         "shape": [
          [
           1,
-          1,
+          1
+         ],
+         [
           1,
           1
          ]
@@ -11947,25 +12122,20 @@
        }
       ],
       "icon": {
-       "name": "Gnosis II",
+       "name": "Insight II",
        "rarity": "gold"
       }
      },
      {
-      "name": "Valor",
-      "pieces": 2,
+      "name": "Faith",
+      "pieces": 1,
       "items": [
        {
-        "name": "Valor",
+        "name": "Faith II",
         "shape": [
          [
           1
-         ]
-        ]
-       },
-       {
-        "name": "Valor",
-        "shape": [
+         ],
          [
           1
          ]
@@ -11973,8 +12143,8 @@
        }
       ],
       "icon": {
-       "name": "Valor",
-       "rarity": "gold"
+       "name": "Faith II",
+       "rarity": "blue"
       }
      },
      {
@@ -12459,6 +12629,166 @@
     "pct": 12,
     "sets": [
      {
+      "name": "Desire",
+      "pieces": 4,
+      "items": [
+       {
+        "name": "Desire I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Insight",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Insight I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Insight II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Faith",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Faith II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Faith II",
+       "rarity": "blue"
+      }
+     },
+     {
+      "name": "Valor",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Valor",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Wisdom",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Wisdom",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wisdom",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 12,
+    "sets": [
+     {
       "name": "Sacrifice",
       "pieces": 4,
       "items": [
@@ -12564,12 +12894,15 @@
       }
      },
      {
-      "name": "Justice",
+      "name": "Faith",
       "pieces": 1,
       "items": [
        {
-        "name": "Justice",
+        "name": "Faith II",
         "shape": [
+         [
+          1
+         ],
          [
           1
          ]
@@ -12577,26 +12910,8 @@
        }
       ],
       "icon": {
-       "name": "Justice",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Temperance",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Temperance",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Temperance",
-       "rarity": "gold"
+       "name": "Faith II",
+       "rarity": "blue"
       }
      },
      {
@@ -12632,6 +12947,148 @@
       ],
       "icon": {
        "name": "Wisdom",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 12,
+    "sets": [
+     {
+      "name": "Desire",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Sacrifice",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Sacrifice I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Sacrifice IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Sacrifice II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Hope",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Hope I",
+        "shape": [
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Hope II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Justice",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Justice",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Justice",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Temperance",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Temperance",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Temperance",
        "rarity": "gold"
       }
      }
@@ -12791,8 +13248,8 @@
   ],
   "virtueBuilds": [
    {
-    "players": 3,
-    "pct": 18,
+    "players": 2,
+    "pct": 12,
     "sets": [
      {
       "name": "Fervor",
@@ -12978,8 +13435,8 @@
     ]
    },
    {
-    "players": 3,
-    "pct": 18,
+    "players": 2,
+    "pct": 12,
     "sets": [
      {
       "name": "Wildness",
@@ -13145,11 +13602,21 @@
     "pct": 12,
     "sets": [
      {
-      "name": "Fervor",
+      "name": "Desire",
       "pieces": 4,
       "items": [
        {
-        "name": "Fervor I",
+        "name": "Desire I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire II",
         "shape": [
          [
           1
@@ -13163,45 +13630,28 @@
         ]
        },
        {
-        "name": "Fervor II",
+        "name": "Desire III",
         "shape": [
          [
           1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire IV",
+        "shape": [
+         [
+          0,
           1
          ],
          [
           0,
           1
-         ]
-        ]
-       },
-       {
-        "name": "Fervor III",
-        "shape": [
-         [
-          1,
-          0
-         ],
-         [
-          1,
-          1
-         ],
-         [
-          0,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Fervor IV",
-        "shape": [
-         [
-          1,
-          0
-         ],
-         [
-          1,
-          0
          ],
          [
           1,
@@ -13211,8 +13661,8 @@
        }
       ],
       "icon": {
-       "name": "Fervor II",
-       "rarity": "red"
+       "name": "Desire II",
+       "rarity": "gold"
       }
      },
      {
@@ -13220,20 +13670,23 @@
       "pieces": 2,
       "items": [
        {
-        "name": "Insight I",
+        "name": "Insight II",
         "shape": [
          [
-          1,
+          0,
+          1
+         ],
+         [
           1,
           1
          ]
         ]
        },
        {
-        "name": "Insight II",
+        "name": "Insight III",
         "shape": [
          [
-          0,
+          1,
           1
          ],
          [
@@ -13270,11 +13723,11 @@
       }
      },
      {
-      "name": "Justice",
+      "name": "Valor",
       "pieces": 1,
       "items": [
        {
-        "name": "Justice",
+        "name": "Valor",
         "shape": [
          [
           1
@@ -13283,25 +13736,7 @@
        }
       ],
       "icon": {
-       "name": "Justice",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
+       "name": "Valor",
        "rarity": "gold"
       }
      }
@@ -13765,71 +14200,12 @@
   ],
   "virtueBuilds": [
    {
-    "players": 2,
-    "pct": 40,
+    "players": 1,
+    "pct": 20,
     "sets": [
      {
-      "name": "Gnosis",
-      "pieces": 4,
-      "items": [
-       {
-        "name": "Gnosis I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Gnosis II",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          0,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Gnosis III",
-        "shape": [
-         [
-          1,
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Gnosis IV",
-        "shape": [
-         [
-          1,
-          1,
-          0
-         ],
-         [
-          0,
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Gnosis II",
-       "rarity": "gold"
-      }
-     },
-     {
       "name": "Fervor",
-      "pieces": 2,
+      "pieces": 4,
       "items": [
        {
         "name": "Fervor I",
@@ -13857,6 +14233,40 @@
           1
          ]
         ]
+       },
+       {
+        "name": "Fervor III",
+        "shape": [
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Fervor IV",
+        "shape": [
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ]
+        ]
        }
       ],
       "icon": {
@@ -13865,20 +14275,44 @@
       }
      },
      {
-      "name": "Hope",
+      "name": "Wildness",
       "pieces": 2,
       "items": [
        {
-        "name": "Hope I",
+        "name": "Wildness I",
         "shape": [
          [
+          1,
           1,
           1
          ]
         ]
        },
        {
-        "name": "Hope II",
+        "name": "Wildness II",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wildness II",
+       "rarity": "red"
+      }
+     },
+     {
+      "name": "Faith",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Faith II",
         "shape": [
          [
           1
@@ -13890,7 +14324,43 @@
        }
       ],
       "icon": {
-       "name": "Hope II",
+       "name": "Faith II",
+       "rarity": "blue"
+      }
+     },
+     {
+      "name": "Valor",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Valor",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Wisdom",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Wisdom",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wisdom",
        "rarity": "gold"
       }
      }
@@ -14050,8 +14520,254 @@
   ],
   "virtueBuilds": [
    {
-    "players": 1,
-    "pct": 5,
+    "players": 3,
+    "pct": 14,
+    "sets": [
+     {
+      "name": "Desire",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Desire II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Insight",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Insight I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Insight II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Stoic",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Stoic III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Stoic II",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 9,
+    "sets": [
+     {
+      "name": "Desire",
+      "pieces": 4,
+      "items": [
+       {
+        "name": "Desire I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Insight",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Insight I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Insight II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Justice",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Justice",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Justice",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Justice",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Temperance",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Temperance",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Temperance",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 9,
     "sets": [
      {
       "name": "Desire",
@@ -14404,195 +15120,6 @@
   ],
   "virtueBuilds": [
    {
-    "players": 4,
-    "pct": 12,
-    "sets": [
-     {
-      "name": "Insight",
-      "pieces": 4,
-      "items": [
-       {
-        "name": "Insight I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Insight II",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Insight III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Insight IV",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          0,
-          1
-         ],
-         [
-          0,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Insight II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Desire",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Desire IV",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Desire II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
-      }
-     },
-     {
-      "name": "Justice",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Justice",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Justice",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Temperance",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Temperance",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Temperance",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Valor",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Valor",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Valor",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
-       "rarity": "gold"
-      }
-     }
-    ]
-   },
-   {
     "players": 3,
     "pct": 9,
     "sets": [
@@ -14735,29 +15262,15 @@
     ]
    },
    {
-    "players": 2,
-    "pct": 6,
+    "players": 3,
+    "pct": 9,
     "sets": [
      {
-      "name": "Stoic",
+      "name": "Insight",
       "pieces": 4,
       "items": [
        {
-        "name": "Stoic I",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Stoic II",
+        "name": "Insight I",
         "shape": [
          [
           1,
@@ -14767,74 +15280,82 @@
         ]
        },
        {
-        "name": "Stoic III",
+        "name": "Insight II",
         "shape": [
          [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Stoic IV",
-        "shape": [
-         [
-          1,
           0,
-          0
+          1
          ],
          [
           1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight III",
+        "shape": [
+         [
           1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight IV",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Stoic II",
+       "name": "Insight II",
        "rarity": "gold"
       }
      },
      {
-      "name": "Oblivion",
+      "name": "Hope",
       "pieces": 2,
       "items": [
        {
-        "name": "Oblivion I",
+        "name": "Hope I",
         "shape": [
          [
-          1
-         ],
-         [
-          1
-         ],
-         [
+          1,
           1
          ]
         ]
        },
        {
-        "name": "Oblivion II",
+        "name": "Hope II",
         "shape": [
          [
-          0,
           1
          ],
          [
-          1,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Oblivion II",
-       "rarity": "red"
+       "name": "Hope II",
+       "rarity": "gold"
       }
      },
      {
@@ -14842,10 +15363,12 @@
       "pieces": 1,
       "items": [
        {
-        "name": "Faith I",
+        "name": "Faith II",
         "shape": [
          [
-          1,
+          1
+         ],
+         [
           1
          ]
         ]
@@ -14875,11 +15398,11 @@
       }
      },
      {
-      "name": "Wisdom",
+      "name": "Temperance",
       "pieces": 1,
       "items": [
        {
-        "name": "Wisdom",
+        "name": "Temperance",
         "shape": [
          [
           1
@@ -14888,7 +15411,167 @@
        }
       ],
       "icon": {
-       "name": "Wisdom",
+       "name": "Temperance",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 6,
+    "sets": [
+     {
+      "name": "Insight",
+      "pieces": 4,
+      "items": [
+       {
+        "name": "Insight I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight II",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight IV",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Insight II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Desire",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Desire I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Faith",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Faith II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Faith II",
+       "rarity": "blue"
+      }
+     },
+     {
+      "name": "Temperance",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Temperance",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Temperance",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Valor",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Valor",
        "rarity": "gold"
       }
      }
@@ -15406,11 +16089,11 @@
     "pct": 20,
     "sets": [
      {
-      "name": "Insight",
+      "name": "Desire",
       "pieces": 4,
       "items": [
        {
-        "name": "Insight I",
+        "name": "Desire I",
         "shape": [
          [
           1,
@@ -15420,10 +16103,24 @@
         ]
        },
        {
-        "name": "Insight II",
+        "name": "Desire II",
         "shape": [
          [
-          0,
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire III",
+        "shape": [
+         [
+          1,
           1
          ],
          [
@@ -15433,38 +16130,66 @@
         ]
        },
        {
-        "name": "Insight III",
+        "name": "Desire IV",
         "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Insight IV",
-        "shape": [
-         [
-          1,
-          1
-         ],
          [
           0,
           1
          ],
          [
           0,
+          1
+         ],
+         [
+          1,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Insight II",
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Sacrifice",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Sacrifice I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Sacrifice IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Sacrifice II",
        "rarity": "gold"
       }
      },
@@ -15473,12 +16198,10 @@
       "pieces": 1,
       "items": [
        {
-        "name": "Faith II",
+        "name": "Faith I",
         "shape": [
          [
-          1
-         ],
-         [
+          1,
           1
          ]
         ]
@@ -15487,27 +16210,6 @@
       "icon": {
        "name": "Faith II",
        "rarity": "blue"
-      }
-     },
-     {
-      "name": "Hope",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Hope II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Hope II",
-       "rarity": "gold"
       }
      },
      {
@@ -15525,62 +16227,6 @@
       ],
       "icon": {
        "name": "Justice",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Stoic",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Stoic II",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Stoic II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Valor",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Valor",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Valor",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
        "rarity": "gold"
       }
      }
@@ -15740,15 +16386,15 @@
   ],
   "virtueBuilds": [
    {
-    "players": 2,
-    "pct": 17,
+    "players": 1,
+    "pct": 8,
     "sets": [
      {
-      "name": "Defiance",
-      "pieces": 2,
+      "name": "Desire",
+      "pieces": 4,
       "items": [
        {
-        "name": "Defiance I",
+        "name": "Desire I",
         "shape": [
          [
           1,
@@ -15758,96 +16404,88 @@
         ]
        },
        {
-        "name": "Defiance II",
+        "name": "Desire II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire III",
         "shape": [
          [
           1,
-          0
+          1
          ],
          [
           1,
           1
          ]
         ]
-       }
-      ],
-      "icon": {
-       "name": "Defiance II",
-       "rarity": "red"
-      }
-     },
-     {
-      "name": "Gnosis",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Gnosis I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
        },
        {
-        "name": "Gnosis II",
+        "name": "Desire IV",
         "shape": [
          [
-          1,
+          0,
           1
          ],
          [
           0,
           1
+         ],
+         [
+          1,
+          1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Gnosis II",
+       "name": "Desire II",
        "rarity": "gold"
       }
      },
      {
-      "name": "Faith",
-      "pieces": 1,
+      "name": "Insight",
+      "pieces": 2,
       "items": [
        {
-        "name": "Faith II",
+        "name": "Insight II",
         "shape": [
          [
+          0,
           1
          ],
          [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
           1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
-      }
-     },
-     {
-      "name": "Hope",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Hope II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Hope II",
+       "name": "Insight II",
        "rarity": "gold"
       }
      },
@@ -15870,34 +16508,11 @@
       }
      },
      {
-      "name": "Oblivion",
+      "name": "Wisdom",
       "pieces": 1,
       "items": [
        {
-        "name": "Oblivion II",
-        "shape": [
-         [
-          0,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Oblivion II",
-       "rarity": "red"
-      }
-     },
-     {
-      "name": "Temperance",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Temperance",
+        "name": "Wisdom",
         "shape": [
          [
           1
@@ -15906,7 +16521,7 @@
        }
       ],
       "icon": {
-       "name": "Temperance",
+       "name": "Wisdom",
        "rarity": "gold"
       }
      }
@@ -16066,6 +16681,129 @@
   ],
   "virtueBuilds": [
    {
+    "players": 5,
+    "pct": 36,
+    "sets": [
+     {
+      "name": "Desire",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Desire II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Desire IV",
+        "shape": [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Desire II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Insight",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Insight III",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Insight IV",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Insight II",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Temperance",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Temperance",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Temperance",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Wisdom",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Wisdom",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wisdom",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
     "players": 4,
     "pct": 29,
     "sets": [
@@ -16220,85 +16958,6 @@
       ],
       "icon": {
        "name": "Wisdom",
-       "rarity": "gold"
-      }
-     }
-    ]
-   },
-   {
-    "players": 2,
-    "pct": 14,
-    "sets": [
-     {
-      "name": "Desire",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Desire I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Desire III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Desire II",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Insight",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Insight III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Insight IV",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          0,
-          1
-         ],
-         [
-          0,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Insight II",
        "rarity": "gold"
       }
      }
@@ -17087,21 +17746,15 @@
     "pct": 17,
     "sets": [
      {
-      "name": "Faith",
+      "name": "Oblivion",
       "pieces": 2,
       "items": [
        {
-        "name": "Faith I",
+        "name": "Oblivion I",
         "shape": [
          [
-          1,
           1
-         ]
-        ]
-       },
-       {
-        "name": "Faith II",
-        "shape": [
+         ],
          [
           1
          ],
@@ -17109,19 +17762,50 @@
           1
          ]
         ]
+       },
+       {
+        "name": "Oblivion IV",
+        "shape": [
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ]
        }
       ],
       "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
+       "name": "Oblivion II",
+       "rarity": "red"
       }
      },
      {
-      "name": "Insight",
+      "name": "Sacrifice",
       "pieces": 2,
       "items": [
        {
-        "name": "Insight II",
+        "name": "Sacrifice I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Sacrifice II",
         "shape": [
          [
           0,
@@ -17132,23 +17816,10 @@
           1
          ]
         ]
-       },
-       {
-        "name": "Insight III",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          1
-         ]
-        ]
        }
       ],
       "icon": {
-       "name": "Insight II",
+       "name": "Sacrifice II",
        "rarity": "gold"
       }
      },
@@ -17171,10 +17842,13 @@
         ]
        },
        {
-        "name": "Stoic II",
+        "name": "Stoic III",
         "shape": [
          [
           1,
+          1
+         ],
+         [
           1,
           1
          ]
@@ -17187,34 +17861,30 @@
       }
      },
      {
-      "name": "Grace",
+      "name": "Hope",
       "pieces": 1,
       "items": [
        {
-        "name": "Grace II",
+        "name": "Hope I",
         "shape": [
          [
           1,
           1
-         ],
-         [
-          0,
-          1
          ]
         ]
        }
       ],
       "icon": {
-       "name": "Grace II",
+       "name": "Hope II",
        "rarity": "gold"
       }
      },
      {
-      "name": "Justice",
+      "name": "Temperance",
       "pieces": 1,
       "items": [
        {
-        "name": "Justice",
+        "name": "Temperance",
         "shape": [
          [
           1
@@ -17223,23 +17893,17 @@
        }
       ],
       "icon": {
-       "name": "Justice",
+       "name": "Temperance",
        "rarity": "gold"
       }
      },
      {
-      "name": "Sacrifice",
+      "name": "Wisdom",
       "pieces": 1,
       "items": [
        {
-        "name": "Sacrifice I",
+        "name": "Wisdom",
         "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ],
          [
           1
          ]
@@ -17247,7 +17911,7 @@
        }
       ],
       "icon": {
-       "name": "Sacrifice II",
+       "name": "Wisdom",
        "rarity": "gold"
       }
      }
@@ -18085,185 +18749,6 @@
   ],
   "virtueBuilds": [
    {
-    "players": 3,
-    "pct": 38,
-    "sets": [
-     {
-      "name": "Wildness",
-      "pieces": 4,
-      "items": [
-       {
-        "name": "Wildness I",
-        "shape": [
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Wildness II",
-        "shape": [
-         [
-          1,
-          1
-         ],
-         [
-          1,
-          0
-         ]
-        ]
-       },
-       {
-        "name": "Wildness III",
-        "shape": [
-         [
-          0,
-          1,
-          1
-         ],
-         [
-          1,
-          1,
-          0
-         ]
-        ]
-       },
-       {
-        "name": "Wildness IV",
-        "shape": [
-         [
-          0,
-          0,
-          1
-         ],
-         [
-          1,
-          1,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wildness II",
-       "rarity": "red"
-      }
-     },
-     {
-      "name": "Valor",
-      "pieces": 2,
-      "items": [
-       {
-        "name": "Valor",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       },
-       {
-        "name": "Valor",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Valor",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Faith",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Faith II",
-        "shape": [
-         [
-          1
-         ],
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Faith II",
-       "rarity": "blue"
-      }
-     },
-     {
-      "name": "Fervor",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Fervor III",
-        "shape": [
-         [
-          1,
-          0
-         ],
-         [
-          1,
-          1
-         ],
-         [
-          0,
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Fervor II",
-       "rarity": "red"
-      }
-     },
-     {
-      "name": "Temperance",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Temperance",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Temperance",
-       "rarity": "gold"
-      }
-     },
-     {
-      "name": "Wisdom",
-      "pieces": 1,
-      "items": [
-       {
-        "name": "Wisdom",
-        "shape": [
-         [
-          1
-         ]
-        ]
-       }
-      ],
-      "icon": {
-       "name": "Wisdom",
-       "rarity": "gold"
-      }
-     }
-    ]
-   },
-   {
     "players": 2,
     "pct": 25,
     "sets": [
@@ -18426,6 +18911,169 @@
       ],
       "icon": {
        "name": "Valor",
+       "rarity": "gold"
+      }
+     }
+    ]
+   },
+   {
+    "players": 2,
+    "pct": 25,
+    "sets": [
+     {
+      "name": "Wildness",
+      "pieces": 4,
+      "items": [
+       {
+        "name": "Wildness I",
+        "shape": [
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Wildness II",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          0
+         ]
+        ]
+       },
+       {
+        "name": "Wildness III",
+        "shape": [
+         [
+          0,
+          1,
+          1
+         ],
+         [
+          1,
+          1,
+          0
+         ]
+        ]
+       },
+       {
+        "name": "Wildness IV",
+        "shape": [
+         [
+          0,
+          0,
+          1
+         ],
+         [
+          1,
+          1,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wildness II",
+       "rarity": "red"
+      }
+     },
+     {
+      "name": "Fervor",
+      "pieces": 2,
+      "items": [
+       {
+        "name": "Fervor I",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Fervor II",
+        "shape": [
+         [
+          1,
+          1
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Fervor II",
+       "rarity": "red"
+      }
+     },
+     {
+      "name": "Faith",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Faith II",
+        "shape": [
+         [
+          1
+         ],
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Faith II",
+       "rarity": "blue"
+      }
+     },
+     {
+      "name": "Valor",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Valor",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Valor",
+       "rarity": "gold"
+      }
+     },
+     {
+      "name": "Wisdom",
+      "pieces": 1,
+      "items": [
+       {
+        "name": "Wisdom",
+        "shape": [
+         [
+          1
+         ]
+        ]
+       }
+      ],
+      "icon": {
+       "name": "Wisdom",
        "rarity": "gold"
       }
      }

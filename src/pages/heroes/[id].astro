@@ -182,8 +182,9 @@ const playerVirtues = (playerBuild?.virtues ?? []).map((v) => ({
   rarity: v.icon?.rarity ?? "gold",
 }));
 
-/* The most common top-player build, laid out on the hero's Divine V grid and fitted to the smaller grids
-   (single virtues go first, then lone set pieces, then 4-piece bonuses, then the least used sets). */
+/* An example top-player build, laid out on the hero's Divine V grid and fitted to the smaller grids.
+   Only sets with a bonus (two or more pieces) are drawn: single virtues and lone set pieces differ too much
+   between players, so those cells stay free. On smaller grids the 4-piece bonus goes first, then the least used sets. */
 const VIRTUE_STAGES = [
   { key: "divine5", label: "Divine V" },
   { key: "divine3", label: "Divine III" },
@@ -195,17 +196,18 @@ const virtueFit = (() => {
   if (!topVirtueBuild || !heroVirtueGrids) return null;
   const setInfo = buildSetInfo(virtuesData as any[]);
   const popularity = Object.fromEntries((playerBuild?.virtues ?? []).map((v) => [v.name, v.pct]));
-  const total = topVirtueBuild.sets.reduce((sum, s) => sum + s.items.length, 0);
+  const coreBuild = { ...topVirtueBuild, sets: topVirtueBuild.sets.filter((set) => setInfo[set.name] && set.items.length >= 2) };
+  if (!coreBuild.sets.length) return null;
   const tierOf = (name: string) => name.split(" ").pop()!.match(/^(I|II|III|IV)$/)?.[0] ?? "";
   const cards = VIRTUE_STAGES.filter((stage) => heroVirtueGrids[stage.key]).map((stage) => {
     const open = gridToOpenCells(heroVirtueGrids[stage.key]);
-    const fit = fitBuild(topVirtueBuild, open, setInfo, { popularity });
+    const fit = fitBuild(coreBuild, open, setInfo, { popularity });
     // Same colour as the set's card above (its rarity); sets of one rarity differ in lightness.
     const colorOf = (setName: string) => {
-      const index = topVirtueBuild.sets.findIndex((s) => s.name === setName);
-      const rarityOf = (i: number) => topVirtueBuild.sets[i].icon?.rarity ?? "gold";
+      const index = coreBuild.sets.findIndex((s) => s.name === setName);
+      const rarityOf = (i: number) => coreBuild.sets[i].icon?.rarity ?? "gold";
       const rarity = rarityOf(index);
-      const shade = topVirtueBuild.sets.slice(0, index).filter((_, i) => rarityOf(i) === rarity).length;
+      const shade = coreBuild.sets.slice(0, index).filter((_, i) => rarityOf(i) === rarity).length;
       return `vpc-${rarity} vps-${Math.min(shade, 3)}`;
     };
     const rows = layoutPlacements(fit.placements, open).map((row) =>
@@ -220,7 +222,8 @@ const virtueFit = (() => {
     );
     const legend = fit.sets.filter((s) => s.kept > 0).map((s) => ({ name: s.name, color: colorOf(s.name) }));
     const placedNames = fit.placements.map((pl) => pl.name).join(", ");
-    return { ...stage, rows, legend, kept: fit.placements.length, total, label2: `${stage.label}: ${placedNames}` };
+    const bonuses = fit.sets.reduce((sum, set) => sum + set.bonuses.length, 0);
+    return { ...stage, rows, legend, bonuses, label2: `${stage.label}: ${placedNames}` };
   });
   return cards.length ? { cards, players: topVirtueBuild.players, sample: playerBuild?.buildSample ?? 0 } : null;
 })();
@@ -465,14 +468,14 @@ const tabs = [
                   {virtueFit && (
                     <div class="lt-virtue-fit" id="vpanel-layout" role="tabpanel" aria-labelledby="vtab-layout" hidden>
                       <p class="lt-virtue-fit-caption">
-                        Most common build of {virtueFit.sample} Divine V top players ({virtueFit.players} run it or one very close)
+                        Example set layout from Divine V top players ({virtueFit.players} of {virtueFit.sample} run this or one close to it). Single virtues are left out: put them in any free cell.
                       </p>
                       <div class="lt-virtue-fit-cards">
                         {virtueFit.cards.map((card) => (
                           <div class="lt-virtue-fit-card">
                             <div class="lt-virtue-fit-head">
                               <h3 class="lt-virtue-fit-stage">{card.label}</h3>
-                              <span class="lt-virtue-fit-count" title="Pieces placed">{card.kept}/{card.total}</span>
+                              <span class="lt-virtue-fit-count" title="Active set bonuses (2-piece and 4-piece)">{card.bonuses} {card.bonuses === 1 ? "bonus" : "bonuses"}</span>
                             </div>
                             <div class="lt-vgrid" role="img" aria-label={card.label2}>
                               {card.rows.flat().map((cell) => (

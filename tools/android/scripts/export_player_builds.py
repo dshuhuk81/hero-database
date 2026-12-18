@@ -66,10 +66,16 @@ def similarity(a: collections.Counter, b: collections.Counter) -> float:
     return common / max(sum(a.values()), sum(b.values()))
 
 
-def pick_builds(players: list[dict], total: int, icon_for, shapes) -> list[dict]:
+def pick_builds(players: list[dict], total: int, icon_for, shapes, set_names: set[str]) -> list[dict]:
     """Representative builds: repeatedly take the real loadout that is similar to the most
-    not-yet-covered players, and report that loadout with the number of players it stands for."""
-    loads = [(collections.Counter(ROMAN.sub("", i["name"]) for i in o["virtues"]["items"]), o) for o in players]
+    not-yet-covered players, and report that loadout with the number of players it stands for.
+    Similarity only looks at the core: sets with at least two pieces (those that give a bonus).
+    Single virtues and lone set pieces vary too much between players to say anything about a build."""
+    def core(owner):
+        per = collections.Counter(ROMAN.sub("", i["name"]) for i in owner["virtues"]["items"])
+        return collections.Counter({k: v for k, v in per.items() if k in set_names and v >= 2})
+
+    loads = [(core(o), o) for o in players]
     loads = [(c, o) for c, o in loads if c]
     left = list(range(len(loads)))
     builds = []
@@ -83,7 +89,8 @@ def pick_builds(players: list[dict], total: int, icon_for, shapes) -> list[dict]
                 best, best_cover = i, cover
         if len(best_cover) < 2 and builds:
             break
-        counts, owner = loads[best]
+        _, owner = loads[best]
+        counts = collections.Counter(ROMAN.sub("", i["name"]) for i in owner["virtues"]["items"])
         names = collections.defaultdict(list)
         for it in sorted(owner["virtues"]["items"], key=lambda i: i["name"]):
             names[ROMAN.sub("", it["name"])].append({"name": it["name"], "shape": shapes[it["id"]]})
@@ -130,6 +137,7 @@ def main() -> None:
         return {"name": hit["name"], "rarity": hit["rarity"]} if hit else None
 
     shapes = load_shapes()
+    set_names = {v["set"] for v in virtues if v.get("type") == "set" and v.get("set")}
     result, skipped = {}, []
     for entry in json.loads(SRC.read_text()):
         site_id = to_site.get(entry["hero_id"])
@@ -167,7 +175,7 @@ def main() -> None:
                  "pct": pct(len(v), len(with_virtues)), "icon": icon_for(k)}
                 for k, v in rows
             ] if len(with_virtues) >= args.min_sample else [],
-            "virtueBuilds": pick_builds(divine5, len(divine5), icon_for, shapes)
+            "virtueBuilds": pick_builds(divine5, len(divine5), icon_for, shapes, set_names)
             if len(divine5) >= BUILD_MIN_PLAYERS else [],
             "buildSample": len(divine5),
         }
