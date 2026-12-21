@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T08:42:10Z",
+  "generatedAt": "2026-12-21T14:02:48Z",
   "client": "GLOBAL",
   "events": [
     {
@@ -219,16 +219,6 @@
       "start": "2026-04-23",
       "end": "2026-05-07",
       "category": "events",
-      "derivedLabel": true
-    },
-    {
-      "id": 200820001,
-      "label": "Red Packet Handout · Phase 1",
-      "family": "Red Packet",
-      "series": "give_red_packet",
-      "start": "2026-04-23",
-      "end": "2026-05-06",
-      "category": "offers",
       "derivedLabel": true
     },
     {
@@ -1468,6 +1458,17 @@
       "firstSeen": "2026-12-15"
     },
     {
+      "id": 201501002,
+      "label": "Login Carnival",
+      "family": "Login",
+      "series": "carnival_sign",
+      "start": "2026-12-23",
+      "end": "2026-12-29",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-15"
+    },
+    {
       "id": 201521001,
       "label": "Event · 201521001",
       "family": "Event",
@@ -1486,17 +1487,6 @@
       "start": "2026-12-23",
       "end": "2027-01-05",
       "category": "recurring",
-      "derivedLabel": true,
-      "firstSeen": "2026-12-15"
-    },
-    {
-      "id": 201501002,
-      "label": "Login Carnival",
-      "family": "Login",
-      "series": "carnival_sign",
-      "start": "2026-12-24",
-      "end": "2026-12-30",
-      "category": "events",
       "derivedLabel": true,
       "firstSeen": "2026-12-15"
     },
@@ -1581,8 +1571,8 @@
       "label": "Login Carnival",
       "family": "Login",
       "series": "carnival_sign",
-      "start": "2026-12-31",
-      "end": "2027-01-06",
+      "start": "2026-12-30",
+      "end": "2027-01-05",
       "category": "events",
       "derivedLabel": true,
       "firstSeen": "2026-12-15"
@@ -1639,6 +1629,16 @@
       "start": "2027-01-08",
       "end": "2027-01-12",
       "category": "recurring"
+    },
+    {
+      "id": 200820001,
+      "label": "Red Packet Handout · Phase 1",
+      "family": "Red Packet",
+      "series": "give_red_packet",
+      "start": "2027-01-08",
+      "end": "2027-01-16",
+      "category": "offers",
+      "derivedLabel": true
     },
     {
       "id": 201300006,
