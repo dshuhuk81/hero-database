@@ -8,7 +8,7 @@ import { navLabel, t } from "../../i18n/ui";
 import HeroCard from "../HeroCard.astro";
 import { supportLinks } from "../../data/support";
 import SupporterTicker from "../SupporterTicker.astro";
-import GiftCodes from "../GiftCodes.astro";
+import throneTierlist from "../../data/ratings/divine-throne-tierlist.json";
 import { getHeroById } from "../../data/heroes/withRatings";
 import "../../styles/home-live.css";
 import { globalEvents } from "../../data/eventsGlobal";
@@ -27,6 +27,12 @@ interface Props {
 
 const { locale = defaultLocale } = Astro.props as Props;
 
+const throneEntry = teasers.find((entry) => entry.href === "/divine-throne-tierlist");
+const throneStage = throneTierlist.stages.find((stage) => stage.key === "throne30") ?? throneTierlist.stages[throneTierlist.stages.length - 1];
+const throneTopHeroes = ((throneStage.tiers as Record<string, string[]>).S ?? [])
+  .map((id) => getHeroById(id))
+  .filter(Boolean)
+  .map((hero) => ({ id: hero!.id, name: hero!.name }));
 const bossEntry = teasers.find((entry) => entry.href === "/bosses") ?? navEntries.find((entry) => entry.href === "/bosses");
 const FEATURED_HREFS = ["/heroes", "/tierlist", "/guides"];
 const featured = FEATURED_HREFS
@@ -304,23 +310,33 @@ const featuredImageFor = (href: string) => href === "/heroes"
           </svg>
         </a>
 
-        <article class="featured-card featured-card-image promo-card gift-teaser">
-          <div class="featured-image-wrap promo-visual">
-            <GiftCodes locale={locale} limit={2} bare />
-          </div>
-          <div class="featured-copy">
-            <div class="featured-title-row">
-              <h3>{t(locale, "giftCodes", "title")}</h3>
+        {throneEntry && (
+          <a class="featured-card featured-card-image promo-card throne-teaser" href={hrefFor(throneEntry.href)}>
+            <div class="featured-image-wrap promo-visual">
+              <span class="throne-teaser-label">{throneStage.label} - S</span>
+              <ul class="throne-teaser-heroes">
+                {throneTopHeroes.map((hero) => (
+                  <li>
+                    <img src={heroThumb(hero.id)} alt="" width="64" height="64" loading="lazy" decoding="async" />
+                    <span>{hero.name}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p>{t(locale, "giftCodes", "teaserText")}</p>
-          </div>
-          <a href={localizePath("/gift-codes", locale)} class="game-card-cta promo-action">
-            {t(locale, "giftCodes", "allCodes")}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
+            <div class="featured-copy">
+              <div class="featured-title-row">
+                <h3>{navLabel(throneEntry.href, throneEntry.label, locale)}</h3>
+              </div>
+              <p>{pickLang(throneEntry.description!, locale)}</p>
+            </div>
+            <span class="game-card-cta promo-action">
+              {navLabel(throneEntry.href, throneEntry.label, locale)}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
           </a>
-        </article>
+        )}
 
         {bossEntry && (
           <a class="featured-card featured-card-image promo-card" href={hrefFor(bossEntry.href)}>
@@ -764,6 +780,50 @@ const featuredImageFor = (href: string) => href === "/heroes"
     background:
       radial-gradient(circle at 80% 15%, var(--accent-gold-dim), transparent 60%),
       linear-gradient(160deg, var(--bg-overlay), var(--bg-surface));
+  }
+
+  .throne-teaser-label {
+    margin-bottom: var(--space-3);
+    color: var(--accent-gold);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .throne-teaser-heroes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .throne-teaser-heroes li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .throne-teaser-heroes img {
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-raised);
+    object-fit: cover;
+  }
+
+  .throne-teaser-heroes span {
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .home-directory + .support-band {
