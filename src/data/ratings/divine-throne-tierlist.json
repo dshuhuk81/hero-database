@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-21",
   "stages": [
     {
       "key": "throne10-20",
       "label": "Throne 10-20",
       "range": "Divine Throne Level 10-20",
       "tiers": {
-        "S": ["hades"],
-        "A": ["eris", "skadi", "hela", "hladgunnr", "mengpo", "apollo", "nuba"],
-        "B": ["serket", "hephaestus", "cronus", "meret"],
-        "C": ["heracles", "hebo", "heket", "nut", "tefnut", "wenshen"],
-        "D": ["nezha", "audhumla", "nephtys"]
+        "S": ["hades", "sunwukong"],
+        "A": ["apollo", "mengpo", "nuba", "skadi", "hladgunnr", "idunn", "eris", "xuannv", "guanyin", "zaojun"],
+        "B": ["meret", "hephaestus", "serket", "cronus", "venus", "hera"],
+        "C": ["wenshen", "tefnut", "heracles", "heket", "hebo", "pandora", "nut", "chaos", "ymir"],
+        "D": ["nezha", "audhumla", "nephtys", "ananke"]
       }
     },
     {
@@ -18,17 +18,15 @@
       "label": "Throne 30",
       "range": "Divine Throne Level 30",
       "tiers": {
-        "S": ["hades", "nut", "mengpo", "cronus"],
-        "A": ["heracles", "hela"],
-        "B": ["skadi", "audhumla", "hephaestus", "eris", "hladgunnr"],
-        "C": ["serket", "nezha", "tefnut", "apollo", "meret"],
-        "D": ["hebo", "wenshen", "nephtys", "heket", "nuba"]
+        "S": ["hades", "mengpo", "nut", "cronus"],
+        "A": ["heracles", "idunn", "zaojun"],
+        "B": ["audhumla", "hephaestus", "skadi", "eris", "nezha", "pandora"],
+        "C": ["meret", "tefnut", "apollo", "hladgunnr", "serket", "xuannv", "guanyin", "sunwukong", "venus", "hera"],
+        "D": ["wenshen", "heket", "nuba", "nephtys", "hebo", "chaos", "ananke", "ymir"]
       }
     }
   ],
   "notReleased": [
-    "yaoji", "ananke", "ymir", "chaos", "joanneofarc",
-    "zaojun", "cthulhu", "charon", "xuannv", "pandora",
-    "nidhogg", "venus", "mazu", "gaiya"
+    "nidhogg", "gaiya", "cthulhu", "yaoji", "charon", "mazu", "joanneofarc"
   ]
 }

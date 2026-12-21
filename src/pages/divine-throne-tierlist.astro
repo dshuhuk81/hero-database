@@ -7,11 +7,23 @@ import Base from "../layouts/Base.astro";
 import SupportStrip from "../components/SupportStrip.astro";
 import { heroes } from "../data/heroes/withRatings";
 import throneTierlist from "../data/ratings/divine-throne-tierlist.json";
+import divineThroneData from "../data/divine-throne.json";
+import throneCnPreviews from "../data/divinethrone/throne-previews.json";
 
 type Hero = (typeof heroes)[number];
 
 const heroById = new Map(heroes.map(hero => [hero.id, hero]));
-const isVisible = (hero: Hero) => import.meta.env.DEV || hero.release !== false;
+
+// Heroes with release: false have no /heroes/<id> page, only a preview page.
+const previewIds = new Set(Object.keys(import.meta.glob("../data/upcoming-heroes/*.json")).map(path => path.split("/").pop()!.replace(".json", "")));
+const hrefFor = (hero: Hero) => (hero.release === false && previewIds.has(hero.id) ? `/heroes/upcoming/${hero.id}` : `/heroes/${hero.id}`);
+
+// "CN" flag: heroes without any Divine Throne entry (neither live on Global nor open on CN yet).
+const throneIds = new Set([
+  ...(divineThroneData as any).heroes.map((entry: any) => entry.heroId),
+  ...(throneCnPreviews as any).heroes.map((entry: any) => entry.heroId),
+]);
+const flagFor = (hero: Hero) => (throneIds.has(hero.id) ? null : "CN");
 
 function resolveHeroes(ids: string[]): Hero[] {
   return ids
@@ -19,8 +31,7 @@ function resolveHeroes(ids: string[]): Hero[] {
       const hero = heroById.get(id);
       if (!hero) throw new Error(`divine-throne-tierlist.json: unknown hero id "${id}"`);
       return hero;
-    })
-    .filter(isVisible);
+    });
 }
 
 const tierOrder = ["S", "A", "B", "C", "D"] as const;
@@ -149,7 +160,7 @@ const jsonLd = {
                         <div class="tier-class-heroes">
                           {classHeroes.map(hero => (
                             <div class={`hero-wrapper rarity-${hero.rarity.toLowerCase()}`}>
-                              <HeroCard hero={hero} showRating={false} showNewBadge={false} showFactionIcon={true} />
+                              <HeroCard hero={hero} showRating={false} showNewBadge={false} showFactionIcon={true} href={hrefFor(hero)} flag={flagFor(hero)} />
                             </div>
                           ))}
                         </div>
@@ -169,7 +180,7 @@ const jsonLd = {
           <div class="dt-unreleased-heroes">
             {notReleased.map(hero => (
               <div class={`hero-wrapper rarity-${hero.rarity.toLowerCase()}`}>
-                <HeroCard hero={hero} showRating={false} showNewBadge={false} showFactionIcon={true} />
+                <HeroCard hero={hero} showRating={false} showNewBadge={false} showFactionIcon={true} href={hrefFor(hero)} />
               </div>
             ))}
           </div>
