@@ -170,6 +170,176 @@
       "updated": "2026-12-18"
     },
     {
+      "id": "yanluo-wheel-of-karma-dodge",
+      "question": "Does Wheel of Karma still drain Energy if Yanluo dodges the attack?",
+      "short": "No. Wheel of Karma only reacts to hits that actually land. A dodged attack drains no Energy.",
+      "body": [
+        "The Energy drain is tied to the moment Yanluo takes damage from a hit. A dodged attack never reaches that point, so the attacker keeps its Energy.",
+        "The limit of 4 triggers per enemy (5 from skill level 2) is counted in fixed 10 second windows. All counters are reset together every 10 seconds, it is not a rolling window per enemy."
+      ],
+      "example": null,
+      "limits": [],
+      "related": [
+        {
+          "href": "/attributes",
+          "label": "All attributes"
+        }
+      ],
+      "sources": [
+        {
+          "file": "H_YanWang_skill0_Model.lua",
+          "ref": "reacts to damage taken, counters reset every interval"
+        },
+        {
+          "file": "Player_Model.lua",
+          "ref": "dodged hits skip the damage event"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "yanluo"
+        ],
+        "attributes": [
+          "dodge-rate"
+        ],
+        "systems": [
+          "energy"
+        ]
+      },
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "yanluo-seal-control-bonus",
+      "question": "Does Control Bonus extend the crowd control from Yanluo's Seal?",
+      "short": "Yes. The Seal's restraint is a crowd control effect, so its 6 second duration is scaled by Control Bonus and the target's Control RES. It can also be resisted with Effect RES.",
+      "body": [
+        "Duration = 6s x (1 + Control Bonus - Control RES), with the difference limited to -100% to +100%. Whether the restraint lands at all is decided separately by Effect Hit against Effect RES, because it counts as a debuff.",
+        "Yanluo's own cast animation stays 6 seconds long. A longer restraint therefore outlasts the cast. The damage ticks are a separate effect and do not get longer."
+      ],
+      "example": "A 6s Seal with 25% Control Bonus against 0% Control RES restrains for 7.5s.",
+      "limits": [
+        "The scaling applies per target, so enemies with different Control RES are restrained for different lengths."
+      ],
+      "related": [
+        {
+          "href": "/attributes",
+          "label": "All attributes"
+        }
+      ],
+      "sources": [
+        {
+          "file": "PlayerBuf_Model.lua",
+          "ref": "Imprison duration uses calCtrlTimeLen"
+        },
+        {
+          "file": "DamageUtil.lua",
+          "ref": "calCtrlTimeLen"
+        },
+        {
+          "file": "buff config 40032101",
+          "ref": "Imprison, 6s, tags debuff and control"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "yanluo"
+        ],
+        "attributes": [
+          "control-bonus",
+          "effect-res"
+        ],
+        "systems": [
+          "debuffs"
+        ]
+      },
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "yanluo-debuffs-effect-res",
+      "question": "Are Soul Reaver's and Underworld Judgment's effects debuffs? Can Effect RES resist them?",
+      "short": "Underworld Judgment's healing and Energy Regeneration reduction is a debuff and can be resisted. Soul Reaver's 10% extra damage taken is not a debuff and cannot be resisted.",
+      "body": [
+        "Only effects tagged as debuffs roll against Effect RES. The Underworld Judgment penalty at level 3 (50% less healing received and 50% less Energy Regeneration) carries that tag. If it is resisted, the target stays marked and still gives Energy to the allies when it dies, but the penalty is missing.",
+        "Soul Reaver's 10% increased damage taken (from skill level 3, 10 seconds) is a plain buff effect on the target and has no resist roll. It applies whenever Soul Reaver hits.",
+        "Soul Reaver's 2 second restraint after the pull is a debuff and a crowd control. It can be resisted, and its duration depends on Control Bonus and Control RES. Each effect rolls on its own, so a resisted restraint does not remove the 10% damage bonus."
+      ],
+      "example": null,
+      "limits": [
+        "The Energy Regeneration part is the Energy gained from the target's own attacks."
+      ],
+      "related": [
+        {
+          "href": "/attributes",
+          "label": "All attributes"
+        }
+      ],
+      "sources": [
+        {
+          "file": "buff config 40036301",
+          "ref": "-50% healing and Energy Regeneration, tag debuff"
+        },
+        {
+          "file": "buff config 40033101",
+          "ref": "+10% damage taken, tag buff"
+        },
+        {
+          "file": "buff config 40033103",
+          "ref": "2s Imprison, tags debuff and control"
+        },
+        {
+          "file": "BufManager_Model.lua",
+          "ref": "only debuff-tagged buffs roll the resist check"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "yanluo"
+        ],
+        "attributes": [
+          "effect-res",
+          "effect-hit",
+          "control-bonus"
+        ],
+        "systems": [
+          "debuffs"
+        ]
+      },
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "yanluo-seal-casting",
+      "question": "Can Yanluo cast other skills while Yanluo's Seal is active?",
+      "short": "No. Yanluo's Seal is a 6 second cast that lasts as long as the restraint, so Yanluo is busy for its whole duration.",
+      "body": [
+        "The cast animation is 6 seconds long, the same as the restraint, and Yanluo's other skills only start once it is over. The 30% damage reduction from skill level 4 also lasts exactly this long."
+      ],
+      "example": null,
+      "limits": [
+        "This follows from the cast length and the skill setup. It has not been checked in a recorded fight."
+      ],
+      "related": [],
+      "sources": [
+        {
+          "file": "H_YanWang_ch_evt.lua",
+          "ref": "skill1 animation length 6s, buffs applied at cast"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "yanluo"
+        ],
+        "attributes": [],
+        "systems": [
+          "skills"
+        ]
+      },
+      "updated": "2026-12-22"
+    },
+    {
       "id": "mazu-moon-blocks",
       "question": "What are Mazu's \"moon blocks\" mechanically? Is it a coin flip?",
       "short": "It is a separate random roll for each allied deity with three possible outcomes, so roughly a one in three chance per hero. It is not a 50/50 flip.",
