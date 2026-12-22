@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:02:30Z",
+  "generatedAt": "2026-12-22T16:19:09Z",
   "client": "KR",
   "events": [
     {
@@ -71,6 +71,16 @@
       "end": "2026-05-06",
       "category": "offers",
       "derivedLabel": true
+    },
+    {
+      "id": 201490001,
+      "label": "감사 선물 이벤트",
+      "family": "이벤트",
+      "series": "active_20149",
+      "start": "2026-08-01",
+      "end": "2027-01-03",
+      "category": "events",
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 201500001,
@@ -614,8 +624,8 @@
       "label": "행운의 룰렛",
       "family": "행운의 룰렛",
       "series": "lucky_pin",
-      "start": "2026-12-08",
-      "end": "2026-12-14",
+      "start": "2026-12-10",
+      "end": "2026-12-16",
       "category": "offers"
     },
     {
@@ -712,6 +722,26 @@
       "hero": "가이아"
     },
     {
+      "id": 200790005,
+      "label": "성야의 연회",
+      "family": "특별 이벤트",
+      "series": "black_friday",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200891002,
+      "label": "소비 기프트",
+      "family": "충전",
+      "series": "charge_activity",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "category": "offers",
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 201110003,
       "label": "토템 랭킹 · 3단계",
       "family": "랭킹",
@@ -720,6 +750,46 @@
       "end": "2026-12-29",
       "category": "leaderboards",
       "derivedLabel": true
+    },
+    {
+      "id": 201491001,
+      "label": "감사 선물 이벤트",
+      "family": "이벤트",
+      "series": "active_20149",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201501002,
+      "label": "축제 선물",
+      "family": "출석",
+      "series": "carnival_sign",
+      "start": "2026-12-23",
+      "end": "2026-12-29",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201521001,
+      "label": "잭 프로스트",
+      "family": "이벤트",
+      "series": "active_20152",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201571002,
+      "label": "마법 거울 기원",
+      "family": "사방 유람",
+      "series": "monthly_treasure_hunt",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "category": "recurring",
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 200560010,
@@ -760,6 +830,16 @@
       "category": "banners",
       "heroGameId": 4005,
       "hero": "정위"
+    },
+    {
+      "id": 201501003,
+      "label": "축제 선물",
+      "family": "출석",
+      "series": "carnival_sign",
+      "start": "2026-12-30",
+      "end": "2027-01-05",
+      "category": "events",
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 200390011,
@@ -854,6 +934,27 @@
       "hero": "여발"
     },
     {
+      "id": 201400002,
+      "label": "창조 대회",
+      "family": "특별 이벤트",
+      "series": "active_gem_creation",
+      "start": "2027-01-11",
+      "end": "2027-01-25",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201130003,
+      "label": "유물 각성 랭킹 · 3단계",
+      "family": "랭킹",
+      "series": "active_rank5",
+      "start": "2027-01-12",
+      "end": "2027-01-18",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 200560013,
       "label": "사방 유람 · 13단계",
       "family": "사방 유람",
@@ -862,6 +963,16 @@
       "end": "2027-01-19",
       "category": "recurring",
       "derivedLabel": true
+    },
+    {
+      "id": 201230007,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2027-01-18",
+      "end": "2027-01-24",
+      "category": "banners",
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 201090004,
@@ -894,6 +1005,39 @@
       "derivedLabel": true
     },
     {
+      "id": 201310004,
+      "label": "행운의 룰렛",
+      "family": "행운의 룰렛",
+      "series": "lucky_pin",
+      "start": "2027-01-25",
+      "end": "2027-01-31",
+      "category": "offers",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201391016,
+      "label": "신의 귀환 · 네메시스",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2027-01-25",
+      "end": "2027-01-31",
+      "category": "banners",
+      "heroGameId": 1005,
+      "hero": "네메시스",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200810003,
+      "label": "기간 한정 대할인",
+      "family": "한정 할인",
+      "series": "mystery_shop",
+      "start": "2027-01-28",
+      "end": "2027-02-03",
+      "category": "offers",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 200560015,
       "label": "사방 유람 · 15단계",
       "family": "사방 유람",
@@ -914,6 +1058,16 @@
       "derivedLabel": true
     },
     {
+      "id": 201230008,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2027-02-01",
+      "end": "2027-02-07",
+      "category": "banners",
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 200560016,
       "label": "사방 유람 · 16단계",
       "family": "사방 유람",
@@ -922,6 +1076,26 @@
       "end": "2027-02-09",
       "category": "recurring",
       "derivedLabel": true
+    },
+    {
+      "id": 200392001,
+      "label": "지성의 다과회",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-02-06",
+      "end": "2027-02-12",
+      "category": "banners",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201161004,
+      "label": "성주 전쟁",
+      "family": "특별 이벤트",
+      "series": "seawar",
+      "start": "2027-02-06",
+      "end": "2027-02-12",
+      "category": "events",
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 201300005,
@@ -934,6 +1108,17 @@
       "derivedLabel": true
     },
     {
+      "id": 201120004,
+      "label": "미덕 수집 랭킹 · 4단계",
+      "family": "랭킹",
+      "series": "active_rank4",
+      "start": "2027-02-10",
+      "end": "2027-02-16",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 200560017,
       "label": "사방 유람 · 17단계",
       "family": "사방 유람",
@@ -942,6 +1127,39 @@
       "end": "2027-02-16",
       "category": "recurring",
       "derivedLabel": true
+    },
+    {
+      "id": 201250008,
+      "label": "선택 상점",
+      "family": "선물",
+      "series": "choose_gift",
+      "start": "2027-02-13",
+      "end": "2027-02-15",
+      "category": "offers",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201310005,
+      "label": "행운의 룰렛",
+      "family": "행운의 룰렛",
+      "series": "lucky_pin",
+      "start": "2027-02-16",
+      "end": "2027-02-22",
+      "category": "offers",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201391017,
+      "label": "신의 귀환 · 피닉스",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2027-02-16",
+      "end": "2027-02-22",
+      "category": "banners",
+      "heroGameId": 2008,
+      "hero": "피닉스",
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 200560018,
@@ -954,6 +1172,17 @@
       "derivedLabel": true
     },
     {
+      "id": 201130004,
+      "label": "유물 각성 랭킹 · 4단계",
+      "family": "랭킹",
+      "series": "active_rank5",
+      "start": "2027-02-20",
+      "end": "2027-02-26",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 201300006,
       "label": "신들의 합동 전투 · 6단계",
       "family": "신들의 합동 전투",
@@ -962,6 +1191,74 @@
       "end": "2027-02-24",
       "category": "events",
       "derivedLabel": true
+    },
+    {
+      "id": 200390021,
+      "label": "강가에서 속세를 소망하다 · 하백",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-02-21",
+      "end": "2027-02-27",
+      "category": "banners",
+      "heroGameId": 1013,
+      "hero": "하백",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200390022,
+      "label": "속세의 불꽃 · 조왕신",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-02-21",
+      "end": "2027-02-27",
+      "category": "banners",
+      "heroGameId": 4013,
+      "hero": "조왕신",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201230009,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2027-02-21",
+      "end": "2027-02-27",
+      "category": "banners",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201161003,
+      "label": "성주 전쟁 · 영웅 5012",
+      "family": "특별 이벤트",
+      "series": "seawar",
+      "start": "2027-02-28",
+      "end": "2027-03-06",
+      "category": "events",
+      "heroGameId": 5012,
+      "hero": "영웅 5012",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201090005,
+      "label": "이벤트 · 201090005",
+      "family": "특별 이벤트",
+      "series": "active_20109",
+      "start": "2027-03-01",
+      "end": "2027-03-07",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201250009,
+      "label": "선택 상점",
+      "family": "선물",
+      "series": "choose_gift",
+      "start": "2027-03-04",
+      "end": "2027-03-06",
+      "category": "offers",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 201300007,
@@ -974,6 +1271,84 @@
       "derivedLabel": true
     },
     {
+      "id": 201310006,
+      "label": "행운의 룰렛",
+      "family": "행운의 룰렛",
+      "series": "lucky_pin",
+      "start": "2027-03-08",
+      "end": "2027-03-14",
+      "category": "offers",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201391018,
+      "label": "신의 귀환 · 구천현녀",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2027-03-08",
+      "end": "2027-03-14",
+      "category": "banners",
+      "heroGameId": 3013,
+      "hero": "구천현녀",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201110005,
+      "label": "토템 랭킹 · 5단계",
+      "family": "랭킹",
+      "series": "active_rank3",
+      "start": "2027-03-11",
+      "end": "2027-03-17",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200390025,
+      "label": "뱃사공 · 카론",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-03-13",
+      "end": "2027-03-19",
+      "category": "banners",
+      "heroGameId": 4014,
+      "hero": "카론",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200390028,
+      "label": "신규 영웅 · 영웅 3015",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-03-13",
+      "end": "2027-03-19",
+      "category": "banners",
+      "derivedLabel": true,
+      "heroGameId": 3015,
+      "hero": "영웅 3015",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201230010,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2027-03-13",
+      "end": "2027-03-19",
+      "category": "banners",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201400004,
+      "label": "창조 대회",
+      "family": "특별 이벤트",
+      "series": "active_gem_creation",
+      "start": "2027-03-18",
+      "end": "2027-03-24",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 201300008,
       "label": "신들의 합동 전투 · 8단계",
       "family": "신들의 합동 전투",
@@ -982,6 +1357,74 @@
       "end": "2027-03-24",
       "category": "events",
       "derivedLabel": true
+    },
+    {
+      "id": 201120005,
+      "label": "미덕 수집 랭킹 · 5단계",
+      "family": "랭킹",
+      "series": "active_rank4",
+      "start": "2027-03-21",
+      "end": "2027-03-27",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201400003,
+      "label": "창조 대회",
+      "family": "특별 이벤트",
+      "series": "active_gem_creation",
+      "start": "2027-03-25",
+      "end": "2027-03-31",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201130005,
+      "label": "유물 각성 랭킹 · 5단계",
+      "family": "랭킹",
+      "series": "active_rank5",
+      "start": "2027-03-31",
+      "end": "2027-04-06",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200390026,
+      "label": "신규 영웅 · 아난케",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-04-01",
+      "end": "2027-04-07",
+      "category": "banners",
+      "derivedLabel": true,
+      "heroGameId": 2014,
+      "hero": "아난케",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200390029,
+      "label": "신규 영웅 · 영웅 1014",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-04-01",
+      "end": "2027-04-07",
+      "category": "banners",
+      "derivedLabel": true,
+      "heroGameId": 1014,
+      "hero": "영웅 1014",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201230011,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2027-04-01",
+      "end": "2027-04-07",
+      "category": "banners",
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 201300009,
@@ -994,6 +1437,60 @@
       "derivedLabel": true
     },
     {
+      "id": 201310007,
+      "label": "행운의 룰렛",
+      "family": "행운의 룰렛",
+      "series": "lucky_pin",
+      "start": "2027-04-04",
+      "end": "2027-04-10",
+      "category": "offers",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201391019,
+      "label": "신의 귀환 · 맹파",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2027-04-04",
+      "end": "2027-04-10",
+      "category": "banners",
+      "heroGameId": 4010,
+      "hero": "맹파",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201090006,
+      "label": "이벤트 · 201090006",
+      "family": "특별 이벤트",
+      "series": "active_20109",
+      "start": "2027-04-09",
+      "end": "2027-04-15",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201400005,
+      "label": "창조 대회",
+      "family": "특별 이벤트",
+      "series": "active_gem_creation",
+      "start": "2027-04-11",
+      "end": "2027-04-17",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201250010,
+      "label": "선택 상점",
+      "family": "선물",
+      "series": "choose_gift",
+      "start": "2027-04-17",
+      "end": "2027-04-19",
+      "category": "offers",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 201300010,
       "label": "신들의 합동 전투 · 10단계",
       "family": "신들의 합동 전투",
@@ -1002,6 +1499,106 @@
       "end": "2027-04-21",
       "category": "events",
       "derivedLabel": true
+    },
+    {
+      "id": 201110006,
+      "label": "토템 랭킹 · 6단계",
+      "family": "랭킹",
+      "series": "active_rank3",
+      "start": "2027-04-19",
+      "end": "2027-04-25",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200390023,
+      "label": "푸르른 초목 · 요희",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-04-20",
+      "end": "2027-04-26",
+      "category": "banners",
+      "heroGameId": 3014,
+      "hero": "요희",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200390030,
+      "label": "신규 영웅 · 영웅 4016",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-04-20",
+      "end": "2027-04-26",
+      "category": "banners",
+      "derivedLabel": true,
+      "heroGameId": 4016,
+      "hero": "영웅 4016",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201230012,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2027-04-20",
+      "end": "2027-04-26",
+      "category": "banners",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200392002,
+      "label": "신규 영웅 · ?",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-04-24",
+      "end": "2027-04-30",
+      "category": "banners",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201161005,
+      "label": "성주 전쟁",
+      "family": "특별 이벤트",
+      "series": "seawar",
+      "start": "2027-04-24",
+      "end": "2027-04-30",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201310008,
+      "label": "행운의 룰렛",
+      "family": "행운의 룰렛",
+      "series": "lucky_pin",
+      "start": "2027-04-28",
+      "end": "2027-05-04",
+      "category": "offers",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201391020,
+      "label": "신의 귀환 · 누트",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2027-04-28",
+      "end": "2027-05-04",
+      "category": "banners",
+      "heroGameId": 1012,
+      "hero": "누트",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201120006,
+      "label": "미덕 수집 랭킹 · 6단계",
+      "family": "랭킹",
+      "series": "active_rank4",
+      "start": "2027-04-29",
+      "end": "2027-05-05",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 201300011,
@@ -1014,6 +1611,28 @@
       "derivedLabel": true
     },
     {
+      "id": 200810004,
+      "label": "기간 한정 대할인",
+      "family": "한정 할인",
+      "series": "mystery_shop",
+      "start": "2027-05-04",
+      "end": "2027-05-10",
+      "category": "offers",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201130006,
+      "label": "유물 각성 랭킹 · 6단계",
+      "family": "랭킹",
+      "series": "active_rank5",
+      "start": "2027-05-09",
+      "end": "2027-05-15",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 201300012,
       "label": "신들의 합동 전투 · 12단계",
       "family": "신들의 합동 전투",
@@ -1022,6 +1641,81 @@
       "end": "2027-05-19",
       "category": "events",
       "derivedLabel": true
+    },
+    {
+      "id": 201310009,
+      "label": "행운의 룰렛",
+      "family": "행운의 룰렛",
+      "series": "lucky_pin",
+      "start": "2027-05-15",
+      "end": "2027-05-21",
+      "category": "offers",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201391021,
+      "label": "신의 귀환 · 요희",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2027-05-15",
+      "end": "2027-05-21",
+      "category": "banners",
+      "heroGameId": 3014,
+      "hero": "요희",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 200392003,
+      "label": "신규 영웅 · ?",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-05-18",
+      "end": "2027-05-24",
+      "category": "banners",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201090007,
+      "label": "이벤트 · 201090007",
+      "family": "특별 이벤트",
+      "series": "active_20109",
+      "start": "2027-05-18",
+      "end": "2027-05-24",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201161006,
+      "label": "성주 전쟁",
+      "family": "특별 이벤트",
+      "series": "seawar",
+      "start": "2027-05-18",
+      "end": "2027-05-24",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201400006,
+      "label": "창조 대회",
+      "family": "특별 이벤트",
+      "series": "active_gem_creation",
+      "start": "2027-05-23",
+      "end": "2027-05-29",
+      "category": "events",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201110007,
+      "label": "토템 랭킹 · 7단계",
+      "family": "랭킹",
+      "series": "active_rank3",
+      "start": "2027-05-28",
+      "end": "2027-06-03",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 201300013,
@@ -1034,6 +1728,39 @@
       "derivedLabel": true
     },
     {
+      "id": 201310010,
+      "label": "행운의 룰렛",
+      "family": "행운의 룰렛",
+      "series": "lucky_pin",
+      "start": "2027-06-03",
+      "end": "2027-06-09",
+      "category": "offers",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201391022,
+      "label": "신의 귀환 · 세르케트",
+      "family": "영웅 배너",
+      "series": "rerun_card_push",
+      "start": "2027-06-03",
+      "end": "2027-06-09",
+      "category": "banners",
+      "heroGameId": 2011,
+      "hero": "세르케트",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201120007,
+      "label": "미덕 수집 랭킹 · 7단계",
+      "family": "랭킹",
+      "series": "active_rank4",
+      "start": "2027-06-07",
+      "end": "2027-06-13",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 201300014,
       "label": "신들의 합동 전투 · 14단계",
       "family": "신들의 합동 전투",
@@ -1042,6 +1769,28 @@
       "end": "2027-06-16",
       "category": "events",
       "derivedLabel": true
+    },
+    {
+      "id": 201130007,
+      "label": "유물 각성 랭킹 · 7단계",
+      "family": "랭킹",
+      "series": "active_rank5",
+      "start": "2027-06-17",
+      "end": "2027-06-23",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201090008,
+      "label": "이벤트 · 201090008",
+      "family": "특별 이벤트",
+      "series": "active_20109",
+      "start": "2027-06-26",
+      "end": "2027-07-02",
+      "category": "events",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 201300015,
@@ -1054,6 +1803,17 @@
       "derivedLabel": true
     },
     {
+      "id": 201110008,
+      "label": "토템 랭킹 · 8단계",
+      "family": "랭킹",
+      "series": "active_rank3",
+      "start": "2027-07-06",
+      "end": "2027-07-12",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 201300016,
       "label": "신들의 합동 전투 · 16단계",
       "family": "신들의 합동 전투",
@@ -1064,6 +1824,17 @@
       "derivedLabel": true
     },
     {
+      "id": 201120008,
+      "label": "미덕 수집 랭킹 · 8단계",
+      "family": "랭킹",
+      "series": "active_rank4",
+      "start": "2027-07-16",
+      "end": "2027-07-22",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
+    },
+    {
       "id": 201300017,
       "label": "신들의 합동 전투 · 17단계",
       "family": "신들의 합동 전투",
@@ -1072,6 +1843,17 @@
       "end": "2027-07-28",
       "category": "events",
       "derivedLabel": true
+    },
+    {
+      "id": 201130008,
+      "label": "유물 각성 랭킹 · 8단계",
+      "family": "랭킹",
+      "series": "active_rank5",
+      "start": "2027-07-26",
+      "end": "2027-08-01",
+      "category": "leaderboards",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-22"
     },
     {
       "id": 201300018,
