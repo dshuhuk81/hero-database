@@ -1,0 +1,548 @@
+---
+export const prerender = true;
+import Base from "../../layouts/Base.astro";
+import SupportStrip from "../../components/SupportStrip.astro";
+import GuideSectionNav from "../../components/guides/GuideSectionNav.astro";
+import seawar from "../../data/seawar.json";
+import events from "../../data/generated/events.global.json";
+
+const { constants, shipLevels, talents, shipVisuals, boards, quests, exchange, battlePass, summon, packs } = seawar;
+
+type Reward = { name: string; num: number };
+const fmt = (value: number) => value.toLocaleString("en-US");
+const list = (rewards: Reward[]) => rewards.map((r) => `${r.name} x${fmt(r.num)}`).join(", ");
+const rankLabel = (start: number, end: number) =>
+  end >= 9999 ? `${fmt(start)}+` : start === end ? fmt(start) : `${fmt(start)} - ${fmt(end)}`;
+const currency = (resource: string) => (resource === "ore" ? "Dawn Shells" : "Lumin Pearls");
+
+const UNITS: Record<string, string> = {
+  HpRecovery: "/h",
+  MiningEfficiency: "/h",
+  AdvancedMiningEfficiency: "/h",
+  PlunderEfficiency: "%",
+};
+const stat = (attrName: string, value: number) =>
+  attrName === "StaminaRecovery" ? `1 per ${value}h` : `${fmt(value)}${UNITS[attrName] ?? ""}`;
+const gain = (attrName: string, value: number) => (attrName === "StaminaRecovery" ? stat(attrName, value) : `+${stat(attrName, value)}`);
+
+const maxLevel = shipLevels[shipLevels.length - 1];
+const talentGroups = ["Combat Ability", "Mining Ability", "Survivability"].map((category) => ({
+  category,
+  entries: talents.filter((talent) => talent.category === category),
+}));
+const sumCost = (resource: string) =>
+  talents.filter((talent) => talent.costResource === resource).reduce((sum, talent) => sum + talent.totalCost, 0);
+
+const COMBAT_ROLE: [string, string][] = [
+  ["ArmorPiercing", "Attack value, reduced by enemy Sturdiness"],
+  ["Explosion", "Attack value, reduced by enemy Heftiness"],
+  ["Hardness", "Defense against Armor Pierce"],
+  ["Thickness", "Defense against Blast"],
+  ["Cannon", "Number of hits per attack"],
+  ["Shield", "Each Shield cancels one enemy Cannon Barrel"],
+  ["Hp", "The ship is sunk at 0 HP"],
+];
+const combatStats = COMBAT_ROLE.map(([attrName, role]) => ({
+  role,
+  talent: talents.find((talent) => talent.attrName === attrName)!,
+}));
+
+// Both personal boards pay the same rewards, and so do both Mindsea boards.
+const boardGroups = [
+  { scope: "personal", title: "Personal boards", payout: "Settled every day. Closed on the final day of the event." },
+  { scope: "mindsea", title: "Mindsea boards", payout: "Settled once, after the event ends." },
+].map((group) => {
+  const members = boards.filter((board) => board.scope === group.scope);
+  if (members.some((board) => JSON.stringify(board.ranks) !== JSON.stringify(members[0].ranks))) {
+    throw new Error(`Hallowed Arklash: ${group.scope} boards no longer share rewards, split the table`);
+  }
+  return { ...group, members, ranks: members[0].ranks };
+});
+
+const today = new Date().toISOString().slice(0, 10);
+const run = events.events
+  .filter((event) => event.series === "seawar" && event.end >= today)
+  .sort((a, b) => a.start.localeCompare(b.start))[0];
+const day = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+const layers = ["hull", "bow", "sails", "cannons"].flatMap((part) => {
+  const image = shipVisuals.find((visual) => visual.part === part)?.images.at(-1);
+  return image ? [image] : [];
+});
+
+const plannerData = {
+  shipLevels: shipLevels.map((level) => ({
+    level: level.level,
+    cost: level.upgradeCost?.num ?? 0,
+    miningEfficiency: level.miningEfficiency,
+  })),
+  talents: talents.map((talent) => ({
+    label: talent.label,
+    isMining: talent.attrName === "MiningEfficiency",
+    resource: talent.costResource,
+    icon: talent.icon,
+    maxLevel: talent.maxLevel,
+    levels: talent.levels,
+  })),
+};
+---
+
+<Base
+  title="Hallowed Arklash - Upgrades, Combat, Rankings & Rewards | Motto Immortal"
+  description="Hallowed Arklash event reference: all 20 ship levels, 14 talents with costs, how battles are calculated, leaderboard rewards, quests, exchange shop, battle pass and summon rates."
+>
+  <div class="ga-parallax ga-parallax--arklash">
+    <div class="ga-hero-media" aria-hidden="true">
+      <div class="ga-hero-backdrop"></div>
+      <div class="svw-feature-ship">
+        {layers.map((image) => <img src={image} alt="" />)}
+      </div>
+    </div>
+    <div class="ga-hero-stage">
+      <div class="ga-hero-text">
+        <span class="ga-hero-tag">Event Reference</span>
+        <h1 class="ga-hero-headline">Hallowed Arklash</h1>
+        <p class="ga-hero-sub">Upgrades, costs, combat, rankings and rewards.</p>
+        {run && <p class="ga-hero-sub">{run.start <= today ? "Running now" : "Next run"}: {day(run.start)} to {day(run.end)}</p>}
+      </div>
+    </div>
+
+    <div class="ga-body-bg">
+      <div class="guide-body guide-body--hallowed-arklash">
+        <GuideSectionNav />
+
+        <section class="guide-section" data-nav-label="Overview">
+          <h2 class="guide-section-title">Event Overview</h2>
+          <div class="svw-loop">
+            <article class="guide-card svw-loop-step"><h3>Mining</h3><p>The ship mines Dawn Shells every hour until its Mining Limit is full.</p></article>
+            <article class="guide-card svw-loop-step"><h3>Upgrades</h3><p>Dawn Shells and Lumin Pearls pay for ship levels and talents.</p></article>
+            <article class="guide-card svw-loop-step"><h3>Attacks</h3><p>From ship Lv. {constants.unprotectionLevel}, one Stamina buys one attack on another ship.</p></article>
+            <article class="guide-card svw-loop-step"><h3>Rankings</h3><p>Mined and plundered Dawn Shells count for four leaderboards.</p></article>
+          </div>
+
+          <h3 class="svw-subtitle">Currencies and items</h3>
+          <div class="svw-table-wrap">
+            <table class="svw-table svw-table--text">
+              <thead><tr><th>Item</th><th>Source</th><th>Use</th><th>After the event</th></tr></thead>
+              <tbody>
+                <tr><td>Dawn Shell</td><td>Mining, plundering, battle pass</td><td>Ship levels, ten talents</td><td>Removed</td></tr>
+                <tr><td>Lumin Pearl</td><td>Mining with the Lumin Pearl Efficiency talent, quests, daily rankings, battle pass, shop</td><td>Four talents, HP, Stamina, ship search</td><td>Removed</td></tr>
+                <tr><td>Stamina</td><td>Recovers over time, Lumin Pearls</td><td>1 per attack</td><td>-</td></tr>
+                <tr><td>Tidequell Olive</td><td>Quests, battle pass, shop</td><td>Exchange shop</td><td>Becomes 10 Elysian Gems each</td></tr>
+                <tr><td>Iridescent Tidequell Olive</td><td>Shop</td><td>Exchange shop</td><td>Kept</td></tr>
+                <tr><td>Time Sands</td><td>Exchange shop, battle pass, shop</td><td>Event summon</td><td>Becomes 1 Star Tracer each</td></tr>
+                <tr><td>Void Helm</td><td>Shop</td><td>{constants.shieldDuration / 3600} hour of protection from attacks</td><td>-</td></tr>
+                <tr><td>Rainbow Lightrace</td><td>Shop, {constants.pearlsPerSearch} Lumin Pearls</td><td>Search for a specific player</td><td>-</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="svw-subtitle">Lumin Pearl exchange</h3>
+          <div class="svw-stat-row">
+            <div><span class="svw-stat-value">{constants.hpPerPearl} HP</span><span class="svw-stat-label">for 1 Lumin Pearl</span></div>
+            <div><span class="svw-stat-value">1 Stamina</span><span class="svw-stat-label">for {constants.pearlsPerStamina} Lumin Pearls</span></div>
+            <div><span class="svw-stat-value">1 search</span><span class="svw-stat-label">for {constants.pearlsPerSearch} Lumin Pearls</span></div>
+            <div><span class="svw-stat-value">Dawn Shells</span><span class="svw-stat-label">amount depends on your current mining rate</span></div>
+          </div>
+        </section>
+
+        <section class="guide-section" data-nav-label="Ship">
+          <h2 class="guide-section-title">Ship Levels</h2>
+          <p class="svw-lede">Every player starts with a Lv. 1 ship. Reaching Lv. {maxLevel.level} costs {fmt(maxLevel.cumulativeOre)} Dawn Shells in total.</p>
+          <div class="svw-table-wrap">
+            <table class="svw-table svw-table--wide">
+              <thead><tr><th>Lv.</th><th>Cost to next</th><th>Total spent</th><th>HP</th><th>Armor Pierce</th><th>Blast</th><th>Sturdiness</th><th>Heftiness</th><th>HP Regen /h</th><th>Mining /h</th></tr></thead>
+              <tbody>
+                {shipLevels.map((level) => (
+                  <tr class={level.level === constants.unprotectionLevel ? "svw-row-mark" : undefined}>
+                    <td>{level.level}</td>
+                    <td>{level.upgradeCost ? fmt(level.upgradeCost.num) : "Max"}</td>
+                    <td>{fmt(level.cumulativeOre)}</td>
+                    <td>{fmt(level.hp)}</td>
+                    <td>{fmt(level.armorPiercing)}</td>
+                    <td>{fmt(level.explosion)}</td>
+                    <td>{fmt(level.hardness)}</td>
+                    <td>{fmt(level.thickness)}</td>
+                    <td>{fmt(level.hpRecovery)}</td>
+                    <td>{fmt(level.miningEfficiency)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="svw-note">Highlighted: Lv. {constants.unprotectionLevel} ends the free system protection and unlocks attacks. The other stats do not change with the ship level.</p>
+        </section>
+
+        <section class="guide-section" data-nav-label="Talents">
+          <h2 class="guide-section-title">Talents</h2>
+          <p class="svw-lede">Talent values are added to the ship's own stats. Stamina Recovery is the exception: it replaces the base value. Open a talent for every level.</p>
+          {talentGroups.map((group) => (
+            <div class="svw-talent-group">
+              <div class="svw-talent-group-head"><h3>{group.category}</h3></div>
+              <div class="svw-talent-grid">
+                {group.entries.map((talent) => (
+                  <details class="guide-card svw-talent">
+                    <summary>
+                      <img class="svw-talent-icon" src={talent.icon} alt="" width="36" height="36" loading="lazy" />
+                      <span class="svw-talent-name">{talent.label}</span>
+                      <span class={`svw-chip svw-chip--${talent.costResource}`}>{currency(talent.costResource)}</span>
+                      <span class="svw-talent-max">Lv. {talent.maxLevel}</span>
+                    </summary>
+                    <p class="svw-talent-effect">{talent.description}</p>
+                    <div class="svw-talent-facts">
+                      <div><span class="svw-fact-label">At max level</span><span class="svw-fact-value">{gain(talent.attrName, talent.levels.at(-1)!.value)}</span></div>
+                      <div><span class="svw-fact-label">Total cost</span><span class="svw-fact-value">{fmt(talent.totalCost)}</span></div>
+                      <div><span class="svw-fact-label">Max needs ship</span><span class="svw-fact-value">Lv. {talent.levels.at(-1)!.requiredShipLevel}</span></div>
+                    </div>
+                    <div class="svw-table-wrap svw-table-wrap--inner">
+                      <table class="svw-table svw-table--compact">
+                        <thead><tr><th>Lv.</th><th>Value</th><th>Cost</th><th>Ship Lv.</th></tr></thead>
+                        <tbody>
+                          {talent.levels.map((entry) => (
+                            <tr><td>{entry.level}</td><td>{gain(talent.attrName, entry.value)}</td><td>{fmt(entry.cost)}</td><td>{entry.requiredShipLevel}</td></tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p class="svw-note">All talents at max level: {fmt(sumCost("ore"))} Dawn Shells and {fmt(sumCost("rareOre"))} Lumin Pearls.</p>
+
+          <h3 class="svw-subtitle">Lowest and highest possible stats</h3>
+          <div class="svw-table-wrap">
+            <table class="svw-table">
+              <thead><tr><th>Stat</th><th>Ship Lv. 1</th><th>Ship Lv. {maxLevel.level}</th><th>Max talent</th><th>Highest total</th></tr></thead>
+              <tbody>
+                {talents.map((talent) => (
+                  <tr>
+                    <td>{talent.label}</td>
+                    <td>{stat(talent.attrName, talent.shipBase)}</td>
+                    <td>{stat(talent.attrName, talent.shipMax)}</td>
+                    <td>{gain(talent.attrName, talent.levels.at(-1)!.value)}</td>
+                    <td>{stat(talent.attrName, talent.totalMax)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section" data-nav-label="Combat">
+          <h2 class="guide-section-title">How Combat Works</h2>
+          <p class="svw-lede">There is no single power score. A battle uses these seven stats, each made of ship level plus talent.</p>
+          <div class="svw-table-wrap">
+            <table class="svw-table svw-table--text">
+              <thead><tr><th>Stat</th><th>Role in battle</th><th>Highest total</th></tr></thead>
+              <tbody>
+                {combatStats.map(({ role, talent }) => (
+                  <tr>
+                    <td><img class="svw-stat-icon" src={talent.icon} alt="" width="24" height="24" loading="lazy" />{talent.label}</td>
+                    <td>{role}</td>
+                    <td>{fmt(talent.totalMax)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="svw-subtitle">Damage</h3>
+          <div class="svw-formula">
+            <div><span>Armor Pierce</span><b>-</b><span>enemy Sturdiness</span></div>
+            <div><span>Blast</span><b>-</b><span>enemy Heftiness</span></div>
+            <p>Both differences are taken off the target's HP. Attacker and defender deal damage in the same battle.</p>
+          </div>
+          <div class="svw-repair-flow">
+            <div><strong>{constants.roundsPerBattle} rounds</strong><p>Every battle compares both pairs three times.</p></div>
+            <div><strong>Cannon Barrels</strong><p>A ship has 1. Each extra one adds another hit with Armor Pierce and Blast.</p></div>
+            <div><strong>Shields</strong><p>One Shield cancels one Cannon Barrel. 1 Cannon Barrel against 1 Shield deals no damage.</p></div>
+            <div><strong>HP carries over</strong><p>Damage stays after the battle and recovers with HP Regen or Lumin Pearls.</p></div>
+          </div>
+
+          <h3 class="svw-subtitle">Results</h3>
+          <div class="svw-table-wrap">
+            <table class="svw-table svw-table--text">
+              <thead><tr><th>Outcome</th><th>What happens</th></tr></thead>
+              <tbody>
+                <tr><td>Defender at 0 HP</td><td>The plunder succeeds. The attacker gets 20% of the Dawn Shells the defender holds, up to 40% with Plunder Efficiency.</td></tr>
+                <tr><td>Attacker at 0 HP</td><td>The attacker loses no resources and becomes protected.</td></tr>
+                <tr><td>Both at 0 HP</td><td>The side with the higher Armor Pierce + Blast wins.</td></tr>
+                <tr><td>Nobody at 0 HP</td><td>No Dawn Shells are plundered.</td></tr>
+                <tr><td>Attacker's Mining Limit is full</td><td>The attacker gains nothing above the limit. The defender still loses the Dawn Shells.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section" data-nav-label="Protection">
+          <h2 class="guide-section-title">Stamina, Protection and Opponents</h2>
+          <div class="svw-target-grid">
+            <div><strong>Stamina</strong><p>Limit 3, up to 20 with the talent. Recovers 1 per 10 hours, down to 1 per hour with the talent.</p></div>
+            <div><strong>5x Attack</strong><p>The button appears at a Stamina Limit of {constants.fiveAttackStaminaLimit} or more.</p></div>
+            <div><strong>Ship Lv. 1 to {constants.unprotectionLevel - 1}</strong><p>Free system protection. These ships cannot attack or be attacked.</p></div>
+            <div><strong>Protection at 0 HP</strong><p>Starts automatically. The ship cannot be attacked and does not mine. Attacking again with HP above 0 removes it.</p></div>
+            <div><strong>Void Helm</strong><p>Blocks attacks for {constants.shieldDuration / 3600} hour.</p></div>
+            <div><strong>Mindsea members</strong><p>Members of the same Mindsea cannot attack each other.</p></div>
+            <div><strong>Player search</strong><p>Search by UID within your group. The search item is only used for attackable players outside your current sea area. Counterattacks follow the same rule.</p></div>
+            <div><strong>Battle records</strong><p>Up to {constants.battleRecordLimit} personal and {constants.mindseaRecordLimit} Mindsea battles, plus your last {constants.recentAttackerLimit} attackers.</p></div>
+          </div>
+
+          <h3 class="svw-subtitle">Refreshing opponents</h3>
+          <p class="svw-lede">Each refresh shows {constants.refreshEnemyNum} ships. {constants.dailyFreeRefreshCount} refreshes per day are free, {constants.refreshPurchaseLimitPerDay} more can be bought with Elysian Gems.</p>
+          <div class="svw-table-wrap">
+            <table class="svw-table">
+              <thead><tr><th>Purchase</th>{constants.refreshGemCosts.map((_, index) => <th>{index + 1}</th>)}</tr></thead>
+              <tbody><tr><td>Gems</td>{constants.refreshGemCosts.map((cost) => <td>{fmt(cost)}</td>)}</tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section" data-nav-label="Rankings">
+          <h2 class="guide-section-title">Rankings and Rewards</h2>
+          {boardGroups.map((group) => (
+            <div class="svw-board">
+              <h3 class="svw-subtitle">{group.title}</h3>
+              <p class="svw-lede">{group.members.map((board) => `${board.name} (${board.score})`).join(" and ")}. {group.payout} Each board pays these rewards:</p>
+              <div class="svw-table-wrap">
+                <table class="svw-table svw-table--text">
+                  <thead><tr><th>Rank</th><th>Rewards</th></tr></thead>
+                  <tbody>{group.ranks.map((rank) => <tr><td>{rankLabel(rank.start, rank.end)}</td><td>{list(rank.rewards)}</td></tr>)}</tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+          <p class="svw-note">Changing your Mindsea during the event erases your contribution to its boards.</p>
+        </section>
+
+        <section class="guide-section" data-nav-label="Quests">
+          <h2 class="guide-section-title">Quests</h2>
+          <p class="svw-lede">Each step can be claimed once per event.</p>
+          <div class="svw-talent-grid">
+            {quests.map((quest) => (
+              <details class="guide-card svw-talent">
+                <summary><span class="svw-talent-name">{quest.name}</span><span class="svw-talent-max">{quest.steps.length} steps</span></summary>
+                <div class="svw-table-wrap svw-table-wrap--inner">
+                  <table class="svw-table svw-table--compact svw-table--text">
+                    <thead><tr><th>Target</th><th>Rewards</th></tr></thead>
+                    <tbody>{quest.steps.map((step) => <tr><td>{fmt(step.target)}</td><td>{list(step.rewards)}</td></tr>)}</tbody>
+                  </table>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section class="guide-section" data-nav-label="Exchange">
+          <h2 class="guide-section-title">Exchange Shop</h2>
+          <p class="svw-lede">The deity in the shop can change between runs.</p>
+          <div class="svw-table-wrap">
+            <table class="svw-table svw-table--text">
+              <thead><tr><th>Reward</th><th>Cost</th><th>Limit</th></tr></thead>
+              <tbody>{exchange.map((entry) => <tr><td>{list(entry.reward)}</td><td>{list(entry.cost)}</td><td>{entry.limit ?? "Unlimited"}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section" data-nav-label="Battle Pass">
+          <h2 class="guide-section-title">Battle Pass: {battlePass.name}</h2>
+          <p class="svw-lede">{battlePass.levels.length} levels with {battlePass.expPerLevel} EXP each. A level can also be bought for {list(battlePass.levelCost)}.</p>
+          <details class="guide-card svw-talent">
+            <summary><span class="svw-talent-name">Rewards per level</span><span class="svw-talent-max">{battlePass.levels.length} levels</span></summary>
+            <div class="svw-table-wrap svw-table-wrap--inner">
+              <table class="svw-table svw-table--compact svw-table--text">
+                <thead><tr><th>Lv.</th><th>Free</th><th>Paid tier 1</th><th>Paid tier 2</th></tr></thead>
+                <tbody>{battlePass.levels.map((level) => <tr><td>{level.level}</td><td>{list(level.free)}</td><td>{list(level.paid)}</td><td>{list(level.premium)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </details>
+          <details class="guide-card svw-talent">
+            <summary><span class="svw-talent-name">EXP quests</span><span class="svw-talent-max">{battlePass.quests.length} quests</span></summary>
+            <div class="svw-table-wrap svw-table-wrap--inner">
+              <table class="svw-table svw-table--compact svw-table--text">
+                <thead><tr><th>Quest</th><th>EXP</th></tr></thead>
+                <tbody>{battlePass.quests.map((quest) => <tr><td>{quest.name}</td><td>{quest.exp}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section class="guide-section" data-nav-label="Summon">
+          <h2 class="guide-section-title">Event Summon</h2>
+          <div class="svw-stat-row">
+            <div><span class="svw-stat-value">{summon.cost.num}</span><span class="svw-stat-label">{summon.cost.name} per summon</span></div>
+            <div><span class="svw-stat-value">{summon.rates[0].percent}%</span><span class="svw-stat-label">Rate of the featured deity</span></div>
+            <div><span class="svw-stat-value">{summon.guarantee}</span><span class="svw-stat-label">Summons until the featured deity is guaranteed</span></div>
+            <div><span class="svw-stat-value">{summon.freeSummons}</span><span class="svw-stat-label">Free summon per event</span></div>
+          </div>
+          <details class="guide-card svw-talent">
+            <summary><span class="svw-talent-name">All summon rates</span><span class="svw-talent-max">{summon.rates.length} rewards</span></summary>
+            <div class="svw-table-wrap svw-table-wrap--inner">
+              <table class="svw-table svw-table--compact">
+                <thead><tr><th>Reward</th><th>Rate</th></tr></thead>
+                <tbody>{summon.rates.map((rate) => <tr><td>{rate.name} x{fmt(rate.num)}</td><td>{rate.percent}%</td></tr>)}</tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section class="guide-section" data-nav-label="Shop">
+          <h2 class="guide-section-title">Limited-Time Shop</h2>
+          <div class="svw-table-wrap">
+            <table class="svw-table svw-table--text">
+              <thead><tr><th>Pack</th><th>Contents</th><th>Price</th><th>Per day</th></tr></thead>
+              <tbody>{packs.map((pack) => <tr><td>{pack.name}</td><td>{list(pack.rewards)}</td><td>{pack.gemCost ? `${fmt(pack.gemCost)} Elysian Gems` : "Real money"}</td><td>{pack.dailyLimit}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section" data-nav-label="Calculator">
+          <h2 class="guide-section-title">Cost Calculator</h2>
+          <div class="guide-card svw-planner" data-planner>
+            <div class="svw-planner-ship">
+              <label><span>Ship level now</span><select data-ship-from></select></label>
+              <label><span>Ship level target</span><select data-ship-to></select></label>
+            </div>
+            <div class="svw-planner-head"><span>Talent</span><span>Now</span><span>Target</span></div>
+            <div class="svw-planner-talents" data-talent-rows></div>
+            <div class="svw-planner-out">
+              <div class="svw-planner-total"><span class="svw-fact-label">Dawn Shells</span><span class="svw-planner-value" data-out-ore>0</span></div>
+              <div class="svw-planner-total"><span class="svw-fact-label">Lumin Pearls</span><span class="svw-planner-value" data-out-rare>0</span></div>
+              <div class="svw-planner-total"><span class="svw-fact-label">Mining per hour at target</span><span class="svw-planner-value" data-out-mining>0</span></div>
+            </div>
+            <p class="svw-planner-warn" data-out-warn hidden></p>
+          </div>
+        </section>
+      </div>
+
+      <SupportStrip />
+      <p class="guide-page-footer">Guides &amp; More: motto-immortal-db.com</p>
+    </div>
+  </div>
+
+  <script type="application/json" id="svw-data" set:html={JSON.stringify(plannerData)}></script>
+
+  <script>
+    interface PlannerTalent {
+      label: string;
+      isMining: boolean;
+      resource: string;
+      icon: string | null;
+      maxLevel: number;
+      levels: { level: number; cost: number; requiredShipLevel: number; value: number }[];
+    }
+    interface PlannerData {
+      shipLevels: { level: number; cost: number; miningEfficiency: number }[];
+      talents: PlannerTalent[];
+    }
+
+    const root = document.querySelector<HTMLElement>("[data-planner]");
+    const dataNode = document.getElementById("svw-data");
+    if (root && dataNode) {
+      const data = JSON.parse(dataNode.textContent ?? "{}") as PlannerData;
+      const shipFrom = root.querySelector<HTMLSelectElement>("[data-ship-from]")!;
+      const shipTo = root.querySelector<HTMLSelectElement>("[data-ship-to]")!;
+      const rowsHost = root.querySelector<HTMLElement>("[data-talent-rows]")!;
+      const outOre = root.querySelector<HTMLElement>("[data-out-ore]")!;
+      const outRare = root.querySelector<HTMLElement>("[data-out-rare]")!;
+      const outMining = root.querySelector<HTMLElement>("[data-out-mining]")!;
+      const outWarn = root.querySelector<HTMLElement>("[data-out-warn]")!;
+      const fmt = (n: number) => Number(n).toLocaleString("en-US");
+
+      for (const entry of data.shipLevels) {
+        const a = document.createElement("option");
+        a.value = String(entry.level);
+        a.textContent = "Lv " + entry.level;
+        shipFrom.appendChild(a);
+        shipTo.appendChild(a.cloneNode(true));
+      }
+      shipFrom.value = "1";
+      shipTo.value = "10";
+
+      const rows = data.talents.map((talent) => {
+        const row = document.createElement("div");
+        row.className = "svw-planner-row";
+        row.innerHTML =
+          (talent.icon ? '<img class="svw-planner-icon" src="' + talent.icon + '" alt="" width="24" height="24">' : "") +
+          '<span class="svw-planner-row-name">' +
+          talent.label +
+          '</span><span class="svw-chip svw-chip--' +
+          talent.resource +
+          '">' +
+          (talent.resource === "ore" ? "Shells" : "Pearls") +
+          "</span>";
+
+        const from = document.createElement("select");
+        const to = document.createElement("select");
+        for (let level = 0; level <= talent.maxLevel; level += 1) {
+          const opt = document.createElement("option");
+          opt.value = String(level);
+          opt.textContent = String(level);
+          from.appendChild(opt);
+          to.appendChild(opt.cloneNode(true));
+        }
+        from.value = "0";
+        to.value = "0";
+        from.setAttribute("aria-label", talent.label + " current level");
+        to.setAttribute("aria-label", talent.label + " target level");
+        row.appendChild(from);
+        row.appendChild(to);
+        rowsHost.appendChild(row);
+        return { talent, from, to };
+      });
+
+      const recalc = () => {
+        const levelFrom = Number(shipFrom.value);
+        const levelTo = Number(shipTo.value);
+        let ore = 0;
+        let rare = 0;
+        let mining = data.shipLevels.find((entry) => entry.level === levelTo)!.miningEfficiency;
+        let gateBreach = 0;
+
+        if (levelTo > levelFrom) {
+          for (const entry of data.shipLevels) {
+            if (entry.level >= levelFrom && entry.level < levelTo) ore += entry.cost;
+          }
+        }
+
+        for (const { talent, from, to } of rows) {
+          const talentFrom = Number(from.value);
+          const talentTo = Number(to.value);
+          if (talentTo <= talentFrom) continue;
+          for (const entry of talent.levels) {
+            if (entry.level <= talentFrom || entry.level > talentTo) continue;
+            if (talent.resource === "rareOre") rare += entry.cost;
+            else ore += entry.cost;
+            if (entry.requiredShipLevel > levelTo) {
+              gateBreach = Math.max(gateBreach, entry.requiredShipLevel);
+            }
+          }
+          if (talent.isMining) {
+            mining += talent.levels.find((entry) => entry.level === talentTo)!.value;
+          }
+        }
+
+        outOre.textContent = fmt(ore);
+        outRare.textContent = fmt(rare);
+        outMining.textContent = fmt(mining);
+
+        if (gateBreach > 0) {
+          outWarn.hidden = false;
+          outWarn.textContent =
+            "Some of these talent levels need Ship Lv. " +
+            gateBreach +
+            ", above your target of " +
+            levelTo +
+            ".";
+        } else {
+          outWarn.hidden = true;
+        }
+      };
+
+      root.addEventListener("change", recalc);
+      recalc();
+    }
+  </script>
+</Base>

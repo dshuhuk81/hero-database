@@ -127,6 +127,19 @@ export const navEntries: NavEntry[] = [
     icon: `<path d="M8.5 5.5c1.2-1.5 5.8-1.5 7 0"/><path d="M12 1.5v1.25M6.5 3l1 1M17.5 3l-1 1"/><path d="M8 9.5c0-1.4 1-2.5 2.3-2.5h3.4C15 7 16 8.1 16 9.5V16H8z"/><path d="M8 13H6.5A1.5 1.5 0 0 0 5 14.5V17h3M16 13h1.5a1.5 1.5 0 0 1 1.5 1.5V17h-3"/><path d="M7 17v4M17 17v4M7 19h10"/>`,
   },
   {
+    label: "Hallowed Arklash",
+    href: "/guides/hallowed-arklash",
+    group: "learn",
+    description: {
+      en: "Ship upgrades, talents, combat rules, rankings and rewards",
+      de: "Schiffsausbau, Talente, Kampfregeln, Rankings und Belohnungen",
+      es: "Mejoras del barco, talentos, combate, clasificaciones y recompensas",
+      ru: "Улучшения корабля, таланты, правила боя, рейтинги и награды",
+      zh: "战船升级、天赋、战斗规则、排行榜与奖励",
+    },
+    icon: `<path d="M3 15.5h18l-2.5 4H6z"/><path d="M7 15.5V9h9v6.5M10 9V4l5 3-5 2z"/><path d="M4 22c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0"/>`,
+  },
+  {
     label: "Infinite Labyrinth",
     href: "/guides/infinite-labyrinth",
     group: "learn",

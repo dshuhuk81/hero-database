@@ -1,0 +1,7106 @@
+{
+  "meta": {
+    "captured": "2026-12-23",
+    "generatedBy": "tools/android/scripts/export_seawar.py"
+  },
+  "constants": {
+    "refreshGemCosts": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      1000,
+      1000,
+      1000
+    ],
+    "unprotectionLevel": 5,
+    "shieldDuration": 3600,
+    "roundsPerBattle": 3,
+    "fiveAttackStaminaLimit": 10,
+    "refreshEnemyNum": 9,
+    "dailyFreeRefreshCount": 2,
+    "refreshPurchaseLimitPerDay": 10,
+    "pearlsPerSearch": 50,
+    "hpPerPearl": 20,
+    "pearlsPerStamina": 30,
+    "battleRecordLimit": 30,
+    "mindseaRecordLimit": 150,
+    "recentAttackerLimit": 20
+  },
+  "shipLevels": [
+    {
+      "level": 1,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 10
+      },
+      "cumulativeOre": 0,
+      "hp": 50,
+      "armorPiercing": 5,
+      "explosion": 5,
+      "hardness": 0,
+      "thickness": 0,
+      "hpRecovery": 5,
+      "miningEfficiency": 1800
+    },
+    {
+      "level": 2,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 50
+      },
+      "cumulativeOre": 10,
+      "hp": 100,
+      "armorPiercing": 10,
+      "explosion": 10,
+      "hardness": 5,
+      "thickness": 5,
+      "hpRecovery": 10,
+      "miningEfficiency": 2400
+    },
+    {
+      "level": 3,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 200
+      },
+      "cumulativeOre": 60,
+      "hp": 200,
+      "armorPiercing": 20,
+      "explosion": 20,
+      "hardness": 10,
+      "thickness": 10,
+      "hpRecovery": 20,
+      "miningEfficiency": 3200
+    },
+    {
+      "level": 4,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 600
+      },
+      "cumulativeOre": 260,
+      "hp": 400,
+      "armorPiercing": 40,
+      "explosion": 40,
+      "hardness": 20,
+      "thickness": 20,
+      "hpRecovery": 40,
+      "miningEfficiency": 4200
+    },
+    {
+      "level": 5,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 1250
+      },
+      "cumulativeOre": 860,
+      "hp": 600,
+      "armorPiercing": 60,
+      "explosion": 60,
+      "hardness": 30,
+      "thickness": 30,
+      "hpRecovery": 60,
+      "miningEfficiency": 5400
+    },
+    {
+      "level": 6,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 2500
+      },
+      "cumulativeOre": 2110,
+      "hp": 800,
+      "armorPiercing": 80,
+      "explosion": 80,
+      "hardness": 40,
+      "thickness": 40,
+      "hpRecovery": 80,
+      "miningEfficiency": 6800
+    },
+    {
+      "level": 7,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 5000
+      },
+      "cumulativeOre": 4610,
+      "hp": 1000,
+      "armorPiercing": 100,
+      "explosion": 100,
+      "hardness": 50,
+      "thickness": 50,
+      "hpRecovery": 100,
+      "miningEfficiency": 8400
+    },
+    {
+      "level": 8,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 10000
+      },
+      "cumulativeOre": 9610,
+      "hp": 1200,
+      "armorPiercing": 120,
+      "explosion": 120,
+      "hardness": 60,
+      "thickness": 60,
+      "hpRecovery": 120,
+      "miningEfficiency": 10200
+    },
+    {
+      "level": 9,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 20000
+      },
+      "cumulativeOre": 19610,
+      "hp": 1460,
+      "armorPiercing": 146,
+      "explosion": 146,
+      "hardness": 73,
+      "thickness": 73,
+      "hpRecovery": 146,
+      "miningEfficiency": 12200
+    },
+    {
+      "level": 10,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 50000
+      },
+      "cumulativeOre": 39610,
+      "hp": 1760,
+      "armorPiercing": 176,
+      "explosion": 176,
+      "hardness": 88,
+      "thickness": 88,
+      "hpRecovery": 176,
+      "miningEfficiency": 14400
+    },
+    {
+      "level": 11,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 100000
+      },
+      "cumulativeOre": 89610,
+      "hp": 2100,
+      "armorPiercing": 210,
+      "explosion": 210,
+      "hardness": 105,
+      "thickness": 105,
+      "hpRecovery": 210,
+      "miningEfficiency": 16800
+    },
+    {
+      "level": 12,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 200000
+      },
+      "cumulativeOre": 189610,
+      "hp": 2500,
+      "armorPiercing": 250,
+      "explosion": 250,
+      "hardness": 125,
+      "thickness": 125,
+      "hpRecovery": 250,
+      "miningEfficiency": 19400
+    },
+    {
+      "level": 13,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 500000
+      },
+      "cumulativeOre": 389610,
+      "hp": 3000,
+      "armorPiercing": 300,
+      "explosion": 300,
+      "hardness": 150,
+      "thickness": 150,
+      "hpRecovery": 300,
+      "miningEfficiency": 22200
+    },
+    {
+      "level": 14,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 1000000
+      },
+      "cumulativeOre": 889610,
+      "hp": 3600,
+      "armorPiercing": 360,
+      "explosion": 360,
+      "hardness": 180,
+      "thickness": 180,
+      "hpRecovery": 360,
+      "miningEfficiency": 25200
+    },
+    {
+      "level": 15,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 2000000
+      },
+      "cumulativeOre": 1889610,
+      "hp": 4320,
+      "armorPiercing": 432,
+      "explosion": 432,
+      "hardness": 216,
+      "thickness": 216,
+      "hpRecovery": 432,
+      "miningEfficiency": 28400
+    },
+    {
+      "level": 16,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 5000000
+      },
+      "cumulativeOre": 3889610,
+      "hp": 5180,
+      "armorPiercing": 518,
+      "explosion": 518,
+      "hardness": 259,
+      "thickness": 259,
+      "hpRecovery": 518,
+      "miningEfficiency": 31800
+    },
+    {
+      "level": 17,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 10000000
+      },
+      "cumulativeOre": 8889610,
+      "hp": 6200,
+      "armorPiercing": 620,
+      "explosion": 620,
+      "hardness": 310,
+      "thickness": 310,
+      "hpRecovery": 620,
+      "miningEfficiency": 35400
+    },
+    {
+      "level": 18,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 20000000
+      },
+      "cumulativeOre": 18889610,
+      "hp": 7440,
+      "armorPiercing": 744,
+      "explosion": 744,
+      "hardness": 372,
+      "thickness": 372,
+      "hpRecovery": 744,
+      "miningEfficiency": 40000
+    },
+    {
+      "level": 19,
+      "upgradeCost": {
+        "resource": "ore",
+        "num": 40000000
+      },
+      "cumulativeOre": 38889610,
+      "hp": 8800,
+      "armorPiercing": 880,
+      "explosion": 880,
+      "hardness": 440,
+      "thickness": 440,
+      "hpRecovery": 880,
+      "miningEfficiency": 44500
+    },
+    {
+      "level": 20,
+      "upgradeCost": null,
+      "cumulativeOre": 78889610,
+      "hp": 10000,
+      "armorPiercing": 1000,
+      "explosion": 1000,
+      "hardness": 500,
+      "thickness": 500,
+      "hpRecovery": 1000,
+      "miningEfficiency": 50000
+    }
+  ],
+  "talents": [
+    {
+      "group": 1,
+      "attrName": "Hp",
+      "label": "HP Limit",
+      "description": "Increase the ship's HP Limit.",
+      "category": "Survivability",
+      "icon": "/seawar/icons/maxhp.webp",
+      "replacesBase": false,
+      "shipBase": 50,
+      "shipMax": 10000,
+      "totalMax": 30000,
+      "maxLevel": 50,
+      "costResource": "ore",
+      "totalCost": 65363460,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 1,
+          "cost": 5,
+          "value": 60
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 1,
+          "cost": 10,
+          "value": 120
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 1,
+          "cost": 20,
+          "value": 180
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 1,
+          "cost": 50,
+          "value": 220
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 1,
+          "cost": 100,
+          "value": 260
+        },
+        {
+          "level": 6,
+          "requiredShipLevel": 2,
+          "cost": 150,
+          "value": 300
+        },
+        {
+          "level": 7,
+          "requiredShipLevel": 2,
+          "cost": 200,
+          "value": 340
+        },
+        {
+          "level": 8,
+          "requiredShipLevel": 2,
+          "cost": 250,
+          "value": 380
+        },
+        {
+          "level": 9,
+          "requiredShipLevel": 2,
+          "cost": 325,
+          "value": 400
+        },
+        {
+          "level": 10,
+          "requiredShipLevel": 2,
+          "cost": 425,
+          "value": 440
+        },
+        {
+          "level": 11,
+          "requiredShipLevel": 3,
+          "cost": 550,
+          "value": 480
+        },
+        {
+          "level": 12,
+          "requiredShipLevel": 3,
+          "cost": 715,
+          "value": 520
+        },
+        {
+          "level": 13,
+          "requiredShipLevel": 3,
+          "cost": 930,
+          "value": 580
+        },
+        {
+          "level": 14,
+          "requiredShipLevel": 3,
+          "cost": 1200,
+          "value": 640
+        },
+        {
+          "level": 15,
+          "requiredShipLevel": 3,
+          "cost": 1560,
+          "value": 700
+        },
+        {
+          "level": 16,
+          "requiredShipLevel": 4,
+          "cost": 2030,
+          "value": 780
+        },
+        {
+          "level": 17,
+          "requiredShipLevel": 4,
+          "cost": 2640,
+          "value": 860
+        },
+        {
+          "level": 18,
+          "requiredShipLevel": 4,
+          "cost": 3430,
+          "value": 940
+        },
+        {
+          "level": 19,
+          "requiredShipLevel": 4,
+          "cost": 4460,
+          "value": 1040
+        },
+        {
+          "level": 20,
+          "requiredShipLevel": 4,
+          "cost": 5800,
+          "value": 1140
+        },
+        {
+          "level": 21,
+          "requiredShipLevel": 5,
+          "cost": 7540,
+          "value": 1260
+        },
+        {
+          "level": 22,
+          "requiredShipLevel": 5,
+          "cost": 9800,
+          "value": 1380
+        },
+        {
+          "level": 23,
+          "requiredShipLevel": 5,
+          "cost": 12740,
+          "value": 1520
+        },
+        {
+          "level": 24,
+          "requiredShipLevel": 5,
+          "cost": 16560,
+          "value": 1680
+        },
+        {
+          "level": 25,
+          "requiredShipLevel": 5,
+          "cost": 21530,
+          "value": 1840
+        },
+        {
+          "level": 26,
+          "requiredShipLevel": 6,
+          "cost": 28000,
+          "value": 2020
+        },
+        {
+          "level": 27,
+          "requiredShipLevel": 6,
+          "cost": 36400,
+          "value": 2220
+        },
+        {
+          "level": 28,
+          "requiredShipLevel": 6,
+          "cost": 47320,
+          "value": 2440
+        },
+        {
+          "level": 29,
+          "requiredShipLevel": 6,
+          "cost": 61500,
+          "value": 2680
+        },
+        {
+          "level": 30,
+          "requiredShipLevel": 6,
+          "cost": 80000,
+          "value": 2940
+        },
+        {
+          "level": 31,
+          "requiredShipLevel": 7,
+          "cost": 104000,
+          "value": 3240
+        },
+        {
+          "level": 32,
+          "requiredShipLevel": 7,
+          "cost": 135000,
+          "value": 3560
+        },
+        {
+          "level": 33,
+          "requiredShipLevel": 7,
+          "cost": 175500,
+          "value": 3920
+        },
+        {
+          "level": 34,
+          "requiredShipLevel": 7,
+          "cost": 228000,
+          "value": 4300
+        },
+        {
+          "level": 35,
+          "requiredShipLevel": 7,
+          "cost": 296400,
+          "value": 4740
+        },
+        {
+          "level": 36,
+          "requiredShipLevel": 8,
+          "cost": 385320,
+          "value": 5200
+        },
+        {
+          "level": 37,
+          "requiredShipLevel": 8,
+          "cost": 500000,
+          "value": 5720
+        },
+        {
+          "level": 38,
+          "requiredShipLevel": 8,
+          "cost": 650000,
+          "value": 6300
+        },
+        {
+          "level": 39,
+          "requiredShipLevel": 8,
+          "cost": 845000,
+          "value": 7000
+        },
+        {
+          "level": 40,
+          "requiredShipLevel": 8,
+          "cost": 1100000,
+          "value": 7700
+        },
+        {
+          "level": 41,
+          "requiredShipLevel": 9,
+          "cost": 1430000,
+          "value": 8480
+        },
+        {
+          "level": 42,
+          "requiredShipLevel": 9,
+          "cost": 1860000,
+          "value": 9320
+        },
+        {
+          "level": 43,
+          "requiredShipLevel": 9,
+          "cost": 2418000,
+          "value": 10240
+        },
+        {
+          "level": 44,
+          "requiredShipLevel": 9,
+          "cost": 3140000,
+          "value": 11260
+        },
+        {
+          "level": 45,
+          "requiredShipLevel": 9,
+          "cost": 4080000,
+          "value": 12380
+        },
+        {
+          "level": 46,
+          "requiredShipLevel": 10,
+          "cost": 5300000,
+          "value": 13620
+        },
+        {
+          "level": 47,
+          "requiredShipLevel": 10,
+          "cost": 6900000,
+          "value": 15000
+        },
+        {
+          "level": 48,
+          "requiredShipLevel": 10,
+          "cost": 8970000,
+          "value": 16500
+        },
+        {
+          "level": 49,
+          "requiredShipLevel": 10,
+          "cost": 11500000,
+          "value": 18160
+        },
+        {
+          "level": 50,
+          "requiredShipLevel": 10,
+          "cost": 15000000,
+          "value": 20000
+        }
+      ]
+    },
+    {
+      "group": 2,
+      "attrName": "ArmorPiercing",
+      "label": "Armor Pierce",
+      "description": "Increase the armor-piercing DMG dealt when your ship hits an enemy ship.",
+      "category": "Combat Ability",
+      "icon": "/seawar/icons/armorpenetration.webp",
+      "replacesBase": false,
+      "shipBase": 5,
+      "shipMax": 1000,
+      "totalMax": 3000,
+      "maxLevel": 50,
+      "costResource": "ore",
+      "totalCost": 65363460,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 1,
+          "cost": 5,
+          "value": 6
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 1,
+          "cost": 10,
+          "value": 12
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 1,
+          "cost": 20,
+          "value": 18
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 1,
+          "cost": 50,
+          "value": 22
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 1,
+          "cost": 100,
+          "value": 26
+        },
+        {
+          "level": 6,
+          "requiredShipLevel": 2,
+          "cost": 150,
+          "value": 30
+        },
+        {
+          "level": 7,
+          "requiredShipLevel": 2,
+          "cost": 200,
+          "value": 34
+        },
+        {
+          "level": 8,
+          "requiredShipLevel": 2,
+          "cost": 250,
+          "value": 38
+        },
+        {
+          "level": 9,
+          "requiredShipLevel": 2,
+          "cost": 325,
+          "value": 40
+        },
+        {
+          "level": 10,
+          "requiredShipLevel": 2,
+          "cost": 425,
+          "value": 44
+        },
+        {
+          "level": 11,
+          "requiredShipLevel": 3,
+          "cost": 550,
+          "value": 48
+        },
+        {
+          "level": 12,
+          "requiredShipLevel": 3,
+          "cost": 715,
+          "value": 52
+        },
+        {
+          "level": 13,
+          "requiredShipLevel": 3,
+          "cost": 930,
+          "value": 58
+        },
+        {
+          "level": 14,
+          "requiredShipLevel": 3,
+          "cost": 1200,
+          "value": 64
+        },
+        {
+          "level": 15,
+          "requiredShipLevel": 3,
+          "cost": 1560,
+          "value": 70
+        },
+        {
+          "level": 16,
+          "requiredShipLevel": 4,
+          "cost": 2030,
+          "value": 78
+        },
+        {
+          "level": 17,
+          "requiredShipLevel": 4,
+          "cost": 2640,
+          "value": 86
+        },
+        {
+          "level": 18,
+          "requiredShipLevel": 4,
+          "cost": 3430,
+          "value": 94
+        },
+        {
+          "level": 19,
+          "requiredShipLevel": 4,
+          "cost": 4460,
+          "value": 104
+        },
+        {
+          "level": 20,
+          "requiredShipLevel": 4,
+          "cost": 5800,
+          "value": 114
+        },
+        {
+          "level": 21,
+          "requiredShipLevel": 5,
+          "cost": 7540,
+          "value": 126
+        },
+        {
+          "level": 22,
+          "requiredShipLevel": 5,
+          "cost": 9800,
+          "value": 138
+        },
+        {
+          "level": 23,
+          "requiredShipLevel": 5,
+          "cost": 12740,
+          "value": 152
+        },
+        {
+          "level": 24,
+          "requiredShipLevel": 5,
+          "cost": 16560,
+          "value": 168
+        },
+        {
+          "level": 25,
+          "requiredShipLevel": 5,
+          "cost": 21530,
+          "value": 184
+        },
+        {
+          "level": 26,
+          "requiredShipLevel": 6,
+          "cost": 28000,
+          "value": 202
+        },
+        {
+          "level": 27,
+          "requiredShipLevel": 6,
+          "cost": 36400,
+          "value": 222
+        },
+        {
+          "level": 28,
+          "requiredShipLevel": 6,
+          "cost": 47320,
+          "value": 244
+        },
+        {
+          "level": 29,
+          "requiredShipLevel": 6,
+          "cost": 61500,
+          "value": 268
+        },
+        {
+          "level": 30,
+          "requiredShipLevel": 6,
+          "cost": 80000,
+          "value": 294
+        },
+        {
+          "level": 31,
+          "requiredShipLevel": 7,
+          "cost": 104000,
+          "value": 324
+        },
+        {
+          "level": 32,
+          "requiredShipLevel": 7,
+          "cost": 135000,
+          "value": 356
+        },
+        {
+          "level": 33,
+          "requiredShipLevel": 7,
+          "cost": 175500,
+          "value": 392
+        },
+        {
+          "level": 34,
+          "requiredShipLevel": 7,
+          "cost": 228000,
+          "value": 430
+        },
+        {
+          "level": 35,
+          "requiredShipLevel": 7,
+          "cost": 296400,
+          "value": 474
+        },
+        {
+          "level": 36,
+          "requiredShipLevel": 8,
+          "cost": 385320,
+          "value": 520
+        },
+        {
+          "level": 37,
+          "requiredShipLevel": 8,
+          "cost": 500000,
+          "value": 572
+        },
+        {
+          "level": 38,
+          "requiredShipLevel": 8,
+          "cost": 650000,
+          "value": 630
+        },
+        {
+          "level": 39,
+          "requiredShipLevel": 8,
+          "cost": 845000,
+          "value": 700
+        },
+        {
+          "level": 40,
+          "requiredShipLevel": 8,
+          "cost": 1100000,
+          "value": 770
+        },
+        {
+          "level": 41,
+          "requiredShipLevel": 9,
+          "cost": 1430000,
+          "value": 848
+        },
+        {
+          "level": 42,
+          "requiredShipLevel": 9,
+          "cost": 1860000,
+          "value": 932
+        },
+        {
+          "level": 43,
+          "requiredShipLevel": 9,
+          "cost": 2418000,
+          "value": 1024
+        },
+        {
+          "level": 44,
+          "requiredShipLevel": 9,
+          "cost": 3140000,
+          "value": 1126
+        },
+        {
+          "level": 45,
+          "requiredShipLevel": 9,
+          "cost": 4080000,
+          "value": 1238
+        },
+        {
+          "level": 46,
+          "requiredShipLevel": 10,
+          "cost": 5300000,
+          "value": 1362
+        },
+        {
+          "level": 47,
+          "requiredShipLevel": 10,
+          "cost": 6900000,
+          "value": 1500
+        },
+        {
+          "level": 48,
+          "requiredShipLevel": 10,
+          "cost": 8970000,
+          "value": 1650
+        },
+        {
+          "level": 49,
+          "requiredShipLevel": 10,
+          "cost": 11500000,
+          "value": 1816
+        },
+        {
+          "level": 50,
+          "requiredShipLevel": 10,
+          "cost": 15000000,
+          "value": 2000
+        }
+      ]
+    },
+    {
+      "group": 3,
+      "attrName": "Explosion",
+      "label": "Blast",
+      "description": "Increase the blast DMG dealt when your ship hits an enemy ship.",
+      "category": "Combat Ability",
+      "icon": "/seawar/icons/blastdmg.webp",
+      "replacesBase": false,
+      "shipBase": 5,
+      "shipMax": 1000,
+      "totalMax": 3000,
+      "maxLevel": 50,
+      "costResource": "ore",
+      "totalCost": 65363460,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 1,
+          "cost": 5,
+          "value": 6
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 1,
+          "cost": 10,
+          "value": 12
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 1,
+          "cost": 20,
+          "value": 18
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 1,
+          "cost": 50,
+          "value": 22
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 1,
+          "cost": 100,
+          "value": 26
+        },
+        {
+          "level": 6,
+          "requiredShipLevel": 2,
+          "cost": 150,
+          "value": 30
+        },
+        {
+          "level": 7,
+          "requiredShipLevel": 2,
+          "cost": 200,
+          "value": 34
+        },
+        {
+          "level": 8,
+          "requiredShipLevel": 2,
+          "cost": 250,
+          "value": 38
+        },
+        {
+          "level": 9,
+          "requiredShipLevel": 2,
+          "cost": 325,
+          "value": 40
+        },
+        {
+          "level": 10,
+          "requiredShipLevel": 2,
+          "cost": 425,
+          "value": 44
+        },
+        {
+          "level": 11,
+          "requiredShipLevel": 3,
+          "cost": 550,
+          "value": 48
+        },
+        {
+          "level": 12,
+          "requiredShipLevel": 3,
+          "cost": 715,
+          "value": 52
+        },
+        {
+          "level": 13,
+          "requiredShipLevel": 3,
+          "cost": 930,
+          "value": 58
+        },
+        {
+          "level": 14,
+          "requiredShipLevel": 3,
+          "cost": 1200,
+          "value": 64
+        },
+        {
+          "level": 15,
+          "requiredShipLevel": 3,
+          "cost": 1560,
+          "value": 70
+        },
+        {
+          "level": 16,
+          "requiredShipLevel": 4,
+          "cost": 2030,
+          "value": 78
+        },
+        {
+          "level": 17,
+          "requiredShipLevel": 4,
+          "cost": 2640,
+          "value": 86
+        },
+        {
+          "level": 18,
+          "requiredShipLevel": 4,
+          "cost": 3430,
+          "value": 94
+        },
+        {
+          "level": 19,
+          "requiredShipLevel": 4,
+          "cost": 4460,
+          "value": 104
+        },
+        {
+          "level": 20,
+          "requiredShipLevel": 4,
+          "cost": 5800,
+          "value": 114
+        },
+        {
+          "level": 21,
+          "requiredShipLevel": 5,
+          "cost": 7540,
+          "value": 126
+        },
+        {
+          "level": 22,
+          "requiredShipLevel": 5,
+          "cost": 9800,
+          "value": 138
+        },
+        {
+          "level": 23,
+          "requiredShipLevel": 5,
+          "cost": 12740,
+          "value": 152
+        },
+        {
+          "level": 24,
+          "requiredShipLevel": 5,
+          "cost": 16560,
+          "value": 168
+        },
+        {
+          "level": 25,
+          "requiredShipLevel": 5,
+          "cost": 21530,
+          "value": 184
+        },
+        {
+          "level": 26,
+          "requiredShipLevel": 6,
+          "cost": 28000,
+          "value": 202
+        },
+        {
+          "level": 27,
+          "requiredShipLevel": 6,
+          "cost": 36400,
+          "value": 222
+        },
+        {
+          "level": 28,
+          "requiredShipLevel": 6,
+          "cost": 47320,
+          "value": 244
+        },
+        {
+          "level": 29,
+          "requiredShipLevel": 6,
+          "cost": 61500,
+          "value": 268
+        },
+        {
+          "level": 30,
+          "requiredShipLevel": 6,
+          "cost": 80000,
+          "value": 294
+        },
+        {
+          "level": 31,
+          "requiredShipLevel": 7,
+          "cost": 104000,
+          "value": 324
+        },
+        {
+          "level": 32,
+          "requiredShipLevel": 7,
+          "cost": 135000,
+          "value": 356
+        },
+        {
+          "level": 33,
+          "requiredShipLevel": 7,
+          "cost": 175500,
+          "value": 392
+        },
+        {
+          "level": 34,
+          "requiredShipLevel": 7,
+          "cost": 228000,
+          "value": 430
+        },
+        {
+          "level": 35,
+          "requiredShipLevel": 7,
+          "cost": 296400,
+          "value": 474
+        },
+        {
+          "level": 36,
+          "requiredShipLevel": 8,
+          "cost": 385320,
+          "value": 520
+        },
+        {
+          "level": 37,
+          "requiredShipLevel": 8,
+          "cost": 500000,
+          "value": 572
+        },
+        {
+          "level": 38,
+          "requiredShipLevel": 8,
+          "cost": 650000,
+          "value": 630
+        },
+        {
+          "level": 39,
+          "requiredShipLevel": 8,
+          "cost": 845000,
+          "value": 700
+        },
+        {
+          "level": 40,
+          "requiredShipLevel": 8,
+          "cost": 1100000,
+          "value": 770
+        },
+        {
+          "level": 41,
+          "requiredShipLevel": 9,
+          "cost": 1430000,
+          "value": 848
+        },
+        {
+          "level": 42,
+          "requiredShipLevel": 9,
+          "cost": 1860000,
+          "value": 932
+        },
+        {
+          "level": 43,
+          "requiredShipLevel": 9,
+          "cost": 2418000,
+          "value": 1024
+        },
+        {
+          "level": 44,
+          "requiredShipLevel": 9,
+          "cost": 3140000,
+          "value": 1126
+        },
+        {
+          "level": 45,
+          "requiredShipLevel": 9,
+          "cost": 4080000,
+          "value": 1238
+        },
+        {
+          "level": 46,
+          "requiredShipLevel": 10,
+          "cost": 5300000,
+          "value": 1362
+        },
+        {
+          "level": 47,
+          "requiredShipLevel": 10,
+          "cost": 6900000,
+          "value": 1500
+        },
+        {
+          "level": 48,
+          "requiredShipLevel": 10,
+          "cost": 8970000,
+          "value": 1650
+        },
+        {
+          "level": 49,
+          "requiredShipLevel": 10,
+          "cost": 11500000,
+          "value": 1816
+        },
+        {
+          "level": 50,
+          "requiredShipLevel": 10,
+          "cost": 15000000,
+          "value": 2000
+        }
+      ]
+    },
+    {
+      "group": 4,
+      "attrName": "Hardness",
+      "label": "Sturdiness",
+      "description": "Increase your ship's DEF against armor-piercing DMG after being hit by the enemy.",
+      "category": "Survivability",
+      "icon": "/seawar/icons/armorhard.webp",
+      "replacesBase": false,
+      "shipBase": 0,
+      "shipMax": 500,
+      "totalMax": 1500,
+      "maxLevel": 50,
+      "costResource": "ore",
+      "totalCost": 65363460,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 1,
+          "cost": 5,
+          "value": 3
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 1,
+          "cost": 10,
+          "value": 6
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 1,
+          "cost": 20,
+          "value": 9
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 1,
+          "cost": 50,
+          "value": 11
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 1,
+          "cost": 100,
+          "value": 13
+        },
+        {
+          "level": 6,
+          "requiredShipLevel": 2,
+          "cost": 150,
+          "value": 15
+        },
+        {
+          "level": 7,
+          "requiredShipLevel": 2,
+          "cost": 200,
+          "value": 17
+        },
+        {
+          "level": 8,
+          "requiredShipLevel": 2,
+          "cost": 250,
+          "value": 19
+        },
+        {
+          "level": 9,
+          "requiredShipLevel": 2,
+          "cost": 325,
+          "value": 20
+        },
+        {
+          "level": 10,
+          "requiredShipLevel": 2,
+          "cost": 425,
+          "value": 22
+        },
+        {
+          "level": 11,
+          "requiredShipLevel": 3,
+          "cost": 550,
+          "value": 24
+        },
+        {
+          "level": 12,
+          "requiredShipLevel": 3,
+          "cost": 715,
+          "value": 26
+        },
+        {
+          "level": 13,
+          "requiredShipLevel": 3,
+          "cost": 930,
+          "value": 29
+        },
+        {
+          "level": 14,
+          "requiredShipLevel": 3,
+          "cost": 1200,
+          "value": 32
+        },
+        {
+          "level": 15,
+          "requiredShipLevel": 3,
+          "cost": 1560,
+          "value": 35
+        },
+        {
+          "level": 16,
+          "requiredShipLevel": 4,
+          "cost": 2030,
+          "value": 39
+        },
+        {
+          "level": 17,
+          "requiredShipLevel": 4,
+          "cost": 2640,
+          "value": 43
+        },
+        {
+          "level": 18,
+          "requiredShipLevel": 4,
+          "cost": 3430,
+          "value": 47
+        },
+        {
+          "level": 19,
+          "requiredShipLevel": 4,
+          "cost": 4460,
+          "value": 52
+        },
+        {
+          "level": 20,
+          "requiredShipLevel": 4,
+          "cost": 5800,
+          "value": 57
+        },
+        {
+          "level": 21,
+          "requiredShipLevel": 5,
+          "cost": 7540,
+          "value": 63
+        },
+        {
+          "level": 22,
+          "requiredShipLevel": 5,
+          "cost": 9800,
+          "value": 69
+        },
+        {
+          "level": 23,
+          "requiredShipLevel": 5,
+          "cost": 12740,
+          "value": 76
+        },
+        {
+          "level": 24,
+          "requiredShipLevel": 5,
+          "cost": 16560,
+          "value": 84
+        },
+        {
+          "level": 25,
+          "requiredShipLevel": 5,
+          "cost": 21530,
+          "value": 92
+        },
+        {
+          "level": 26,
+          "requiredShipLevel": 6,
+          "cost": 28000,
+          "value": 101
+        },
+        {
+          "level": 27,
+          "requiredShipLevel": 6,
+          "cost": 36400,
+          "value": 111
+        },
+        {
+          "level": 28,
+          "requiredShipLevel": 6,
+          "cost": 47320,
+          "value": 122
+        },
+        {
+          "level": 29,
+          "requiredShipLevel": 6,
+          "cost": 61500,
+          "value": 134
+        },
+        {
+          "level": 30,
+          "requiredShipLevel": 6,
+          "cost": 80000,
+          "value": 147
+        },
+        {
+          "level": 31,
+          "requiredShipLevel": 7,
+          "cost": 104000,
+          "value": 162
+        },
+        {
+          "level": 32,
+          "requiredShipLevel": 7,
+          "cost": 135000,
+          "value": 178
+        },
+        {
+          "level": 33,
+          "requiredShipLevel": 7,
+          "cost": 175500,
+          "value": 196
+        },
+        {
+          "level": 34,
+          "requiredShipLevel": 7,
+          "cost": 228000,
+          "value": 215
+        },
+        {
+          "level": 35,
+          "requiredShipLevel": 7,
+          "cost": 296400,
+          "value": 237
+        },
+        {
+          "level": 36,
+          "requiredShipLevel": 8,
+          "cost": 385320,
+          "value": 260
+        },
+        {
+          "level": 37,
+          "requiredShipLevel": 8,
+          "cost": 500000,
+          "value": 286
+        },
+        {
+          "level": 38,
+          "requiredShipLevel": 8,
+          "cost": 650000,
+          "value": 315
+        },
+        {
+          "level": 39,
+          "requiredShipLevel": 8,
+          "cost": 845000,
+          "value": 350
+        },
+        {
+          "level": 40,
+          "requiredShipLevel": 8,
+          "cost": 1100000,
+          "value": 385
+        },
+        {
+          "level": 41,
+          "requiredShipLevel": 9,
+          "cost": 1430000,
+          "value": 424
+        },
+        {
+          "level": 42,
+          "requiredShipLevel": 9,
+          "cost": 1860000,
+          "value": 466
+        },
+        {
+          "level": 43,
+          "requiredShipLevel": 9,
+          "cost": 2418000,
+          "value": 512
+        },
+        {
+          "level": 44,
+          "requiredShipLevel": 9,
+          "cost": 3140000,
+          "value": 563
+        },
+        {
+          "level": 45,
+          "requiredShipLevel": 9,
+          "cost": 4080000,
+          "value": 619
+        },
+        {
+          "level": 46,
+          "requiredShipLevel": 10,
+          "cost": 5300000,
+          "value": 681
+        },
+        {
+          "level": 47,
+          "requiredShipLevel": 10,
+          "cost": 6900000,
+          "value": 750
+        },
+        {
+          "level": 48,
+          "requiredShipLevel": 10,
+          "cost": 8970000,
+          "value": 825
+        },
+        {
+          "level": 49,
+          "requiredShipLevel": 10,
+          "cost": 11500000,
+          "value": 908
+        },
+        {
+          "level": 50,
+          "requiredShipLevel": 10,
+          "cost": 15000000,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "group": 5,
+      "attrName": "Thickness",
+      "label": "Heftiness",
+      "description": "Increase your ship's DEF against blast DMG after being hit by the enemy.",
+      "category": "Survivability",
+      "icon": "/seawar/icons/armorthick.webp",
+      "replacesBase": false,
+      "shipBase": 0,
+      "shipMax": 500,
+      "totalMax": 1500,
+      "maxLevel": 50,
+      "costResource": "ore",
+      "totalCost": 65363460,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 1,
+          "cost": 5,
+          "value": 3
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 1,
+          "cost": 10,
+          "value": 6
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 1,
+          "cost": 20,
+          "value": 9
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 1,
+          "cost": 50,
+          "value": 11
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 1,
+          "cost": 100,
+          "value": 13
+        },
+        {
+          "level": 6,
+          "requiredShipLevel": 2,
+          "cost": 150,
+          "value": 15
+        },
+        {
+          "level": 7,
+          "requiredShipLevel": 2,
+          "cost": 200,
+          "value": 17
+        },
+        {
+          "level": 8,
+          "requiredShipLevel": 2,
+          "cost": 250,
+          "value": 19
+        },
+        {
+          "level": 9,
+          "requiredShipLevel": 2,
+          "cost": 325,
+          "value": 20
+        },
+        {
+          "level": 10,
+          "requiredShipLevel": 2,
+          "cost": 425,
+          "value": 22
+        },
+        {
+          "level": 11,
+          "requiredShipLevel": 3,
+          "cost": 550,
+          "value": 24
+        },
+        {
+          "level": 12,
+          "requiredShipLevel": 3,
+          "cost": 715,
+          "value": 26
+        },
+        {
+          "level": 13,
+          "requiredShipLevel": 3,
+          "cost": 930,
+          "value": 29
+        },
+        {
+          "level": 14,
+          "requiredShipLevel": 3,
+          "cost": 1200,
+          "value": 32
+        },
+        {
+          "level": 15,
+          "requiredShipLevel": 3,
+          "cost": 1560,
+          "value": 35
+        },
+        {
+          "level": 16,
+          "requiredShipLevel": 4,
+          "cost": 2030,
+          "value": 39
+        },
+        {
+          "level": 17,
+          "requiredShipLevel": 4,
+          "cost": 2640,
+          "value": 43
+        },
+        {
+          "level": 18,
+          "requiredShipLevel": 4,
+          "cost": 3430,
+          "value": 47
+        },
+        {
+          "level": 19,
+          "requiredShipLevel": 4,
+          "cost": 4460,
+          "value": 52
+        },
+        {
+          "level": 20,
+          "requiredShipLevel": 4,
+          "cost": 5800,
+          "value": 57
+        },
+        {
+          "level": 21,
+          "requiredShipLevel": 5,
+          "cost": 7540,
+          "value": 63
+        },
+        {
+          "level": 22,
+          "requiredShipLevel": 5,
+          "cost": 9800,
+          "value": 69
+        },
+        {
+          "level": 23,
+          "requiredShipLevel": 5,
+          "cost": 12740,
+          "value": 76
+        },
+        {
+          "level": 24,
+          "requiredShipLevel": 5,
+          "cost": 16560,
+          "value": 84
+        },
+        {
+          "level": 25,
+          "requiredShipLevel": 5,
+          "cost": 21530,
+          "value": 92
+        },
+        {
+          "level": 26,
+          "requiredShipLevel": 6,
+          "cost": 28000,
+          "value": 101
+        },
+        {
+          "level": 27,
+          "requiredShipLevel": 6,
+          "cost": 36400,
+          "value": 111
+        },
+        {
+          "level": 28,
+          "requiredShipLevel": 6,
+          "cost": 47320,
+          "value": 122
+        },
+        {
+          "level": 29,
+          "requiredShipLevel": 6,
+          "cost": 61500,
+          "value": 134
+        },
+        {
+          "level": 30,
+          "requiredShipLevel": 6,
+          "cost": 80000,
+          "value": 147
+        },
+        {
+          "level": 31,
+          "requiredShipLevel": 7,
+          "cost": 104000,
+          "value": 162
+        },
+        {
+          "level": 32,
+          "requiredShipLevel": 7,
+          "cost": 135000,
+          "value": 178
+        },
+        {
+          "level": 33,
+          "requiredShipLevel": 7,
+          "cost": 175500,
+          "value": 196
+        },
+        {
+          "level": 34,
+          "requiredShipLevel": 7,
+          "cost": 228000,
+          "value": 215
+        },
+        {
+          "level": 35,
+          "requiredShipLevel": 7,
+          "cost": 296400,
+          "value": 237
+        },
+        {
+          "level": 36,
+          "requiredShipLevel": 8,
+          "cost": 385320,
+          "value": 260
+        },
+        {
+          "level": 37,
+          "requiredShipLevel": 8,
+          "cost": 500000,
+          "value": 286
+        },
+        {
+          "level": 38,
+          "requiredShipLevel": 8,
+          "cost": 650000,
+          "value": 315
+        },
+        {
+          "level": 39,
+          "requiredShipLevel": 8,
+          "cost": 845000,
+          "value": 350
+        },
+        {
+          "level": 40,
+          "requiredShipLevel": 8,
+          "cost": 1100000,
+          "value": 385
+        },
+        {
+          "level": 41,
+          "requiredShipLevel": 9,
+          "cost": 1430000,
+          "value": 424
+        },
+        {
+          "level": 42,
+          "requiredShipLevel": 9,
+          "cost": 1860000,
+          "value": 466
+        },
+        {
+          "level": 43,
+          "requiredShipLevel": 9,
+          "cost": 2418000,
+          "value": 512
+        },
+        {
+          "level": 44,
+          "requiredShipLevel": 9,
+          "cost": 3140000,
+          "value": 563
+        },
+        {
+          "level": 45,
+          "requiredShipLevel": 9,
+          "cost": 4080000,
+          "value": 619
+        },
+        {
+          "level": 46,
+          "requiredShipLevel": 10,
+          "cost": 5300000,
+          "value": 681
+        },
+        {
+          "level": 47,
+          "requiredShipLevel": 10,
+          "cost": 6900000,
+          "value": 750
+        },
+        {
+          "level": 48,
+          "requiredShipLevel": 10,
+          "cost": 8970000,
+          "value": 825
+        },
+        {
+          "level": 49,
+          "requiredShipLevel": 10,
+          "cost": 11500000,
+          "value": 908
+        },
+        {
+          "level": 50,
+          "requiredShipLevel": 10,
+          "cost": 15000000,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "group": 6,
+      "attrName": "HpRecovery",
+      "label": "HP Regen",
+      "description": "Increase hourly HP recovery efficiency.",
+      "category": "Survivability",
+      "icon": "/seawar/icons/hprate.webp",
+      "replacesBase": false,
+      "shipBase": 5,
+      "shipMax": 1000,
+      "totalMax": 3000,
+      "maxLevel": 50,
+      "costResource": "ore",
+      "totalCost": 65363460,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 1,
+          "cost": 5,
+          "value": 6
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 1,
+          "cost": 10,
+          "value": 12
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 1,
+          "cost": 20,
+          "value": 18
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 1,
+          "cost": 50,
+          "value": 22
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 1,
+          "cost": 100,
+          "value": 26
+        },
+        {
+          "level": 6,
+          "requiredShipLevel": 2,
+          "cost": 150,
+          "value": 30
+        },
+        {
+          "level": 7,
+          "requiredShipLevel": 2,
+          "cost": 200,
+          "value": 34
+        },
+        {
+          "level": 8,
+          "requiredShipLevel": 2,
+          "cost": 250,
+          "value": 38
+        },
+        {
+          "level": 9,
+          "requiredShipLevel": 2,
+          "cost": 325,
+          "value": 40
+        },
+        {
+          "level": 10,
+          "requiredShipLevel": 2,
+          "cost": 425,
+          "value": 44
+        },
+        {
+          "level": 11,
+          "requiredShipLevel": 3,
+          "cost": 550,
+          "value": 48
+        },
+        {
+          "level": 12,
+          "requiredShipLevel": 3,
+          "cost": 715,
+          "value": 52
+        },
+        {
+          "level": 13,
+          "requiredShipLevel": 3,
+          "cost": 930,
+          "value": 58
+        },
+        {
+          "level": 14,
+          "requiredShipLevel": 3,
+          "cost": 1200,
+          "value": 64
+        },
+        {
+          "level": 15,
+          "requiredShipLevel": 3,
+          "cost": 1560,
+          "value": 70
+        },
+        {
+          "level": 16,
+          "requiredShipLevel": 4,
+          "cost": 2030,
+          "value": 78
+        },
+        {
+          "level": 17,
+          "requiredShipLevel": 4,
+          "cost": 2640,
+          "value": 86
+        },
+        {
+          "level": 18,
+          "requiredShipLevel": 4,
+          "cost": 3430,
+          "value": 94
+        },
+        {
+          "level": 19,
+          "requiredShipLevel": 4,
+          "cost": 4460,
+          "value": 104
+        },
+        {
+          "level": 20,
+          "requiredShipLevel": 4,
+          "cost": 5800,
+          "value": 114
+        },
+        {
+          "level": 21,
+          "requiredShipLevel": 5,
+          "cost": 7540,
+          "value": 126
+        },
+        {
+          "level": 22,
+          "requiredShipLevel": 5,
+          "cost": 9800,
+          "value": 138
+        },
+        {
+          "level": 23,
+          "requiredShipLevel": 5,
+          "cost": 12740,
+          "value": 152
+        },
+        {
+          "level": 24,
+          "requiredShipLevel": 5,
+          "cost": 16560,
+          "value": 168
+        },
+        {
+          "level": 25,
+          "requiredShipLevel": 5,
+          "cost": 21530,
+          "value": 184
+        },
+        {
+          "level": 26,
+          "requiredShipLevel": 6,
+          "cost": 28000,
+          "value": 202
+        },
+        {
+          "level": 27,
+          "requiredShipLevel": 6,
+          "cost": 36400,
+          "value": 222
+        },
+        {
+          "level": 28,
+          "requiredShipLevel": 6,
+          "cost": 47320,
+          "value": 244
+        },
+        {
+          "level": 29,
+          "requiredShipLevel": 6,
+          "cost": 61500,
+          "value": 268
+        },
+        {
+          "level": 30,
+          "requiredShipLevel": 6,
+          "cost": 80000,
+          "value": 294
+        },
+        {
+          "level": 31,
+          "requiredShipLevel": 7,
+          "cost": 104000,
+          "value": 324
+        },
+        {
+          "level": 32,
+          "requiredShipLevel": 7,
+          "cost": 135000,
+          "value": 356
+        },
+        {
+          "level": 33,
+          "requiredShipLevel": 7,
+          "cost": 175500,
+          "value": 392
+        },
+        {
+          "level": 34,
+          "requiredShipLevel": 7,
+          "cost": 228000,
+          "value": 430
+        },
+        {
+          "level": 35,
+          "requiredShipLevel": 7,
+          "cost": 296400,
+          "value": 474
+        },
+        {
+          "level": 36,
+          "requiredShipLevel": 8,
+          "cost": 385320,
+          "value": 520
+        },
+        {
+          "level": 37,
+          "requiredShipLevel": 8,
+          "cost": 500000,
+          "value": 572
+        },
+        {
+          "level": 38,
+          "requiredShipLevel": 8,
+          "cost": 650000,
+          "value": 630
+        },
+        {
+          "level": 39,
+          "requiredShipLevel": 8,
+          "cost": 845000,
+          "value": 700
+        },
+        {
+          "level": 40,
+          "requiredShipLevel": 8,
+          "cost": 1100000,
+          "value": 770
+        },
+        {
+          "level": 41,
+          "requiredShipLevel": 9,
+          "cost": 1430000,
+          "value": 848
+        },
+        {
+          "level": 42,
+          "requiredShipLevel": 9,
+          "cost": 1860000,
+          "value": 932
+        },
+        {
+          "level": 43,
+          "requiredShipLevel": 9,
+          "cost": 2418000,
+          "value": 1024
+        },
+        {
+          "level": 44,
+          "requiredShipLevel": 9,
+          "cost": 3140000,
+          "value": 1126
+        },
+        {
+          "level": 45,
+          "requiredShipLevel": 9,
+          "cost": 4080000,
+          "value": 1238
+        },
+        {
+          "level": 46,
+          "requiredShipLevel": 10,
+          "cost": 5300000,
+          "value": 1362
+        },
+        {
+          "level": 47,
+          "requiredShipLevel": 10,
+          "cost": 6900000,
+          "value": 1500
+        },
+        {
+          "level": 48,
+          "requiredShipLevel": 10,
+          "cost": 8970000,
+          "value": 1650
+        },
+        {
+          "level": 49,
+          "requiredShipLevel": 10,
+          "cost": 11500000,
+          "value": 1816
+        },
+        {
+          "level": 50,
+          "requiredShipLevel": 10,
+          "cost": 15000000,
+          "value": 2000
+        }
+      ]
+    },
+    {
+      "group": 7,
+      "attrName": "MiningEfficiency",
+      "label": "Mining Efficiency",
+      "description": "Increase Dawn Shell hourly mining efficiency",
+      "category": "Mining Ability",
+      "icon": "/seawar/icons/miningrate.webp",
+      "replacesBase": false,
+      "shipBase": 1800,
+      "shipMax": 50000,
+      "totalMax": 200000,
+      "maxLevel": 50,
+      "costResource": "ore",
+      "totalCost": 65363460,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 1,
+          "cost": 5,
+          "value": 600
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 1,
+          "cost": 10,
+          "value": 1000
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 1,
+          "cost": 20,
+          "value": 1500
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 1,
+          "cost": 50,
+          "value": 2100
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 1,
+          "cost": 100,
+          "value": 2800
+        },
+        {
+          "level": 6,
+          "requiredShipLevel": 2,
+          "cost": 150,
+          "value": 3600
+        },
+        {
+          "level": 7,
+          "requiredShipLevel": 2,
+          "cost": 200,
+          "value": 4500
+        },
+        {
+          "level": 8,
+          "requiredShipLevel": 2,
+          "cost": 250,
+          "value": 5500
+        },
+        {
+          "level": 9,
+          "requiredShipLevel": 2,
+          "cost": 325,
+          "value": 6600
+        },
+        {
+          "level": 10,
+          "requiredShipLevel": 2,
+          "cost": 425,
+          "value": 7800
+        },
+        {
+          "level": 11,
+          "requiredShipLevel": 3,
+          "cost": 550,
+          "value": 9100
+        },
+        {
+          "level": 12,
+          "requiredShipLevel": 3,
+          "cost": 715,
+          "value": 10500
+        },
+        {
+          "level": 13,
+          "requiredShipLevel": 3,
+          "cost": 930,
+          "value": 12000
+        },
+        {
+          "level": 14,
+          "requiredShipLevel": 3,
+          "cost": 1200,
+          "value": 13600
+        },
+        {
+          "level": 15,
+          "requiredShipLevel": 3,
+          "cost": 1560,
+          "value": 15300
+        },
+        {
+          "level": 16,
+          "requiredShipLevel": 4,
+          "cost": 2030,
+          "value": 17100
+        },
+        {
+          "level": 17,
+          "requiredShipLevel": 4,
+          "cost": 2640,
+          "value": 19000
+        },
+        {
+          "level": 18,
+          "requiredShipLevel": 4,
+          "cost": 3430,
+          "value": 21000
+        },
+        {
+          "level": 19,
+          "requiredShipLevel": 4,
+          "cost": 4460,
+          "value": 23100
+        },
+        {
+          "level": 20,
+          "requiredShipLevel": 4,
+          "cost": 5800,
+          "value": 25300
+        },
+        {
+          "level": 21,
+          "requiredShipLevel": 5,
+          "cost": 7540,
+          "value": 27600
+        },
+        {
+          "level": 22,
+          "requiredShipLevel": 5,
+          "cost": 9800,
+          "value": 30000
+        },
+        {
+          "level": 23,
+          "requiredShipLevel": 5,
+          "cost": 12740,
+          "value": 32500
+        },
+        {
+          "level": 24,
+          "requiredShipLevel": 5,
+          "cost": 16560,
+          "value": 35100
+        },
+        {
+          "level": 25,
+          "requiredShipLevel": 5,
+          "cost": 21530,
+          "value": 37800
+        },
+        {
+          "level": 26,
+          "requiredShipLevel": 6,
+          "cost": 28000,
+          "value": 40600
+        },
+        {
+          "level": 27,
+          "requiredShipLevel": 6,
+          "cost": 36400,
+          "value": 43500
+        },
+        {
+          "level": 28,
+          "requiredShipLevel": 6,
+          "cost": 47320,
+          "value": 46500
+        },
+        {
+          "level": 29,
+          "requiredShipLevel": 6,
+          "cost": 61500,
+          "value": 49600
+        },
+        {
+          "level": 30,
+          "requiredShipLevel": 6,
+          "cost": 80000,
+          "value": 52800
+        },
+        {
+          "level": 31,
+          "requiredShipLevel": 7,
+          "cost": 104000,
+          "value": 56100
+        },
+        {
+          "level": 32,
+          "requiredShipLevel": 7,
+          "cost": 135000,
+          "value": 59500
+        },
+        {
+          "level": 33,
+          "requiredShipLevel": 7,
+          "cost": 175500,
+          "value": 63000
+        },
+        {
+          "level": 34,
+          "requiredShipLevel": 7,
+          "cost": 228000,
+          "value": 66600
+        },
+        {
+          "level": 35,
+          "requiredShipLevel": 7,
+          "cost": 296400,
+          "value": 70300
+        },
+        {
+          "level": 36,
+          "requiredShipLevel": 8,
+          "cost": 385320,
+          "value": 74100
+        },
+        {
+          "level": 37,
+          "requiredShipLevel": 8,
+          "cost": 500000,
+          "value": 78000
+        },
+        {
+          "level": 38,
+          "requiredShipLevel": 8,
+          "cost": 650000,
+          "value": 82000
+        },
+        {
+          "level": 39,
+          "requiredShipLevel": 8,
+          "cost": 845000,
+          "value": 86100
+        },
+        {
+          "level": 40,
+          "requiredShipLevel": 8,
+          "cost": 1100000,
+          "value": 90300
+        },
+        {
+          "level": 41,
+          "requiredShipLevel": 9,
+          "cost": 1430000,
+          "value": 94600
+        },
+        {
+          "level": 42,
+          "requiredShipLevel": 9,
+          "cost": 1860000,
+          "value": 99000
+        },
+        {
+          "level": 43,
+          "requiredShipLevel": 9,
+          "cost": 2418000,
+          "value": 103500
+        },
+        {
+          "level": 44,
+          "requiredShipLevel": 9,
+          "cost": 3140000,
+          "value": 108100
+        },
+        {
+          "level": 45,
+          "requiredShipLevel": 9,
+          "cost": 4080000,
+          "value": 113500
+        },
+        {
+          "level": 46,
+          "requiredShipLevel": 10,
+          "cost": 5300000,
+          "value": 119000
+        },
+        {
+          "level": 47,
+          "requiredShipLevel": 10,
+          "cost": 6900000,
+          "value": 125000
+        },
+        {
+          "level": 48,
+          "requiredShipLevel": 10,
+          "cost": 8970000,
+          "value": 132000
+        },
+        {
+          "level": 49,
+          "requiredShipLevel": 10,
+          "cost": 11500000,
+          "value": 140000
+        },
+        {
+          "level": 50,
+          "requiredShipLevel": 10,
+          "cost": 15000000,
+          "value": 150000
+        }
+      ]
+    },
+    {
+      "group": 8,
+      "attrName": "MiningCapacity",
+      "label": "Mining Limit",
+      "description": "Increase the Dawn Shell storage limit.",
+      "category": "Mining Ability",
+      "icon": "/seawar/icons/maxload.webp",
+      "replacesBase": false,
+      "shipBase": 10000,
+      "shipMax": 10000,
+      "totalMax": 20000000,
+      "maxLevel": 10,
+      "costResource": "ore",
+      "totalCost": 15585815,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 2,
+          "cost": 100,
+          "value": 10000
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 4,
+          "cost": 425,
+          "value": 30000
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 6,
+          "cost": 1560,
+          "value": 70000
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 8,
+          "cost": 5800,
+          "value": 140000
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 10,
+          "cost": 21530,
+          "value": 390000
+        },
+        {
+          "level": 6,
+          "requiredShipLevel": 11,
+          "cost": 80000,
+          "value": 990000
+        },
+        {
+          "level": 7,
+          "requiredShipLevel": 12,
+          "cost": 296400,
+          "value": 2390000
+        },
+        {
+          "level": 8,
+          "requiredShipLevel": 13,
+          "cost": 1100000,
+          "value": 4990000
+        },
+        {
+          "level": 9,
+          "requiredShipLevel": 14,
+          "cost": 4080000,
+          "value": 9990000
+        },
+        {
+          "level": 10,
+          "requiredShipLevel": 15,
+          "cost": 10000000,
+          "value": 19990000
+        }
+      ]
+    },
+    {
+      "group": 9,
+      "attrName": "PlunderEfficiency",
+      "label": "Plunder Efficiency",
+      "description": "Increase the percentage of Dawn Shells plundered.",
+      "category": "Mining Ability",
+      "icon": "/seawar/icons/lootingrate.webp",
+      "replacesBase": false,
+      "shipBase": 20,
+      "shipMax": 20,
+      "totalMax": 40,
+      "maxLevel": 10,
+      "costResource": "ore",
+      "totalCost": 20585815,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 1,
+          "cost": 100,
+          "value": 2
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 2,
+          "cost": 425,
+          "value": 4
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 3,
+          "cost": 1560,
+          "value": 6
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 4,
+          "cost": 5800,
+          "value": 8
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 5,
+          "cost": 21530,
+          "value": 10
+        },
+        {
+          "level": 6,
+          "requiredShipLevel": 6,
+          "cost": 80000,
+          "value": 12
+        },
+        {
+          "level": 7,
+          "requiredShipLevel": 7,
+          "cost": 296400,
+          "value": 14
+        },
+        {
+          "level": 8,
+          "requiredShipLevel": 8,
+          "cost": 1100000,
+          "value": 16
+        },
+        {
+          "level": 9,
+          "requiredShipLevel": 9,
+          "cost": 4080000,
+          "value": 18
+        },
+        {
+          "level": 10,
+          "requiredShipLevel": 10,
+          "cost": 15000000,
+          "value": 20
+        }
+      ]
+    },
+    {
+      "group": 10,
+      "attrName": "AdvancedMiningEfficiency",
+      "label": "Lumin Pearl Efficiency",
+      "description": "Increase Lumin Pearl hourly mining efficiency.",
+      "category": "Mining Ability",
+      "icon": "/seawar/icons/rareyield.webp",
+      "replacesBase": false,
+      "shipBase": 0,
+      "shipMax": 0,
+      "totalMax": 20,
+      "maxLevel": 5,
+      "costResource": "ore",
+      "totalCost": 16186225,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 2,
+          "cost": 425,
+          "value": 1
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 4,
+          "cost": 5800,
+          "value": 2
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 6,
+          "cost": 80000,
+          "value": 5
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 8,
+          "cost": 1100000,
+          "value": 10
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 10,
+          "cost": 15000000,
+          "value": 20
+        }
+      ]
+    },
+    {
+      "group": 11,
+      "attrName": "Cannon",
+      "label": "Cannon Barrel",
+      "description": "Increase the number of DMG instances dealt each time you attack an enemy (including armor-piercing and blast DMG).",
+      "category": "Combat Ability",
+      "icon": "/seawar/icons/barrelnum.webp",
+      "replacesBase": false,
+      "shipBase": 1,
+      "shipMax": 1,
+      "totalMax": 6,
+      "maxLevel": 5,
+      "costResource": "rareOre",
+      "totalCost": 3000,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 5,
+          "cost": 100,
+          "value": 1
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 5,
+          "cost": 200,
+          "value": 2
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 5,
+          "cost": 400,
+          "value": 3
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 5,
+          "cost": 800,
+          "value": 4
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 5,
+          "cost": 1500,
+          "value": 5
+        }
+      ]
+    },
+    {
+      "group": 12,
+      "attrName": "Shield",
+      "label": "Shield",
+      "description": "Increase the number of times DMG dealt by the enemy is negated during mutual attacks (including armor-piercing and blast DMG). (One cannon corresponds to one shield.)",
+      "category": "Combat Ability",
+      "icon": "/seawar/icons/immunityshield.webp",
+      "replacesBase": false,
+      "shipBase": 0,
+      "shipMax": 0,
+      "totalMax": 5,
+      "maxLevel": 5,
+      "costResource": "rareOre",
+      "totalCost": 5900,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 5,
+          "cost": 200,
+          "value": 1
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 5,
+          "cost": 400,
+          "value": 2
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 5,
+          "cost": 800,
+          "value": 3
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 5,
+          "cost": 1500,
+          "value": 4
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 5,
+          "cost": 3000,
+          "value": 5
+        }
+      ]
+    },
+    {
+      "group": 13,
+      "attrName": "Stamina",
+      "label": "Stamina Limit",
+      "description": "Increase the action attempt storage limit.",
+      "category": "Survivability",
+      "icon": "/seawar/icons/armorhard.webp",
+      "replacesBase": false,
+      "shipBase": 3,
+      "shipMax": 3,
+      "totalMax": 20,
+      "maxLevel": 5,
+      "costResource": "rareOre",
+      "totalCost": 3000,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 3,
+          "cost": 100,
+          "value": 2
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 3,
+          "cost": 200,
+          "value": 5
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 3,
+          "cost": 400,
+          "value": 9
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 3,
+          "cost": 800,
+          "value": 13
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 3,
+          "cost": 1500,
+          "value": 17
+        }
+      ]
+    },
+    {
+      "group": 14,
+      "attrName": "StaminaRecovery",
+      "label": "Stamina Recovery",
+      "description": "Increase action attempt recovery efficiency to the value of the current level per hour.",
+      "category": "Survivability",
+      "icon": "/seawar/icons/strrate.webp",
+      "replacesBase": true,
+      "shipBase": 10,
+      "shipMax": 10,
+      "totalMax": 1,
+      "maxLevel": 5,
+      "costResource": "rareOre",
+      "totalCost": 3000,
+      "levels": [
+        {
+          "level": 1,
+          "requiredShipLevel": 3,
+          "cost": 100,
+          "value": 8
+        },
+        {
+          "level": 2,
+          "requiredShipLevel": 3,
+          "cost": 200,
+          "value": 6
+        },
+        {
+          "level": 3,
+          "requiredShipLevel": 3,
+          "cost": 400,
+          "value": 4
+        },
+        {
+          "level": 4,
+          "requiredShipLevel": 3,
+          "cost": 800,
+          "value": 2
+        },
+        {
+          "level": 5,
+          "requiredShipLevel": 3,
+          "cost": 1500,
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "shipVisuals": [
+    {
+      "part": "sails",
+      "drivenBy": [
+        "shipLevel"
+      ],
+      "stageThresholds": [
+        1,
+        5,
+        10,
+        15,
+        18,
+        20
+      ],
+      "images": [
+        "/seawar/ship-sails-1.webp",
+        "/seawar/ship-sails-2.webp",
+        "/seawar/ship-sails-3.webp",
+        "/seawar/ship-sails-4.webp",
+        "/seawar/ship-sails-5.webp",
+        "/seawar/ship-sails-6.webp"
+      ]
+    },
+    {
+      "part": "bow",
+      "drivenBy": [
+        "ArmorPiercing",
+        "Explosion"
+      ],
+      "stageThresholds": [
+        0,
+        10,
+        30,
+        50,
+        70,
+        100
+      ],
+      "images": [
+        "/seawar/ship-bow-1.webp",
+        "/seawar/ship-bow-2.webp",
+        "/seawar/ship-bow-3.webp",
+        "/seawar/ship-bow-4.webp",
+        "/seawar/ship-bow-5.webp",
+        "/seawar/ship-bow-6.webp"
+      ]
+    },
+    {
+      "part": "hull",
+      "drivenBy": [
+        "Hardness",
+        "Thickness"
+      ],
+      "stageThresholds": [
+        0,
+        10,
+        30,
+        50,
+        70,
+        100
+      ],
+      "images": [
+        "/seawar/ship-hull-1.webp",
+        "/seawar/ship-hull-2.webp",
+        "/seawar/ship-hull-3.webp",
+        "/seawar/ship-hull-4.webp",
+        "/seawar/ship-hull-5.webp",
+        "/seawar/ship-hull-6.webp"
+      ]
+    },
+    {
+      "part": "cannons",
+      "drivenBy": [
+        "Cannon"
+      ],
+      "stageThresholds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "images": [
+        null,
+        "/seawar/ship-cannons-1.webp",
+        "/seawar/ship-cannons-2.webp",
+        "/seawar/ship-cannons-3.webp",
+        "/seawar/ship-cannons-4.webp",
+        "/seawar/ship-cannons-5.webp"
+      ]
+    }
+  ],
+  "boards": [
+    {
+      "name": "Daily Plunder",
+      "score": "Daily Dawn Shell Plunder",
+      "scope": "personal",
+      "ranks": [
+        {
+          "start": 1,
+          "end": 1,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 15
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 25
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 2,
+          "end": 2,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 10
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 3,
+          "end": 3,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 5
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 7,
+          "end": 10,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 15
+            }
+          ]
+        },
+        {
+          "start": 11,
+          "end": 20,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "start": 21,
+          "end": 50,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 5
+            }
+          ]
+        },
+        {
+          "start": 51,
+          "end": 100,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 101,
+          "end": 500,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 15
+            }
+          ]
+        },
+        {
+          "start": 501,
+          "end": 1000,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "start": 1001,
+          "end": 9999,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mindsea Plunder",
+      "score": "Total Dawn Shell Plunder",
+      "scope": "mindsea",
+      "ranks": [
+        {
+          "start": 1,
+          "end": 1,
+          "rewards": [
+            {
+              "name": "Eternal Aether",
+              "num": 5
+            },
+            {
+              "name": "Pure Aether",
+              "num": 100
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 200
+            }
+          ]
+        },
+        {
+          "start": 2,
+          "end": 2,
+          "rewards": [
+            {
+              "name": "Eternal Aether",
+              "num": 3
+            },
+            {
+              "name": "Pure Aether",
+              "num": 50
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 150
+            }
+          ]
+        },
+        {
+          "start": 3,
+          "end": 3,
+          "rewards": [
+            {
+              "name": "Eternal Aether",
+              "num": 1
+            },
+            {
+              "name": "Pure Aether",
+              "num": 30
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 125
+            }
+          ]
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 20
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 100
+            }
+          ]
+        },
+        {
+          "start": 7,
+          "end": 10,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 15
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 80
+            }
+          ]
+        },
+        {
+          "start": 11,
+          "end": 20,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 10
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 60
+            }
+          ]
+        },
+        {
+          "start": 21,
+          "end": 50,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 5
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 40
+            }
+          ]
+        },
+        {
+          "start": 51,
+          "end": 100,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 30
+            }
+          ]
+        },
+        {
+          "start": 101,
+          "end": 500,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 501,
+          "end": 1000,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "start": 1001,
+          "end": 9999,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Daily Mining",
+      "score": "Daily Dawn Shell Mining",
+      "scope": "personal",
+      "ranks": [
+        {
+          "start": 1,
+          "end": 1,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 15
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 25
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 2,
+          "end": 2,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 10
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 3,
+          "end": 3,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 5
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 7,
+          "end": 10,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 15
+            }
+          ]
+        },
+        {
+          "start": 11,
+          "end": 20,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "start": 21,
+          "end": 50,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 5
+            }
+          ]
+        },
+        {
+          "start": 51,
+          "end": 100,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 101,
+          "end": 500,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 15
+            }
+          ]
+        },
+        {
+          "start": 501,
+          "end": 1000,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "start": 1001,
+          "end": 9999,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mindsea Mining",
+      "score": "Total Dawn Shell Mining",
+      "scope": "mindsea",
+      "ranks": [
+        {
+          "start": 1,
+          "end": 1,
+          "rewards": [
+            {
+              "name": "Eternal Aether",
+              "num": 5
+            },
+            {
+              "name": "Pure Aether",
+              "num": 100
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 200
+            }
+          ]
+        },
+        {
+          "start": 2,
+          "end": 2,
+          "rewards": [
+            {
+              "name": "Eternal Aether",
+              "num": 3
+            },
+            {
+              "name": "Pure Aether",
+              "num": 50
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 150
+            }
+          ]
+        },
+        {
+          "start": 3,
+          "end": 3,
+          "rewards": [
+            {
+              "name": "Eternal Aether",
+              "num": 1
+            },
+            {
+              "name": "Pure Aether",
+              "num": 30
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 125
+            }
+          ]
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 20
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 100
+            }
+          ]
+        },
+        {
+          "start": 7,
+          "end": 10,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 15
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 80
+            }
+          ]
+        },
+        {
+          "start": 11,
+          "end": 20,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 10
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 60
+            }
+          ]
+        },
+        {
+          "start": 21,
+          "end": 50,
+          "rewards": [
+            {
+              "name": "Pure Aether",
+              "num": 5
+            },
+            {
+              "name": "Pristine Aether",
+              "num": 40
+            }
+          ]
+        },
+        {
+          "start": 51,
+          "end": 100,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 30
+            }
+          ]
+        },
+        {
+          "start": 101,
+          "end": 500,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "start": 501,
+          "end": 1000,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "start": 1001,
+          "end": 9999,
+          "rewards": [
+            {
+              "name": "Pristine Aether",
+              "num": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "name": "Ship level-ups",
+      "steps": [
+        {
+          "target": 1,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 2,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 3,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 4,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 1
+            }
+          ]
+        },
+        {
+          "target": 5,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 6,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 7,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 8,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 9,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 10,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 11,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 12,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 13,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 14,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 50
+            }
+          ]
+        },
+        {
+          "target": 15,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 16,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 17,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 18,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 19,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Modification level",
+      "steps": [
+        {
+          "target": 5,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 1
+            }
+          ]
+        },
+        {
+          "target": 10,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 2
+            }
+          ]
+        },
+        {
+          "target": 15,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 3
+            }
+          ]
+        },
+        {
+          "target": 20,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 4
+            }
+          ]
+        },
+        {
+          "target": 25,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 5
+            }
+          ]
+        },
+        {
+          "target": 30,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 6
+            }
+          ]
+        },
+        {
+          "target": 35,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 7
+            }
+          ]
+        },
+        {
+          "target": 40,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 8
+            }
+          ]
+        },
+        {
+          "target": 45,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 9
+            }
+          ]
+        },
+        {
+          "target": 50,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Total modifications",
+      "steps": [
+        {
+          "target": 10,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 20,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 30,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 40,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 50,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 5
+            }
+          ]
+        },
+        {
+          "target": 60,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 70,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 80,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 90,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 100,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 110,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 120,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 130,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 140,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 150,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 160,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 170,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 180,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 190,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 200,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 40
+            }
+          ]
+        },
+        {
+          "target": 210,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 220,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 230,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 240,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 250,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 80
+            }
+          ]
+        },
+        {
+          "target": 260,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 270,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 280,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 290,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 300,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 150
+            }
+          ]
+        },
+        {
+          "target": 310,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 320,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 330,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 340,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 350,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 300
+            }
+          ]
+        },
+        {
+          "target": 360,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Plunder others",
+      "steps": [
+        {
+          "target": 1,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 3,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 5,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 8,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 12,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 16,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 20,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 24,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 28,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 32,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 36,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 40,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 45,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 50,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 55,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 60,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 65,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 70,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 75,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 80,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 85,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 90,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 95,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 100,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Get plundered",
+      "steps": [
+        {
+          "target": 1,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 3,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 5,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 8,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 12,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 16,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 20,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 24,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 28,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 32,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 36,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 40,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 45,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 50,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 55,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 60,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 65,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 70,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 75,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 80,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        },
+        {
+          "target": 85,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 90,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 95,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            }
+          ]
+        },
+        {
+          "target": 100,
+          "rewards": [
+            {
+              "name": "Tidequell Olive",
+              "num": 20
+            },
+            {
+              "name": "Lumin Pearl",
+              "num": 10
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exchange": [
+    {
+      "limit": 2,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 300
+        },
+        {
+          "name": "Iridescent Tidequell Olive",
+          "num": 40
+        }
+      ],
+      "reward": [
+        {
+          "name": "Cronus",
+          "num": 1
+        }
+      ]
+    },
+    {
+      "limit": 2,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 300
+        },
+        {
+          "name": "Iridescent Tidequell Olive",
+          "num": 60
+        }
+      ],
+      "reward": [
+        {
+          "name": "Cronus",
+          "num": 1
+        }
+      ]
+    },
+    {
+      "limit": 2,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 300
+        },
+        {
+          "name": "Iridescent Tidequell Olive",
+          "num": 80
+        }
+      ],
+      "reward": [
+        {
+          "name": "Cronus",
+          "num": 1
+        }
+      ]
+    },
+    {
+      "limit": 2,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 300
+        },
+        {
+          "name": "Iridescent Tidequell Olive",
+          "num": 100
+        }
+      ],
+      "reward": [
+        {
+          "name": "Cronus",
+          "num": 1
+        }
+      ]
+    },
+    {
+      "limit": 1,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 250
+        }
+      ],
+      "reward": [
+        {
+          "name": "Time Sands",
+          "num": 10
+        }
+      ]
+    },
+    {
+      "limit": 4,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 150
+        }
+      ],
+      "reward": [
+        {
+          "name": "Time Sands",
+          "num": 5
+        }
+      ]
+    },
+    {
+      "limit": 20,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 25
+        }
+      ],
+      "reward": [
+        {
+          "name": "Pure Aether",
+          "num": 10
+        }
+      ]
+    },
+    {
+      "limit": 20,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 25
+        }
+      ],
+      "reward": [
+        {
+          "name": "Pristine Aether",
+          "num": 20
+        }
+      ]
+    },
+    {
+      "limit": 10,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 25
+        }
+      ],
+      "reward": [
+        {
+          "name": "Eternity Elixir",
+          "num": 20
+        }
+      ]
+    },
+    {
+      "limit": 10,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 20
+        }
+      ],
+      "reward": [
+        {
+          "name": "Apotheosis Elixir",
+          "num": 20
+        }
+      ]
+    },
+    {
+      "limit": 20,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 20
+        }
+      ],
+      "reward": [
+        {
+          "name": "Genesis Elixir",
+          "num": 50
+        }
+      ]
+    },
+    {
+      "limit": 4,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 150
+        }
+      ],
+      "reward": [
+        {
+          "name": "Star Tracer",
+          "num": 5
+        }
+      ]
+    },
+    {
+      "limit": 4,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 75
+        }
+      ],
+      "reward": [
+        {
+          "name": "Godcall Pinion",
+          "num": 5
+        }
+      ]
+    },
+    {
+      "limit": 4,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 45
+        }
+      ],
+      "reward": [
+        {
+          "name": "Godcall Plume",
+          "num": 5
+        }
+      ]
+    },
+    {
+      "limit": null,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 5
+        }
+      ],
+      "reward": [
+        {
+          "name": "Elysian Gem",
+          "num": 50
+        }
+      ]
+    },
+    {
+      "limit": null,
+      "cost": [
+        {
+          "name": "Tidequell Olive",
+          "num": 5
+        },
+        {
+          "name": "Iridescent Tidequell Olive",
+          "num": 5
+        }
+      ],
+      "reward": [
+        {
+          "name": "Star Tracer",
+          "num": 1
+        }
+      ]
+    }
+  ],
+  "battlePass": {
+    "name": "Voice of the Sea",
+    "expPerLevel": 100,
+    "levelCost": [
+      {
+        "name": "Lumin Pearl",
+        "num": 50
+      }
+    ],
+    "quests": [
+      {
+        "name": "Upgrade Talent 1 time daily.",
+        "exp": 10,
+        "daily": true
+      },
+      {
+        "name": "Mine for 1,000 Dawn Shells daily.",
+        "exp": 10,
+        "daily": true
+      },
+      {
+        "name": "Succeed in plundering 1 time daily.",
+        "exp": 10,
+        "daily": true
+      },
+      {
+        "name": "Defend successfully 1 time daily.",
+        "exp": 10,
+        "daily": true
+      },
+      {
+        "name": "Make 1 event shop exchange daily.",
+        "exp": 10,
+        "daily": true
+      },
+      {
+        "name": "Make 5 event shop exchanges during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Make 10 event shop exchanges during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Make 15 event shop exchanges during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Make 20 event shop exchanges during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Make 25 event shop exchanges during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Make 30 event shop exchanges during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Make 40 event shop exchanges during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Make 50 event shop exchanges during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Mine for 100 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Mine for 1,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Mine for 10,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Mine for 100,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Mine for 1,000,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Mine for 10,000,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 1,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 10,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 100,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 1,000,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 10,000,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 100,000,000 Dawn Shells during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 50 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 100 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 200 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 400 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 600 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 1,000 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 1,500 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 2,500 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 5,000 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 8,000 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Spend 10,000 Lumin Pearls during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 50 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 100 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 150 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 200 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 300 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 400 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 500 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 600 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 700 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 800 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 900 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Summon 1,000 times from the event banner.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Log in for 1 day during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Log in for 2 days during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Log in for 4 days during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Log in for 6 days during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Log in for 8 days during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Log in for 10 days during the event.",
+        "exp": 100,
+        "daily": false
+      },
+      {
+        "name": "Log in for 12 days during the event.",
+        "exp": 100,
+        "daily": false
+      }
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 20
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 12
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 24
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 8
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Pristine Aether",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Pure Aether",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 22
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 44
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "free": [
+          {
+            "name": "Time Sands",
+            "num": 1
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Time Sands",
+            "num": 1
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Time Sands",
+            "num": 2
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 40
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 80
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 27
+          }
+        ],
+        "paid": [
+          {
+            "name": "Lumin Pearl",
+            "num": 1
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 1
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Pristine Aether",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Pure Aether",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 51
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 102
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 204
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 1
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 1
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 100
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 200
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 400
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 252
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 504
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 158
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Pristine Aether",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Pure Aether",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 398
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 796
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "free": [
+          {
+            "name": "Time Sands",
+            "num": 2
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Time Sands",
+            "num": 2
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Time Sands",
+            "num": 4
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 630
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 1260
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 397
+          }
+        ],
+        "paid": [
+          {
+            "name": "Lumin Pearl",
+            "num": 5
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Pristine Aether",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Pure Aether",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 630
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 1260
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 2520
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "free": [
+          {
+            "name": "Lumin Pearl",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 5
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 21,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 1000
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 2000
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 4000
+          }
+        ]
+      },
+      {
+        "level": 22,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 2348
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 4696
+          }
+        ]
+      },
+      {
+        "level": 23,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 1379
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Pristine Aether",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Pure Aether",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 24,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 3240
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 6480
+          }
+        ]
+      },
+      {
+        "level": 25,
+        "free": [
+          {
+            "name": "Time Sands",
+            "num": 3
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Time Sands",
+            "num": 3
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Time Sands",
+            "num": 6
+          }
+        ]
+      },
+      {
+        "level": 26,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 4470
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 8940
+          }
+        ]
+      },
+      {
+        "level": 27,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 2625
+          }
+        ],
+        "paid": [
+          {
+            "name": "Lumin Pearl",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 10
+          }
+        ]
+      },
+      {
+        "level": 28,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Pristine Aether",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Pure Aether",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 29,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 3623
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 7246
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 14492
+          }
+        ]
+      },
+      {
+        "level": 30,
+        "free": [
+          {
+            "name": "Lumin Pearl",
+            "num": 10
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 10
+          }
+        ]
+      },
+      {
+        "level": 31,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 5000
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 10000
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 20000
+          }
+        ]
+      },
+      {
+        "level": 32,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 11486
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 22972
+          }
+        ]
+      },
+      {
+        "level": 33,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 6597
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Pristine Aether",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Pure Aether",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 34,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 15156
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 30312
+          }
+        ]
+      },
+      {
+        "level": 35,
+        "free": [
+          {
+            "name": "Time Sands",
+            "num": 4
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Time Sands",
+            "num": 4
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Time Sands",
+            "num": 8
+          }
+        ]
+      },
+      {
+        "level": 36,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 19998
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 39996
+          }
+        ]
+      },
+      {
+        "level": 37,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 11486
+          }
+        ],
+        "paid": [
+          {
+            "name": "Lumin Pearl",
+            "num": 15
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 15
+          }
+        ]
+      },
+      {
+        "level": 38,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Pristine Aether",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Pure Aether",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 39,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 15156
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 30312
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 60624
+          }
+        ]
+      },
+      {
+        "level": 40,
+        "free": [
+          {
+            "name": "Lumin Pearl",
+            "num": 15
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 15
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 15
+          }
+        ]
+      },
+      {
+        "level": 41,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 20000
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 40000
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 80000
+          }
+        ]
+      },
+      {
+        "level": 42,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 44000
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 88000
+          }
+        ]
+      },
+      {
+        "level": 43,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 24200
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Pristine Aether",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Pure Aether",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 44,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 53240
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 106480
+          }
+        ]
+      },
+      {
+        "level": 45,
+        "free": [
+          {
+            "name": "Time Sands",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Time Sands",
+            "num": 5
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Time Sands",
+            "num": 10
+          }
+        ]
+      },
+      {
+        "level": 46,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 64420
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Dawn Shell",
+            "num": 128840
+          }
+        ]
+      },
+      {
+        "level": 47,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 35431
+          }
+        ],
+        "paid": [
+          {
+            "name": "Lumin Pearl",
+            "num": 20
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 20
+          }
+        ]
+      },
+      {
+        "level": 48,
+        "free": [
+          {
+            "name": "Tidequell Olive",
+            "num": 5
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Pristine Aether",
+            "num": 10
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Pure Aether",
+            "num": 5
+          }
+        ]
+      },
+      {
+        "level": 49,
+        "free": [
+          {
+            "name": "Dawn Shell",
+            "num": 42871
+          }
+        ],
+        "paid": [
+          {
+            "name": "Dawn Shell",
+            "num": 85742
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 20
+          }
+        ]
+      },
+      {
+        "level": 50,
+        "free": [
+          {
+            "name": "Lumin Pearl",
+            "num": 20
+          }
+        ],
+        "paid": [
+          {
+            "name": "Tidequell Olive",
+            "num": 10
+          },
+          {
+            "name": "Lumin Pearl",
+            "num": 20
+          }
+        ],
+        "premium": [
+          {
+            "name": "Tidequell Olive",
+            "num": 20
+          },
+          {
+            "name": "Eternal Aether",
+            "num": 1
+          }
+        ]
+      }
+    ]
+  },
+  "summon": {
+    "cost": {
+      "name": "Time Sands",
+      "num": 1
+    },
+    "guarantee": 40,
+    "freeSummons": 1,
+    "rates": [
+      {
+        "name": "Featured deity",
+        "num": 1,
+        "percent": 3.0
+      },
+      {
+        "name": "Elysian Gem",
+        "num": 9999,
+        "percent": 0.01
+      },
+      {
+        "name": "Elysian Gem",
+        "num": 6666,
+        "percent": 0.01
+      },
+      {
+        "name": "Pure Aether",
+        "num": 2,
+        "percent": 2.0
+      },
+      {
+        "name": "Pure Aether",
+        "num": 1,
+        "percent": 5.0
+      },
+      {
+        "name": "Pristine Aether",
+        "num": 5,
+        "percent": 2.0
+      },
+      {
+        "name": "Pristine Aether",
+        "num": 2,
+        "percent": 4.0
+      },
+      {
+        "name": "Pristine Aether",
+        "num": 1,
+        "percent": 7.0
+      },
+      {
+        "name": "Advanced Ore",
+        "num": 2,
+        "percent": 1.0
+      },
+      {
+        "name": "Advanced Ore",
+        "num": 1,
+        "percent": 2.0
+      },
+      {
+        "name": "Ore",
+        "num": 500,
+        "percent": 1.0
+      },
+      {
+        "name": "Ore",
+        "num": 100,
+        "percent": 4.0
+      },
+      {
+        "name": "Ore",
+        "num": 10,
+        "percent": 8.0
+      },
+      {
+        "name": "Eternity Elixir",
+        "num": 1,
+        "percent": 5.0
+      },
+      {
+        "name": "Apotheosis Elixir",
+        "num": 2,
+        "percent": 3.0
+      },
+      {
+        "name": "Apotheosis Elixir",
+        "num": 1,
+        "percent": 7.0
+      },
+      {
+        "name": "Genesis Elixir",
+        "num": 5,
+        "percent": 3.0
+      },
+      {
+        "name": "Genesis Elixir",
+        "num": 2,
+        "percent": 5.0
+      },
+      {
+        "name": "Genesis Elixir",
+        "num": 1,
+        "percent": 10.0
+      },
+      {
+        "name": "Epic Deity Shard",
+        "num": 5,
+        "percent": 1.0
+      },
+      {
+        "name": "Epic Deity Shard",
+        "num": 3,
+        "percent": 2.0
+      },
+      {
+        "name": "Epic Deity Shard",
+        "num": 2,
+        "percent": 3.0
+      },
+      {
+        "name": "Epic Deity Shard",
+        "num": 1,
+        "percent": 4.0
+      },
+      {
+        "name": "Elite Deity Shard",
+        "num": 30,
+        "percent": 2.0
+      },
+      {
+        "name": "Elite Deity Shard",
+        "num": 20,
+        "percent": 3.0
+      },
+      {
+        "name": "Elite Deity Shard",
+        "num": 10,
+        "percent": 4.0
+      },
+      {
+        "name": "Elite Deity Shard",
+        "num": 5,
+        "percent": 5.0
+      },
+      {
+        "name": "Upgrade Mats Selector (2h)",
+        "num": 1,
+        "percent": 1.0
+      },
+      {
+        "name": "Upgrade Mats Selector (0.5h)",
+        "num": 1,
+        "percent": 3.0
+      }
+    ]
+  },
+  "packs": [
+    {
+      "name": "Daily Gem Gift",
+      "dailyLimit": 1,
+      "gemCost": 500,
+      "rewards": [
+        {
+          "name": "Lumin Pearl",
+          "num": 2
+        },
+        {
+          "name": "Tidequell Olive",
+          "num": 10
+        }
+      ]
+    },
+    {
+      "name": "Void Helm Gift",
+      "dailyLimit": 24,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Void Helm",
+          "num": 1
+        },
+        {
+          "name": "Tidequell Olive",
+          "num": 5
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 60
+        }
+      ]
+    },
+    {
+      "name": "Rainbow Lightrace Gift",
+      "dailyLimit": 10,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Rainbow Lightrace",
+          "num": 1
+        },
+        {
+          "name": "Tidequell Olive",
+          "num": 20
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 300
+        }
+      ]
+    },
+    {
+      "name": "Exchange Shop Pack 1",
+      "dailyLimit": 5,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Tidequell Olive",
+          "num": 100
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 680
+        }
+      ]
+    },
+    {
+      "name": "Advanced Lumin Pearl Gift",
+      "dailyLimit": 5,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Lumin Pearl",
+          "num": 100
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 980
+        }
+      ]
+    },
+    {
+      "name": "Exchange Shop Pack 2",
+      "dailyLimit": 5,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Iridescent Tidequell Olive",
+          "num": 20
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 1280
+        }
+      ]
+    },
+    {
+      "name": "Deluxe Lumin Pearl Gift",
+      "dailyLimit": 5,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Lumin Pearl",
+          "num": 200
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 1980
+        }
+      ]
+    },
+    {
+      "name": "Eminent Lumin Pearl Gift",
+      "dailyLimit": 5,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Lumin Pearl",
+          "num": 600
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 6480
+        }
+      ]
+    },
+    {
+      "name": "Elite Time Sands Gift",
+      "dailyLimit": 1,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Time Sands",
+          "num": 10
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 680
+        }
+      ]
+    },
+    {
+      "name": "Advanced Time Sands Gift",
+      "dailyLimit": 2,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Time Sands",
+          "num": 15
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 1280
+        }
+      ]
+    },
+    {
+      "name": "Deluxe Time Sands Gift",
+      "dailyLimit": 2,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Time Sands",
+          "num": 25
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 3280
+        }
+      ]
+    },
+    {
+      "name": "Eminent Time Sands Gift",
+      "dailyLimit": 2,
+      "gemCost": null,
+      "rewards": [
+        {
+          "name": "Time Sands",
+          "num": 45
+        },
+        {
+          "name": "Elysian Gem",
+          "num": 6480
+        }
+      ]
+    }
+  ]
+}
