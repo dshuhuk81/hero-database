@@ -36,11 +36,11 @@
       "ingame": "M-DMG Bonus",
       "short": "Increases the magical damage a hero deals. The target's M-DMG Reduction is subtracted from it in the same step.",
       "formula": "Damage-type multiplier = 1 + Attacker's M-DMG Bonus - Defender's M-DMG Reduction (limited to 0%-200%)",
-      "example": "+60% bonus against 40% reduction: 1 + 0.60 - 0.40 = 1.20x.",
-      "cap": "Capped at +100%.",
+      "example": "+60% bonus against 40% reduction: 1 + 0.60 - 0.40 = 1.20x. A +140% bonus against 60% reduction gives 1 + 1.40 - 0.60 = 1.80x.",
+      "cap": "No cap on the stat itself. The damage-type multiplier it feeds into is limited to 0x-2x.",
       "notes": [
         "Only applies to magical damage. Physical damage uses P-DMG Bonus.",
-        "Extra bonus above the cap does not add anything."
+        "Bonus above +100% counts. The multiplier itself stops at 2.0x."
       ]
     },
     {
@@ -50,11 +50,11 @@
       "ingame": "M-DMG RED Rate",
       "short": "Reduces the magical damage a hero takes. It is subtracted from the attacker's M-DMG Bonus, so a high bonus can undo it.",
       "formula": "Damage-type multiplier = 1 + Attacker's M-DMG Bonus - Defender's M-DMG Reduction (limited to 0%-200%)",
-      "example": "Against 100% M-DMG Reduction an attacker with 40% M-DMG Bonus still deals 0.40x at this step.",
-      "cap": "Capped at 100%.",
+      "example": "An M-DMG Reduction of 140% against an M-DMG Bonus of 40% gives 1 - 1.40 + 0.40 = 0.00x at this step.",
+      "cap": "No cap on the stat itself. The damage-type multiplier it feeds into is limited to 0x-2x.",
       "notes": [
-        "Reaching the cap completes this one stat, not your magical defense. M-RES and general damage reduction work separately.",
-        "Only applies to magical damage."
+        "Reduction above 100% counts and can fully cancel an attacker's bonus. The multiplier cannot go below 0x.",
+        "Only applies to magical damage. It is one stat of magical defense, M-RES and general damage reduction work separately."
       ]
     },
     {
@@ -64,10 +64,11 @@
       "ingame": "P-DMG Bonus",
       "short": "Increases the physical damage a hero deals. The target's P-DMG Reduction is subtracted from it in the same step.",
       "formula": "Damage-type multiplier = 1 + Attacker's P-DMG Bonus - Defender's P-DMG Reduction (limited to 0%-200%)",
-      "example": "+50% bonus against 20% reduction: 1 + 0.50 - 0.20 = 1.30x.",
-      "cap": "Capped at +100%.",
+      "example": "+60% bonus against 40% reduction: 1 + 0.60 - 0.40 = 1.20x. A +140% bonus against 60% reduction gives 1 + 1.40 - 0.60 = 1.80x.",
+      "cap": "No cap on the stat itself. The damage-type multiplier it feeds into is limited to 0x-2x.",
       "notes": [
-        "Only applies to physical damage. Magical damage uses M-DMG Bonus."
+        "Only applies to physical damage. Magical damage uses M-DMG Bonus.",
+        "Bonus above +100% counts. The multiplier itself stops at 2.0x."
       ]
     },
     {
@@ -77,10 +78,11 @@
       "ingame": "P-DMG RED Rate",
       "short": "Reduces the physical damage a hero takes. It is subtracted from the attacker's P-DMG Bonus, so a high bonus can undo it.",
       "formula": "Damage-type multiplier = 1 + Attacker's P-DMG Bonus - Defender's P-DMG Reduction (limited to 0%-200%)",
-      "example": "Against 100% P-DMG Reduction an attacker with 40% P-DMG Bonus still deals 0.40x at this step.",
-      "cap": "Capped at 100%.",
+      "example": "A P-DMG Reduction of 140% against a P-DMG Bonus of 40% gives 1 - 1.40 + 0.40 = 0.00x at this step.",
+      "cap": "No cap on the stat itself. The damage-type multiplier it feeds into is limited to 0x-2x.",
       "notes": [
-        "Reaching the cap completes this one stat, not your physical defense. Armor and general damage reduction work separately."
+        "Reduction above 100% counts and can fully cancel an attacker's bonus. The multiplier cannot go below 0x.",
+        "Only applies to physical damage. It is one stat of physical defense, Armor and general damage reduction work separately."
       ]
     },
     {

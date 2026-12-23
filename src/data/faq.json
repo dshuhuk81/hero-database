@@ -399,31 +399,32 @@
     },
     {
       "id": "mdmg-reduction-vs-bonus",
-      "question": "Does M-DMG Reduction cancel M-DMG Bonus, and can I just reach the 100% cap and forget about it?",
-      "short": "Yes, they are subtracted from each other. 100% is only the cap of this one stat, so it does not make you immune to magical damage.",
+      "question": "Does M-DMG Reduction cancel M-DMG Bonus, and is there a cap I can reach and forget about it?",
+      "short": "Yes, they are subtracted from each other. Since the update of Dec 21 neither stat has a cap, so values above 100% count. The resulting multiplier stays between 0x and 2x.",
       "body": [
         "In the damage calculation the attacker's M-DMG Bonus and the defender's M-DMG Reduction sit in the same multiplier and are subtracted. They are not two separate multipliers.",
-        "The value is capped before it enters the formula: stacking a nominal 140% reduction uses only 100% of it, and the enemy's bonus still counts against it. M-DMG Bonus is capped at 100% as well.",
-        "100% completes this one defensive stat, not your magical defenses. M-RES, general damage reduction and skill-specific effects still matter on their own."
+        "The 100% cap on both stats was removed in the update of Dec 21, the same for the physical versions. A Reduction above 100% now counts fully and can cancel a bonus above 0%, and a Bonus above 100% counts as well.",
+        "The multiplier that results from the subtraction is still limited to 0x-2x. A bonus that already brings it to 2.0x gains nothing from more, and a Reduction that already brings it to 0x gains nothing from more.",
+        "A high Reduction completes only this one defensive stat, not your magical defenses. M-RES, general damage reduction and skill-specific effects still matter on their own."
       ],
-      "formula": "Damage-type multiplier = 1 + Attacker's M-DMG Bonus - Defender's M-DMG Reduction",
-      "example": "+60% bonus against 40% reduction: 1 + 0.60 - 0.40 = 1.20x. At 60% each the factor is 1.00x. Against 100% reduction the multiplier equals the attacker's bonus: 0% = 0.00x, 40% = 0.40x, 60% = 0.60x, 100% = 1.00x.",
+      "formula": "Damage-type multiplier = 1 + Attacker's M-DMG Bonus - Defender's M-DMG Reduction, limited to 0x-2x",
+      "example": "+60% bonus against 40% reduction: 1 + 0.60 - 0.40 = 1.20x. +140% bonus against 60% reduction: 1 + 1.40 - 0.60 = 1.80x. 140% reduction against a 40% bonus: 1 - 1.40 + 0.40 = 0.00x. Against 100% reduction the multiplier equals the attacker's bonus: 0% = 0.00x, 40% = 0.40x, 100% = 1.00x.",
       "limits": [
         "These numbers describe this calculation stage, not the final damage received.",
-        "Extra investment above the cap does not raise the effective value. It can only act as a buffer against effects that reduce the attribute itself, depending on how that effect is implemented."
+        "Before the update of Dec 21 both stats were capped at 100%, so older guides and answers may still mention that cap."
       ],
       "sources": [
         {
           "file": "DamageUtil.lua",
-          "ref": "calDamageByPower"
+          "ref": "calDamageByPower, damage-type factor limited to 0-2x"
         },
         {
           "file": "hero_enumeration.json",
-          "ref": "Global attribute limits"
+          "ref": "attribute upper limit 0 (unlimited), Dec 21 client"
         },
         {
           "file": "AttributeInstance.lua",
-          "ref": "cap enforcement"
+          "ref": "upper limit 0 means unlimited"
         }
       ],
       "confidence": "code",
@@ -437,7 +438,7 @@
           "damage-formula"
         ]
       },
-      "updated": "2026-12-17"
+      "updated": "2026-12-23"
     },
     {
       "id": "artifact-enhancement-chance",
