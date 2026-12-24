@@ -733,6 +733,55 @@
         ]
       },
       "updated": "2026-12-17"
+    },
+    {
+      "id": "effect-hit-vs-control-bonus",
+      "question": "What improves debuff placement: Effect Hit or Control Bonus?",
+      "short": "Effect Hit. It raises the chance that a debuff lands. Control Bonus only makes crowd control last longer once it has landed.",
+      "body": [
+        "Effect Hit is compared with the target's Effect RES to decide whether a debuff lands at all. Control Bonus is compared with the target's Control RES and only scales the duration of crowd control effects.",
+        "Most crowd control (stun, taunt, restraint) is also tagged as a debuff, so it goes through both steps: it first has to beat Effect RES, then its duration is adjusted by Control Bonus and Control RES.",
+        "If your control keeps getting resisted, stack Effect Hit. If it lands but wears off too quickly, Control Bonus helps."
+      ],
+      "formula": "Chance to land = Base chance x (1 + Effect Hit - Effect RES - level pressure bonus), limited to 0-100%. Duration = Base duration x (1 + Control Bonus - Control RES), the difference limited to -100% to +100%",
+      "example": "A control with a 100% base chance, 30% Effect Hit and a target with 50% Effect RES lands 80% of the time. If it lands as a 3s stun with 40% Control Bonus against 10% Control RES, it lasts 3 x 1.30 = 3.9s.",
+      "limits": [
+        "Effects that do not carry the debuff tag skip the Effect Hit roll entirely."
+      ],
+      "related": [
+        {
+          "href": "/attributes/effect-hit",
+          "label": "Effect Hit"
+        },
+        {
+          "href": "/attributes/control-bonus",
+          "label": "Control Bonus"
+        }
+      ],
+      "sources": [
+        {
+          "file": "attributes.json",
+          "ref": "effect-hit, control-bonus"
+        },
+        {
+          "file": "DamageUtil.lua",
+          "ref": "calCtrlTimeLen"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [],
+        "attributes": [
+          "effect-hit",
+          "effect-res",
+          "control-bonus",
+          "control-res"
+        ],
+        "systems": [
+          "debuffs"
+        ]
+      },
+      "updated": "2026-12-24"
     }
   ]
 }
