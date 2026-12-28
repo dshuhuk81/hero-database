@@ -1,0 +1,207 @@
+{
+  "id": "odin",
+  "gameId": 5017,
+  "source": {
+    "client": "cn",
+    "pull": "20261224_cn_plain"
+  },
+  "cnName": "奥丁",
+  "attrBase": {
+    "901": 141.2,
+    "902": 1639.9,
+    "904": 0,
+    "905": 0.1,
+    "906": 0.06,
+    "907": 0,
+    "914": 250,
+    "921": 0,
+    "928": 0,
+    "941": 24.3,
+    "942": 24.3
+  },
+  "stats": {
+    "atk": 271633,
+    "hp": 3154751,
+    "armor": 46747,
+    "magicRes": 46747,
+    "dodgeRate": 0,
+    "hitBonus": 10.0,
+    "critRate": 6.0,
+    "critRes": 0,
+    "healEff": 0
+  },
+  "skills": [
+    {
+      "slot": 1,
+      "kind": "ultimate",
+      "zh": {
+        "name": "神枪天坠",
+        "description": "被动的，奥丁在战斗中积蓄所受伤害的<color=#02ff00>40%</color>，最多积蓄自身<color=#02ff00>150%</color>最大生命值的伤害值。\n主动释放时，奥丁跃向敌方密集区域，对<color=#02ff00>5</color>米范围内的敌人造成<color=#02ff00>400%</color>攻击力与<color=#02ff00>80%</color>积蓄伤害值之和的伤害，并强制使其攻击奥丁，释放后<color=#02ff00>6</color>秒内自身免疫控制效果并受到伤害降低<color=#02ff00>50%</color>"
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "zh": "等级2：对范围内敌人造成的攻击力伤害提升至<color=#02ff00>500%</color>",
+          "en": "Damage dealt based on ATK increases to 500%."
+        },
+        {
+          "level": 3,
+          "zh": "等级3：附带的积蓄伤害提升至积蓄伤害值的<color=#02ff00>100%</color>",
+          "en": "The attached stored damage increases to 100% of the stored damage."
+        },
+        {
+          "level": 4,
+          "zh": "等级4：最多积蓄自身<color=#02ff00>200%</color>最大生命值的伤害值",
+          "en": "Stored damage cap increases to 200% of his Max HP."
+        }
+      ],
+      "en": {
+        "name": "Gungnir Descent",
+        "description": "Passive: Odin stores 40% of the damage he takes in battle, up to 150% of his Max HP.\nOn cast, Odin leaps to the densest group of enemies and deals damage to enemies within 5m equal to 400% ATK plus 80% of the stored damage, and forces them to attack him. For 6s after casting, he is immune to control effects and takes 50% less damage."
+      }
+    },
+    {
+      "slot": 2,
+      "kind": "skill",
+      "zh": {
+        "name": "狂刃横扫",
+        "description": "奥丁对周围敌人造成<color=#02ff00>250%</color>攻击力伤害，并附带<color=#02ff00>30%</color>积蓄伤害值的伤害"
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "zh": "等级2：对周围敌人造成的攻击力伤害提升至<color=#02ff00>300%</color>",
+          "en": "ATK damage dealt to surrounding enemies increases to 300%."
+        },
+        {
+          "level": 3,
+          "zh": "等级3：附带的积蓄伤害提升至积蓄伤害值的<color=#02ff00>40%</color>",
+          "en": "The attached stored damage increases to 40% of the stored damage."
+        },
+        {
+          "level": 4,
+          "zh": "等级4：对周围敌人造成的攻击力伤害提升至<color=#02ff00>350%</color>",
+          "en": "ATK damage dealt to surrounding enemies increases to 350%."
+        }
+      ],
+      "en": {
+        "name": "Frenzied Blade Sweep",
+        "description": "Odin deals 250% ATK damage to surrounding enemies, plus 30% of the stored damage."
+      }
+    },
+    {
+      "slot": 3,
+      "kind": "passive",
+      "zh": {
+        "name": "神怒积势",
+        "description": "被动的，奥丁每累计受到<color=#02ff00>15</color>次伤害，立即刷新【狂刃横扫】的冷却时间，并获得<color=#02ff00>1</color>层【神怒】，每层【神怒】使【狂刃横扫】的伤害永久提升<color=#02ff00>10%</color>，最多叠加<color=#02ff00>8</color>层"
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "zh": "等级2：每累计受到<color=#02ff00>10</color>次伤害，即可刷新【狂刃横扫】的冷却时间并获得<color=#02ff00>1</color>层【神怒】",
+          "en": "Every 10 instances of damage taken refreshes the cooldown of Frenzied Blade Sweep and grants 1 stack of Divine Wrath."
+        },
+        {
+          "level": 3,
+          "zh": "等级3：每层【神怒】使【狂刃横扫】的伤害永久提升<color=#02ff00>15%</color>",
+          "en": "Each stack of Divine Wrath permanently increases the damage of Frenzied Blade Sweep by 15%."
+        },
+        {
+          "level": 4,
+          "zh": "等级4：【神怒】最多叠加<color=#02ff00>10</color>层",
+          "en": "Divine Wrath stacks up to 10 times."
+        }
+      ],
+      "en": {
+        "name": "Divine Wrath Momentum",
+        "description": "Passive: Each time Odin has taken 15 instances of damage, he immediately refreshes the cooldown of Frenzied Blade Sweep and gains 1 stack of Divine Wrath. Each stack permanently increases the damage of Frenzied Blade Sweep by 10%, up to 8 stacks."
+      }
+    },
+    {
+      "slot": 4,
+      "kind": "skill",
+      "zh": {
+        "name": "渡鸦战誓",
+        "description": "被动的，战斗中每有一名敌方单位将奥丁锁定为默认目标，奥丁护甲和魔抗提升<color=#02ff00>15%</color>，最多叠加<color=#02ff00>5</color>层。\n主动释放时，奥丁获得自身<color=#02ff00>30%</color>最大生命值的护盾，每有一名敌方单位将奥丁锁定为默认目标，额外获得自身<color=#02ff00>10%</color>最大生命值的护盾"
+      },
+      "upgrades": [
+        {
+          "level": 2,
+          "zh": "等级2：每层使自身护甲和魔抗提升<color=#02ff00>25%</color>",
+          "en": "Each stack increases his Armor and Magic Resistance by 25%."
+        },
+        {
+          "level": 3,
+          "zh": "等级3：主动释放时获得自身<color=#02ff00>50%</color>最大生命值的护盾",
+          "en": "On cast, the shield increases to 50% of his Max HP."
+        },
+        {
+          "level": 4,
+          "zh": "等级4：每层使自身护甲和魔抗提升<color=#02ff00>30%</color>",
+          "en": "Each stack increases his Armor and Magic Resistance by 30%."
+        }
+      ],
+      "en": {
+        "name": "Raven's War Oath",
+        "description": "Passive: For each enemy unit that has Odin as its default target, Odin's Armor and Magic Resistance increase by 15%, up to 5 stacks.\nOn cast, Odin gains a shield equal to 30% of his Max HP, plus an additional shield equal to 10% of his Max HP for each enemy unit that has him as its default target."
+      }
+    },
+    {
+      "slot": 5,
+      "kind": "basic",
+      "zh": {
+        "name": "奥丁普攻",
+        "description": "普攻"
+      },
+      "upgrades": [],
+      "en": {
+        "name": "Odin's Basic Attack",
+        "description": "Basic attack."
+      }
+    }
+  ],
+  "art": {
+    "skillIcons": {
+      "1": "A_UI_Hero_AoDing_Skill03",
+      "2": "A_UI_Hero_AoDing_Skill01",
+      "3": "A_UI_Hero_AoDing_Skill02",
+      "4": "A_UI_Hero_AoDing_Skill04"
+    },
+    "detailBackground": "A_UI_WorldMain_SpecialCamp_Aoding_Bg",
+    "relicIcon": "A_UI_Hero_AoDing_Skill06"
+  },
+  "relic": {
+    "zh": {
+      "name": "永恒之枪",
+      "skillName": "诸神黄昏"
+    },
+    "levels": [
+      {
+        "level": 1,
+        "zh": "每层【神怒】额外使奥丁的终结技伤害提升<color=#02ff00>3%</color>",
+        "en": "Each stack of Divine Wrath additionally increases the damage of Odin's Ultimate by 3%."
+      },
+      {
+        "level": 2,
+        "zh": "自身生命值低于最大生命值的<color=#02ff00>70%</color>时，奥丁受到伤害降低<color=#02ff00>50%</color>，并额外恢复所造成伤害<color=#02ff00>50%</color>的生命值",
+        "en": "While below 70% of his Max HP, Odin takes 50% less damage and additionally restores HP equal to 50% of the damage he deals."
+      },
+      {
+        "level": 3,
+        "zh": "每层【神怒】额外使奥丁的终结技伤害提升<color=#02ff00>5%</color>",
+        "en": "Each stack of Divine Wrath additionally increases the damage of Odin's Ultimate by 5%."
+      },
+      {
+        "level": 4,
+        "zh": "奥丁濒死时进入【诸神黄昏】状态，攻击力提升<color=#02ff00>50%</color>，造成伤害提升<color=#02ff00>50%</color>，并免疫受到的任何伤害和控制效果，持续<color=#02ff00>8</color>秒，每场战斗只能触发一次",
+        "en": "When Odin is near death, he enters the Ragnarok state: ATK +50%, damage dealt +50%, and immunity to all damage and control effects for 8s. This can trigger only once per battle."
+      }
+    ],
+    "en": {
+      "name": "Eternal Spear",
+      "skillName": "Ragnarok"
+    }
+  },
+  "enSource": "translated-from-cn"
+}

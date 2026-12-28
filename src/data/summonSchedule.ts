@@ -221,4 +221,6 @@ export const summonSchedule: ScheduleEntry[] = [
   { id: "guanyin", displayName: "Guanyin", order: 38 },
   // CN-client preview only: no Global date, so the banner stays undated.
   { id: "sobek", displayName: "Sobek", order: 39 },
+  // CN-client preview only (CN release 2026-12-23), no Global date.
+  { id: "odin", displayName: "Odin", order: 40 },
 ];

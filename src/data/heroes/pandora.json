@@ -3,23 +3,25 @@
   "heroID": 5013,
   "name": "Pandora",
   "image": "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev/heroes/pandora.webp",
-  "release": false,
-  "newHero": false,
+  "release": true,
+  "newHero": true,
   "faction": "Starglint",
   "role": "Arcane",
   "class": "Support",
   "rarity": "Legendary",
-  "description": "",
+  "evolution": "Divine V",
+  "level": 300,
+  "description": "Pandora is the deity of hope, calamity, and unknown fate, as well as the deity who governs the magic box and possibilities. Legend has it that the deities sealed all the world's possible futures that had yet to unfold inside a magic box and entrusted it to Pandora to safeguard. Inside the box are plague, war, lies, and greed, as well as courage, faith, miracles, and hope. Whenever the magic box is opened, a new possibility descends upon the world, and no one can predict whether it will be a blessing or a disaster.",
   "stats": {
-    "might": 0,
-    "hp": 0,
-    "atk": 0,
-    "armor": 0,
-    "magicRes": 0,
-    "dodgeRate": 0,
+    "might": 825000,
+    "hp": 2787123,
+    "atk": 260475,
+    "armor": 55789,
+    "magicRes": 63484,
+    "dodgeRate": 6,
     "hitBonus": 0,
-    "critRate": 0,
-    "critRes": 0,
+    "critRate": 4,
+    "critRes": 6,
     "critDmgBonus": 0,
     "critDmgRed": 0,
     "energy": 0,
@@ -40,8 +42,63 @@
     "normalSkillPWR": 0,
     "ultimatePWR": 0
   },
-  "skills": [],
-  "relic": null,
+  "skills": [
+    {
+      "id": "skill_1",
+      "name": "Calamity Unboxed",
+      "description": "Passive: Pandora's box carries Calamity. When casting a Skill, inflicts different Calamity effects on the target.\nCurse: The target takes DMG equal to 10% of the DMG they deal (each DMG instance cannot exceed 2000% of their ATK) for 5s.\nVulnerability: The target's Armor and M-RES are reduced by 50% for 8s.\nBackflow: The target takes True DMG equal to 10% of their max HP (up to 1000% of their ATK).\nTerror: The target is inflicted with Terror for 3s.\nActive: Deals DMG equal to 200% of ATK to all enemies 2 times, and randomly inflicts 1 type of Calamity on enemies each time.",
+      "upgrades": {
+        "level2": "Strikes all enemies 2 times, each dealing DMG equal to 220% of ATK.",
+        "level3": "Strikes all enemies 2 times, each dealing DMG equal to 240% of ATK.",
+        "level4": "Strikes all enemies 2 times, each dealing DMG equal to 260% of ATK."
+      },
+      "damageType": "",
+      "isUltimate": true
+    },
+    {
+      "id": "skill_2",
+      "name": "The Box's Seal",
+      "description": "Locks onto the enemy with the highest ATK and traps them in Pandora's box for 6s. During this time, the target cannot act, attack, or be targeted by other units. When the seal ends, randomly inflicts 2 types of Calamity effects on the target.",
+      "upgrades": {
+        "level2": "Duration extends to 7s.",
+        "level3": "Deals DMG equal to 100% of ATK to them per sec during the duration.",
+        "level4": "Duration extends to 8s."
+      },
+      "damageType": ""
+    },
+    {
+      "id": "skill_3",
+      "name": "Calamity Resonance",
+      "description": "Passive: For every 1 type of Calamity an enemy unit carries, DMG taken increases by 10%. Additionally, every 3 Basic Attacks, Pandora randomly inflicts 1 type of Calamity on the target.",
+      "upgrades": {
+        "level2": "For every 1 type of Calamity an enemy unit carries, DMG taken increases by 15%.",
+        "level3": "For each type of Calamity an enemy unit carries, DMG taken increases by 20%.",
+        "level4": "Every 2 Basic Attacks, Pandora randomly inflicts 1 type of Calamity on the target."
+      },
+      "damageType": ""
+    },
+    {
+      "id": "skill_4",
+      "name": "Rebirth from the Box",
+      "description": "Passive: When Pandora is defeated, she is drawn into the box. After a period of time, Pandora is reborn from the box, restoring 50% of max HP and 200 Energy.",
+      "upgrades": {
+        "level2": "Restores 75% of max HP upon rebirth.",
+        "level3": "Restores 400 Energy upon rebirth.",
+        "level4": "Restores 100% of max HP upon rebirth."
+      },
+      "damageType": ""
+    }
+  ],
+  "relic": {
+    "name": "Do not open the box!",
+    "description": "[The Box's Seal] duration extends to 10s.",
+    "damageType": "",
+    "upgrades": {
+      "level2": "Enemies locked by [The Box's Seal] have their ATK reduced by 30% for 8s after being released.",
+      "level3": "[The Box's Seal] ignores the target's Super Armor state.",
+      "level4": "Enemies locked by [The Box's Seal] have their DMG dealt permanently reduced by 30% for this battle."
+    }
+  },
   "synergies": [],
   "cardImgY": "0%"
 }
