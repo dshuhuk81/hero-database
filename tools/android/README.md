@@ -76,7 +76,8 @@ tools/android/run.sh export_mercenaries.py build              # names from the c
 Cell grid, scrolling and caveats (virtues = `collection_grid`, assumed) are in the script's docstring.
 
 ## Refresh events and release dates (one command)
-With both clients running in the emulator (open Global once and visit the lobby):
+With the Global client in the running emulator (open it once and visit the lobby). CN is optional: if it is not
+installed, the CN release dates and version of the last run are kept.
 ```bash
 tools/android/refresh-events.sh
 ```
