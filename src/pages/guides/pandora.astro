@@ -1,0 +1,212 @@
+---
+export const prerender = true;
+import Base from "../../layouts/Base.astro";
+import SupportStrip from "../../components/SupportStrip.astro";
+import StrengthWeakness from "../../components/StrengthWeakness.astro";
+import GuideSectionNav from "../../components/guides/GuideSectionNav.astro";
+import pandoraData from "../../data/heroes/pandora.json";
+
+const R2_BASE = "https://pub-e35e94828bf347ca93c3d2c6a50d06f6.r2.dev";
+const heroImage = (id: string) => `${R2_BASE}/heroes/${id}.webp`;
+const skillImage = (id: string) => `${R2_BASE}/skills/pandora_${id}.webp`;
+
+const takeaways: Record<string, string> = {
+  skill_1: "Two waves hit every enemy and each wave adds a random Calamity. This is both her main damage and her fastest way to spread the debuffs that make the whole enemy team take more damage. You cannot choose which Calamity lands.",
+  skill_2: "The enemy with the highest ATK is removed from the fight for up to 8 seconds, then returns carrying two Calamities. While sealed, your own team cannot target it either, so use the window to defeat the others. From Skill Lv3 the box itself keeps damaging the prisoner.",
+  skill_3: "This is what turns her debuffs into team damage. Each different Calamity on an enemy raises the damage it takes, so every attacker on your side benefits. Her Basic Attacks add more Calamities between casts.",
+  skill_4: "Defeating Pandora does not remove her for good. She returns from the box with HP and Energy, at maximum level with full HP and 400 Energy. The team still has to survive the time she is away.",
+};
+
+const skills = pandoraData.skills.map((skill) => ({
+  ...skill,
+  badge: skill.isUltimate ? "Skill 1 - Ultimate" : `Skill ${skill.id.replace("skill_", "")}`,
+  takeaway: takeaways[skill.id],
+  upgrades: Object.entries(skill.upgrades).map(([level, text]) => ({ level: level.replace("level", "Lv "), text })),
+}));
+
+const relic = {
+  ...pandoraData.relic,
+  upgrades: Object.entries(pandoraData.relic.upgrades).map(([level, text]) => ({ level: level.replace("level", "Lv "), text })),
+};
+
+const { stats } = pandoraData;
+const num = (value: number) => value.toLocaleString("en-US");
+const attributes = [
+  { label: "Might", value: num(stats.might) },
+  { label: "HP", value: num(stats.hp) },
+  { label: "ATK", value: num(stats.atk) },
+  { label: "Armor", value: num(stats.armor) },
+  { label: "M-RES", value: num(stats.magicRes) },
+  { label: "Dodge Rate", value: `${stats.dodgeRate}%` },
+  { label: "CRIT Rate", value: `${stats.critRate}%` },
+  { label: "CRIT RES", value: `${stats.critRes}%` },
+];
+
+const calamities = [
+  { name: "Curse", duration: "5s", text: "The target takes damage equal to 10% of the damage it deals." },
+  { name: "Vulnerability", duration: "8s", text: "Armor and M-RES are reduced by 50%." },
+  { name: "Backflow", duration: "Instant", text: "True Damage equal to 10% of the target's max HP, capped by Pandora's ATK." },
+  { name: "Terror", duration: "3s", text: "Move Speed drops by 90% and the target tries to flee." },
+];
+
+const strengths = [
+  "Ultimate hits the whole enemy team twice and spreads debuffs while doing it",
+  "Takes the enemy with the highest ATK out of the fight within the first second",
+  "The seal holds even against enemies far above your level",
+  "Raises the damage enemies take, which helps every damage dealer on the team",
+  "Vulnerability cuts both Armor and M-RES, so Physical and Magic attackers benefit",
+  "Brings True Damage that scales with the target's max HP",
+  "Returns after being defeated, with HP and Energy",
+  "Relic can permanently weaken the damage of a sealed enemy",
+];
+
+const weaknesses = [
+  "Calamity effects are random, so you cannot plan which debuff lands",
+  "A sealed enemy cannot be targeted by your own team either",
+  "Offers no healing, Shield, Cleanse, or Energy support for allies",
+  "The seal protects against only one enemy at a time",
+  "Summons keep fighting while their owner is sealed",
+  "A Crowd Control shield can end the seal early and cancel the release effects",
+  "Calamities expire after a few seconds, so the damage bonus depends on reapplying them",
+  "Rebirth takes time, and the team fights without her in the meantime",
+];
+---
+
+<Base title="Pandora Guide - Calamity Box Support | Motto Immortal" description="Pandora guide with hero profile, attributes, a written assessment of what she does, strengths and weaknesses, and all skills including her Relic.">
+  <div class="guide-banner guide-banner--starglint">
+    <div class="guide-banner-bg" style={`background-image: url('${heroImage("pandora")}'); --guide-banner-y: 12%;`}></div>
+    <div class="guide-banner-overlay"></div>
+    <a class="guide-back" href="/guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg><span>Guides</span></a>
+    <p class="guide-meta-label">Motto Immortal &middot; Hero Guide</p>
+    <div class="guide-banner-content">
+      <h1 class="guide-hero-name">Pandora</h1>
+      <p class="guide-hero-subtitle">Keeper of the Box &middot; Debuff Support</p>
+      <div class="guide-badge-row">
+        <span class="guide-badge"><img class="guide-badge-icon" src={`${R2_BASE}/icons/factions/starglint.webp`} alt="Starglint" />Starglint</span>
+        <span class="guide-badge"><img class="guide-badge-icon" src={`${R2_BASE}/icons/classes/support.webp`} alt="Support" />Support</span>
+        <span class="guide-badge guide-badge--legendary">Legendary</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-body guide-body--heket guide-body--starglint">
+    <GuideSectionNav />
+
+    <section class="guide-section guide-section--detail-heading">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">Hero Profile</h2><div class="lt-flourish lt-flourish-center"></div>
+      <div class="guide-profile">
+        <div>
+          <p class="guide-profile-story">{pandoraData.description}</p>
+          <dl class="guide-profile-facts">
+            <div><dt>Faction</dt><dd>{pandoraData.faction}</dd></div>
+            <div><dt>Class</dt><dd>{pandoraData.class}</dd></div>
+            <div><dt>Role</dt><dd>{pandoraData.role}</dd></div>
+            <div><dt>Rarity</dt><dd>{pandoraData.rarity}</dd></div>
+          </dl>
+        </div>
+        <div class="guide-profile-attributes">
+          <h3 class="guide-profile-heading">Attributes at Level {pandoraData.level}, {pandoraData.evolution}</h3>
+          <dl>
+            {attributes.map((a) => <div><dt>{a.label}</dt><dd>{a.value}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--detail-heading">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">Assessment</h2><div class="lt-flourish lt-flourish-center"></div>
+      <div class="guide-story">
+        <p class="guide-story-lead">The box is open. Pandora, keeper of hope and calamity, joins the Starglint faction as a Legendary Support who takes a key enemy out of the fight and turns every curse she leaves behind into extra damage for her team.</p>
+        <div class="guide-story-row">
+          <div class="guide-story-head"><img src={skillImage("skill_2")} alt="" width="48" height="48" loading="lazy" /><h3>The seal comes first</h3></div>
+          <div class="guide-story-body">
+        <p><strong>The Box's Seal</strong> is the heart of her kit and the first thing she does in battle. Pandora traps the enemy with the highest ATK inside her box, leaving them unable to act, attack or be targeted, for up to 10 seconds with her Relic. When the seal ends, the target returns carrying two random Calamities, and the upgraded Relic cuts their ATK and the damage they deal. In our fights the seal held even against enemies far above our level.</p>
+        <p>There are limits. Summons are not sealed with their owner, so Zeus's Echoes keep fighting while he is gone. A shield that blocks Crowd Control, such as Nuwa's, can end the seal early and cancel the release effects.</p>
+          </div>
+        </div>
+        <div class="guide-story-row">
+          <div class="guide-story-head"><img src={skillImage("skill_1")} alt="" width="48" height="48" loading="lazy" /><h3>Calamities turn into team damage</h3></div>
+          <div class="guide-story-body">
+        <p>Her Ultimate, <strong>Calamity Unboxed</strong>, strikes all enemies twice and scatters Calamities across their team: Curse punishes them for dealing damage, Vulnerability halves their Armor and M-RES, Backflow deals True DMG based on their max HP, and Terror slows them to a crawl and sends them fleeing. <strong>Calamity Resonance</strong> then increases the damage enemies take for every type of Calamity they carry, up to 20% each when fully upgraded, while her Basic Attacks keep adding new ones.</p>
+          </div>
+        </div>
+        <div class="guide-story-row">
+          <div class="guide-story-head"><img src={skillImage("skill_4")} alt="" width="48" height="48" loading="lazy" /><h3>A second life</h3></div>
+          <div class="guide-story-body">
+        <p><strong>Rebirth from the Box</strong> brings her back about 10 seconds after she falls, fully healed and with 400 Energy when the skill is maxed. Try to keep the rest of your team standing long enough for it to matter, and keep in mind that the seal's release effects can be lost if it ends while she is still inside the box.</p>
+          </div>
+        </div>
+        <div class="guide-story-row">
+          <div class="guide-story-head"><img src={skillImage("skill_3")} alt="" width="48" height="48" loading="lazy" /><h3>Who she needs</h3></div>
+          <div class="guide-story-body">
+        <p>Pandora is at her best with teammates who can survive the opening exchange and then hit hard once Calamities are in play. The seal buys time and control, but it does not make up for a large gap in team strength on its own.</p>
+          </div>
+        </div>
+        <div class="guide-calamities">
+          {calamities.map((c) => <div><strong>{c.name}</strong><span>{c.duration}</span><p>{c.text}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--detail-heading"><h2 class="guide-section-title lt-h2 lt-h2-center">Strengths &amp; Weaknesses</h2><div class="lt-flourish lt-flourish-center"></div><StrengthWeakness strengths={strengths} weaknesses={weaknesses} /></section>
+
+    <section class="guide-section guide-section--detail-heading">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">PvP and PvE</h2><div class="lt-flourish lt-flourish-center"></div>
+      <div class="heket-battle-plan">
+        <div class="heket-matchup-row">
+          <div class="heket-matchup-good"><span>PvP: Control and Opener</span><strong>Her value comes early</strong><p>The seal removes the biggest threat during the decisive first seconds, long before her Ultimate is ready. Check the enemy team for Crowd Control shields and summoners before relying on it.</p></div>
+          <div class="heket-matchup-good"><span>PvE: Control and Damage Amplifier</span><strong>Longer fights suit her best</strong><p>In our tests her Ultimate was not ready before roughly 12 seconds, so quick clears are shaped by the seal and the first Calamities from her Basic Attacks. In fights that last, her Ultimate and Rebirth come into their own. Against a much higher-level Tower floor, she helped the team last longer but did not turn the fight into a win.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section guide-section--detail-heading">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">Skills: What They Mean</h2><div class="lt-flourish lt-flourish-center"></div>
+      <div class="guide-skill-explorer" data-guide-skill-explorer>
+        <div class="guide-skill-detail">
+          {skills.map((skill, index) => <article class={`guide-skill-panel${index === 0 ? " is-active" : ""}`} data-guide-skill={skill.id}>
+            <header class="guide-skill-panel-head"><div><h3>{skill.name}</h3><span class={`guide-skill-badge${skill.isUltimate ? " guide-skill-badge--ult" : ""}`}>{skill.badge}</span></div><img src={skillImage(skill.id)} alt="" width="72" height="72" loading="lazy" /></header>
+            <p class="guide-skill-panel-text">{skill.description}</p>
+            <div class="guide-skill-panel-upgrades"><span class="guide-skill-panel-label">Upgrades</span>{skill.upgrades.map((u) => <div><span>{u.level}</span><p>{u.text}</p></div>)}</div>
+            <p class="guide-skill-panel-takeaway"><strong>In practice</strong>{skill.takeaway}</p>
+          </article>)}
+          <article class="guide-skill-panel" data-guide-skill="relic">
+            <header class="guide-skill-panel-head"><div><h3>{relic.name}</h3><div class="guide-relic-badges"><span class="guide-skill-badge guide-skill-badge--relic">Relic</span><span class="guide-skill-badge guide-skill-badge--level">Seal upgrade</span></div></div><img src={skillImage("relic")} alt="" width="72" height="72" loading="lazy" /></header>
+            <p class="guide-skill-panel-text">{relic.description}</p>
+            <div class="guide-skill-panel-upgrades"><span class="guide-skill-panel-label">Upgrades</span>{relic.upgrades.map((u) => <div><span>{u.level}</span><p>{u.text}</p></div>)}</div>
+            <p class="guide-skill-panel-takeaway"><strong>In practice</strong>The Relic builds entirely on the seal: longer duration first, then weaker enemy ATK after release, the ability to seal targets with Super Armor, and finally a permanent damage reduction on the prisoner.</p>
+          </article>
+        </div>
+        <ol class="guide-skill-selector">
+          {skills.map((skill, index) => <li><button class={index === 0 ? "is-active" : ""} type="button" data-guide-skill-button={skill.id} aria-pressed={index === 0 ? "true" : "false"}><img src={skillImage(skill.id)} alt="" width="44" height="44" loading="lazy" /><span><strong>{skill.name}</strong><small>{skill.badge}</small></span></button></li>)}
+          <li><button type="button" data-guide-skill-button="relic" aria-pressed="false"><img src={skillImage("relic")} alt="" width="44" height="44" loading="lazy" /><span><strong>{relic.name}</strong><small>Relic</small></span></button></li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section class="guide-section guide-section--detail-heading">
+      <h2 class="guide-section-title lt-h2 lt-h2-center">Relic Investment</h2><div class="lt-flourish lt-flourish-center"></div>
+      <div class="guide-apple-breakpoints">
+        <div class="guide-apple-breakpoint"><span>Base Relic</span><strong>The longer seal</strong><p>{pandoraData.relic.description}</p></div>
+        <div class="guide-apple-breakpoint"><span>Lv2</span><strong>The ATK reduction</strong><p>{pandoraData.relic.upgrades.level2}</p></div>
+        <div class="guide-apple-breakpoint"><span>Lv3</span><strong>Ignoring Super Armor</strong><p>{pandoraData.relic.upgrades.level3}</p></div>
+        <div class="guide-apple-breakpoint"><span>Lv4</span><strong>The permanent damage reduction</strong><p>{pandoraData.relic.upgrades.level4}</p></div>
+      </div>
+      <div class="guide-callout"><strong>"{relic.name}" is worth upgrading for both modes:</strong> the longer seal, the ATK reduction, ignoring Super Armor and finally the permanent damage reduction all strengthen her most reliable tool.</div>
+    </section>
+  </div>
+  <SupportStrip />
+  <p class="guide-page-footer">Guides &amp; More: motto-immortal-db.com</p>
+  <script>
+    for (const explorer of document.querySelectorAll("[data-guide-skill-explorer]")) {
+      const buttons = Array.from(explorer.querySelectorAll("[data-guide-skill-button]"));
+      const panels = Array.from(explorer.querySelectorAll("[data-guide-skill]"));
+      for (const button of buttons) button.addEventListener("click", () => {
+        const id = button.getAttribute("data-guide-skill-button");
+        for (const other of buttons) { const active = other === button; other.classList.toggle("is-active", active); other.setAttribute("aria-pressed", String(active)); }
+        for (const panel of panels) panel.classList.toggle("is-active", panel.getAttribute("data-guide-skill") === id);
+      });
+    }
+  </script>
+</Base>
