@@ -9206,3 +9206,17 @@ a.hero-frame-card:focus-visible .hero-frame-card__img {
   .svw-table th:first-child,
   .svw-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg-raised); }
 }
+
+/* Guides place the support strip after .guide-body; keep it on the same column. */
+@media (min-width: 769px) {
+  .guide-body ~ .support-strip {
+    width: calc(100% - 2 * var(--space-6));
+    max-width: calc(960px - 2 * var(--space-6));
+    margin-inline: auto;
+  }
+
+  .guide-body--heket ~ .support-strip {
+    width: calc(100% - 2 * var(--space-8));
+    max-width: calc(var(--page-max-width) - 2 * var(--space-8));
+  }
+}
