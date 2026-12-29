@@ -895,6 +895,159 @@
         ]
       },
       "updated": "2026-12-29"
+    },
+    {
+      "id": "diana-crescents-mark-effect-res",
+      "question": "Can Diana's Crescent's Mark be resisted through Effect RES?",
+      "short": "No. Its Armor and CRIT RES reductions are not tagged as a debuff, so there is no resistance roll.",
+      "body": [
+        "The game only rolls Effect RES for effects tagged as a debuff. The Crescent's Mark effects do not carry that tag."
+      ],
+      "example": null,
+      "limits": [],
+      "related": [
+        {
+          "href": "/heroes/diana",
+          "label": "Diana"
+        }
+      ],
+      "sources": [
+        {
+          "file": "buff (client config)",
+          "ref": "30074101, 30074301, 30074401"
+        },
+        {
+          "file": "BufManager_Model.lua",
+          "ref": "addBuf"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "diana"
+        ],
+        "attributes": [
+          "effect-res"
+        ],
+        "systems": [
+          "debuffs"
+        ]
+      },
+      "updated": "2026-12-29"
+    },
+    {
+      "id": "diana-selenes-boon-crit-dodge",
+      "question": "Can the extra damage from Selene's Boon CRIT or be dodged?",
+      "short": "Yes to both. The roll uses Diana's stats, not the stats of the blessed ally.",
+      "body": [
+        "The extra hit counts as Diana's damage. Her CRIT Rate is compared with the target's CRIT RES, and her Hit Rate with the target's Dodge."
+      ],
+      "example": null,
+      "limits": [],
+      "related": [
+        {
+          "href": "/heroes/diana",
+          "label": "Diana"
+        }
+      ],
+      "sources": [
+        {
+          "file": "BufWorkBleed_Model.lua",
+          "ref": "injure"
+        },
+        {
+          "file": "Player_Model.lua",
+          "ref": "hitDamage, getHitType"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "diana"
+        ],
+        "attributes": [
+          "crit-rate",
+          "crit-res",
+          "dodge-rate",
+          "hit-bonus"
+        ],
+        "systems": [
+          "damage"
+        ]
+      },
+      "updated": "2026-12-29"
+    },
+    {
+      "id": "diana-waxing-blessing-cooldown-haste",
+      "question": "Can Cooldown Haste reduce Waxing Blessing below 10 seconds?",
+      "short": "Yes. Cooldown Haste applies on top of the 10 second cooldown from Divine Throne 30.",
+      "body": [
+        "Cooldown Haste is capped at 80%."
+      ],
+      "example": "With 20% Cooldown Haste the 10s cooldown becomes 8s.",
+      "limits": [],
+      "related": [
+        {
+          "href": "/heroes/diana",
+          "label": "Diana"
+        }
+      ],
+      "sources": [
+        {
+          "file": "DamageUtil.lua",
+          "ref": "calSkillCd"
+        },
+        {
+          "file": "H_DiAnNa_skill7_3_Model.lua",
+          "ref": "setPostCD"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "diana"
+        ],
+        "attributes": [
+          "cooldown-haste"
+        ],
+        "systems": [
+          "cooldowns"
+        ]
+      },
+      "updated": "2026-12-29"
+    },
+    {
+      "id": "diana-waxing-blessing-targets",
+      "question": "Does Waxing Blessing apply to Diana herself, and who gets the Energy?",
+      "short": "All allies, including Diana, get the full effect: ATK SPD, Move SPD and the Energy regeneration.",
+      "body": [
+        "The Energy is not limited to Diana. Every ally affected by Waxing Blessing gains it each second for the duration."
+      ],
+      "example": null,
+      "limits": [],
+      "related": [
+        {
+          "href": "/heroes/diana",
+          "label": "Diana"
+        }
+      ],
+      "sources": [
+        {
+          "file": "H_DiAnNa_ch_evt.lua",
+          "ref": "skill1 target group 101"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "diana"
+        ],
+        "attributes": [],
+        "systems": [
+          "energy"
+        ]
+      },
+      "updated": "2026-12-29"
     }
   ]
 }
