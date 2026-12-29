@@ -782,6 +782,119 @@
         ]
       },
       "updated": "2026-12-24"
+    },
+    {
+      "id": "diana-waxing-blessing-cooldown",
+      "question": "What is the cooldown of Diana's Waxing Blessing?",
+      "short": "15 seconds. Diana casts it immediately at the start of combat, and her Divine Throne 30 bonus lowers the cooldown to 10 seconds.",
+      "body": [
+        "The effect lasts 7 seconds, or 10 seconds once the skill is at level 4. The skill level does not change the cooldown."
+      ],
+      "example": null,
+      "limits": [],
+      "related": [
+        {
+          "href": "/heroes/diana",
+          "label": "Diana"
+        }
+      ],
+      "sources": [
+        {
+          "file": "skill_detail (client config)",
+          "ref": "Diana, skills 30072x and 30074x"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "diana"
+        ],
+        "attributes": [],
+        "systems": [
+          "cooldowns"
+        ]
+      },
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "diana-crescents-mark-opening-cooldown",
+      "question": "Does Diana's Crescent's Mark have an opening cooldown?",
+      "short": "No. It is a passive effect that permanently marks the enemy with the highest Armor, so there is no cooldown to wait for.",
+      "body": [
+        "From skill level 2, Crescent's Mark marks two enemies instead of one."
+      ],
+      "example": null,
+      "limits": [],
+      "related": [
+        {
+          "href": "/heroes/diana",
+          "label": "Diana"
+        }
+      ],
+      "sources": [
+        {
+          "file": "skill_detail (client config)",
+          "ref": "Diana, skills 30072x and 30074x"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "diana"
+        ],
+        "attributes": [],
+        "systems": [
+          "cooldowns"
+        ]
+      },
+      "updated": "2026-12-28"
+    },
+    {
+      "id": "diana-waxing-blessing-uptime",
+      "question": "Does Diana's Waxing Blessing have permanent uptime with Divine Throne 30?",
+      "short": "Practically yes, with Divine Throne 30 and the skill at level 4: the buff lasts 10 seconds and the cooldown is 10 seconds.",
+      "body": [
+        "The cooldown starts when Diana begins casting, so the animation time is not added on top of the 10 seconds.",
+        "A gap only appears if the recast is delayed, for example because she is crowd controlled or busy with another skill.",
+        "Cooldown Haste shortens the cooldown, and the Divine Throne 10 bonus extends the effect by 5 seconds when a unit with it takes part in a kill. Both give extra buffer against delays."
+      ],
+      "example": null,
+      "limits": [
+        "Below skill level 4 the buff lasts only 7 seconds, which leaves a gap of about 3 seconds."
+      ],
+      "related": [
+        {
+          "href": "/heroes/diana",
+          "label": "Diana"
+        }
+      ],
+      "sources": [
+        {
+          "file": "SkillDataConfig.lua",
+          "ref": "skillStart, applyCooldown"
+        },
+        {
+          "file": "DamageUtil.lua",
+          "ref": "calSkillCd"
+        },
+        {
+          "file": "H_DiAnNa_skill7_3_Model.lua",
+          "ref": "setPostCD on Waxing Blessing"
+        }
+      ],
+      "confidence": "code",
+      "tags": {
+        "heroes": [
+          "diana"
+        ],
+        "attributes": [
+          "cooldown-haste"
+        ],
+        "systems": [
+          "cooldowns"
+        ]
+      },
+      "updated": "2026-12-29"
     }
   ]
 }
