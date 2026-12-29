@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T16:19:09Z",
+  "generatedAt": "2026-12-29T21:51:14Z",
   "client": "KR",
   "events": [
     {
@@ -939,7 +939,7 @@
       "family": "특별 이벤트",
       "series": "active_gem_creation",
       "start": "2027-01-11",
-      "end": "2027-01-25",
+      "end": "2027-01-17",
       "category": "events",
       "firstSeen": "2026-12-22"
     },
@@ -965,6 +965,30 @@
       "derivedLabel": true
     },
     {
+      "id": 200390016,
+      "label": "대국 조우 · 구천현녀",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-01-18",
+      "end": "2027-01-24",
+      "category": "banners",
+      "heroGameId": 3013,
+      "hero": "구천현녀",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "id": 200390017,
+      "label": "귀향기 · 네프티스",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-01-18",
+      "end": "2027-01-24",
+      "category": "banners",
+      "heroGameId": 1011,
+      "hero": "네프티스",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "id": 201230007,
       "label": "더블 UP 카드 풀",
       "family": "영웅 배너",
@@ -973,6 +997,16 @@
       "end": "2027-01-24",
       "category": "banners",
       "firstSeen": "2026-12-22"
+    },
+    {
+      "id": 201400007,
+      "label": "창조 대회",
+      "family": "특별 이벤트",
+      "series": "active_gem_creation",
+      "start": "2027-01-19",
+      "end": "2027-01-25",
+      "category": "events",
+      "firstSeen": "2026-12-29"
     },
     {
       "id": 201090004,
@@ -1058,6 +1092,30 @@
       "derivedLabel": true
     },
     {
+      "id": 200390018,
+      "label": "봄의 이면 · 여발",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-02-01",
+      "end": "2027-02-07",
+      "category": "banners",
+      "heroGameId": 4012,
+      "hero": "여발",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "id": 200390019,
+      "label": "풍요의 맛 · 아우둠라",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-02-01",
+      "end": "2027-02-07",
+      "category": "banners",
+      "heroGameId": 2012,
+      "hero": "아우둠라",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "id": 201230008,
       "label": "더블 UP 카드 풀",
       "family": "영웅 배너",
@@ -1078,23 +1136,15 @@
       "derivedLabel": true
     },
     {
-      "id": 200392001,
-      "label": "지성의 다과회",
-      "family": "영웅 배너",
-      "series": "new_card_push",
-      "start": "2027-02-06",
-      "end": "2027-02-12",
-      "category": "banners",
-      "firstSeen": "2026-12-22"
-    },
-    {
       "id": 201161004,
-      "label": "성주 전쟁",
+      "label": "성주 전쟁 · 영웅 5012",
       "family": "특별 이벤트",
       "series": "seawar",
       "start": "2027-02-06",
       "end": "2027-02-12",
       "category": "events",
+      "heroGameId": 5012,
+      "hero": "영웅 5012",
       "firstSeen": "2026-12-22"
     },
     {
@@ -1228,14 +1278,14 @@
     },
     {
       "id": 201161003,
-      "label": "성주 전쟁 · 영웅 5012",
+      "label": "성주 전쟁 · 가이아",
       "family": "특별 이벤트",
       "series": "seawar",
       "start": "2027-02-28",
       "end": "2027-03-06",
       "category": "events",
-      "heroGameId": 5012,
-      "hero": "영웅 5012",
+      "heroGameId": 5010,
+      "hero": "가이아",
       "firstSeen": "2026-12-22"
     },
     {
@@ -1547,24 +1597,15 @@
       "firstSeen": "2026-12-22"
     },
     {
-      "id": 200392002,
-      "label": "신규 영웅 · ?",
-      "family": "영웅 배너",
-      "series": "new_card_push",
-      "start": "2027-04-24",
-      "end": "2027-04-30",
-      "category": "banners",
-      "derivedLabel": true,
-      "firstSeen": "2026-12-22"
-    },
-    {
       "id": 201161005,
-      "label": "성주 전쟁",
+      "label": "성주 전쟁 · 하데스",
       "family": "특별 이벤트",
       "series": "seawar",
       "start": "2027-04-24",
       "end": "2027-04-30",
       "category": "events",
+      "heroGameId": 5013,
+      "hero": "하데스",
       "firstSeen": "2026-12-22"
     },
     {
@@ -1633,6 +1674,38 @@
       "firstSeen": "2026-12-22"
     },
     {
+      "id": 200390031,
+      "label": "신규 영웅 · ?",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-05-10",
+      "end": "2027-05-16",
+      "category": "banners",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "id": 200390032,
+      "label": "신규 영웅 · ?",
+      "family": "영웅 배너",
+      "series": "new_card_push",
+      "start": "2027-05-10",
+      "end": "2027-05-16",
+      "category": "banners",
+      "derivedLabel": true,
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "id": 201230013,
+      "label": "더블 UP 카드 풀",
+      "family": "영웅 배너",
+      "series": "double_gacha",
+      "start": "2027-05-10",
+      "end": "2027-05-16",
+      "category": "banners",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "id": 201300012,
       "label": "신들의 합동 전투 · 12단계",
       "family": "신들의 합동 전투",
@@ -1665,17 +1738,6 @@
       "firstSeen": "2026-12-22"
     },
     {
-      "id": 200392003,
-      "label": "신규 영웅 · ?",
-      "family": "영웅 배너",
-      "series": "new_card_push",
-      "start": "2027-05-18",
-      "end": "2027-05-24",
-      "category": "banners",
-      "derivedLabel": true,
-      "firstSeen": "2026-12-22"
-    },
-    {
       "id": 201090007,
       "label": "이벤트 · 201090007",
       "family": "특별 이벤트",
@@ -1688,12 +1750,14 @@
     },
     {
       "id": 201161006,
-      "label": "성주 전쟁",
+      "label": "성주 전쟁 · 하데스",
       "family": "특별 이벤트",
       "series": "seawar",
       "start": "2027-05-18",
       "end": "2027-05-24",
       "category": "events",
+      "heroGameId": 5016,
+      "hero": "하데스",
       "firstSeen": "2026-12-22"
     },
     {
