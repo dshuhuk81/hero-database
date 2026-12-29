@@ -51,37 +51,39 @@
   "mechanics": [
     {
       "id": "caishen.skill_1",
-      "title": "Golden Rejuvenation",
+      "title": "Rollin' in Riches",
       "statements": [
         {
           "id": "caishen.skill_1.text",
           "section": "mechanics",
           "kind": "declared",
           "evidence": "confirmed",
-          "text": "Deals DMG equal to 270% of ATK to a target and restores 200 Energy to himself.",
+          "text": "Caishen restores 100 Energy to allies in a large area around him and then restores 25 Energy per sec to them for the next 10s.",
           "claims": [],
           "dependsOn": [
             "src/data/heroes/caishen.json#skills[0].description"
           ],
-          "hash": "d14dd2e9df5eb9f6"
+          "hash": "6be923bef3fb8644"
         }
       ]
     },
     {
       "id": "caishen.skill_2",
-      "title": "Rollin' in Riches",
+      "title": "Endless Fortune",
       "statements": [
         {
           "id": "caishen.skill_2.text",
           "section": "mechanics",
           "kind": "declared",
           "evidence": "confirmed",
-          "text": "Caishen restores 100 Energy to allies in a large area around him and then restores 25 Energy per sec to them for the next 10s.",
-          "claims": [],
+          "text": "Caishen is surrounded by 2 Golden Ingots upon entering battle. When a nearby ally's HP drops below 50%, an Ingot is consumed to restore 25% max HP to that ally. Using a Golden Ingot has an 8s CD for each Deity. Caishen can have a maximum of 3 Golden Ingots. Once all Golden Ingots are used, they are automatically replenished to full. This effect has a 20s CD.",
+          "claims": [
+            "caishen.skill_2@0093450400ba"
+          ],
           "dependsOn": [
             "src/data/heroes/caishen.json#skills[1].description"
           ],
-          "hash": "693548e934d41fbb"
+          "hash": "2a706e1bc516acb8"
         }
       ]
     },
@@ -105,21 +107,19 @@
     },
     {
       "id": "caishen.skill_4",
-      "title": "Endless Fortune",
+      "title": "Golden Rejuvenation",
       "statements": [
         {
           "id": "caishen.skill_4.text",
           "section": "mechanics",
           "kind": "declared",
           "evidence": "confirmed",
-          "text": "Caishen is surrounded by 2 Golden Ingots upon entering battle. When a nearby ally's HP drops below 50%, an Ingot is consumed to restore 25% max HP to that ally. Using a Golden Ingot has an 8s CD for each Deity. Caishen can have a maximum of 3 Golden Ingots. Once all Golden Ingots are used, they are automatically replenished to full. This effect has a 20s CD.",
-          "claims": [
-            "caishen.skill_4@0093450400ba"
-          ],
+          "text": "Deals DMG equal to 270% of ATK to a target and restores 200 Energy to himself.",
+          "claims": [],
           "dependsOn": [
             "src/data/heroes/caishen.json#skills[3].description"
           ],
-          "hash": "750e97bc8d4ef338"
+          "hash": "8b0c1b513b224b98"
         }
       ]
     }
@@ -226,55 +226,16 @@
       "section": "progression",
       "kind": "declared",
       "evidence": "confirmed",
-      "label": "Golden Rejuvenation, level 2",
-      "text": "Increases ATK bonus to 300%.",
-      "claims": [],
-      "dependsOn": [
-        "src/data/heroes/caishen.json#skills[0].upgrades.level2"
-      ],
-      "hash": "6fb81d746f1d4a73"
-    },
-    {
-      "id": "caishen.skill_1.level3",
-      "section": "progression",
-      "kind": "declared",
-      "evidence": "confirmed",
-      "label": "Golden Rejuvenation, level 3",
-      "text": "Restores 300 Energy to himself.",
-      "claims": [],
-      "dependsOn": [
-        "src/data/heroes/caishen.json#skills[0].upgrades.level3"
-      ],
-      "hash": "fa7c95fa95095a16"
-    },
-    {
-      "id": "caishen.skill_1.level4",
-      "section": "progression",
-      "kind": "declared",
-      "evidence": "confirmed",
-      "label": "Golden Rejuvenation, level 4",
-      "text": "Increases ATK bonus to 330%. (Unlocks at Lv.281)",
-      "claims": [],
-      "dependsOn": [
-        "src/data/heroes/caishen.json#skills[0].upgrades.level4"
-      ],
-      "hash": "58aa08c07e0bbbd7"
-    },
-    {
-      "id": "caishen.skill_2.level2",
-      "section": "progression",
-      "kind": "declared",
-      "evidence": "confirmed",
       "label": "Rollin' in Riches, level 2",
       "text": "Increases Energy Regen to 30.",
       "claims": [],
       "dependsOn": [
-        "src/data/heroes/caishen.json#skills[1].upgrades.level2"
+        "src/data/heroes/caishen.json#skills[0].upgrades.level2"
       ],
-      "hash": "fd43315a045575a2"
+      "hash": "ecb535ca2c18a16a"
     },
     {
-      "id": "caishen.skill_2.level3",
+      "id": "caishen.skill_1.level3",
       "section": "progression",
       "kind": "declared",
       "evidence": "confirmed",
@@ -282,12 +243,12 @@
       "text": "Also increases ATK of allies within range by 15% for 5s.",
       "claims": [],
       "dependsOn": [
-        "src/data/heroes/caishen.json#skills[1].upgrades.level3"
+        "src/data/heroes/caishen.json#skills[0].upgrades.level3"
       ],
-      "hash": "cf59ba2fa4213e64"
+      "hash": "c6a210c37c6558e2"
     },
     {
-      "id": "caishen.skill_2.level4",
+      "id": "caishen.skill_1.level4",
       "section": "progression",
       "kind": "declared",
       "evidence": "confirmed",
@@ -295,9 +256,48 @@
       "text": "Increases Energy Regen to 35.",
       "claims": [],
       "dependsOn": [
+        "src/data/heroes/caishen.json#skills[0].upgrades.level4"
+      ],
+      "hash": "07ec10a3e179dfb9"
+    },
+    {
+      "id": "caishen.skill_2.level2",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Endless Fortune, level 2",
+      "text": "Increases healing effect to 27%.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[1].upgrades.level2"
+      ],
+      "hash": "163d447d24f16c5c"
+    },
+    {
+      "id": "caishen.skill_2.level3",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Endless Fortune, level 3",
+      "text": "Golden Ingots +1 at combat start.",
+      "claims": [],
+      "dependsOn": [
+        "src/data/heroes/caishen.json#skills[1].upgrades.level3"
+      ],
+      "hash": "2f60f006cccde63f"
+    },
+    {
+      "id": "caishen.skill_2.level4",
+      "section": "progression",
+      "kind": "declared",
+      "evidence": "confirmed",
+      "label": "Endless Fortune, level 4",
+      "text": "Increases healing effect to 30%.",
+      "claims": [],
+      "dependsOn": [
         "src/data/heroes/caishen.json#skills[1].upgrades.level4"
       ],
-      "hash": "81160550ade11f30"
+      "hash": "75b29d67502ceabe"
     },
     {
       "id": "caishen.skill_3.level2",
@@ -343,39 +343,39 @@
       "section": "progression",
       "kind": "declared",
       "evidence": "confirmed",
-      "label": "Endless Fortune, level 2",
-      "text": "Increases healing effect to 27%.",
+      "label": "Golden Rejuvenation, level 2",
+      "text": "Increases ATK bonus to 300%.",
       "claims": [],
       "dependsOn": [
         "src/data/heroes/caishen.json#skills[3].upgrades.level2"
       ],
-      "hash": "e589e67713aeb10e"
+      "hash": "de09456c5c82af8b"
     },
     {
       "id": "caishen.skill_4.level3",
       "section": "progression",
       "kind": "declared",
       "evidence": "confirmed",
-      "label": "Endless Fortune, level 3",
-      "text": "Golden Ingots +1 at combat start.",
+      "label": "Golden Rejuvenation, level 3",
+      "text": "Restores 300 Energy to himself.",
       "claims": [],
       "dependsOn": [
         "src/data/heroes/caishen.json#skills[3].upgrades.level3"
       ],
-      "hash": "339a4521d384836e"
+      "hash": "9e7723bf72a2917d"
     },
     {
       "id": "caishen.skill_4.level4",
       "section": "progression",
       "kind": "declared",
       "evidence": "confirmed",
-      "label": "Endless Fortune, level 4",
-      "text": "Increases healing effect to 30%.",
+      "label": "Golden Rejuvenation, level 4",
+      "text": "Increases ATK bonus to 330%. (Unlocks at Lv.281)",
       "claims": [],
       "dependsOn": [
         "src/data/heroes/caishen.json#skills[3].upgrades.level4"
       ],
-      "hash": "bfed794d05f34ba5"
+      "hash": "21d821a5db93378a"
     }
   ],
   "gaps": [],
@@ -436,13 +436,13 @@
     "lanes": [
       {
         "key": "skill_1",
-        "name": "Golden Rejuvenation",
+        "name": "Rollin' in Riches",
         "isUltimate": true,
         "kind": "skill"
       },
       {
         "key": "skill_2",
-        "name": "Rollin' in Riches",
+        "name": "Endless Fortune",
         "isUltimate": false,
         "kind": "skill"
       },
@@ -454,7 +454,7 @@
       },
       {
         "key": "skill_4",
-        "name": "Endless Fortune",
+        "name": "Golden Rejuvenation",
         "isUltimate": false,
         "kind": "skill"
       },
@@ -467,43 +467,43 @@
     "atoms": [
       {
         "id": "rejuv.damage",
-        "lane": "skill_1",
+        "lane": "skill_4",
         "kind": "damage",
         "phrase": "deals single-target damage",
         "quote": "Deals DMG equal to 270% of ATK to a target",
-        "source": "skill_1"
+        "source": "skill_4"
       },
       {
         "id": "rejuv.energy",
-        "lane": "skill_1",
+        "lane": "skill_4",
         "kind": "energy",
         "phrase": "refills his own energy",
         "quote": "restores 200 Energy to himself",
-        "source": "skill_1"
+        "source": "skill_4"
       },
       {
         "id": "riches.energy",
-        "lane": "skill_2",
+        "lane": "skill_1",
         "kind": "energy",
         "phrase": "restores energy to nearby allies at once",
         "quote": "restores 100 Energy to allies in a large area around him",
-        "source": "skill_2"
+        "source": "skill_1"
       },
       {
         "id": "riches.regen",
-        "lane": "skill_2",
+        "lane": "skill_1",
         "kind": "energy",
         "phrase": "keeps feeding them energy every second",
         "quote": "restores 25 Energy per sec to them for the next 10s",
-        "source": "skill_2"
+        "source": "skill_1"
       },
       {
         "id": "riches.atk",
-        "lane": "skill_2",
+        "lane": "skill_1",
         "kind": "buff",
         "phrase": "raises the ATK of allies in range by 15% for 5 s",
         "quote": "increases ATK of allies within range by 15% for 5s",
-        "source": "skill_2.level3"
+        "source": "skill_1.level3"
       },
       {
         "id": "star.immunity",
@@ -531,11 +531,11 @@
       },
       {
         "id": "fortune.heal",
-        "lane": "skill_4",
+        "lane": "skill_2",
         "kind": "heal",
         "phrase": "restores that ally's HP",
         "quote": "an Ingot is consumed to restore 25% max HP to that ally",
-        "source": "skill_4"
+        "source": "skill_2"
       },
       {
         "id": "relic.energy",
@@ -553,18 +553,17 @@
     "kit": [
       {
         "key": "skill_1",
-        "name": "Golden Rejuvenation",
-        "kinds": [
-          "damage",
-          "energy"
-        ]
-      },
-      {
-        "key": "skill_2",
         "name": "Rollin' in Riches",
         "kinds": [
           "energy",
           "buff"
+        ]
+      },
+      {
+        "key": "skill_2",
+        "name": "Endless Fortune",
+        "kinds": [
+          "heal"
         ]
       },
       {
@@ -578,9 +577,10 @@
       },
       {
         "key": "skill_4",
-        "name": "Endless Fortune",
+        "name": "Golden Rejuvenation",
         "kinds": [
-          "heal"
+          "damage",
+          "energy"
         ]
       },
       {
@@ -654,7 +654,7 @@
               "id": "rejuv.energy",
               "column": 0,
               "row": 0,
-              "lane": "skill_1",
+              "lane": "skill_4",
               "laneName": "Golden Rejuvenation",
               "kind": "energy",
               "label": "refills his own energy"
@@ -663,7 +663,7 @@
               "id": "riches.energy",
               "column": 0,
               "row": 1,
-              "lane": "skill_2",
+              "lane": "skill_1",
               "laneName": "Rollin' in Riches",
               "kind": "energy",
               "label": "restores energy to nearby allies at once"
@@ -672,7 +672,7 @@
               "id": "riches.regen",
               "column": 0,
               "row": 2,
-              "lane": "skill_2",
+              "lane": "skill_1",
               "laneName": "Rollin' in Riches",
               "kind": "energy",
               "label": "keeps feeding them energy every second"
@@ -796,17 +796,17 @@
           {
             "level": 1,
             "value": 270,
-            "source": "skill_1"
+            "source": "skill_4"
           },
           {
             "level": 2,
             "value": 300,
-            "source": "skill_1.level2"
+            "source": "skill_4.level2"
           },
           {
             "level": 4,
             "value": 330,
-            "source": "skill_1.level4"
+            "source": "skill_4.level4"
           }
         ],
         "per": null,
@@ -820,12 +820,12 @@
           {
             "level": 1,
             "value": 200,
-            "source": "skill_1"
+            "source": "skill_4"
           },
           {
             "level": 3,
             "value": 300,
-            "source": "skill_1.level3"
+            "source": "skill_4.level3"
           }
         ],
         "per": null,
@@ -839,17 +839,17 @@
           {
             "level": 1,
             "value": 25,
-            "source": "skill_2"
+            "source": "skill_1"
           },
           {
             "level": 2,
             "value": 30,
-            "source": "skill_2.level2"
+            "source": "skill_1.level2"
           },
           {
             "level": 4,
             "value": 35,
-            "source": "skill_2.level4"
+            "source": "skill_1.level4"
           }
         ],
         "per": "second",
@@ -863,17 +863,17 @@
           {
             "level": 1,
             "value": 25,
-            "source": "skill_4"
+            "source": "skill_2"
           },
           {
             "level": 2,
             "value": 27,
-            "source": "skill_4.level2"
+            "source": "skill_2.level2"
           },
           {
             "level": 4,
             "value": 30,
-            "source": "skill_4.level4"
+            "source": "skill_2.level4"
           }
         ],
         "per": null,
@@ -1120,11 +1120,11 @@
       "targets": [],
       "casts": [
         {
-          "lane": "skill_1",
+          "lane": "skill_4",
           "label": "Cast Golden Rejuvenation"
         },
         {
-          "lane": "skill_2",
+          "lane": "skill_1",
           "label": "Cast Rollin' in Riches"
         }
       ],
@@ -1179,7 +1179,7 @@
       "effects": [
         {
           "id": "rejuv.damage",
-          "lane": "skill_1",
+          "lane": "skill_4",
           "skill": "Golden Rejuvenation",
           "kind": "damage",
           "phrase": "deals single-target damage",
@@ -1217,7 +1217,7 @@
         },
         {
           "id": "rejuv.energy",
-          "lane": "skill_1",
+          "lane": "skill_4",
           "skill": "Golden Rejuvenation",
           "kind": "energy",
           "phrase": "refills his own energy",
@@ -1251,7 +1251,7 @@
         },
         {
           "id": "riches.energy",
-          "lane": "skill_2",
+          "lane": "skill_1",
           "skill": "Rollin' in Riches",
           "kind": "energy",
           "phrase": "restores energy to nearby allies at once",
@@ -1273,7 +1273,7 @@
         },
         {
           "id": "riches.regen",
-          "lane": "skill_2",
+          "lane": "skill_1",
           "skill": "Rollin' in Riches",
           "kind": "energy",
           "phrase": "keeps feeding them energy every second",
@@ -1313,7 +1313,7 @@
         },
         {
           "id": "riches.atk",
-          "lane": "skill_2",
+          "lane": "skill_1",
           "skill": "Rollin' in Riches",
           "kind": "buff",
           "phrase": "raises the ATK of allies in range by 15% for 5 s",
@@ -1412,7 +1412,7 @@
         },
         {
           "id": "fortune.heal",
-          "lane": "skill_4",
+          "lane": "skill_2",
           "skill": "Endless Fortune",
           "kind": "heal",
           "phrase": "restores that ally's HP",
@@ -1498,7 +1498,7 @@
     "story": [
       {
         "id": "energy",
-        "lane": "skill_2",
+        "lane": "skill_1",
         "title": "When Rollin' in Riches is cast",
         "lead": "Rollin' in Riches is how Caishen feeds the team.",
         "tier": "primary",
@@ -1538,7 +1538,7 @@
       },
       {
         "id": "rescue",
-        "lane": "skill_4",
+        "lane": "skill_2",
         "title": "When an ally drops below half HP",
         "lead": "Endless Fortune spends a Golden Ingot to heal that ally.",
         "tier": "primary",
@@ -1583,18 +1583,18 @@
         "id": "support",
         "title": "Team support",
         "lanes": [
-          "skill_2"
+          "skill_1"
         ],
         "lines": [
           {
             "atom": "riches.energy",
-            "lane": "skill_2",
+            "lane": "skill_1",
             "skill": "Rollin' in Riches",
             "text": "restores energy to nearby allies at once"
           },
           {
             "atom": "riches.regen",
-            "lane": "skill_2",
+            "lane": "skill_1",
             "skill": "Rollin' in Riches",
             "text": "keeps feeding them energy every second"
           }
@@ -1612,7 +1612,7 @@
         "title": "Protection",
         "lanes": [
           "skill_3",
-          "skill_4"
+          "skill_2"
         ],
         "lines": [
           {
@@ -1623,7 +1623,7 @@
           },
           {
             "atom": "fortune.heal",
-            "lane": "skill_4",
+            "lane": "skill_2",
             "skill": "Endless Fortune",
             "text": "restores that ally's HP"
           }
@@ -1638,12 +1638,12 @@
         "id": "offense",
         "title": "Offense",
         "lanes": [
-          "skill_1"
+          "skill_4"
         ],
         "lines": [
           {
             "atom": "rejuv.damage",
-            "lane": "skill_1",
+            "lane": "skill_4",
             "skill": "Golden Rejuvenation",
             "text": "deals single-target damage"
           }
@@ -1678,7 +1678,7 @@
         {
           "track": "skill",
           "level": 3,
-          "lane": "skill_2",
+          "lane": "skill_1",
           "atom": "riches.atk",
           "change": "functional",
           "text": "raises the ATK of allies in range by 15% for 5 s",
@@ -1706,7 +1706,7 @@
       "numeric": [
         {
           "atom": "rejuv.damage",
-          "lane": "skill_1",
+          "lane": "skill_4",
           "track": "skill",
           "label": "Golden Rejuvenation: damage (% of ATK)",
           "unit": "percent_atk",
@@ -1727,7 +1727,7 @@
         },
         {
           "atom": "rejuv.energy",
-          "lane": "skill_1",
+          "lane": "skill_4",
           "track": "skill",
           "label": "Golden Rejuvenation: energy to himself",
           "unit": "energy",
@@ -1744,7 +1744,7 @@
         },
         {
           "atom": "riches.regen",
-          "lane": "skill_2",
+          "lane": "skill_1",
           "track": "skill",
           "label": "Rollin' in Riches: energy per second",
           "unit": "energy",
@@ -1765,7 +1765,7 @@
         },
         {
           "atom": "fortune.heal",
-          "lane": "skill_4",
+          "lane": "skill_2",
           "track": "skill",
           "label": "Endless Fortune: healing (% of max HP)",
           "unit": "percent_max_hp",
@@ -1889,13 +1889,13 @@
     ]
   },
   "meta": {
-    "generatedAt": "2026-12-14",
+    "generatedAt": "2026-12-29",
     "sectionHashes": {
       "overview": "061831a4a5205aab",
-      "mechanics": "7dfbbc79e84cd728",
+      "mechanics": "1d8152dfdd7fbd52",
       "behavior": "f3bfbf3337b5bda5",
       "dependencies": "4f3e9e5ae26fbf88",
-      "progression": "d8435c48b6b5af1f",
+      "progression": "791bbe21b4c75419",
       "gaps": "4f53cda18c2baa0c"
     }
   }

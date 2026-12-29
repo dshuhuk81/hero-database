@@ -9,40 +9,6 @@
   "skills": [
     {
       "name": {
-        "de": "Goldene Verjüngung",
-        "en": "Golden Rejuvenation",
-        "es": "Rejuvenecimiento dorado",
-        "zh": "金玉回春"
-      },
-      "description": {
-        "de": "Fügt einem Ziel SCH in Höhe von 270 % ANG zu und stellt bei sich selbst 200 Energie wieder her.",
-        "en": "Deals DMG equal to 270% of ATK to a target and restores 200 Energy to himself.",
-        "es": "Inflige un Daño equivalente al 270 % de su ATQ a un objetivo y se restaura 200 de Energía.",
-        "zh": "对目标造成相当于攻击力270%的伤害，并为自己恢复200点能量。"
-      },
-      "upgrades": {
-        "level2": {
-          "de": "Erhöht den ANG-Bonus auf 300 %.",
-          "en": "Increases ATK bonus to 300%.",
-          "es": "aumenta la bonificación de ATQ al 300 %.",
-          "zh": "攻击力加成提升至300%。"
-        },
-        "level3": {
-          "de": "Stellt bei sich selbst 300 Energie wieder her.",
-          "en": "Restores 300 Energy to himself.",
-          "es": "Se restaura 300 de Energía.",
-          "zh": "为自己恢复300点能量。"
-        },
-        "level4": {
-          "de": "Erhöht den ANG-Bonus auf 330 %.",
-          "en": "Increases ATK bonus to 330%. (Unlocks at Lv.281)",
-          "es": "aumenta la bonificación de ATQ al 330 %.",
-          "zh": "攻击力加成提升至330%。（281级解锁）"
-        }
-      }
-    },
-    {
-      "name": {
         "de": "Schwimmen im Geld",
         "en": "Rollin' in Riches",
         "es": "Mares de abundancia",
@@ -72,6 +38,40 @@
           "en": "Increases Energy Regen to 35.",
           "es": "Aumenta la Recarga de energía a 35.",
           "zh": "能量恢复提升至35点。"
+        }
+      }
+    },
+    {
+      "name": {
+        "de": "Endloses Vermögen",
+        "en": "Endless Fortune",
+        "es": "Fortuna interminable",
+        "zh": "财运亨通"
+      },
+      "description": {
+        "de": "Caishen ist beim Eintritt in den Kampf von 2 Goldbarren umgeben. Wenn die LP eines nahen Verbündeten unter 50 % fallen, wird ein Barren verbraucht, um bei diesem Verbündeten 25 % der max. LP wiederherzustellen. Die Verwendung eines Goldbarrens hat eine Abklingzeit von 8 Sek. für jede Gottheit. Caishen kann max. 3 Goldbarren haben.\nSobald alle Goldbarren verbraucht sind, werden sie automatisch wieder vollständig aufgefüllt. Dieser Effekt hat eine Abklingzeit von 20 Sek.",
+        "en": "Caishen is surrounded by 2 Golden Ingots upon entering battle. When a nearby ally's HP drops below 50%, an Ingot is consumed to restore 25% max HP to that ally. Using a Golden Ingot has an 8s CD for each Deity. Caishen can have a maximum of 3 Golden Ingots. Once all Golden Ingots are used, they are automatically replenished to full. This effect has a 20s CD.",
+        "es": "Caishen está rodeado por 2 Lingotes de oro al entrar en batalla. Cuando los PS de un aliado cercano caen por debajo del 50 %, se consume un Lingote para restaurar el 25 % de los PS máximos de ese aliado. Usar un Lingote de oro tiene un TdE de 8s para cada Deidad. Caishen puede tener un máximo de 3 Lingotes de oro.\nUna vez que se usan todos los Lingotes de oro, se reponen automáticamente al máximo. Este efecto tiene un TdE de 20s.",
+        "zh": "财神进入战斗时身边环绕2个金元宝。当附近友方的生命值低于50%时，消耗一个金元宝为其恢复25%最大生命值。每个神祇使用金元宝有8秒冷却。财神最多可拥有3个金元宝。金元宝全部用完后会自动补满，该效果有20秒冷却。"
+      },
+      "upgrades": {
+        "level2": {
+          "de": "Erhöht den Heilungseffekt auf 27 %.",
+          "en": "Increases healing effect to 27%.",
+          "es": "Aumenta el efecto de sanación a 27 %.",
+          "zh": "治疗效果提升至27%。"
+        },
+        "level3": {
+          "de": "Goldbarren +1 zu Kampfbeginn.",
+          "en": "Golden Ingots +1 at combat start.",
+          "es": "Lingotes de oro +1 al inicio del combate.",
+          "zh": "战斗开始时金元宝+1。"
+        },
+        "level4": {
+          "de": "Erhöht den Heilungseffekt auf 30 %.",
+          "en": "Increases healing effect to 30%.",
+          "es": "Aumenta el efecto de sanación a 30 %.",
+          "zh": "治疗效果提升至30%。"
         }
       }
     },
@@ -111,35 +111,35 @@
     },
     {
       "name": {
-        "de": "Endloses Vermögen",
-        "en": "Endless Fortune",
-        "es": "Fortuna interminable",
-        "zh": "财运亨通"
+        "de": "Goldene Verjüngung",
+        "en": "Golden Rejuvenation",
+        "es": "Rejuvenecimiento dorado",
+        "zh": "金玉回春"
       },
       "description": {
-        "de": "Caishen ist beim Eintritt in den Kampf von 2 Goldbarren umgeben. Wenn die LP eines nahen Verbündeten unter 50 % fallen, wird ein Barren verbraucht, um bei diesem Verbündeten 25 % der max. LP wiederherzustellen. Die Verwendung eines Goldbarrens hat eine Abklingzeit von 8 Sek. für jede Gottheit. Caishen kann max. 3 Goldbarren haben.\nSobald alle Goldbarren verbraucht sind, werden sie automatisch wieder vollständig aufgefüllt. Dieser Effekt hat eine Abklingzeit von 20 Sek.",
-        "en": "Caishen is surrounded by 2 Golden Ingots upon entering battle. When a nearby ally's HP drops below 50%, an Ingot is consumed to restore 25% max HP to that ally. Using a Golden Ingot has an 8s CD for each Deity. Caishen can have a maximum of 3 Golden Ingots. Once all Golden Ingots are used, they are automatically replenished to full. This effect has a 20s CD.",
-        "es": "Caishen está rodeado por 2 Lingotes de oro al entrar en batalla. Cuando los PS de un aliado cercano caen por debajo del 50 %, se consume un Lingote para restaurar el 25 % de los PS máximos de ese aliado. Usar un Lingote de oro tiene un TdE de 8s para cada Deidad. Caishen puede tener un máximo de 3 Lingotes de oro.\nUna vez que se usan todos los Lingotes de oro, se reponen automáticamente al máximo. Este efecto tiene un TdE de 20s.",
-        "zh": "财神进入战斗时身边环绕2个金元宝。当附近友方的生命值低于50%时，消耗一个金元宝为其恢复25%最大生命值。每个神祇使用金元宝有8秒冷却。财神最多可拥有3个金元宝。金元宝全部用完后会自动补满，该效果有20秒冷却。"
+        "de": "Fügt einem Ziel SCH in Höhe von 270 % ANG zu und stellt bei sich selbst 200 Energie wieder her.",
+        "en": "Deals DMG equal to 270% of ATK to a target and restores 200 Energy to himself.",
+        "es": "Inflige un Daño equivalente al 270 % de su ATQ a un objetivo y se restaura 200 de Energía.",
+        "zh": "对目标造成相当于攻击力270%的伤害，并为自己恢复200点能量。"
       },
       "upgrades": {
         "level2": {
-          "de": "Erhöht den Heilungseffekt auf 27 %.",
-          "en": "Increases healing effect to 27%.",
-          "es": "Aumenta el efecto de sanación a 27 %.",
-          "zh": "治疗效果提升至27%。"
+          "de": "Erhöht den ANG-Bonus auf 300 %.",
+          "en": "Increases ATK bonus to 300%.",
+          "es": "aumenta la bonificación de ATQ al 300 %.",
+          "zh": "攻击力加成提升至300%。"
         },
         "level3": {
-          "de": "Goldbarren +1 zu Kampfbeginn.",
-          "en": "Golden Ingots +1 at combat start.",
-          "es": "Lingotes de oro +1 al inicio del combate.",
-          "zh": "战斗开始时金元宝+1。"
+          "de": "Stellt bei sich selbst 300 Energie wieder her.",
+          "en": "Restores 300 Energy to himself.",
+          "es": "Se restaura 300 de Energía.",
+          "zh": "为自己恢复300点能量。"
         },
         "level4": {
-          "de": "Erhöht den Heilungseffekt auf 30 %.",
-          "en": "Increases healing effect to 30%.",
-          "es": "Aumenta el efecto de sanación a 30 %.",
-          "zh": "治疗效果提升至30%。"
+          "de": "Erhöht den ANG-Bonus auf 330 %.",
+          "en": "Increases ATK bonus to 330%. (Unlocks at Lv.281)",
+          "es": "aumenta la bonificación de ATQ al 330 %.",
+          "zh": "攻击力加成提升至330%。（281级解锁）"
         }
       }
     }
